@@ -42,9 +42,11 @@ ul.grab{columns:2;margin:0;padding-left:1.1em;font-size:.92rem}
 <div class="wrap">
   <div class="bar">
     <h1>Our Family Plan</h1>
-    <div class="noprint" style="display:flex;gap:8px"><a class="btn ghost" href="./">← Back</a><button class="btn" onclick="print()">Print</button></div>
+    <div class="noprint" style="display:flex;gap:8px"><a class="btn ghost" href="./">← Back</a><button class="btn ghost" id="share">Share contacts</button><button class="btn" onclick="print()">Print</button></div>
   </div>
   <p class="note noprint">Fill this in together on a calm day. It saves as you type, on this device only: nothing is sent anywhere. Then print it for the fridge, each car and each grab bag.</p>
+  <p class="note noprint">To give family the same contacts, tap <b>Share contacts</b> and text them the link. Opening it fills in their plan. The details travel inside the link only (people, MeshCore and meeting places, not medical notes), so send it only to family and friends.</p>
+  <p class="note noprint" id="sharemsg" role="status"></p>
 
   <div class="card">
     <h2>Call for help</h2>
@@ -141,6 +143,37 @@ document.querySelectorAll("[data-k]").forEach(el => {
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} stamp(); });
 });
 stamp();
+
+// Share contacts: the details ride in the link's #fragment, which browsers never send to a server.
+const SHARE = ["p1","p2","p3","p4","p1mesh","p2mesh","p3mesh","p4mesh","away","neighbour",
+  "meshchan","meshrepeater","meshcheck","meet1","meet2","wait"];
+const msg = t => { document.getElementById("sharemsg").textContent = t; };
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+document.getElementById("share").addEventListener("click", async () => {
+  const out = {}; SHARE.forEach(k => { if (data[k]) out[k] = data[k]; });
+  if (!Object.keys(out).length) { msg("Fill in some contacts first, then tap Share contacts."); return; }
+  const url = location.href.split("#")[0] + "#share=" + enc(out);
+  try {
+    if (navigator.share) { await navigator.share({title:"Our family contacts", url}); msg("Link shared."); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); msg("Link copied. Paste it into a text to family."); }
+  catch (e) { prompt("Copy this link and text it to family:", url); }
+});
+const m = location.hash.match(/^#share=(.+)$/);
+if (m) {
+  history.replaceState(null, "", location.pathname + location.search);
+  try {
+    const got = dec(m[1]);
+    if (confirm("Fill in the family contacts from this link? Contacts already on this device will be replaced.")) {
+      SHARE.forEach(k => { if (typeof got[k] === "string") data[k] = got[k].slice(0, 300); });
+      data._at = Date.now();
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+      document.querySelectorAll("[data-k]").forEach(el => { el.value = data[el.dataset.k] || ""; });
+      stamp(); msg("Contacts filled in from the link and saved on this device.");
+    }
+  } catch (e) { msg("That share link looks broken. Ask for it to be sent again."); }
+}
 </script>
 </body>
 </html>
