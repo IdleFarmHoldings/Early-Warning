@@ -82,6 +82,6 @@ file format or alert rule they depend on, update the prompts too (or tell the us
 - `state/state.json` remembers what was alerted; deleting keys there re-sends old alerts.
 - Some sites never answer GitHub's servers (checked 29 Nov 2026): cyber.gov.au times out (ACSC entries now come
   from a Google News `site:cyber.gov.au` search, marked `via: news`, never pushed), and NGA navigation warnings
-  return 503 (off: `navwarn.enabled` false). The old CFS incidents JSON says "File unavailable"; incidents are read
-  from the CFS ArcGIS map service instead. To test a feed from GitHub's side, run the manual "Probe failing feeds"
+  return 503 (off: `navwarn.enabled` false). The old CFS incidents JSON says "File unavailable" and the CFS map
+  service was empty, so the SA fire count comes from the CFS warnings (CAP) feed until one of them works again. To test a feed from GitHub's side, run the manual "Probe failing feeds"
   workflow (`tools/probe_feeds.py`) and read its log.
