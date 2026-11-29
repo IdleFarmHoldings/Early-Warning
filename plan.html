@@ -25,6 +25,8 @@ textarea{min-height:64px;resize:vertical}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;font-size:.92rem}
 .nums b{font-size:1.1rem}
 .person{display:grid;gap:6px}
+h3{font-size:.95rem;margin:14px 0 4px}
+ol.steps{margin:0;padding-left:1.3em;font-size:.92rem;display:grid;gap:3px}
 ul.grab{columns:2;margin:0;padding-left:1.1em;font-size:.92rem}
 @media print{
   body{background:#fff;font-size:11.5px}
@@ -74,10 +76,33 @@ ul.grab{columns:2;margin:0;padding-left:1.1em;font-size:.92rem}
     <p class="note" style="margin-bottom:8px">MeshCore sends short text messages by radio, from one handheld to the next, when mobiles and internet are down.</p>
     <div class="grid">
       <label>Our family channel name<input data-k="meshchan"></label>
+      <label>Family channel secret key (from whoever set it up)<input data-k="meshkey"></label>
       <label>Nearest repeater we can reach<input data-k="meshrepeater"></label>
       <label>When we check in (e.g. on the hour, every hour)<input data-k="meshcheck"></label>
       <label>Where the radios and their chargers are kept<input data-k="meshkit"></label>
     </div>
+
+    <h3>Set up once (on a calm day, with help if you like)</h3>
+    <ol class="steps">
+      <li><b>Charge the radio</b> fully, then switch it on.</li>
+      <li>On your phone, open the <b>MeshCore</b> app and connect to your radio by Bluetooth. If it asks for a PIN, it is usually shown on the radio's screen.</li>
+      <li>In the app's radio settings, choose the <b>Australia</b> setting, the same one the rest of the family uses. Radios on different settings cannot hear each other.</li>
+      <li>Set your name to something the family will recognise, like "Mum" or "Sam".</li>
+      <li>Add the <b>family channel</b>: scan its QR code, or type the channel name and secret key written above.</li>
+      <li>Tap <b>Advert</b> (send an advert) so the others' radios can find you. Their names then show in your contacts.</li>
+      <li>Test it: send "test" on the family channel and wait for someone to reply.</li>
+    </ol>
+
+    <h3>When phones are down</h3>
+    <ol class="steps">
+      <li>Switch the radio on, open the MeshCore app and check it says connected.</li>
+      <li>Open the <b>family channel</b> to message everyone, or tap a person in contacts to message just them.</li>
+      <li>Keep it short: <b>who, where, OK or not, what next</b>. For example: "Sam: home, all OK, staying put" or "Mum: leaving now for meeting place 2".</li>
+      <li>Messages can take a minute or more to arrive. Do not keep resending; wait, then try again at the next check-in time.</li>
+      <li>If nothing gets through, go outside or to higher ground, clear of buildings, and try again.</li>
+      <li>Save battery: turn the phone screen off between check-ins, and keep the radio charged from a power bank or the car.</li>
+    </ol>
+    <p class="note" style="margin-top:8px">For a fire, police or ambulance emergency, still try <b>000</b> first, from any phone. MeshCore reaches only other MeshCore radios, not emergency services.</p>
   </div>
 
   <div class="card">
@@ -146,7 +171,7 @@ stamp();
 
 // Share contacts: the details ride in the link's #fragment, which browsers never send to a server.
 const SHARE = ["p1","p2","p3","p4","p1mesh","p2mesh","p3mesh","p4mesh","away","neighbour",
-  "meshchan","meshrepeater","meshcheck","meet1","meet2","wait"];
+  "meshchan","meshkey","meshrepeater","meshcheck","meet1","meet2","wait"];
 const msg = t => { document.getElementById("sharemsg").textContent = t; };
 const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
