@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:00:00Z",
+  "generated_at": "2026-11-29T16:15:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -376,13 +376,22 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (elite movement and markets). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
+        "Elite movement",
         "Markets"
       ],
       "key": "russia",
       "lit": [
+        {
+          "detail": "bizjets_airborne 84 vs usual 48",
+          "domain": "Elite movement",
+          "id": "jets",
+          "name": "Private jets heading to retreat destinations",
+          "short": "Private jets heading to retreat…",
+          "weight": 10
+        },
         {
           "detail": "European defence stocks +6.2% vs market over 5 days",
           "domain": "Markets",
@@ -394,8 +403,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 5,
-      "trend": "steady",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -431,12 +440,6 @@
           "domain": "Diplomatic",
           "id": "dep",
           "name": "New US embassy departure order (Russia / Belarus / Ukraine region)",
-          "weight": 10
-        },
-        {
-          "domain": "Elite movement",
-          "id": "jets",
-          "name": "Private jets heading to retreat destinations",
           "weight": 10
         },
         {
@@ -486,14 +489,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (elite movement). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
+      "domains": [
+        "Elite movement"
+      ],
       "key": "nuclear",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "bizjets_airborne 84 vs usual 48",
+          "domain": "Elite movement",
+          "id": "bizjets",
+          "name": "Surge of long-range private jets",
+          "short": "Surge of long-range private jets",
+          "weight": 10
+        }
+      ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 0,
-      "trend": "steady",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -512,12 +526,6 @@
           "id": "jets",
           "name": "Private jets heading to retreat destinations",
           "weight": 15
-        },
-        {
-          "domain": "Elite movement",
-          "id": "bizjets",
-          "name": "Surge of long-range private jets",
-          "weight": 10
         },
         {
           "domain": "Markets",
