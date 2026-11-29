@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:21:00Z",
+  "generated_at": "2026-11-29T19:37:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -376,9 +376,10 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (elite movement, markets and mobilisation). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
       "domains": [
+        "Elite movement",
         "Markets",
         "Mobilisation"
       ],
@@ -393,6 +394,14 @@
           "weight": 15
         },
         {
+          "detail": "bizjets_airborne 112 vs usual 55.0",
+          "domain": "Elite movement",
+          "id": "jets",
+          "name": "Private jets heading to retreat destinations",
+          "short": "Private jets heading to retreat…",
+          "weight": 10
+        },
+        {
           "detail": "European defence stocks +6.2% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
@@ -403,8 +412,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 20,
-      "trend": "steady",
+      "score": 30,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -434,12 +443,6 @@
           "domain": "Diplomatic",
           "id": "dep",
           "name": "New US embassy departure order (Russia / Belarus / Ukraine region)",
-          "weight": 10
-        },
-        {
-          "domain": "Elite movement",
-          "id": "jets",
-          "name": "Private jets heading to retreat destinations",
           "weight": 10
         },
         {
@@ -489,14 +492,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (elite movement). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
+      "domains": [
+        "Elite movement"
+      ],
       "key": "nuclear",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "bizjets_airborne 112 vs usual 55.0",
+          "domain": "Elite movement",
+          "id": "bizjets",
+          "name": "Surge of long-range private jets",
+          "short": "Surge of long-range private jets",
+          "weight": 10
+        }
+      ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 0,
-      "trend": "steady",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -515,12 +529,6 @@
           "id": "jets",
           "name": "Private jets heading to retreat destinations",
           "weight": 15
-        },
-        {
-          "domain": "Elite movement",
-          "id": "bizjets",
-          "name": "Surge of long-range private jets",
-          "weight": 10
         },
         {
           "domain": "Markets",
