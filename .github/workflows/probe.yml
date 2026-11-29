@@ -1,0 +1,20 @@
+name: Probe failing feeds
+
+# Manual only. Prints what the failing feeds return from GitHub's servers, to help fix them.
+# Writes nothing and sends no alerts.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/probe_feeds.py
