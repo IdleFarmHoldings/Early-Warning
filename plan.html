@@ -17,13 +17,14 @@ h2{font-size:1.05rem;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05e
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .note{color:var(--muted);font-size:.88rem;margin:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;align-items:start}
 label{display:grid;gap:3px;font-size:.82rem;color:var(--muted)}
 input,textarea{font:inherit;color:var(--ink);padding:8px 9px;border:1px solid var(--line);border-radius:6px;width:100%;background:#fafbfb}
 textarea{min-height:64px;resize:vertical}
 .rule{border-left:5px solid var(--red);padding:8px 12px;background:#fbeeed;border-radius:4px;font-weight:600}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;font-size:.92rem}
 .nums b{font-size:1.1rem}
+.person{display:grid;gap:6px}
 ul.grab{columns:2;margin:0;padding-left:1.1em;font-size:.92rem}
 @media print{
   body{background:#fff;font-size:11.5px}
@@ -57,10 +58,23 @@ ul.grab{columns:2;margin:0;padding-left:1.1em;font-size:.92rem}
   <div class="card">
     <h2>Our people</h2>
     <div class="grid">
-      <label>Name and mobile<input data-k="p1"></label><label>Name and mobile<input data-k="p2"></label>
-      <label>Name and mobile<input data-k="p3"></label><label>Name and mobile<input data-k="p4"></label>
+      <div class="person"><label>Name and mobile<input data-k="p1"></label><label>MeshCore name or ID<input data-k="p1mesh"></label></div>
+      <div class="person"><label>Name and mobile<input data-k="p2"></label><label>MeshCore name or ID<input data-k="p2mesh"></label></div>
+      <div class="person"><label>Name and mobile<input data-k="p3"></label><label>MeshCore name or ID<input data-k="p3mesh"></label></div>
+      <div class="person"><label>Name and mobile<input data-k="p4"></label><label>MeshCore name or ID<input data-k="p4mesh"></label></div>
       <label>Out-of-town contact everyone rings if we can't reach each other<input data-k="away"></label>
       <label>Neighbour or nearby friend<input data-k="neighbour"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>MeshCore radio (works with no phone network)</h2>
+    <p class="note" style="margin-bottom:8px">MeshCore sends short text messages by radio, from one handheld to the next, when mobiles and internet are down.</p>
+    <div class="grid">
+      <label>Our family channel name<input data-k="meshchan"></label>
+      <label>Nearest repeater we can reach<input data-k="meshrepeater"></label>
+      <label>When we check in (e.g. on the hour, every hour)<input data-k="meshcheck"></label>
+      <label>Where the radios and their chargers are kept<input data-k="meshkit"></label>
     </div>
   </div>
 
