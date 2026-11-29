@@ -5,9 +5,9 @@
   ],
   "aircraft_flags": {
     "bizjets_airborne": {
-      "median": 48.5,
+      "median": 48.0,
       "status": "ANOMALY",
-      "value": 96
+      "value": 101
     }
   },
   "analyst": {
@@ -292,14 +292,14 @@
     "telecom": "RuntimeError: Telstra ping-slash24: HTTPError: HTTP Error 500: Internal Server Error; Telstra bgp: HTTPError: HTTP Error"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-11-29T22:07:00Z",
+  "generated_at": "2026-11-29T22:22:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 62,
-    "Black Sea": null,
-    "Israel & Eastern Mediterranean": 0,
+    "Baltic / Kaliningrad": 63,
+    "Black Sea": 36,
+    "Israel & Eastern Mediterranean": 4,
     "Korea": 2,
-    "Persian Gulf": 31,
-    "South Australia": 3,
+    "Persian Gulf": 9,
+    "South Australia": 6,
     "Sydney / NSW": 2,
     "Taiwan Strait": 0
   },
@@ -328,16 +328,6 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "DWP deploys extra staff with services still offline after cyber attack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "DWP"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "Cacti zero-day lets hackers in with 4 requests"
       ],
       "needs_confirming": false,
@@ -359,11 +349,11 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "College Board Suffers Suspected AI-Powered Cyberattack, Exposing Student Data"
+        "DWP Cyber Attack Knocks Universal Credit and Pension Accounts Offline"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "College Board Suffers"
+      "target": "DWP"
     },
     {
       "attack_reported": false,
@@ -402,25 +392,37 @@
     "cable_watch": [],
     "cfs_feed_ok": true,
     "cfs_warnings": [],
-    "ed_very_busy": [],
+    "ed_very_busy": [
+      "Queen Elizabeth"
+    ],
     "fire_ban_districts": [],
     "fire_danger": {
       "Adelaide Metropolitan": "No Rating / No Rating",
       "Mount Lofty Ranges": "Moderate / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 9,
+    "fires_active": 10,
     "fuel": {
       "brent_aud": 136.6,
       "change_pct": 0.5,
       "pump_cents": 0,
       "week_ago_aud": 135.9
     },
-    "grid_demand_fall_pct": 14.9,
-    "grid_demand_mw": 864,
-    "grid_demand_usual_mw": 1012,
+    "grid_demand_fall_pct": 16.6,
+    "grid_demand_mw": 847,
+    "grid_demand_usual_mw": 947,
     "grid_lor_level": 0,
-    "nearby_incidents": [],
+    "nearby_incidents": [
+      {
+        "area": "GREENHILL RD ADELAIDE",
+        "dist": "25-60 km",
+        "event": "Grass Fire",
+        "headline": "ADELAIDE : GRASS FIRE",
+        "id": "F-261130-0035 ADELAIDE, GREENHILL RD (GRASS FIRE)",
+        "level": null,
+        "notify": false
+      }
+    ],
     "outlook": {
       "air": {
         "aqi": 45,
@@ -462,15 +464,15 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 729,
+    "rooftop_pv_mw": 516,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.3,
-      "price": 0.6656
+      "change_pct": 0.23,
+      "price": 0.6651
     },
     "Brent oil": {
       "big_move": false,
@@ -503,7 +505,7 @@
     "ai_hack": [
       "Frontier AI hasn't invented new attacks. It's taken away your time to respond - SecurityBrief Australia",
       "UK cyberattack disrupts access to pension and benefit services - DW.com",
-      "US SAT Organizer Hit by Cyberattack, Exposing Some Personal Data... AI-Powered Attack Suspected - news.sbs.co.kr"
+      "AI Agents vs Tacit Judgment: Why Customer Support and Security Operations Are Evolving Into Escalation Architectures + Video - Howl.Link"
     ],
     "airspace": [
       "Air India board ‘completely determined’ to see turnaround through despite Rs 22,000 crore loss: Independe - The Times of India",
@@ -532,8 +534,8 @@
     ],
     "breach_au": [
       "South Korea's KEPCO Data Breach: 1.52 Million Customers' Personal Data Sold on Dark Web for $400 - BigGo Finance",
-      "DWP Adds Phone Staff After Cyber Attack - Oz Arab Media",
-      "dm alerts customers after attack on review provider - KarloBag.eu"
+      "dm alerts customers after attack on review provider - KarloBag.eu",
+      "DWP deploys extra staff to operate helplines after cyber attack - Radio News Hub"
     ],
     "cables": [
       "$500 Million Renewable Energy Bet Signals Brazil's Data Center Ambitions As Market Eyes $8 Billion By 2031 - Foreign Policy Journal",
@@ -548,7 +550,7 @@
     "cloud": [
       "Microsoft Blames Software Flaw, Traffic Surge and Reduced Capacity for Global Microsoft 365 Outage - INDIA New England News",
       "Microsoft 365 outage cause: how the failure spread - NeoTeo",
-      "Amazon Angles to Take On Nvidia With Its Own AI Chip Business - Bloomberg"
+      "Urgent security fix issued for code vital to estimated 70% of all websites - ABC News - Breaking News, Latest News and Videos"
     ],
     "cyber_attrib": [
       "FBI says Chinese hacking group targeted US government agencies for years - ABC News - Breaking News, Latest News and Videos",
@@ -557,8 +559,8 @@
     ],
     "cyber_au": [
       "DWP Adds Phone Staff After Cyber Attack - Oz Arab Media",
-      "DWP deploys extra staff with services still offline after cyber attack - BBC",
-      "Why physical security matters in safeguarding data centres against insider threats - Architecture & Design"
+      "Why physical security matters in safeguarding data centres against insider threats - Architecture & Design",
+      "DWP confirms cyber attack forced it to take pension and benefits systems offline - BBC"
     ],
     "cyber_ot": [
       "Shop freezers in seven European countries hit by cyber-attack - BBC",
@@ -621,21 +623,21 @@
       "Spain votes in an election dominated by housing issues and potential far-right gains - PBS"
     ],
     "outage_au": [
+      "How the Microsoft outage is affecting Australia - ABC News & Headlines – Australian Broadcasting Corporation",
       "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au",
-      "The Microsoft outage is part of a growing trend. This is how to prepare for further disruption - SBS",
       "Microsoft exec reveals details of outage - News.com.au"
     ],
     "reservists": [
       "'Lone Reservists': The Olim B'Miluim families fighting on the front lines and at home - Israel Hayom",
       "Why Reaching Out To Uk Reservists Isn't A War Call-up Yet - ИФЗ РАН",
-      "The Brits tipped to be first called up if WW3 breaks out - AOL.co.uk"
+      "Poland issues mobilisation cards for reservists - Yahoo"
     ],
     "ru_signals": [
       "Putin stages secret nuclear missile drills as despot unveils new doomsday sub - The Sun"
     ],
     "sahealth": [
+      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "SA hospital among growing list of measles exposures sites - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
@@ -656,9 +658,9 @@
     "strikes": [
       "Did Iran use Musk’s Starlink in attacks against US forces? - Al Jazeera",
       "US military reportedly repelled drones at UK air base - Southern Cross",
-      "Iran Used Musk’s Starlink to Support Attacks on US Forces: Reports - Open Magazine",
       "Iran reportedly used Starlink to attack U.S. forces with drones in the Middle East — analysts say Washington hesitant on geo-blocking country due to dissident use - Tom's Hardware",
-      "US forces repelled drones at British air base - Task & Purpose"
+      "Iran Used Musk’s Starlink to Support Attacks on US Forces: Reports - Open Magazine",
+      "Starlink Used by Iran to Guide Drones Against US Forces - Meteora Web"
     ]
   },
   "prediction_markets": [
@@ -673,7 +675,7 @@
       "yes": 1.2
     },
     {
-      "d24h": -2.8,
+      "d24h": -2.9,
       "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
       "yes": 1.2
     },
@@ -693,7 +695,7 @@
       "yes": 2.1
     },
     {
-      "d24h": -0.5,
+      "d24h": -0.6,
       "q": "US-Iran Hormuz Agreement by November 30, 2026?",
       "yes": 0.9
     },
@@ -748,9 +750,9 @@
       "yes": 10.5
     },
     {
-      "d24h": 0.3,
+      "d24h": 0.2,
       "q": "NATO x Russia military clash by November 30, 2026?",
-      "yes": 1.1
+      "yes": 1.0
     },
     {
       "d24h": 0.3,
@@ -778,9 +780,9 @@
       "yes": 1.7
     },
     {
-      "d24h": 0.0,
+      "d24h": 0.5,
       "q": "Ukraine agrees not to join NATO by December 31, 2027?",
-      "yes": 17.0
+      "yes": 17.5
     },
     {
       "d24h": null,
@@ -1022,7 +1024,7 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
-          "detail": "bizjets_airborne 96 vs usual 48.5",
+          "detail": "bizjets_airborne 101 vs usual 48.0",
           "name": "Private jets heading to retreat destinations"
         },
         {
@@ -1042,7 +1044,7 @@
       "key": "nuclear",
       "lit": [
         {
-          "detail": "bizjets_airborne 96 vs usual 48.5",
+          "detail": "bizjets_airborne 101 vs usual 48.0",
           "name": "Surge of long-range private jets"
         }
       ],
@@ -1140,7 +1142,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-11-29 22:10:00"
+    "stamp": "2026-11-29 22:24:00"
   },
   "status_pages": [
     {
@@ -1191,9 +1193,9 @@
     {
       "active": true,
       "first_seen": "2026-11-29T16:15:00Z",
-      "last_seen": "2026-11-29T22:07:00Z",
+      "last_seen": "2026-11-29T22:22:00Z",
       "region": "several regions",
-      "text": "96 long-range private jets airborne near major hubs (usual ~48.5)",
+      "text": "101 long-range private jets airborne near major hubs (usual ~48.0)",
       "what": "unusual private-jet movements"
     },
     {
