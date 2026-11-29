@@ -44,6 +44,11 @@ def http_get(url, timeout=25, accept="*/*"):
         return r.read()
 
 
+def acsc_items(result):
+    """ACSC entries whether the result is the plain RSS list or the news-search fallback dict."""
+    return (result.get("items") or []) if isinstance(result, dict) else (result or [])
+
+
 def get_json(url, **kw):
     return json.loads(http_get(url, accept="application/json", **kw).decode("utf-8", "replace"))
 

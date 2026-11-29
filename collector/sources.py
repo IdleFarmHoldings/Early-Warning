@@ -131,6 +131,10 @@ def parse_who(data):
 
 # ---------- Cyber: ACSC alerts and CISA advisories ----------
 ACSC = "https://www.cyber.gov.au/rss/alerts"
+# cyber.gov.au never answers GitHub's servers (every request times out, checked 29 Nov 2026 with both our own
+# and a browser user agent), so when it fails, cyber.gov.au pages are found through Google News instead.
+# Those are marked via="news" and are never pushed on their own: Google News can return old or unrelated pages.
+ACSC_NEWS = "https://news.google.com/rss/search?q=site:cyber.gov.au+when:7d&hl=en-AU&gl=AU&ceid=AU:en"
 CISA = "https://www.cisa.gov/cybersecurity-advisories/all.xml"
 
 
@@ -155,6 +159,15 @@ def parse_feed(raw, limit=20):
                     "date": _text(e, "atom:updated") or _text(e, "atom:published"),
                     "link": link.get("href", "") if link is not None else ""})
     return out
+
+
+def fetch_acsc():
+    try:
+        return parse_rss(http_get(ACSC, timeout=20))
+    except Exception as e:  # noqa: BLE001
+        direct = f"cyber.gov.au: {type(e).__name__}: {e}"[:120]
+    items = [dict(i, via="news") for i in parse_rss(http_get(ACSC_NEWS, timeout=20), limit=10)]
+    return {"items": items, "errors": [direct + " (using news search instead)"]}
 
 
 # ---------- Analyst / think-tank headlines (for the analysis run; never pushed) ----------
@@ -486,14 +499,16 @@ def fetch_all():
         "gdacs": lambda: parse_gdacs(http_get(GDACS)),
         "usgs": lambda: parse_usgs(get_json(USGS)),
         "who": _fetch_who,
-        "acsc": lambda: parse_rss(http_get(ACSC, timeout=50)),
+        "acsc": fetch_acsc,
         "cisa": lambda: parse_rss(http_get(CISA), limit=15),
         "markets": _fetch_markets,
         "aircraft": fetch_aircraft,
         "telecom": fetch_telecom,
         "analysts": fetch_analysts,
         "gps": fetch_gps,
-        "navwarn": _fetch_navwarn,
+        # NGA answers GitHub's servers with "503 Service Unavailable" on every page, even its home page (checked
+        # 29 Nov 2026), so navigation warnings stay off until config navwarn.enabled is set true again.
+        **({"navwarn": _fetch_navwarn} if CONFIG["navwarn"].get("enabled", True) else {}),
         "internet": fetch_internet_countries,
         "news_watch": fetch_news_watch,
         "sectors": fetch_sectors,

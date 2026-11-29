@@ -3,7 +3,7 @@ import math
 from datetime import datetime, timedelta, timezone
 from statistics import median
 
-from common import CONFIG, in_box, iso
+from common import CONFIG, acsc_items, in_box, iso
 
 ANOM = CONFIG["anomaly"]
 METRIC_LABELS = {
@@ -332,8 +332,11 @@ def evaluate(results, state, series, now):
             new(f"who-{w['id']}", "who")
 
     # ACSC (Australian Cyber Security Centre) alerts
-    for a in results.get("acsc") or []:
-        if new(f"acsc-{a['id']}", "acsc") and CONFIG["acsc_push_all"]:
+    # Entries found through the news-search fallback (via="news") are recorded for the board and the analysis only.
+    for a in acsc_items(results.get("acsc")):
+        if a.get("via") == "news":
+            seen.setdefault(f"acsc-news-{a['id']}", iso(now))
+        elif new(f"acsc-{a['id']}", "acsc") and CONFIG["acsc_push_all"]:
             alerts.append(_alert(f"acsc-{a['id']}", ["proactive"], "cyber", f"ACSC alert: {a['title'][:90]}",
                                  a["link"], priority=3, tags=["computer"]))
     for a in results.get("cisa") or []:
@@ -427,6 +430,8 @@ def evaluate(results, state, series, now):
     cutoff = iso(now - timedelta(days=45))
     for k in [k for k, t in seen.items() if t < cutoff]:
         del seen[k]
-    state["primed"] = sorted(primed | {k for k, v in results.items() if v})
+    # The ACSC news-search fallback does not prime "acsc": when cyber.gov.au answers again, its first real feed
+    # is recorded silently instead of pushing every entry in it as new.
+    state["primed"] = sorted(primed | {k for k, v in results.items() if v and not (k == "acsc" and isinstance(v, dict))})
     state["bootstrapped"] = True
     return alerts, state, an

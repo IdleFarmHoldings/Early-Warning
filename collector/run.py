@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import CONFIG, DATA_ROOT, ROOT, append_jsonl, iso, load_json, now_utc, push, save_json  # noqa: E402
+from common import CONFIG, DATA_ROOT, acsc_items, ROOT, append_jsonl, iso, load_json, now_utc, push, save_json  # noqa: E402
 from rules import baseline, extra_metrics, evaluate, watch_list  # noqa: E402
 from sources import fetch_all  # noqa: E402
 import precursors  # noqa: E402
@@ -265,7 +265,7 @@ def summarise(results, health, anomalies, now):
         "gdacs_current_orange_red": [d for d in (results.get("gdacs") or []) if d["current"] and d["alert"] in ("Orange", "Red")],
         "quakes_m6_24h": [q for q in (results.get("usgs") or []) if (q["mag"] or 0) >= 6 and (q["time"] or 0) >= day_ago],
         "who_latest": (results.get("who") or [])[:8],
-        "acsc_latest": (results.get("acsc") or [])[:6],
+        "acsc_latest": acsc_items(results.get("acsc"))[:6],
         "cisa_latest": sorted(results.get("cisa") or [], key=lambda a: "/ics-advisories/" in (a.get("link") or ""))[:8],  # alerts and joint advisories before product bulletins
         "markets": results.get("markets"),
         "telecom": (results.get("telecom") or {}).get("networks"),
@@ -703,7 +703,7 @@ def main():
         "news": (results.get("news_watch") or {}).get("watch"),
         "markets": mk,
         "satellites": sat_out,
-        "acsc_new": recent_titles(results.get("acsc") or [], now, hours=48),
+        "acsc_new": recent_titles(acsc_items(results.get("acsc")), now, hours=48),
         "sectors": (results.get("sectors") or {}).get("baskets") or {},
         "who": results.get("who") or [],
         "cyber": (results.get("cyber") or {}).get("summary") or {},

@@ -7,6 +7,10 @@ import xml.etree.ElementTree as ET
 
 from common import CONFIG, http_get
 
+# The old JSON file has answered "File currently unavailable" since at least 25 Nov 2026, so the CFS map
+# service (same CRIIMSON feed, ArcGIS) is read first and the old file is kept only as a fallback.
+CFS_INCIDENTS_MAP = ("https://cfs.geohub.sa.gov.au/server/rest/services/CFS_Incident_Read/CFS_Incidents/MapServer/0/query"
+                     "?where=1%3D1&outFields=*&returnGeometry=false&f=json")
 CFS_INCIDENTS = "https://data.eso.sa.gov.au/prod/cfs/criimson/cfs_current_incidents.json"
 CFS_CAP = "https://data.eso.sa.gov.au/feeds/prod/cap-au.xml"
 CFS_FDR = "https://data.eso.sa.gov.au/prod/cfs/criimson/fireDangerRating.xml"
@@ -35,18 +39,40 @@ def _level(text):
 
 # ---------- CFS incidents (JSON) ----------
 def parse_cfs_incidents(data):
-    rows = data if isinstance(data, list) else next((v for v in (data or {}).values() if isinstance(v, list)), [])
+    if isinstance(data, dict) and isinstance(data.get("features"), list):  # ArcGIS map service
+        rows = [f.get("attributes") or {} for f in data["features"] if isinstance(f, dict)]
+    else:
+        rows = data if isinstance(data, list) else next((v for v in (data or {}).values() if isinstance(v, list)), [])
     out = []
     for r in rows:
         if not isinstance(r, dict):
             continue
         flat = " ".join(str(v) for v in r.values() if isinstance(v, (str, int, float)))
-        kind = next((str(r[k]) for k in r if k.lower() in ("type", "incident_type", "incidenttype")), "")
+        kind = next((str(r[k]) for k in r if k.lower() in ("type", "incident_type", "incidenttype", "incident_name", "event")), "")
         name = next((str(r[k]) for k in r if k.lower() in ("location_name", "location", "name", "title", "suburb")), "")
         status = next((str(r[k]) for k in r if k.lower() in ("status", "incident_status")), "")
         out.append({"type": kind, "where": name, "status": status, "level": _level(flat),
                     "fire": bool(re.search(r"fire|burn|smoke", kind + " " + flat, re.I))})
     return out
+
+
+def read_cfs_incidents(samples):
+    """CFS current incidents: the map service first, the old JSON file as a fallback."""
+    errs = []
+    for url in (CFS_INCIDENTS_MAP, CFS_INCIDENTS):
+        try:
+            raw = http_get(url, timeout=30)
+            samples["cfs_incidents"] = raw[:1500].decode("utf-8", "replace")
+            if raw.lstrip()[:1] not in (b"{", b"["):
+                said = re.sub(r"<[^>]+>|\s+", " ", raw[:400].decode("utf-8", "replace")).strip()
+                raise ValueError(f"not JSON (feed says: {said[:80]})")
+            data = json.loads(raw)
+            if isinstance(data, dict) and data.get("error"):
+                raise ValueError(f"map service error: {str(data['error'])[:80]}")
+            return parse_cfs_incidents(data)
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{url.split('/')[2]}: {type(e).__name__}: {e}"[:150])
+    raise RuntimeError("; ".join(errs))
 
 
 # ---------- CFS warnings (CAP-AU) ----------
@@ -699,9 +725,7 @@ def fetch_local(state):
             errors.append(f"{name}: {type(e).__name__}: {e}"[:200])
 
     def incidents():
-        raw = http_get(CFS_INCIDENTS, timeout=30)
-        samples["cfs_incidents"] = raw[:1500].decode("utf-8", "replace")
-        return parse_cfs_incidents(json.loads(raw))
+        return read_cfs_incidents(samples)
 
     def cap():
         raw = http_get(CFS_CAP, timeout=30)
