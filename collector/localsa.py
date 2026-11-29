@@ -7,8 +7,9 @@ import xml.etree.ElementTree as ET
 
 from common import CONFIG, http_get
 
-# The old JSON file has answered "File currently unavailable" since at least 25 Nov 2026, so the CFS map
-# service (same CRIIMSON feed, ArcGIS) is read first and the old file is kept only as a fallback.
+# The old JSON file has answered "File currently unavailable" since at least 25 Nov 2026. The CFS map service
+# (ArcGIS, fed from the same CRIIMSON system) answers but was empty on 29 Nov while the CAP feed listed 5 incidents,
+# so an empty map is not trusted: if neither gives incidents, the fire count falls back to the CAP warnings feed.
 CFS_INCIDENTS_MAP = ("https://cfs.geohub.sa.gov.au/server/rest/services/CFS_Incident_Read/CFS_Incidents/MapServer/0/query"
                      "?where=1%3D1&outFields=*&returnGeometry=false&f=json")
 CFS_INCIDENTS = "https://data.eso.sa.gov.au/prod/cfs/criimson/cfs_current_incidents.json"
@@ -69,7 +70,10 @@ def read_cfs_incidents(samples):
             data = json.loads(raw)
             if isinstance(data, dict) and data.get("error"):
                 raise ValueError(f"map service error: {str(data['error'])[:80]}")
-            return parse_cfs_incidents(data)
+            rows = parse_cfs_incidents(data)
+            if not rows and url == CFS_INCIDENTS_MAP:
+                raise ValueError("map service is empty (not trusted, see note above)")
+            return rows
         except Exception as e:  # noqa: BLE001
             errs.append(f"{url.split('/')[2]}: {type(e).__name__}: {e}"[:150])
     raise RuntimeError("; ".join(errs))

@@ -29,6 +29,13 @@ def test_cfs_incidents_fall_back_and_name_an_html_page(monkeypatch):
     good = b'{"features": [{"attributes": {"incident_name": "Grass Fire", "name": "X", "status": "Going"}}]}'
     monkeypatch.setattr(localsa, "http_get", lambda url, timeout=25, accept="*/*": page if "geohub" in url else good)
     assert localsa.read_cfs_incidents({})[0]["fire"]
+    empty_map = b'{"fields": [], "features": []}'
+    monkeypatch.setattr(localsa, "http_get", lambda url, timeout=25, accept="*/*": empty_map if "geohub" in url else page)
+    try:
+        localsa.read_cfs_incidents({})
+        raise AssertionError("an empty map service must not count as 'no fires'")
+    except RuntimeError as e:
+        assert "empty" in str(e)
     monkeypatch.setattr(localsa, "http_get", lambda url, timeout=25, accept="*/*": page)
     try:
         localsa.read_cfs_incidents({})
