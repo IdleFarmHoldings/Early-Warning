@@ -15,7 +15,7 @@ def test_outlook_parsers_and_day_before_alerts():
     d = {"daily": {"time": ["2026-11-15", "2026-11-16", "2026-11-17"], "temperature_2m_max": [28.4, 41.2, 30.0],
                    "wind_gusts_10m_max": [30.1, 72.0, 20.0], "precipitation_sum": [0, 0, 1.2]}}
     days = home.parse_daily(d)
-    assert days[1] == {"date": "2026-11-16", "tmax": 41, "gust": 72, "rain": 0}
+    assert days[1] == {"date": "2026-11-16", "tmax": 41, "tmin": None, "gust": 72, "rain": 0}
     air = home.parse_air({"current": {"pm2_5": 12.3, "us_aqi": 40}, "hourly": {"pm2_5": [10, None, 64.2]}})
     assert air == {"pm25": 12, "aqi": 40, "peak_pm25_48h": 64} and home.air_word(12) == "Good" and home.air_word(120) == "Very poor"
     state = {}

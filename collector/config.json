@@ -745,8 +745,61 @@
       "name": "Nationwide outages abroad",
       "limit": 10,
       "q": "\"nationwide blackout\" OR \"nationwide power outage\" OR \"grid collapse\" OR \"nationwide internet outage\" OR \"nationwide outage\" OR \"plunged into darkness\" OR \"nationwide payments outage\""
+    },
+    {
+      "key": "breach_au",
+      "name": "Hacks at Australian companies",
+      "limit": 15,
+      "q": "(Australia OR Australian OR customers) (\"data breach\" OR \"cyber attack\" OR cyberattack OR hacked OR \"cyber incident\" OR \"cyber security incident\" OR ransomware)"
+    },
+    {
+      "key": "scams_au",
+      "name": "Scam warnings (Scamwatch)",
+      "q": "(Scamwatch OR ACCC OR \"scam alert\" OR \"scam warning\") (Australians OR Australia) scam"
+    },
+    {
+      "key": "sahealth",
+      "name": "SA Health public alerts",
+      "limit": 10,
+      "q": "(\"SA Health\" OR Adelaide OR \"South Australia\") (measles OR \"exposure site\" OR \"exposure sites\" OR \"public health alert\" OR \"Murray Valley encephalitis\" OR \"Japanese encephalitis\" OR \"Ross River\" OR meningococcal OR legionella OR outbreak)"
+    },
+    {
+      "key": "medicine_shortage",
+      "name": "Medicine shortages in Australia",
+      "q": "(TGA OR pharmacy OR pharmacists OR medicine OR medication) shortage Australia"
+    },
+    {
+      "key": "food_recall",
+      "name": "Food recalls",
+      "q": "(\"food recall\" OR \"product recall\" OR recalled) (FSANZ OR Coles OR Woolworths OR Aldi OR IGA OR Australia) food"
+    },
+    {
+      "key": "avian_au",
+      "name": "Bird flu in Australia",
+      "q": "(\"bird flu\" OR \"avian influenza\" OR H5N1 OR H7) (Australia OR Victoria OR NSW OR \"South Australia\" OR Queensland OR Tasmania) (poultry OR farm OR birds OR detected)"
+    },
+    {
+      "key": "fruitfly_sa",
+      "name": "Fruit fly in SA",
+      "q": "\"fruit fly\" (Adelaide OR \"South Australia\" OR PIRSA OR Riverland) (outbreak OR detected OR quarantine)"
     }
   ],
+  "family": {
+    "_comment": "Family checks (collector/family.py). The family's own lists come from the EW_FAMILY secret, never from here.",
+    "breach_topics": [
+      "breach_au",
+      "cyber_au",
+      "outage_au"
+    ],
+    "heatwave_day_c": 35,
+    "hot_night_c": 25,
+    "school_districts": [
+      "Mount Lofty Ranges",
+      "Adelaide Metropolitan"
+    ],
+    "trip_news_outlets": 3,
+    "space_g_alert": 4
+  },
   "satellites": {
     "refresh_hours": 6,
     "hours_ahead": 12,

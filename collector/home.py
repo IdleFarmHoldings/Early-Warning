@@ -44,7 +44,7 @@ def fetch_outlook():
     out, errors = {}, []
     try:
         d = get_json("https://api.open-meteo.com/v1/forecast?"
-                     f"latitude={lat}&longitude={lon}&daily=temperature_2m_max,wind_gusts_10m_max,precipitation_sum"
+                     f"latitude={lat}&longitude={lon}&daily=temperature_2m_max,temperature_2m_min,wind_gusts_10m_max,precipitation_sum"
                      "&forecast_days=4&timezone=Australia%2FAdelaide", timeout=20)
         out["days"] = parse_daily(d)
     except Exception as e:  # noqa: BLE001
@@ -69,7 +69,8 @@ def parse_daily(d):
         def val(k):
             v = (dy.get(k) or [None] * (i + 1))[i]
             return round(v) if isinstance(v, (int, float)) else None
-        days.append({"date": date, "tmax": val("temperature_2m_max"), "gust": val("wind_gusts_10m_max"),
+        days.append({"date": date, "tmax": val("temperature_2m_max"), "tmin": val("temperature_2m_min"),
+                     "gust": val("wind_gusts_10m_max"),
                      "rain": val("precipitation_sum")})
     return days
 

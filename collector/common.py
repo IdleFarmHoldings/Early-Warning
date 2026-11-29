@@ -24,6 +24,15 @@ try:
         CONFIG["local"]["structure_places"] = [str(x) for x in _home["structure_places"]]
 except (ValueError, TypeError, AttributeError):
     print("EW_HOME secret is not valid JSON; using the default home location")
+# The family's own lists (companies they use, medicines, trips, animals) are private too: EW_FAMILY secret, JSON like
+# {"services": ["Telstra"], "medicines": ["salbutamol"], "trips": [{"who": "Sam", "where": "Japan", "from": "2027-01-05",
+#   "to": "2027-01-20"}], "animals": true, "fruit_trees": true, "school": true}. Used only in memory (collector/family.py).
+try:
+    _fam = json.loads(os.environ.get("EW_FAMILY") or "{}")
+    CONFIG["family_private"] = _fam if isinstance(_fam, dict) else {}
+except ValueError:
+    print("EW_FAMILY secret is not valid JSON; family checks use no private lists")
+    CONFIG["family_private"] = {}
 UA = CONFIG["user_agent"]
 
 

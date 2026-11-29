@@ -24,6 +24,7 @@ from sources import fetch_all  # noqa: E402
 import precursors  # noqa: E402
 import maritime  # noqa: E402
 import home  # noqa: E402
+import family  # noqa: E402
 import localsa  # noqa: E402
 import foresight  # noqa: E402
 import campaigns  # noqa: E402
@@ -675,6 +676,13 @@ def main():
         alerts += home.quarterly_drill(state, now, first_run)
     except Exception as e:  # noqa: BLE001 - home extras must never stop the rest of the check
         health["home"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+    family_out = {}
+    try:  # the family's own risks: hacks at companies they use, heat, school closures, SA Health, medicines, trips...
+        fa, family_out = family.run((results.get("news_watch") or {}).get("watch"), loc, outlook,
+                                    results.get("us_advisories"), state, now, first_run, health)
+        alerts += fa
+    except Exception as e:  # noqa: BLE001 - must never stop the rest of the check
+        health["family"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
     if loc.get("summary") is not None:
         loc["summary"]["outlook"] = {"days": (outlook.get("days") or [])[:3], "air": outlook.get("air"),
                                      "air_word": home.air_word((outlook.get("air") or {}).get("pm25"))}
@@ -764,6 +772,9 @@ def main():
         a["sent"] = send(a, args.dry_run)
         a["at"] = a["sent_at"] = iso(now)
         a["source"] = "collector"
+        if a.get("private"):  # names a company the family uses, a medicine or a trip: phones only, never the public log
+            log.append({**a, "title": "Private family alert", "message": "Sent to phones only.", "key": "private"})
+            continue
         log.append(a)
         if not args.dry_run:
             queue_retry(a, now)
@@ -793,6 +804,7 @@ def main():
     summary["watching"] = watch_list(state, now)
     summary["status_pages"] = results.get("status_pages")
     summary["ukmto"] = results.get("ukmto")
+    summary["space_weather"] = family_out.get("space_weather")
     try:  # 4chan chatter: tip-off for the analysis only, never a phone alert
         summary["chan"] = chan.assess(results.get("chan"), series, now)
     except Exception as e:  # noqa: BLE001

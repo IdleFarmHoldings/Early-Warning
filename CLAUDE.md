@@ -60,6 +60,12 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   Ordinary CFS incidents push a phone note only under 10 km from home (`notify_radius_km`); farther ones (out to
   60 km, house fires to 25 km) show on the page and board only. Watch and Act and Emergency Warnings still alert
   out to 150 km.
+- Family checks (`collector/family.py`): hacks at companies the family uses, medicine shortages and trips come
+  from the private `EW_FAMILY` secret and are marked `private`: they go to phones only, the public alert log gets
+  "Private family alert", and state keys use hashes, never the names. Also: heatwave (3 days of 35 C+) and hot-night
+  check-on prompts, school and kindy closures the evening before a Catastrophic day, SA Health alerts (measles,
+  mosquito viruses), severe solar storms (G4+), and bird flu / fruit fly (pushed only if `animals` / `fruit_trees`).
+  Scams, food recalls and general medicine shortages are news topics for the digest only.
 - 4chan chatter (`collector/chan.py`, boards /pol/ /k/ /news/) is a tip-off for the analysis only: bursts of
   new threads on a topic go into `brief.json` as `chan_chatter`. It never pushes, never joins the watch list,
   and is never quoted to the family. Its baseline is learned per hour of day (~3 days to warm up).
