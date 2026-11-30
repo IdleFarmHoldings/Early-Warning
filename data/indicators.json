@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T11:35:00Z",
+  "generated_at": "2026-11-30T11:50:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -392,7 +392,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "European defence stocks +5.8% vs market over 5 days",
+          "detail": "European defence stocks +5.7% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
@@ -555,26 +555,15 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "domains": [],
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Partner Portal - cyber.gov",
-          "domain": "Cyber",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "short": "New Australian cyber alert",
-          "weight": 15
-        }
-      ],
+      "lit": [],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 15,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Communications",
@@ -593,6 +582,12 @@
           "id": "gps",
           "name": "GPS degradation over SA or NSW",
           "weight": 25
+        },
+        {
+          "domain": "Cyber",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "weight": 15
         },
         {
           "domain": "Mobilisation",
@@ -716,11 +711,10 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (exploited vulnerabilities and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (exploited vulnerabilities). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
-        "Exploited vulnerabilities",
-        "Official alerts"
+        "Exploited vulnerabilities"
       ],
       "key": "cyber",
       "lit": [
@@ -731,20 +725,12 @@
           "name": "Surge in newly exploited vulnerabilities (2x normal week)",
           "short": "Surge in newly exploited vulnerabilities",
           "weight": 10
-        },
-        {
-          "detail": "Partner Portal - cyber.gov",
-          "domain": "Official alerts",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "short": "New Australian cyber alert",
-          "weight": 10
         }
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 20,
-      "trend": "steady",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -768,6 +754,12 @@
           "domain": "Ransomware",
           "id": "ransom",
           "name": "Australian ransomware victims above normal",
+          "weight": 10
+        },
+        {
+          "domain": "Official alerts",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
           "weight": 10
         },
         {
@@ -813,7 +805,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "College Board Hit by AI-Powered Cyberattack Exposing Student Account Information",
+          "detail": "EXCLUSIVE: Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
@@ -832,7 +824,7 @@
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
       "score": 25,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Mass exploitation",
