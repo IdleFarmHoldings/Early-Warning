@@ -69,6 +69,8 @@ file format or alert rule they depend on, update the prompts too (or tell the us
 - 4chan chatter (`collector/chan.py`, boards /pol/ /k/ /news/) is a tip-off for the analysis only: bursts of
   new threads on a topic go into `brief.json` as `chan_chatter`. It never pushes, never joins the watch list,
   and is never quoted to the family. Its baseline is learned per hour of day (~3 days to warm up).
+- Ambulance delays (`localsa.fetch_ambulance`, SA Health's MHS005.json and monthly Priority 1/2 on-time charts) show on the
+  family page under Near home and in `brief.json` `local_sa.ambulance`. They never push a phone alert.
 - News signs ignore stories older than 72 h; keyword matches are noisy, so test new keywords against real
   headlines (see `tests/test_signs.py`) before relying on them.
 

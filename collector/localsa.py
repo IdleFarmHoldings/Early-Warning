@@ -376,6 +376,72 @@ def parse_ed_rows(rows):
     return out
 
 
+# ---------- SA Ambulance: hand-over delays at hospitals (live) and on-time call-outs (monthly) ----------
+# Live: the "Ambulance - last three hours" table on SA Health's Ambulance Service Dashboard (MHSDashboard_rwd.html):
+#   CLR = ambulances cleared from the ED, ACT = average clearance (hand-over) time in minutes, Plus30Min = took over 30 min.
+#   UNKNOWN is the hour it covers, as YYMMDDHH (Adelaide time).
+# Monthly: the % of Priority 1 (life-threatening) and Priority 2 (emergency) call-outs reached on time,
+#   from SA Health's "Ambulance waiting times" charts.
+OBI = "https://www.sahealth.sa.gov.au/wps/themes/html/Portal/js/OBI_DATA/"
+AMB_LIVE = OBI + "json/MHS005.json"
+AMB_P1 = OBI + "json/ramping_p1_response_times.json"
+AMB_P2 = OBI + "json/ramping_p2_response_times.json"
+AMB_TARGET_MIN = 30          # SA Health's hand-over target: ambulance cleared within 30 minutes
+AMB_SLOW, AMB_VERY_SLOW = 45, 90
+
+
+def parse_ambulance(live_rows, p1_rows=None, p2_rows=None):
+    """Average hand-over time across Adelaide EDs (weighted by ambulances cleared), per hospital, plus the latest month's
+    on-time call-out rates. Status: Normal under 45 min, Slow 45-89, Very slow 90+."""
+    hosp, as_of = [], None
+    for r in live_rows or []:
+        code = (r.get("HOSP_SHORT") or "").strip()
+        try:
+            clr, act = int(float(r.get("CLR") or 0)), float(r.get("ACT") or 0)
+            over = int(float(r.get("Plus30Min") or 0))
+        except (TypeError, ValueError):
+            continue
+        if not code or clr <= 0:
+            continue
+        stamp = str(r.get("UNKNOWN") or "")
+        if re.fullmatch(r"\d{8}", stamp):
+            as_of = f"20{stamp[:2]}-{stamp[2:4]}-{stamp[4:6]}T{stamp[6:8]}:00:00"
+        name = {"WCHP": "Women's and Children's"}.get(code, ED_NAMES.get(code, code))
+        hosp.append({"hospital": name, "cleared": clr, "avg_handover_min": round(act), "over_30": over})
+    out = {"hospitals": sorted(hosp, key=lambda h: -h["avg_handover_min"]), "as_of": as_of, "target_min": AMB_TARGET_MIN}
+    n = sum(h["cleared"] for h in hosp)
+    if n:
+        avg = round(sum(h["cleared"] * h["avg_handover_min"] for h in hosp) / n)
+        out.update(avg_handover_min=avg, cleared_3h=n,
+                   status="Very slow" if avg >= AMB_VERY_SLOW else "Slow" if avg >= AMB_SLOW else "Normal")
+
+    def last(rows, key):
+        rows = [x for x in (rows or []) if x.get(key) not in (None, "")]
+        if not rows:
+            return None, None
+        try:
+            return round(float(rows[-1][key]), 1), rows[-1].get("Month")
+        except (TypeError, ValueError):
+            return None, None
+    out["p1_on_time_pct"], out["p1_month"] = last(p1_rows, "P1_Performance")
+    out["p2_on_time_pct"], out["p2_month"] = last(p2_rows, "P2_Performance")
+    return out
+
+
+def fetch_ambulance(samples):
+    live = json.loads(http_get(AMB_LIVE, timeout=30))
+    p1 = p2 = None
+    try:
+        p1 = json.loads(http_get(AMB_P1, timeout=30))
+        p2 = json.loads(http_get(AMB_P2, timeout=30))
+    except Exception as e:  # noqa: BLE001  (monthly figures are a nice-to-have)
+        samples["ambulance_monthly_err"] = f"{type(e).__name__}: {e}"[:200]
+    res = parse_ambulance(live if isinstance(live, list) else [], p1, p2)
+    if not res["hospitals"]:
+        samples["ambulance_live"] = json.dumps(live)[:1500]
+    return res
+
+
 def _abs(base, ref):
     from urllib.parse import urljoin
     return urljoin(base, ref)
@@ -769,6 +835,7 @@ def fetch_local(state):
     part("grid", lambda: fetch_aemo(state))
     part("roads", lambda: fetch_roads(samples))
     part("ed", lambda: discover_ed(samples))
+    part("ambulance", lambda: fetch_ambulance(samples))
     part("demand", lambda: fetch_demand(state, samples))
     part("reservoirs", lambda: fetch_reservoirs(state, samples, __import__("common").iso()))
     # SA Power Networks' outage list refuses automated requests (HTTP 403), so it is not polled;
@@ -810,6 +877,7 @@ def fetch_local(state):
         "ed_very_busy": [e["hospital"] for e in (out.get("ed") or []) if re.search(r"very busy", e["status"], re.I)],
         "ed": [{k: e.get(k) for k in ("hospital", "status", "capacity_pct", "avg_wait_min", "waiting", "as_of")} for e in (out.get("ed") or [])][:12],
         "ed_known": len(out.get("ed") or []),
+        "ambulance": out.get("ambulance"),
         "power_out_suburbs": (out.get("sapn") or {}).get("suburb_count"),
         "power_out_list": ((out.get("sapn") or {}).get("suburbs") or [])[:30],
         "grid_demand_mw": (out.get("demand") or {}).get("mw"),

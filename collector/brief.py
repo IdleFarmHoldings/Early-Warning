@@ -110,6 +110,8 @@ def build(latest, indicators, campaigns=None):
                                     for r in ((loc.get("roads") or {}).get("closures") or []) if r.get("hazard")}),
             "outlook": ls.get("outlook"), "fuel": ls.get("fuel"),
             "ed_very_busy": ls.get("ed_very_busy"), "cable_watch": ls.get("cable_watch"),
+            "ambulance": {k: (ls.get("ambulance") or {}).get(k) for k in
+                          ("status", "avg_handover_min", "cleared_3h", "as_of", "p1_on_time_pct", "p2_on_time_pct", "p2_month")},
         },
         "chokepoints": {k: {kk: v.get(kk) for kk in ("avg_7d", "usual_7d", "change_pct", "last_date")}
                         for k, v in (L.get("chokepoints") or {}).items()},

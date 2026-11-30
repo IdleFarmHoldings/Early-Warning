@@ -949,3 +949,22 @@ def test_home_comes_from_secret():
     out = subprocess.run([sys.executable, "-c", code], cwd=str(Path(__file__).resolve().parents[1] / "collector"),
                          env=env, capture_output=True, text=True, check=True).stdout
     assert json.loads(out.splitlines()[-1])[0] == {"lat": -34.928, "lon": 138.6}
+
+
+def test_ambulance_handover_and_monthly_on_time():
+    """SA Health's live 'Ambulance - last three hours' table and the monthly Priority 1/2 on-time rates."""
+    import localsa
+    live = [{"UNKNOWN": "26113019", "HOSP_SHORT": "FMC", "CLR": "12", "ACT": "78", "Plus30Min": "14"},
+            {"UNKNOWN": "26113019", "HOSP_SHORT": "MH", "CLR": "8", "ACT": "36", "Plus30Min": "7"},
+            {"UNKNOWN": "26113019", "HOSP_SHORT": "WCHP", "CLR": "0", "ACT": "0", "Plus30Min": "0"},
+            {"UNKNOWN": "", "HOSP_SHORT": None, "CLR": None, "ACT": None, "Plus30Min": None}]
+    p1 = [{"Month": "Sep-26", "P1_Performance": "68.80"}, {"Month": "Oct-26", "P1_Performance": "72.00"}]
+    p2 = [{"Month": "Oct-26", "P2_Performance": "52.70"}]
+    a = localsa.parse_ambulance(live, p1, p2)
+    assert a["as_of"] == "2026-11-30T19:00:00"
+    assert [h["hospital"] for h in a["hospitals"]] == ["Flinders Medical Centre", "Modbury"], "busiest first, empty rows skipped"
+    assert a["cleared_3h"] == 20 and a["avg_handover_min"] == round((12 * 78 + 8 * 36) / 20) and a["status"] == "Slow"
+    assert (a["p1_on_time_pct"], a["p1_month"], a["p2_on_time_pct"]) == (72.0, "Oct-26", 52.7)
+    assert localsa.parse_ambulance([{"UNKNOWN": "26113019", "HOSP_SHORT": "RAH", "CLR": "20", "ACT": "93", "Plus30Min": "20"}])["status"] == "Very slow"
+    quiet = localsa.parse_ambulance([])
+    assert quiet["hospitals"] == [] and "status" not in quiet and quiet["p1_on_time_pct"] is None
