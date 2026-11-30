@@ -237,7 +237,8 @@ section[id],h2[id]{scroll-margin-top:12px}
 .drop[open] .drop-sub [id^="sub-"]{display:none}
 .drop[open] .drop-sub:not(:has(.prog)){display:none}
 .drop-sub [id^="sub-"]{text-transform:none;letter-spacing:0;font-size:.88rem;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.drop>summary h2{margin:0}
+.drop>summary h2{margin:0;color:var(--tone,var(--ink))}
+.drop>summary h2::before{color:var(--tone,var(--muted))!important;opacity:.85}
 .panel>h2::before,.drop>summary>h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 .7rem var(--body);letter-spacing:.2em;color:var(--muted);margin-bottom:6px}
 h2,h3{font-family:var(--head);color:var(--ink)}
 h2{font-size:1.35rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;line-height:1.15}
@@ -558,6 +559,9 @@ const scoreColor = s => s>=4.5?lc(5):s>=3.5?lc(4):s>=2.5?lc(3):s>=1.5?lc(2):lc(1
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // One-line preview shown under a folded section's heading.
 const sub = (id, txt) => { const el = document.getElementById("sub-"+id); if(el) el.textContent = txt || ""; };
+// Section heading colour follows that section's status, using the same colours as the level gauge.
+const tone = (id, c) => { const el = document.getElementById(id); if(el){ if(c) el.style.setProperty("--tone", c); else el.style.removeProperty("--tone"); } };
+const worstIn = html => { const m = [...String(html).matchAll(/background:var\(--l([1-5])\)/g)].map(x=>+x[1]); return m.length ? lc(Math.max(...m)) : null; };
 const firstText = (html, sel) => { const d=document.createElement("div"); d.innerHTML=html; const e=d.querySelector(sel); return e?e.textContent.trim():""; };
 const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : null;
 const fmt = iso => { if(!iso) return "—"; const d=new Date(iso); if(isNaN(d)) return esc(iso);
@@ -606,6 +610,7 @@ function renderStatus(st){
   const li = (a,i) => typeof a==="string" ? `<li><span class="n">${i+1}</span><span><b>${esc(a)}</b></span></li>`
     : `<li><span class="n">${i+1}</span><span><b>${esc(a.action)}</b>${a.reason?`<br><span class="why">${esc(a.reason)}</span>`:""}</span></li>`;
   sub("going", has ? $("headline").textContent : "");
+  ["going","todo","happened-sec"].forEach(id=>tone(id, has ? lc(level) : null));
   sub("todo", !has ? "" : acts.length ? `${Math.min(3,acts.length)} thing${acts.length>1?"s":""} to do · first: ${(typeof acts[0]==="string"?acts[0]:acts[0].action)}` : "Nothing needs doing right now");
   $("actList").innerHTML = acts.slice(0,3).map(li).join("") || `<li><span class="n">✓</span><span>Nothing needs doing right now.</span></li>`;
   $("actMoreBox").hidden = acts.length<=3;
@@ -647,6 +652,7 @@ function renderWatching(l){
   const w = ((l&&l.watching)||[]);
   const since = iso => { const m=(Date.now()-new Date(iso).getTime())/60000; return m<90?`${Math.max(1,Math.round(m))} min ago`:m<2880?`${Math.round(m/60)} hours ago`:`${Math.round(m/1440)} days ago`; };
   const act = w.filter(x=>x.active).length;
+  tone("watch-sec", act ? "var(--l3)" : "var(--l2)");
   sub("watch-sec", w.length ? `${w.length} early sign${w.length>1?"s":""} held${act?`, ${act} active now`:", all eased"} · none needed a phone alert` : "Nothing unusual right now");
   $("watching").innerHTML = w.length ? w.map(x=>`<div class="item"><span class="t">${esc(x.what.charAt(0).toUpperCase()+x.what.slice(1))} · ${esc(x.region)}${x.active?"":`<span class="tag">eased</span>`}</span><p>${esc(x.text)}</p><span class="w">first seen ${since(x.first_seen)} · last seen ${since(x.last_seen)}</span></div>`).join("")
     : `<p class="empty">Nothing unusual right now.</p>`;
@@ -655,6 +661,7 @@ function renderWatching(l){
 function renderCampaigns(cj){
   const box = $("campaigns"); if(!box) return;
   const list = (cj && cj.campaigns) || [];
+  tone("cyber-sec", list.length ? (list[0].band==="Strong"?lc(4):list[0].band==="Likely"?lc(3):lc(2)) : "var(--l2)");
   sub("cyber-sec", list.length ? `${list.length} linked campaign${list.length>1?"s":""} · strongest: ${list[0].title} (${list[0].band})${list.some(c=>c.touches_australia)?" · touches Australia":""}` : "No linked campaigns right now");
   if(!list.length){ box.innerHTML = `<p class="empty">No linked cyber campaigns right now. Single incidents are listed under What has actually happened.</p>`; return; }
   const open = new Set([...box.querySelectorAll("details[open]")].map(d=>d.dataset.key));
@@ -722,7 +729,7 @@ function renderConcerns(st, ind){
   };
   const main = list.filter((c,i)=> (c.likelihood!=null && c.likelihood>=10) || i<2), low = list.filter(c=>!main.includes(c));
   $("concerns").innerHTML = main.map(card).join("");
-  const top1 = list[0]; sub("next-sec", top1 ? `Highest: ${top1.title}${top1.likelihood!=null?` · ${top1.likelihood}% in 30 days`:""}` : "");
+  const top1 = list[0]; tone("next-sec", top1 && top1.likelihood!=null ? col(top1.likelihood) : null); sub("next-sec", top1 ? `Highest: ${top1.title}${top1.likelihood!=null?` · ${top1.likelihood}% in 30 days`:""}` : "");
   $("lowBox").hidden = !low.length;
   $("lowSum").textContent = `Lower risks (${low.length}) — unlikely for now`;
   $("concernsLow").innerHTML = low.map(card).join("");
@@ -815,6 +822,7 @@ function renderLatest(l){
   }
   const show = rows.filter(r=>!r.ok), fine = rows.filter(r=>r.ok);
   const pair = h => { const d=document.createElement("div"); d.innerHTML=h; const t=d.querySelector(".t"), c=d.querySelector(".chip"); return t?`${t.textContent.replace(/[›\s]+$/,"").replace(/^Fire danger: /,"")}: ${c?c.textContent:""}`:""; };
+  tone("near", worstIn(show.map(r=>r.html).join("")) || "var(--l2)");
   sub("near", (show.length ? [...show].sort((a,b)=>a.html.includes("var(--l2)")-b.html.includes("var(--l2)")).slice(0,2).map(r=>pair(r.html)).filter(Boolean).join(" · ") : "Nothing needs attention") + (fine.length?` · ${fine.length} other checks normal`:""));
   $("localBox").innerHTML = (DEMO_OK ? `<p class="why" style="margin:0 0 8px"><b>These are today's real readings.</b> They are not part of the simulation.</p>` : "")
     + show.map(r=>r.html).join("")
@@ -853,6 +861,7 @@ function renderAlerts(list){
   // Show one alert up top: the one tapped in a notification, otherwise the newest. Everything else goes in one tab.
   const topIdx = LINKED ? Math.max(0, al.findIndex(a=>a.id===LINKED.id)) : 0;
   const top = al[topIdx], older = al.filter((_, i)=>i!==topIdx);
+  tone("alerts-sec", (top.priority||0)>=3 ? prColor(top.priority) : "var(--l2)");
   sub("alerts-sec", `Latest: ${top.title} · ${top.pending?"just now":fmt(top.sent_at||top.at)}`);
   box.innerHTML = row(top) + (older.length ? `<details class="fold" data-id="__older"${open.has("__older")?" open":""}><summary>Previous alerts (${older.length})</summary><div class="events">${older.map(row).join("")}</div></details>` : "");
   if(LINKED && !focusDone){
