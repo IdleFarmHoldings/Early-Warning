@@ -4,7 +4,13 @@
     "Partner Portal - cyber.gov",
     "- cyber.gov"
   ],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "gps_israel": {
+      "median": 2,
+      "status": "ANOMALY",
+      "value": 42
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "If Starlink is fickle, armed forces need an alternative",
@@ -282,17 +288,19 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-11-30T04:43:00Z",
+  "generated_at": "2026-11-30T04:58:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 90,
+    "Baltic / Kaliningrad": 67,
     "Black Sea": null,
-    "Israel & Eastern Mediterranean": 3,
+    "Israel & Eastern Mediterranean": 42,
     "Korea": 0,
-    "Persian Gulf": 5,
-    "South Australia": 8,
-    "Sydney / NSW": 2,
+    "Persian Gulf": 7,
+    "South Australia": 7,
+    "Sydney / NSW": 4,
     "Taiwan Strait": 0
   },
   "incidents": [
@@ -422,6 +430,16 @@
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
+        "Here Are Warning Signs As Scammers Exploit Wave Of Tech Outages"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Here Are Warning"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
         "How AI Agents Fail: Failure Modes and First-Error Analysis"
       ],
       "needs_confirming": false,
@@ -449,42 +467,24 @@
       "Mount Lofty Ranges": "Moderate / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 14,
+    "fires_active": 13,
     "fuel": {
       "brent_aud": 136.6,
       "change_pct": 1.3,
       "pump_cents": 1,
       "week_ago_aud": 134.8
     },
-    "grid_demand_fall_pct": -63.5,
-    "grid_demand_mw": 61,
-    "grid_demand_usual_mw": 403,
+    "grid_demand_fall_pct": -27.5,
+    "grid_demand_mw": 78,
+    "grid_demand_usual_mw": 410,
     "grid_lor_level": 0,
     "nearby_incidents": [
-      {
-        "area": "2B DAVIDSON RD ELIZABETH VALE",
-        "dist": "10-25 km",
-        "event": "Structure Fire",
-        "headline": "ELIZABETH VALE : STRUCTURE FIRE",
-        "id": "F-261130-0093 ELIZABETH VALE, DAVIDSON RD (STRUCTURE FIRE)",
-        "level": null,
-        "notify": false
-      },
-      {
-        "area": "155 CALTON RD KALBEEBA",
-        "dist": "10-25 km",
-        "event": "Grass Fire",
-        "headline": "KALBEEBA : GRASS FIRE",
-        "id": "F-261130-0076 KALBEEBA, CALTON RD (GRASS FIRE)",
-        "level": null,
-        "notify": false
-      },
       {
         "area": "30 SHANNON ST BIRDWOOD",
         "dist": "10-25 km",
         "event": "Grass Fire",
         "headline": "BIRDWOOD : GRASS FIRE",
-        "id": "F-261130-0090 Birdwood, Shannon St (Grass Fire)",
+        "id": "F-261130-0090 BIRDWOOD, SHANNON ST (GRASS FIRE)",
         "level": null,
         "notify": false
       }
@@ -493,7 +493,7 @@
       "air": {
         "aqi": 47,
         "peak_pm25_48h": 14,
-        "pm25": 12
+        "pm25": 13
       },
       "air_word": "Good",
       "days": [
@@ -530,25 +530,25 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 2396,
+    "rooftop_pv_mw": 1896,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.18,
-      "price": 0.6648
+      "change_pct": 0.12,
+      "price": 0.6644
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -3.81,
-      "price": 91.8
+      "change_pct": -3.77,
+      "price": 91.84
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 1.63,
-      "price": 3698.9
+      "change_pct": 1.7,
+      "price": 3701.3
     },
     "VIX": {
       "big_move": false,
@@ -571,7 +571,7 @@
     "ai_hack": [
       "College Board investigating possible AI cyberattack that exposed user data - ABC News - Breaking News, Latest News and Videos",
       "AI agents fuel rising cyberattacks on the financial sector - IDNFinancials",
-      "UK cyberattack disrupts access to pension and benefit services - DW.com"
+      "The Brief The College Board confirmed a cyberattack targeting its account creation and financial aid application systems. The nonprofit says the preliminary investigation shows only basic information for a small subset of users was exposed and that hackers w - Instagram"
     ],
     "airspace": [
       "Air India board determined to see transformation through despite Rs 22,000-cr loss: Director Sanjiv Mehta - People Matters - HR News",
@@ -590,7 +590,7 @@
     "bank_outage": [
       "ANZ Expands Saturday Trading To 36 Branches Nationwide - Mirage News",
       "Australia hikes student, graduate visa fees again - Times Higher Education",
-      "CSS Profile Outage Leaves International Applicants’ Aid in Limbo - immigration-analytics.com"
+      "Invested in Westpac shares? Here are the key dates for 2027 - The Motley Fool Australia"
     ],
     "blood": [
       "NATO considers going underground in the event of war with Russia - TodayPress.tv",
@@ -610,10 +610,10 @@
     "chem": [
       "Clues found to trace Japanese chemical arms - China Daily",
       "Israel Says Iran Is Developing Chemical Weapons. How Real Is the Threat? - Haaretz",
-      "History Not Forgotten: New evidence on Japan's chemical warfare during WWII unveiled - CGTN"
+      "Chinese victims' representative urges Japan to fulfill responsibilities over abandoned chemical weapons at Seoul seminar - 巴士的報"
     ],
     "cloud": [
-      "Operational Risk to Australian Financial System Rising, RBA Says - Bloomberg.com",
+      "Operational Risk to Australian Financial System Rising, RBA Says - Yahoo Finance",
       "Microsoft Blames Software Flaw, Traffic Surge and Reduced Capacity for Global Microsoft 365 Outage - INDIA New England News",
       "Microsoft’s reported ‘Code Red’ sets a one-hour recovery goal after a 24-hour reality check - Digg"
     ],
@@ -643,9 +643,9 @@
       "Beyond the RSA-2048 Rumor: Why Pure Software, Steer-by-Wire, and Fragile Trust Demand Mechanical Resilience + Video - Howl.Link"
     ],
     "deepfake": [
-      "AI Spots Fraud in Milliseconds. Legacy Systems Still Can’t Stop the Payment. - CDOTrends",
-      "AI voice hoax calls threaten U.S. emergency dispatch centres - 디지털투데이",
-      "Boy's photo of python emerging from toilet triggers 48-hour emergency response - The Cool Down"
+      "Likud minister casts Eisenkot as 'selling out' Israel to Arab parties in cartoon - Haaretz",
+      "FIR against fake video of UP CM Yogi Adityanath - Awaz The Voice",
+      "AI voice hoax calls threaten U.S. emergency dispatch centres - 디지털투데이"
     ],
     "dieoff": [
       "‘Could have died’: Woman’s ‘witch-hunt’ terror - News.com.au",
@@ -662,14 +662,15 @@
     ],
     "fuel_au": [
       "Fiji Airways fuel shortage nears end - FBC News",
-      "Ampol Hits Pause on Australia’s Largest Green Fuel Refinery Plan - Bloomberg.com"
+      "Ampol Hits Pause on Australia’s Largest Green Fuel Refinery Plan - Bloomberg.com",
+      "Tax cuts, school holidays: How countries are fighting high gas prices amid the Iran war - ABC News - Breaking News, Latest News and Videos"
     ],
     "gulf_strikes": [
       "Houthis say they targeted Saudi gas facilities and port of Jeddah - BBC",
       "World news today: Houthi Jeddah port claim, Spain election - DNE Africa",
       "Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit key ports - CNBC",
-      "Houthis threaten Jeddah after alleged Saudi strike on Ras Isa - The Arab Weekly",
-      "Saudis say they intercepted Houthi drone near key port in Jeddah - The Times of Israel"
+      "Saudis say they intercepted Houthi drone near key port in Jeddah - The Times of Israel",
+      "Houthis threaten Jeddah after alleged Saudi strike on Ras Isa - The Arab Weekly"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -705,14 +706,14 @@
       "Putin stages secret nuclear missile drills as despot unveils new doomsday sub - The Sun"
     ],
     "sahealth": [
-      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
+      "SA hospital among growing list of measles exposures sites - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
       "Stabbing murder guilty plea after 19yo lured outside SA home by power cut - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Feeney triumphs in Adelaide - Motorsport Australia",
-      "National categories put final stamp on 2026 - Motorsport Australia"
+      "National categories put final stamp on 2026 - Motorsport Australia",
+      "Feeney triumphs in Adelaide - Motorsport Australia"
     ],
     "scams_au": [
       "Facebook scammer targets noticeboards with seemingly fake attack post - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -820,7 +821,7 @@
       "yes": 10.5
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.2,
       "q": "NATO x Russia military clash by November 30, 2026?",
       "yes": 0.9
     },
@@ -852,7 +853,7 @@
     {
       "d24h": null,
       "q": "Iran blockade lifted before Iran-Oman Hormuz agreement?",
-      "yes": 10.0
+      "yes": 9.5
     },
     {
       "d24h": 0.0,
@@ -1094,9 +1095,19 @@
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "domains": [
+        "Electronic warfare"
+      ],
       "key": "mideast",
-      "score": 0,
-      "trend": "steady"
+      "lit": [
+        {
+          "detail": "gps_israel 42 vs usual 2",
+          "name": "GPS jamming spike (Gulf / Israel)"
+        }
+      ],
+      "score": 10,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1107,7 +1118,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +7.1% vs market over 5 days",
+          "detail": "Australian defence stocks +7.3% vs market over 5 days",
           "name": "Defence stocks outperforming (US / Australia)"
         }
       ],
@@ -1228,7 +1239,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 7.12,
+    "defence_au": 7.34,
     "defence_eu": 6.18,
     "defence_us": 1.98,
     "pandemic": 0.98
@@ -1238,7 +1249,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-11-30 04:46:00"
+    "stamp": "2026-11-30 04:59:00"
   },
   "status_pages": [
     {
