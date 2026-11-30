@@ -234,6 +234,10 @@ section[id],h2[id]{scroll-margin-top:12px}
 .drop-sub .prog{display:block;margin:0}
 .drop-sub .why{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:600}
 .drop[open]>summary{margin-bottom:16px}
+.drop[open] .drop-sub [id^="sub-"]{display:none}
+.drop[open] .drop-sub:not(:has(.prog)){display:none}
+.drop-sub [id^="sub-"]{text-transform:none;letter-spacing:0;font-size:.88rem;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.drop>summary h2{margin:0}
 .panel>h2::before,.drop>summary>h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 .7rem var(--body);letter-spacing:.2em;color:var(--muted);margin-bottom:6px}
 h2,h3{font-family:var(--head);color:var(--ink)}
 h2{font-size:1.35rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;line-height:1.15}
@@ -365,59 +369,95 @@ th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
     </div>
   </section>
 
-  <section class="panel">
-    <h2>What's going on</h2>
+  <details class="panel drop" id="going" open>
+    <summary>
+      <h2>What's going on</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-going"></span></span>
+    </summary>
     <p class="lead" id="headline" style="margin-top:8px"></p>
     <p class="summary" id="summary" style="margin-top:8px"></p>
-  </section>
+  </details>
 
-  <section class="panel todo-panel" id="todo">
-    <h2 id="actTitle">What to do now</h2>
+  <details class="panel todo-panel drop" id="todo" open>
+    <summary>
+      <h2 id="actTitle">What to do now</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-todo"></span></span>
+    </summary>
     <p class="sec-note">Most important first.</p>
     <ol class="todo" id="actList"></ol>
     <details id="actMoreBox" style="margin-top:10px" hidden><summary>More things to do at this level</summary><ol class="todo" id="actMore" style="margin-top:10px"></ol></details>
-  </section>
+  </details>
 
-  <section class="panel">
-    <h2>What has actually happened</h2>
+  <details class="panel drop" id="happened-sec">
+    <summary>
+      <h2>What has actually happened</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-happened-sec"></span></span>
+    </summary>
     <p class="sec-note">Confirmed events from the last week. Not predictions.</p>
     <div class="happ list" id="happened"><p class="empty">Loading…</p></div>
     <details class="more" id="happMoreBox" hidden><summary id="happMoreSum">Show more</summary><div class="happ list" id="happMore"></div></details>
-  </section>
+  </details>
 
-  <section class="panel side" id="near">
-    <h2>Near home</h2>
+  <details class="panel side drop" id="near">
+    <summary>
+      <h2>Near home</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-near"></span></span>
+    </summary>
     <p class="sec-note">Fire, power, water, phones and roads. Things that need attention are shown; normal checks are folded at the bottom.</p>
     <div class="list" id="localBox"><p class="empty">Loading…</p></div>
-  </section>
+  </details>
 
-  <section class="panel" id="alerts-sec">
-    <h2 id="alerts">Alerts sent to our phones</h2>
+  <details class="panel drop" id="alerts-sec">
+    <summary>
+      <h2 id="alerts">Alerts sent to our phones</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-alerts-sec"></span></span>
+    </summary>
     <p class="sec-note">The latest one. Tap it to read it.</p>
     <div class="events" id="alertList"><p class="empty">Loading…</p></div>
-  </section>
+  </details>
 
-  <section class="panel">
-    <h2>On watch: no action needed</h2>
+  <details class="panel drop" id="watch-sec">
+    <summary>
+      <h2>On watch: no action needed</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-watch-sec"></span></span>
+    </summary>
     <p class="sec-note">Early signs like GPS jamming or unusual military flights. One on its own is usually routine; phones only get an alert when several line up.</p>
     <div class="list" id="watching"><p class="empty">Loading…</p></div>
-  </section>
+  </details>
 
-  <section class="panel">
-    <h2>Cyber attacks: joining the dots</h2>
+  <details class="panel drop" id="cyber-sec">
+    <summary>
+      <h2>Cyber attacks: joining the dots</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-cyber-sec"></span></span>
+    </summary>
     <p class="sec-note">Small attacks around the world, linked into possible campaigns. Ideas to test, not proven facts. Tap one for the detail.</p>
     <div class="events" id="campaigns"><p class="empty">Loading…</p></div>
-  </section>
+  </details>
 
-  <section class="panel" id="next-sec">
-    <h2>What could happen next</h2>
+  <details class="panel drop" id="next-sec">
+    <summary>
+      <h2>What could happen next</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-next-sec"></span></span>
+    </summary>
     <p class="sec-note">The chance each one gets serious enough to affect us in the next 30 days. A judgement, not a certainty. Tap one for the detail.</p>
     <div class="events" id="concerns"><p class="empty">Loading…</p></div>
     <details class="fold" id="lowBox" style="margin-top:8px" hidden><summary id="lowSum">Lower risks</summary><div><div class="events" id="concernsLow"></div></div></details>
-  </section>
+  </details>
 
-  <section class="panel">
-    <h2>Family check-in</h2>
+  <details class="panel drop" id="checkin-sec">
+    <summary>
+      <h2>Family check-in</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-checkin-sec"></span></span>
+    </summary>
     <p class="sec-note">In an emergency, one tap tells everyone you're safe, or that you need help. It goes to every family phone as a notification.</p>
     <div id="ciMain" hidden>
       <div class="btns"><button class="btn ok" id="ciOk">I'm OK</button><button class="btn help" id="ciHelp">I need help</button></div>
@@ -430,7 +470,7 @@ th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
       <button class="btn plain" id="ciSave" style="margin-top:10px">Save on this phone</button>
       <p class="why" style="margin:8px 0 0">These are kept only on this phone. They are never sent to this website.</p>
     </details>
-  </section>
+  </details>
 
   <details class="panel drop" id="readyBox">
     <summary>
@@ -444,8 +484,12 @@ th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
     <a class="cta" href="plan.html" style="margin-top:14px"><div><b>Our family plan →</b><br><span>Fill it in once, then print it for the fridge and the car. Works when phones don't.</span></div></a>
   </details>
 
-  <section class="panel" id="sos">
-    <h2>In an emergency</h2>
+  <details class="panel drop" id="sos" open>
+    <summary>
+      <h2>In an emergency</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-sos"></span></span>
+    </summary>
     <p class="sec-note">Official advice always comes first. If phones are down, use a battery or car radio.</p>
     <div class="calls">
       <a href="tel:000"><b>000</b><span>Fire, police, ambulance</span></a>
@@ -457,7 +501,7 @@ th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
       <a href="https://www.abc.net.au/listen/live/adelaide"><b>891 AM</b><span>ABC Radio Adelaide</span></a>
       <a href="https://www.smartraveller.gov.au/"><b>Smartraveller</b><span>Travel advice</span></a>
     </div>
-  </section>
+  </details>
 
   <details class="fold">
     <summary>More detail</summary>
@@ -512,6 +556,9 @@ const $ = id => document.getElementById(id);
 const lc = n => `var(--l${Math.max(1,Math.min(5,n||1))})`;
 const scoreColor = s => s>=4.5?lc(5):s>=3.5?lc(4):s>=2.5?lc(3):s>=1.5?lc(2):lc(1);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// One-line preview shown under a folded section's heading.
+const sub = (id, txt) => { const el = document.getElementById("sub-"+id); if(el) el.textContent = txt || ""; };
+const firstText = (html, sel) => { const d=document.createElement("div"); d.innerHTML=html; const e=d.querySelector(sel); return e?e.textContent.trim():""; };
 const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : null;
 const fmt = iso => { if(!iso) return "—"; const d=new Date(iso); if(isNaN(d)) return esc(iso);
   return d.toLocaleString("en-AU",{timeZone:"Australia/Adelaide",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}); };
@@ -558,6 +605,8 @@ function renderStatus(st){
   }
   const li = (a,i) => typeof a==="string" ? `<li><span class="n">${i+1}</span><span><b>${esc(a)}</b></span></li>`
     : `<li><span class="n">${i+1}</span><span><b>${esc(a.action)}</b>${a.reason?`<br><span class="why">${esc(a.reason)}</span>`:""}</span></li>`;
+  sub("going", has ? $("headline").textContent : "");
+  sub("todo", !has ? "" : acts.length ? `${Math.min(3,acts.length)} thing${acts.length>1?"s":""} to do · first: ${(typeof acts[0]==="string"?acts[0]:acts[0].action)}` : "Nothing needs doing right now");
   $("actList").innerHTML = acts.slice(0,3).map(li).join("") || `<li><span class="n">✓</span><span>Nothing needs doing right now.</span></li>`;
   $("actMoreBox").hidden = acts.length<=3;
   $("actMore").innerHTML = acts.slice(3).map((a,i)=>li(a,i+3)).join("");
@@ -587,6 +636,7 @@ function renderHappened(){
   rows.sort((a,b)=>String(b.t).localeCompare(String(a.t)));
   // Newest four up front; the rest of the week folds away so the page stays short.
   const extra = rows.slice(4,12);
+  sub("happened-sec", rows.length ? `${rows.length} this week · newest: ${firstText(rows[0].html,".t")}` : "Nothing significant in the last week");
   $("happened").innerHTML = rows.length ? rows.slice(0,4).map(r=>r.html).join("") : `<p class="empty">Nothing significant in the last week.</p>`;
   $("happMoreBox").hidden = !extra.length;
   $("happMoreSum").textContent = `Show ${extra.length} more from this week`;
@@ -596,6 +646,8 @@ function renderHappened(){
 function renderWatching(l){
   const w = ((l&&l.watching)||[]);
   const since = iso => { const m=(Date.now()-new Date(iso).getTime())/60000; return m<90?`${Math.max(1,Math.round(m))} min ago`:m<2880?`${Math.round(m/60)} hours ago`:`${Math.round(m/1440)} days ago`; };
+  const act = w.filter(x=>x.active).length;
+  sub("watch-sec", w.length ? `${w.length} early sign${w.length>1?"s":""} held${act?`, ${act} active now`:", all eased"} · none needed a phone alert` : "Nothing unusual right now");
   $("watching").innerHTML = w.length ? w.map(x=>`<div class="item"><span class="t">${esc(x.what.charAt(0).toUpperCase()+x.what.slice(1))} · ${esc(x.region)}${x.active?"":`<span class="tag">eased</span>`}</span><p>${esc(x.text)}</p><span class="w">first seen ${since(x.first_seen)} · last seen ${since(x.last_seen)}</span></div>`).join("")
     : `<p class="empty">Nothing unusual right now.</p>`;
 }
@@ -603,6 +655,7 @@ function renderWatching(l){
 function renderCampaigns(cj){
   const box = $("campaigns"); if(!box) return;
   const list = (cj && cj.campaigns) || [];
+  sub("cyber-sec", list.length ? `${list.length} linked campaign${list.length>1?"s":""} · strongest: ${list[0].title} (${list[0].band})${list.some(c=>c.touches_australia)?" · touches Australia":""}` : "No linked campaigns right now");
   if(!list.length){ box.innerHTML = `<p class="empty">No linked cyber campaigns right now. Single incidents are listed under What has actually happened.</p>`; return; }
   const open = new Set([...box.querySelectorAll("details[open]")].map(d=>d.dataset.key));
   const col = b => b==="Strong"?lc(4):b==="Likely"?lc(3):lc(2);
@@ -669,6 +722,7 @@ function renderConcerns(st, ind){
   };
   const main = list.filter((c,i)=> (c.likelihood!=null && c.likelihood>=10) || i<2), low = list.filter(c=>!main.includes(c));
   $("concerns").innerHTML = main.map(card).join("");
+  const top1 = list[0]; sub("next-sec", top1 ? `Highest: ${top1.title}${top1.likelihood!=null?` · ${top1.likelihood}% in 30 days`:""}` : "");
   $("lowBox").hidden = !low.length;
   $("lowSum").textContent = `Lower risks (${low.length}) — unlikely for now`;
   $("concernsLow").innerHTML = low.map(card).join("");
@@ -744,6 +798,8 @@ function renderLatest(l){
       <p class="why" style="margin:6px 0 0">Busiest first. "Very busy" means the emergency department is over capacity or the average wait is 4 hours or more; "Busy" means over 85% full or a wait of 2 hours or more. From SA Health${asOf?`, as of ${esc(String(asOf).replace("T"," ").slice(0,16))}`:""}. For anything life-threatening, call 000.</p></div></details>`});
   }
   const show = rows.filter(r=>!r.ok), fine = rows.filter(r=>r.ok);
+  const pair = h => { const d=document.createElement("div"); d.innerHTML=h; const t=d.querySelector(".t"), c=d.querySelector(".chip"); return t?`${t.textContent.replace(/[›\s]+$/,"").replace(/^Fire danger: /,"")}: ${c?c.textContent:""}`:""; };
+  sub("near", (show.length ? [...show].sort((a,b)=>a.html.includes("var(--l2)")-b.html.includes("var(--l2)")).slice(0,2).map(r=>pair(r.html)).filter(Boolean).join(" · ") : "Nothing needs attention") + (fine.length?` · ${fine.length} other checks normal`:""));
   $("localBox").innerHTML = (DEMO_OK ? `<p class="why" style="margin:0 0 8px"><b>These are today's real readings.</b> They are not part of the simulation.</p>` : "")
     + show.map(r=>r.html).join("")
     + (fine.length ? `<details class="fine" style="margin-top:8px"${fineOpen?" open":""}><summary>Everything else is normal (${fine.length} checks)</summary><div class="list">${fine.map(r=>r.html).join("")}</div></details>` : "");
@@ -781,8 +837,10 @@ function renderAlerts(list){
   // Show one alert up top: the one tapped in a notification, otherwise the newest. Everything else goes in one tab.
   const topIdx = LINKED ? Math.max(0, al.findIndex(a=>a.id===LINKED.id)) : 0;
   const top = al[topIdx], older = al.filter((_, i)=>i!==topIdx);
+  sub("alerts-sec", `Latest: ${top.title} · ${top.pending?"just now":fmt(top.sent_at||top.at)}`);
   box.innerHTML = row(top) + (older.length ? `<details class="fold" data-id="__older"${open.has("__older")?" open":""}><summary>Previous alerts (${older.length})</summary><div class="events">${older.map(row).join("")}</div></details>` : "");
   if(LINKED && !focusDone){
+    $("alerts-sec").open = true;
     const el = box.querySelector(`details.focus`);
     if(el){ focusDone = true; setTimeout(()=>el.scrollIntoView({behavior:"smooth", block:"center"}), 150); }
   }
@@ -906,6 +964,15 @@ async function load(){
   $("stale").hidden = !msgs.length;
   $("stale").innerHTML = msgs.length ? `<b>Heads up:</b> ${esc(msgs.join(" "))} For emergencies, follow <a href="https://www.alert.sa.gov.au/">Alert SA</a> and ABC Radio Adelaide 891 AM.` : "";
 }
+sub("checkin-sec", "One tap tells the family you're OK or need help");
+sub("sos", "000, SES, CFS, power outages, ABC radio");
+sub("going", "Loading…");
+// Quick links and #links (e.g. from a phone notification) open the folded section they point to.
+function openFor(hash){ const t = hash && hash.length>1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+  const d = t && (t.matches("details.drop") ? t : t.closest("details.drop")); if(d) d.open = true; }
+document.querySelectorAll(".jump a").forEach(a=>a.addEventListener("click", ()=>openFor(a.hash)));
+window.addEventListener("hashchange", ()=>openFor(location.hash));
+openFor(location.hash);
 load(); setInterval(load, 5*60*1000);
 </script>
 </body>
