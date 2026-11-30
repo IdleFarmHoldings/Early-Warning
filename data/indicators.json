@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:34:00Z",
+  "generated_at": "2026-11-30T20:50:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -582,7 +582,7 @@
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
       "score": 15,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Communications",
@@ -649,8 +649,9 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "convergence": "Two different kinds of sign are showing together (chemical weapons and health). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
       "domains": [
+        "Chemical weapons",
         "Health"
       ],
       "key": "bio",
@@ -662,12 +663,20 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)",
           "short": "WHO outbreak report",
           "weight": 15
+        },
+        {
+          "detail": "Lebanon Arrests Former Syrian General Accused of Chemical Weapons Attacks",
+          "domain": "Chemical weapons",
+          "id": "chem",
+          "name": "Chemical / nerve-agent attack or mass poisoning reported",
+          "short": "Chemical attack",
+          "weight": 15
         }
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 15,
-      "trend": "down",
+      "score": 30,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Health",
@@ -698,12 +707,6 @@
           "id": "masscas",
           "name": "Mass casualty declarations (any country)",
           "weight": 5
-        },
-        {
-          "domain": "Chemical weapons",
-          "id": "chem",
-          "name": "Chemical / nerve-agent attack or mass poisoning reported",
-          "weight": 15
         },
         {
           "domain": "Health",
@@ -749,7 +752,7 @@
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
       "score": 20,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -810,10 +813,9 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and synthetic media). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, flash crash or exchange trading halt and market fear index jumps 25%+ in a day.",
+      "convergence": "Only one kind of sign is showing (ai-enabled hacking). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
       "domains": [
-        "AI-enabled hacking",
-        "Synthetic media"
+        "AI-enabled hacking"
       ],
       "key": "ai",
       "lit": [
@@ -824,25 +826,23 @@
           "name": "Reports of AI-driven hacking campaigns",
           "short": "Reports of AI-driven hacking campaigns",
           "weight": 15
-        },
-        {
-          "detail": "Deepfake Bank Fraud Hits €100M as ECB AI Cyber Mandate Lands",
-          "domain": "Synthetic media",
-          "id": "deepfake",
-          "name": "Deepfakes of leaders or fake official alerts",
-          "short": "Deepfakes of leaders or fake official…",
-          "weight": 15
         }
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 30,
-      "trend": "up",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Mass exploitation",
           "id": "breadth",
           "name": "Exploited flaws across unusually many vendors at once",
+          "weight": 15
+        },
+        {
+          "domain": "Synthetic media",
+          "id": "deepfake",
+          "name": "Deepfakes of leaders or fake official alerts",
           "weight": 15
         },
         {
