@@ -30,8 +30,9 @@ CANDIDATES = [
 OBI = "https://www.sahealth.sa.gov.au/wps/themes/html/Portal/js/OBI_DATA/"
 AMB_PAGE = ("https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/about+us/our+performance/"
             "our+hospital+dashboards/about+the+ambulance+service+dashboard/ambulance+service+dashboard")
-CANDIDATES = [("amb", AMB_PAGE), ("amb", OBI + "EDDashboard_rwd.html"), ("amb", OBI + "ramping_p1_response_times.html"),
-              ("amb", OBI + "ramping_lost_hours_ttl.html")] + [("amb", OBI + f"json/ED{n:03d}.json") for n in range(4, 13)]
+CANDIDATES = [("amb", OBI + "MHSDashboard_rwd.html"), ("amb", OBI + "json/ramping_p1_response_times.json"),
+              ("amb", OBI + "json/ramping_p2_response_times.json"), ("amb", OBI + "json/ED007.json"),
+              ("amb", OBI + "json/IP2_Etl_Cntrl.json"), ("amb", OBI + "json/ED_Etl_Cntrl.json")]
 
 for group, url in CANDIDATES:
     for ua_name, ua in (("collector", COLLECTOR_UA),):
@@ -45,7 +46,7 @@ for group, url in CANDIDATES:
                     import re
                     txt = body.decode("utf-8", "replace")
                     if txt.lstrip("\ufeff \r\n").startswith("["):
-                        res = f"{r.status} {len(txt)} chars | {txt[:700]!r}"
+                        res = f"{r.status} {len(txt)} chars | {txt[:900]!r} ... {txt[-500:]!r}"
                     else:
                         refs = sorted(set(re.findall(r"""[\w./-]+\.(?:json|csv|xml|html)\b|iframe[^>]+src=["'][^"']+""", txt)))
                         res = f"{r.status} {len(txt)} chars | refs: {refs[:40]}"
