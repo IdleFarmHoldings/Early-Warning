@@ -223,8 +223,18 @@ section[id],h2[id]{scroll-margin-top:12px}
 .wrap{counter-reset:sec}
 .panel,.fold,.cat,.banner{border-radius:0;border:1px solid var(--line);background:var(--surface);box-shadow:none}
 .panel{padding:24px 22px}
-.panel>h2{counter-increment:sec}
-.panel>h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 .7rem var(--body);letter-spacing:.2em;color:var(--muted);margin-bottom:6px}
+.panel>h2,.drop>summary>h2{counter-increment:sec}
+/* Fold-away panel (Are we ready?): heading and progress show; the checklist opens on tap */
+.drop>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 12px}
+.drop>summary::-webkit-details-marker{display:none}
+.drop>summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.drop>summary .chev{font-size:1.6rem;line-height:1;color:var(--muted);transition:transform .2s}
+.drop[open]>summary .chev{transform:rotate(90deg)}
+.drop-sub{grid-column:1/-1;display:grid;gap:6px}
+.drop-sub .prog{display:block;margin:0}
+.drop-sub .why{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:600}
+.drop[open]>summary{margin-bottom:16px}
+.panel>h2::before,.drop>summary>h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 .7rem var(--body);letter-spacing:.2em;color:var(--muted);margin-bottom:6px}
 h2,h3{font-family:var(--head);color:var(--ink)}
 h2{font-size:1.35rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;line-height:1.15}
 h3{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
@@ -422,15 +432,17 @@ th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
     </details>
   </section>
 
-  <section class="panel">
-    <h2>Are we ready?</h2>
+  <details class="panel drop" id="readyBox">
+    <summary>
+      <h2>Are we ready?</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="prog" aria-hidden="true"><i id="readyBar" style="width:0"></i></span><span class="why" id="readyCount"></span></span>
+    </summary>
     <p class="sec-note" id="readyNote">Tick things off as you do them. Ticks are saved on this phone.</p>
-    <div class="prog" aria-hidden="true"><i id="readyBar" style="width:0"></i></div>
-    <p class="why" id="readyCount" style="margin:0 0 6px"></p>
     <ul class="ready" id="readyList"></ul>
     <details id="readyDoneBox" style="margin-top:8px" hidden><summary id="readyDoneSum">Done</summary><ul class="ready" id="readyDone" style="margin-top:6px"></ul></details>
     <a class="cta" href="plan.html" style="margin-top:14px"><div><b>Our family plan →</b><br><span>Fill it in once, then print it for the fridge and the car. Works when phones don't.</span></div></a>
-  </section>
+  </details>
 
   <section class="panel" id="sos">
     <h2>In an emergency</h2>
@@ -810,11 +822,12 @@ function renderReady(){
   const fin = READY.filter(r=>done[r.id]);
   const urgent = todo.filter(r=>(r.lvl||9)<=CUR_LEVEL).length;
   $("readyBar").style.width = `${Math.round(fin.length/READY.length*100)}%`;
-  $("readyCount").textContent = `${fin.length} of ${READY.length} done` + (urgent?` · ${urgent} worth doing now at this level (listed first)`:"");
+  $("readyCount").textContent = `${fin.length} of ${READY.length} done` + (urgent?` · ${urgent} worth doing now`+($("readyBox").open?" (listed first)":""):"") + ($("readyBox").open?"":" · tap to open");
   $("readyList").innerHTML = todo.map(row).join("") || `<li>Everything is ticked. Check the kit again in a month.</li>`;
   $("readyDoneBox").hidden = !fin.length; $("readyDoneSum").textContent = `Done (${fin.length})`;
   $("readyDone").innerHTML = fin.map(row).join("");
 }
+$("readyBox").addEventListener("toggle", renderReady);
 document.addEventListener("change", e => { const id = e.target && e.target.dataset && e.target.dataset.id;
   if(!id || !e.target.closest(".ready")) return;
   const done = (saved("ready")||{}).v || {}; if(e.target.checked) done[id]=Date.now(); else delete done[id];
