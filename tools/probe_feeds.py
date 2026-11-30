@@ -25,6 +25,20 @@ CANDIDATES = [
     ("cfs", "https://cfs.geohub.sa.gov.au/server/rest/services/CFS_Incident_Read/CFS_Incidents/MapServer/layers?f=json"),
     ("cfs", "https://cfs.geohub.sa.gov.au/server/rest/services/CFS_Incident_Read/CFS_Incidents/MapServer/0/query?where=1%3D1&outFields=*&f=json&resultRecordCount=2"),
 ]
+# Ambulance (Dec 2026): what SA Health publishes about ambulance delays, to pick a feed for the family page.
+OBI = "https://www.sahealth.sa.gov.au/wps/themes/html/Portal/js/OBI_DATA/"
+CANDIDATES = [
+    ("amb", OBI + "json/ED001.json"),
+    ("amb", OBI + "EDDashboard_rwd.html"),
+    ("amb", "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/about+us/our+performance/our+hospital+dashboards/about+the+ambulance+service+dashboard/ambulance+service+dashboard"),
+    ("amb", OBI + "AmbulanceDashboard_rwd.html"),
+    ("amb", OBI + "json/AMB001.json"),
+    ("amb", OBI + "json/ED002.json"),
+    ("amb", OBI + "json/ED003.json"),
+    ("amb", OBI + "ramping_p1_response_times.html"),
+    ("amb", OBI + "ramping_p2_response_times.html"),
+    ("amb", OBI + "ramping_lost_hours_ttl.html"),
+]
 
 for group, url in CANDIDATES:
     for ua_name, ua in (("collector", COLLECTOR_UA), ("browser", BROWSER_UA)):
@@ -32,8 +46,9 @@ for group, url in CANDIDATES:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=40) as r:
-                body = r.read(400)
-                res = f"{r.status} {r.headers.get('Content-Type')} | {body[:300]!r}"
+                n = 6000 if group == "amb" else 400
+                body = r.read(n)
+                res = f"{r.status} {r.headers.get('Content-Type')} | {body[:n - 100]!r}"
         except Exception as e:  # noqa: BLE001
             body = getattr(e, "read", lambda *a: b"")(300) if hasattr(e, "read") else b""
             res = f"{type(e).__name__}: {e} | {body[:200]!r}"
