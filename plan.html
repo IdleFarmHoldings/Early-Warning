@@ -28,6 +28,11 @@ textarea{min-height:64px;resize:vertical}
 h3{font-size:.95rem;margin:14px 0 4px}
 ol.steps{margin:0;padding-left:1.3em;font-size:.92rem;display:grid;gap:3px}
 ul.grab{columns:2;margin:0;padding-left:1.1em;font-size:.92rem}
+.chat{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:10px 12px;background:#f3f6f8}
+.chatrow{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;margin:2px 0}
+.chatrow .lbl{font-size:.82rem;color:var(--muted);min-width:7.5em}
+.chat code{font:600 1rem ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;letter-spacing:.02em}
+.btn.small{padding:8px 12px;font-size:.92rem}
 @media print{
   body{background:#fff;font-size:11.5px}
   .wrap{padding:0;gap:8px;max-width:none}
@@ -74,9 +79,16 @@ ul.grab{columns:2;margin:0;padding-left:1.1em;font-size:.92rem}
   <div class="card">
     <h2>MeshCore radio (works with no phone network)</h2>
     <p class="note" style="margin-bottom:8px">MeshCore sends short text messages by radio, from one handheld to the next, when mobiles and internet are down.</p>
-    <div class="grid">
-      <label>Our family channel name<input data-k="meshchan"></label>
-      <label>Family channel secret key (from whoever set it up)<input data-k="meshkey"></label>
+    <div class="chat">
+      <div class="chatrow"><span class="lbl">Our group chat</span><b id="chatname">MeshCore group chat</b></div>
+      <div class="chatrow"><span class="lbl">Secret key</span><code id="chatkey">9eb29985ee4c2a7523a2338692e22529</code></div>
+      <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn small" data-copy="chatkey">Copy key</button><button class="btn ghost small" data-copy="chatname">Copy name</button>
+        <span class="note" id="copymsg" role="status" style="align-self:center"></span>
+      </div>
+      <p class="note" style="margin-top:6px">Only give this key to family and friends: anyone who has it can read and send messages in the group chat.</p>
+    </div>
+    <div class="grid" style="margin-top:10px">
       <label>Nearest repeater we can reach<input data-k="meshrepeater"></label>
       <label>When we check in (e.g. on the hour, every hour)<input data-k="meshcheck"></label>
       <label>Where the radios and their chargers are kept<input data-k="meshkit"></label>
@@ -88,15 +100,15 @@ ul.grab{columns:2;margin:0;padding-left:1.1em;font-size:.92rem}
       <li>On your phone, open the <b>MeshCore</b> app and connect to your radio by Bluetooth. If it asks for a PIN, it is usually shown on the radio's screen.</li>
       <li>In the app's radio settings, choose the <b>Australia</b> setting, the same one the rest of the family uses. Radios on different settings cannot hear each other.</li>
       <li>Set your name to something the family will recognise, like "Mum" or "Sam".</li>
-      <li>Add the <b>family channel</b>: scan its QR code, or type the channel name and secret key written above.</li>
+      <li>Add the <b>group chat</b>: in the app, add a private channel and enter the name and secret key shown above (tap <b>Copy key</b>, then paste it), or scan the channel's QR code from someone who already has it.</li>
       <li>Tap <b>Advert</b> (send an advert) so the others' radios can find you. Their names then show in your contacts.</li>
-      <li>Test it: send "test" on the family channel and wait for someone to reply.</li>
+      <li>Test it: send "test" in the group chat and wait for someone to reply.</li>
     </ol>
 
     <h3>When phones are down</h3>
     <ol class="steps">
       <li>Switch the radio on, open the MeshCore app and check it says connected.</li>
-      <li>Open the <b>family channel</b> to message everyone, or tap a person in contacts to message just them.</li>
+      <li>Open the <b>group chat</b> to message everyone, or tap a person in contacts to message just them.</li>
       <li>Keep it short: <b>who, where, OK or not, what next</b>. For example: "Sam: home, all OK, staying put" or "Mum: leaving now for meeting place 2".</li>
       <li>Messages can take a minute or more to arrive. Do not keep resending; wait, then try again at the next check-in time.</li>
       <li>If nothing gets through, go outside or to higher ground, clear of buildings, and try again.</li>
@@ -171,8 +183,16 @@ stamp();
 
 // Share contacts: the details ride in the link's #fragment, which browsers never send to a server.
 const SHARE = ["p1","p2","p3","p4","p1mesh","p2mesh","p3mesh","p4mesh","away","neighbour",
-  "meshchan","meshkey","meshrepeater","meshcheck","meet1","meet2","wait"];
+  "meshrepeater","meshcheck","meet1","meet2","wait"];
 const msg = t => { document.getElementById("sharemsg").textContent = t; };
+
+// Group chat name and key are built into the page, with copy buttons so nobody has to type the key.
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const text = document.getElementById(b.dataset.copy).textContent.trim();
+  const say = t => { document.getElementById("copymsg").textContent = t; };
+  try { await navigator.clipboard.writeText(text); say("Copied. Paste it into the MeshCore app."); }
+  catch (e) { prompt("Copy this, then paste it into the MeshCore app:", text); }
+}));
 const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
 document.getElementById("share").addEventListener("click", async () => {

@@ -22,7 +22,7 @@
   --bg:#0f151a; --surface:#172028; --sunk:#121a20; --ink:#e4eaee; --muted:#93a1ab; --line:#2a3640;
   --accent:#9cc3de; --l1:#7fa08c; --l2:#4fb06b; --l3:#e8c33a; --l4:#ef8a35; --l5:#e2514a; color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 .wrap{max-width:1120px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .wrap>*,.top>*,.lower>*,.gauge-row>*{min-width:0}
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:.01em;margin:0;line-height:1.1}
@@ -80,9 +80,10 @@ th{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font
 .cta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--accent);color:var(--surface);border-radius:6px;padding:14px 18px;text-decoration:none}
 .cta b{font-family:var(--display);font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em}
 .cta span{font-size:.88rem;opacity:.9}
-.events{display:grid;gap:8px}
-.ev{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px}
-.ev>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 12px;padding:12px 14px}
+.events{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.events>*{min-width:0}
+.ev{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;min-width:0;overflow-wrap:anywhere}
+.ev>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 12px;padding:12px 14px}
 .ev>summary::-webkit-details-marker{display:none}
 .ev>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ev .t{font-family:var(--display);font-size:1.2rem;font-weight:600;text-transform:uppercase;line-height:1.15}
@@ -93,7 +94,7 @@ th{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font
 .ev .chev{font-size:1.1rem;color:var(--muted);transition:transform .2s}
 .ev[open] .chev{transform:rotate(90deg)}
 .ev .body{padding:0 14px 14px;display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
-.al>summary{grid-template-columns:1fr auto;align-items:start;row-gap:2px}
+.al>summary{grid-template-columns:minmax(0,1fr) auto;align-items:start;row-gap:2px}
 .al .when{grid-column:1/-1;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
 .al .t{font-size:1.05rem}
 .al .body p{margin:0;font-size:.92rem}
