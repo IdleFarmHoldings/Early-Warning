@@ -1,7 +1,8 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
   "acsc": [
-    "Partner Portal - cyber.gov"
+    "Partner Portal - cyber.gov",
+    "- cyber.gov"
   ],
   "aircraft_flags": {},
   "analyst": {
@@ -283,16 +284,16 @@
   ],
   "failed_sources": {},
   "gdacs_orange_red": [],
-  "generated_at": "2026-11-30T02:11:00Z",
+  "generated_at": "2026-11-30T02:26:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": null,
-    "Black Sea": 38,
-    "Israel & Eastern Mediterranean": null,
-    "Korea": 1,
-    "Persian Gulf": 9,
-    "South Australia": 6,
-    "Sydney / NSW": 6,
-    "Taiwan Strait": 1
+    "Baltic / Kaliningrad": 80,
+    "Black Sea": 29,
+    "Israel & Eastern Mediterranean": 8,
+    "Korea": 3,
+    "Persian Gulf": 5,
+    "South Australia": 5,
+    "Sydney / NSW": 5,
+    "Taiwan Strait": 2
   },
   "incidents": [
     {
@@ -379,6 +380,16 @@
     },
     {
       "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "College Board investigating possible AI cyberattack that exposed user data - ABC News"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "College Board"
+    },
+    {
+      "attack_reported": true,
       "confirmed": false,
       "headlines": [
         "Video The College Board hacked - ABC News"
@@ -396,26 +407,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "AI Agents Drive"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "College Board Suffers Suspected AI-Powered Cyberattack, Exposing Student Data"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "College Board Suffers"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "Massachusetts Weighs Statewide Crypto ATM Ban as Jan. 5 Clock Runs Down"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Banking & payments"
     },
     {
       "attack_reported": false,
@@ -468,18 +459,28 @@
       "Mount Lofty Ranges": "Moderate / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 9,
+    "fires_active": 10,
     "fuel": {
       "brent_aud": 136.6,
       "change_pct": 1.0,
       "pump_cents": 1,
-      "week_ago_aud": 135.3
+      "week_ago_aud": 135.2
     },
-    "grid_demand_fall_pct": 26.0,
-    "grid_demand_mw": 348,
+    "grid_demand_fall_pct": 36.3,
+    "grid_demand_mw": 300,
     "grid_demand_usual_mw": 335,
     "grid_lor_level": 0,
-    "nearby_incidents": [],
+    "nearby_incidents": [
+      {
+        "area": "155 CALTON RD KALBEEBA",
+        "dist": "10-25 km",
+        "event": "Grass Fire",
+        "headline": "KALBEEBA : GRASS FIRE",
+        "id": "F-261130-0076 KALBEEBA, CALTON RD (GRASS FIRE)",
+        "level": null,
+        "notify": false
+      }
+    ],
     "outlook": {
       "air": {
         "aqi": 46,
@@ -528,18 +529,18 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.0,
-      "price": 0.6636
+      "change_pct": 0.06,
+      "price": 0.664
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -4.49,
-      "price": 91.15
+      "change_pct": -4.65,
+      "price": 91.0
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 1.5,
-      "price": 3694.1
+      "change_pct": 1.38,
+      "price": 3690.0
     },
     "VIX": {
       "big_move": false,
@@ -560,26 +561,27 @@
   "nc3": "normal",
   "news_watch": {
     "ai_hack": [
+      "College Board investigating possible AI cyberattack that exposed user data - ABC News - Breaking News, Latest News and Videos",
       "AI agents fuel rising cyberattacks on the financial sector - IDNFinancials",
-      "UK cyberattack disrupts access to pension and benefit services - DW.com",
-      "US SAT Organizer Hit by Cyberattack, Exposing Some Personal Data... AI-Powered Attack Suspected - news.sbs.co.kr"
+      "UK cyberattack disrupts access to pension and benefit services - DW.com"
     ],
     "airspace": [
       "Nairobi airspace closure: Two dates Kenya Airways passengers should mark in December - People Daily"
     ],
     "avian_au": [
+      "Bird flu outbreak hits Riverina show circuit poultry competitions - The Border Mail",
       "Another bird flu case found in Wollongong, biosecurity warning signs erected - Illawarra Mercury",
       "Sixth bird flu case confirmed this month - Yahoo"
     ],
     "aviation_halt": [
       "Officials Blame New Technology Overloading Old Systems for Longest US Nationwide Ground Stop in 25 Years - Avi-Go",
       "FAA ground stop shakes confidence for some holiday travelers - Spectrum News",
-      "Austin airport ground stop causes flight delays during busy Thanksgiving travel day - Yahoo"
+      "Austin airport ground stop causes flight delays during busy Thanksgiving travel day - KXAN Austin"
     ],
     "bank_outage": [
       "ANZ Expands Saturday Trading To 36 Branches Nationwide - Mirage News",
-      "Australia's Student Visa Crackdown Is a University Budget Problem in Disguise - IT Brief Australia",
-      "Invested in Westpac shares? Here are the key dates for 2027 - The Motley Fool Australia"
+      "CSS Profile Outage Leaves International Applicants’ Aid in Limbo - immigration-analytics.com",
+      "Massachusetts Weighs Statewide Crypto ATM Ban as Jan. 5 Clock Runs Down - BigGo Finance"
     ],
     "blood": [
       "NATO considers going underground in the event of war with Russia - TodayPress.tv",
@@ -602,9 +604,9 @@
       "Israel Says Iran Is Developing Chemical Weapons. How Real Is the Threat? - Haaretz"
     ],
     "cloud": [
-      "Microsoft’s reported ‘Code Red’ sets a one-hour recovery goal after a 24-hour reality check - Digg",
       "Microsoft Blames Software Flaw, Traffic Surge and Reduced Capacity for Global Microsoft 365 Outage - INDIA New England News",
-      "Google, OpenAI, Microsoft declare 'Code Red' for varied crises - TechGig"
+      "Google, OpenAI, Microsoft declare 'Code Red' for varied crises - TechGig",
+      "Microsoft 365 outage cause: how the failure spread - NeoTeo"
     ],
     "cyber_attrib": [
       "FBI says Chinese hacking group targeted US government agencies for years - ABC News - Breaking News, Latest News and Videos",
@@ -632,9 +634,9 @@
       "CERT urges organisations to strengthen website security after global software attack - Island.lk"
     ],
     "deepfake": [
-      "UP: FIR against social media user for posting alleged fake video of CM Yogi Adityanath - ANI News",
-      "AI voice hoax calls threaten U.S. emergency dispatch centres - 디지털투데이",
-      "Boy's photo of python emerging from toilet triggers 48-hour emergency response - The Cool Down"
+      "AI-generated lawsuits flood German courts - DW.com",
+      "AI Spots Fraud in Milliseconds. Legacy Systems Still Can’t Stop the Payment. - CDOTrends",
+      "UP: FIR against social media user for posting alleged fake video of CM Yogi Adityanath - ANI News"
     ],
     "dieoff": [
       "‘Could have died’: Woman’s ‘witch-hunt’ terror - News.com.au",
@@ -643,14 +645,15 @@
     ],
     "flash": [
       "Southern Hemisphere Mining Requests Trading Halt Pending Capital Raising Announcement - Kalkine",
-      "Taiwan Stocks Surge More Than 1,150 Points on First Post-Election Trading Day; OBI Pharma and Obigen Pharma Both Halted Pending Major Announcements - BigGo Finance",
-      "Australasian Metals Enters Trading Halt Pending Atex Lithium Project Option and Capital Raising Announcement - Kalkine"
+      "Australasian Metals Enters Trading Halt Pending Atex Lithium Project Option and Capital Raising Announcement - Kalkine",
+      "Taiwan Stocks Surge More Than 1,150 Points on First Post-Election Trading Day; OBI Pharma and Obigen Pharma Both Halted Pending Major Announcements - BigGo Finance"
     ],
     "food_recall": [
       "Taylor Farms recalls lettuce in 27 states amid cyclosporiasis outbreak: What to know - ABC News - Breaking News, Latest News and Videos"
     ],
     "fuel_au": [
       "Ampol Hits Pause on Australia’s Largest Green Fuel Refinery Plan - Bloomberg.com",
+      "Tax cuts, school holidays: How countries are fighting high gas prices amid the Iran war - ABC News - Breaking News, Latest News and Videos",
       "Fiji Airways fuel shortage nears end - FBC News"
     ],
     "gulf_strikes": [
@@ -676,14 +679,14 @@
       "Mobilization in Advance: While the SBI Investigated the Case of AWOL, the Man Reached Mobilization Age - Судово-юридична газета"
     ],
     "national_outage": [
-      "Cuba grid collapse: The situation is growing more dire, experts say - ABC News - Breaking News, Latest News and Videos",
       "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales",
-      "Spain’s centre-right wins election, may bring far right into government for first time since Franco - The Straits Times"
+      "Spain’s centre-right wins election, may bring far right into government for first time since Franco - The Straits Times",
+      "Spain votes in an election dominated by housing issues and potential far-right gains - PBS"
     ],
     "outage_au": [
-      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
       "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au",
-      "The Microsoft outage is part of a growing trend. This is how to prepare for further disruption - SBS"
+      "Microsoft exec reveals details of outage - News.com.au",
+      "Australia's Optus apologises for outage that disrupted emergency calls - Reuters"
     ],
     "reservists": [
       "'Lone Reservists': The Olim B'Miluim families fighting on the front lines and at home - Israel Hayom",
@@ -719,7 +722,7 @@
       "Did Iran use Musk’s Starlink in attacks against US forces? - Al Jazeera",
       "Starlink Used by Iran to Guide Drones Against US Forces - Meteora Web",
       "US repels drones suspected of Iran links at UK air base – FT - Iran International",
-      "Iran Used Musk’s Starlink to Support Attacks on US Forces: Reports - Open Magazine"
+      "Iran reportedly used Starlink to attack U.S. forces with drones in the Middle East — analysts say Washington hesitant on geo-blocking country due to dissident use - Tom's Hardware"
     ]
   },
   "prediction_markets": [
@@ -814,9 +817,9 @@
       "yes": 1.0
     },
     {
-      "d24h": 0.3,
+      "d24h": 0.2,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 2.1
+      "yes": 2.0
     },
     {
       "d24h": 0.1,
@@ -851,7 +854,7 @@
     {
       "d24h": null,
       "q": "Will there be exactly 2 North Korea tests in November 2026?",
-      "yes": 92.6
+      "yes": 92.3
     }
   ],
   "quakes_m6_24h": [],
@@ -1181,7 +1184,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 0.96,
+    "defence_au": 2.32,
     "defence_eu": 6.18,
     "defence_us": 1.98,
     "pandemic": 0.98
@@ -1191,7 +1194,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-11-30 02:14:00"
+    "stamp": "2026-11-30 02:31:00"
   },
   "status_pages": [
     {
