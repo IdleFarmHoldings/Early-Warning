@@ -229,17 +229,16 @@
     }
   ],
   "failed_sources": {
-    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 400, \"message\": \"Invalid URL\", \"details\": [\"Invalid URL\"]}}",
-    "maritime": "TimeoutError: "
+    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 400, \"message\": \"Invalid URL\", \"details\": [\"Invalid URL\"]}}"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-11-30T17:35:00Z",
+  "generated_at": "2026-11-30T17:50:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 27,
-    "Black Sea": 20,
+    "Baltic / Kaliningrad": 25,
+    "Black Sea": 50,
     "Israel & Eastern Mediterranean": 4,
-    "Korea": 8,
-    "Persian Gulf": 5,
+    "Korea": 0,
+    "Persian Gulf": 6,
     "South Australia": 0,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -379,16 +378,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "UK PM Burnham says pensions department cyberattack enabled by AI tools"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "UK PM Burnham"
-    },
-    {
-      "attack_reported": true,
       "confirmed": false,
       "headlines": [
         "UK pensions department deploys extra staff to cope with cyberattack fallout"
@@ -411,16 +400,6 @@
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
-        "NeuBird’s AI agent can now join your outage call and run the response"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "NeuBird"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
         "The NSA patched a PHP bug officials say AI found. Its classified network went down for four days."
       ],
       "needs_confirming": false,
@@ -436,6 +415,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Ensuring Businesses Are"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "NeuBird’s AI agent can now join your outage call and run the response"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "NeuBird"
     }
   ],
   "internet_drop_pct": {
@@ -444,13 +433,13 @@
     "Israel": 0.5,
     "Russia": 0.2,
     "South Korea": 0.2,
-    "Taiwan": 1.2
+    "Taiwan": 1.3
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-01T04:00:00",
-      "avg_handover_min": 87,
-      "cleared_3h": 40,
+      "avg_handover_min": 88,
+      "cleared_3h": 38,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -461,6 +450,7 @@
     "cfs_feed_ok": true,
     "cfs_warnings": [],
     "ed_very_busy": [
+      "Noarlunga",
       "Royal Adelaide"
     ],
     "fire_ban_districts": [],
@@ -476,9 +466,9 @@
       "pump_cents": 2,
       "week_ago_aud": 131.8
     },
-    "grid_demand_fall_pct": 1.1,
-    "grid_demand_mw": 1265,
-    "grid_demand_usual_mw": 1286,
+    "grid_demand_fall_pct": 1.5,
+    "grid_demand_mw": 1260,
+    "grid_demand_usual_mw": 1278,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -529,23 +519,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.41,
-      "price": 0.6609
+      "change_pct": -0.38,
+      "price": 0.6611
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -6.75,
-      "price": 89.0
+      "change_pct": -6.93,
+      "price": 88.83
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.62,
-      "price": 3662.0
+      "change_pct": 0.56,
+      "price": 3659.9
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -5.67,
-      "price": 22.46
+      "change_pct": -5.54,
+      "price": 22.49
     }
   },
   "national_shocks": {
@@ -574,6 +564,11 @@
       "Adelaide Zoo’s popular walk-through aviaries reopen after almost five months - Australasian Leisure Management Magazine",
       "Australians urged not to ditch backyard bird baths despite bird flu fears - Better Homes & Gardens Australia"
     ],
+    "aviation_halt": [
+      "Flights grounded at Edinburgh Airport after EasyJet plane incident - BBC",
+      "Flights grounded at Edinburgh Airport after Easyjet flight incident - Yahoo News Canada",
+      "Edinburgh flights grounded after plane lands without front wheel - The Telegraph"
+    ],
     "bank_outage": [
       "Aussie shares gain as miners, tech stocks rally - CommBank",
       "Media release: Group of Eight condemns new visa charge, warning migration policy has lost its way - Group of Eight",
@@ -595,24 +590,24 @@
       "Viettel, VNPT and FPT Step up Fiber Investments in Vietnam to Bolster Presence in $2.5 Billion Fixed Broadband Market - TelecomLead"
     ],
     "chem": [
-      "Trump to Axios: Israel shouldn't attack Iran before new government is formed - Axios",
+      "Lebanon arrests former Assad aide over 2013 chemical attack that killed hundreds - AP News",
       "On chemical warfare remembrance day, UK commends Syrian government’s progress - Arab News",
-      "Lebanon arrests former Assad aide over 2013 chemical attack that killed hundreds - AP News"
+      "Diplomatic Setback at The Hague Fuels Pressure on Sudan Over Chemical Weapons Allegations - Global Issues.org"
     ],
     "cloud": [
-      "NeuBird’s AI agent can now join your outage call and run the response - The Next Web",
-      "Amazon takes on Microsoft 365 and Google Docs with its own AI-native docs, slides and spreadsheets - GeekWire",
-      "DTA leads Australian govt contractual response to Microsoft outage - Telecompaper"
+      "The NSA patched a PHP bug officials say AI found. Its classified network went down for four days. - Webcoda",
+      "Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft - CNBC",
+      "Ensuring Businesses Are Prepared for the Risks of Technology Disruption - ERP Today"
     ],
     "cyber_attrib": [
-      "Spy agency warns active Russian hackers targeting Australian industry - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Busted! Alleged Aussie hackers linked to TeamPCP arrested in joint AFP-FBI-WAPF operation - Cyber Daily",
-      "North Korean hackers steal more than $400 million using video images, FBI says - Arizona Digital Free Press"
+      "FBI warns hackers using AI-powered tool to automate cyberattacks worldwide - Anadolu Ajansı",
+      "Australians should prepare for online services to go down unexpectedly as threats rise, cyber agency warns - The Guardian",
+      "Busted! Alleged Aussie hackers linked to TeamPCP arrested in joint AFP-FBI-WAPF operation - Cyber Daily"
     ],
     "cyber_au": [
       "Flight Centre investigates massive data breach - Information Age | ACS",
       "Exclusive: Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Cyber Daily",
-      "Australia’s Central Bank Warns of AI, Cyber-Attack Threat - WSJ"
+      "UK PM warns AI could outpace control after cyberattack - The Canberra Times"
     ],
     "cyber_ot": [
       "Hackers plunged dozens of European supermarkets into chaos. It should worry Australians how easy it was - SMH.com.au",
@@ -626,8 +621,8 @@
     ],
     "cyber_supply": [
       "Zero-day vulnerability discovered in Cacti network monitoring platform - SC Media",
-      "SAP GitHub Breach Exposes Critical Software Supply Chain Risks - varindia",
-      "BGP Hijacks, Zero-Days, and Supply Chain Breaches: Inside the Frontlines of Global Cyber Warfare + Video - Howl.Link"
+      "BGP Hijacks, Zero-Days, and Supply Chain Breaches: Inside the Frontlines of Global Cyber Warfare + Video - Howl.Link",
+      "SAP GitHub Breach Exposes Critical Software Supply Chain Risks - varindia"
     ],
     "deepfake": [
       "Blanchett, Winslet and McKellen call for action against ‘malicious’ AI deepfakes - The Guardian",
@@ -640,7 +635,7 @@
     "flash": [
       "AusQuest Limited Requests Trading Halt Pending Material Capital Raise Announcement - Kalkine",
       "South Korea's KOSPI Surges 4.6% Intraday, Buy-Side Circuit Breaker Triggered as Foreign Investors Pour in approximately $1.0 Billion - BigGo Finance",
-      "Canadian Investment Regulatory Organization Trading Halt - CUEX - The Manila Times"
+      "Canadian Investment Regulatory Organization Trading Halt - EMR - The Manila Times"
     ],
     "food_recall": [
       "Australian households could save up to $400 a year by changing lunch, not their entire diet - The Cool Down",
@@ -661,7 +656,7 @@
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
       "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au",
-      "Perez Hilton hospitalised with mystery illness - The Courier Mail"
+      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill"
     ],
     "masscas": [
       "CHCF trains for large-scale incident - California Department of Corrections and Rehabilitation (.gov)",
@@ -671,7 +666,7 @@
     "mobilisation": [
       "Uzbekistan Passes Its First Standalone Mobilization Law - The Diplomat – Asia-Pacific Current Affairs Magazine",
       "Yemen sets terms to end war, Saudi Arabia rejects diplomacy - thecradle.co",
-      "“We Do Not Want War”: Putin Reaches Out to Europe as Troop Shortages and Deteriorating Finances Test Russia’s Ability to Sustain the War - https://economy.ac/"
+      "Military Commissariats Conduct \"Exams\" for Teachers, Mobilize Unfit Individuals and Court Employees During Reservation — What Courts Decide - Судово-юридична газета"
     ],
     "murray": [
       "Mitta Mitta Flow Advice – 29 November 2026 - Murray–Darling Basin Authority"
@@ -679,21 +674,21 @@
     "national_outage": [
       "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales",
       "Properties in eight suburbs plunged into darkness as power is lost - Bendigo Advertiser",
-      "Kyiv hospital races to keep lights on as Russia strikes worsen - Reuters"
+      "Spain's right-wing parties win election to end Sanchez era | Daily Sabah - Daily Sabah"
     ],
     "outage_au": [
       "Australia’s central bank warns AI is making cyberattacks faster and easier to scale; how an outage at one - The Times of India",
-      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
+      "How the Microsoft outage is affecting Australia - ABC News & Headlines – Australian Broadcasting Corporation",
       "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au"
     ],
     "reservists": [
       "Jets pulled inside hangars as head of the RAF beefs up security amid drone threat - Forces News",
       "Engineering is the new Zionism: Afeka College takes on Israel's engineering shortage - www.calcalistech.com",
-      "Police Reservists On Shop Theft Patrol End Up Stealing Netizens' Attention Instead - www.planb.sg"
+      "Marines plan massive reserve mobilization exercise for 2027 - Yahoo"
     ],
     "sahealth": [
+      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "SA hospital among growing list of measles exposures sites - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
@@ -719,7 +714,7 @@
       "VIDEO | US forces disable ship attempting to evade Iran blockade - Baird Maritime",
       "Did Iran use Musk’s Starlink in attacks against US forces? - Al Jazeera",
       "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News",
-      "US Counter-Drone Tech Blocked Suspected Iranian Drones Over RAF Lakenheath, a Key Hub in the Iran War - Military.com"
+      "SpaceX, Pentagon Deny Iran Used Starlink To Strike U.S. Base - Investor's Business Daily"
     ]
   },
   "prediction_markets": [
@@ -729,9 +724,9 @@
       "yes": 3.5
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.3,
       "q": "Will China invade Taiwan by end of 2026?",
-      "yes": 1.1
+      "yes": 0.9
     },
     {
       "d24h": 1.7,
@@ -794,9 +789,9 @@
       "yes": 0.9
     },
     {
-      "d24h": 2.2,
+      "d24h": 2.4,
       "q": "Iran-Oman Hormuz Agreement by November 30?",
-      "yes": 3.3
+      "yes": 3.5
     },
     {
       "d24h": 0.0,
@@ -857,11 +852,11 @@
   "quakes_m6_24h": [
     {
       "id": "us6000uei4",
-      "lat": 16.4862,
-      "lon": -93.5133,
+      "lat": 16.475,
+      "lon": -93.598,
       "mag": 6.8,
-      "place": "8 km WNW of Nuevo México, Mexico",
-      "time": 1796045761655,
+      "place": "4 km ESE of Nueva Palestina, Mexico",
+      "time": 1796045761024,
       "tsunami": true,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4"
     },
@@ -1218,21 +1213,21 @@
         }
       ],
       "score": 25,
-      "trend": "down"
+      "trend": "steady"
     }
   ],
   "sectors_relative_5d": {
     "defence_au": 7.53,
     "defence_eu": 5.69,
-    "defence_us": -0.56,
-    "pandemic": 1.56
+    "defence_us": -0.44,
+    "pandemic": 1.54
   },
   "space_weather": {
     "g_forecast": 0,
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-11-30 17:37:00"
+    "stamp": "2026-11-30 17:53:00"
   },
   "status_pages": [
     {
@@ -1246,11 +1241,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": 7.0,
+    "Aussie Broadband": 0.3,
+    "Optus": 4.0,
     "TPG": 0.0,
-    "Telstra": 0.0,
-    "Vodafone": 0.0
+    "Telstra": 0.7,
+    "Vodafone": 5.3
   },
   "us_departure_orders": [
     "Belarus"
