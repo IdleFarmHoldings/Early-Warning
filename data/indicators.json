@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T09:53:00Z",
+  "generated_at": "2026-11-30T09:58:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -323,14 +323,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (prediction markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
+      "domains": [
+        "Prediction markets"
+      ],
       "key": "korea",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "Will there be exactly 2 North Korea tests in November 2026? 98% (+11 pts)",
+          "domain": "Prediction markets",
+          "id": "pm",
+          "name": "Forecast markets jump on Korea conflict",
+          "short": "Forecast markets jump on Korea conflict",
+          "weight": 10
+        }
+      ],
       "name": "Korean Peninsula conflict",
       "sa_impact": "Indirect: market shock, Australian citizens in Korea and Japan, and US-allied commitments. Little direct physical risk to SA.",
-      "score": 0,
-      "trend": "steady",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Maritime",
@@ -373,12 +384,6 @@
           "id": "sat",
           "name": "Spy-satellite passes converging on Korea",
           "weight": 10
-        },
-        {
-          "domain": "Prediction markets",
-          "id": "pm",
-          "name": "Forecast markets jump on Korea conflict",
-          "weight": 10
         }
       ],
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
@@ -401,7 +406,7 @@
           "weight": 15
         },
         {
-          "detail": "European defence stocks +5.8% vs market over 5 days",
+          "detail": "European defence stocks +5.7% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
@@ -643,25 +648,14 @@
       "why": "The 2023 Optus outage cut mobile, NBN, EFTPOS and some 000 calls nationwide for 12 hours. Hostile states pre-position in critical infrastructure; GPS jamming over Australia would be a new and serious sign."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (chemical weapons). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
-      "domains": [
-        "Chemical weapons"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "domains": [],
       "key": "bio",
-      "lit": [
-        {
-          "detail": "Guterres Urges Countries to Hold Chemical Weapons Attack Perpetrators Accountable",
-          "domain": "Chemical weapons",
-          "id": "chem",
-          "name": "Chemical / nerve-agent attack or mass poisoning reported",
-          "short": "Chemical attack",
-          "weight": 15
-        }
-      ],
+      "lit": [],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 15,
+      "score": 0,
       "trend": "down",
       "unlit": [
         {
@@ -699,6 +693,12 @@
           "id": "masscas",
           "name": "Mass casualty declarations (any country)",
           "weight": 5
+        },
+        {
+          "domain": "Chemical weapons",
+          "id": "chem",
+          "name": "Chemical / nerve-agent attack or mass poisoning reported",
+          "weight": 15
         },
         {
           "domain": "Health",
