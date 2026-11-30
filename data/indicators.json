@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T04:58:00Z",
+  "generated_at": "2026-11-30T05:01:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -111,7 +111,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_israel 42 vs usual 2",
+          "detail": "gps_israel 42 vs usual 3",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
@@ -122,7 +122,7 @@
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
       "score": 10,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Military air",
@@ -220,7 +220,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +7.3% vs market over 5 days",
+          "detail": "Australian defence stocks +7.4% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "Defence stocks outperforming (US / Australia)",
@@ -502,14 +502,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
+      "domains": [
+        "Markets"
+      ],
       "key": "nuclear",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "Gold +4.7%",
+          "domain": "Markets",
+          "id": "gold",
+          "name": "Gold up 4%+ in a day",
+          "short": "Gold up 4%+ in a day",
+          "weight": 10
+        }
+      ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 0,
-      "trend": "steady",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -539,12 +550,6 @@
           "domain": "Markets",
           "id": "vix",
           "name": "Market fear index above 35",
-          "weight": 10
-        },
-        {
-          "domain": "Markets",
-          "id": "gold",
-          "name": "Gold up 4%+ in a day",
           "weight": 10
         },
         {
