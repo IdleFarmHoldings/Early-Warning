@@ -1,12 +1,11 @@
 {
-  "generated_at": "2026-11-30T08:34:00Z",
+  "generated_at": "2026-11-30T08:49:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (power grid and roads). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (roads). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
-        "Power grid",
         "Roads"
       ],
       "key": "local",
@@ -18,20 +17,12 @@
           "name": "Fire, flood or storm road closures in SA",
           "short": "Fire, flood or storm road closures in SA",
           "weight": 10
-        },
-        {
-          "detail": "Stabbing murder guilty plea after 19yo lured outside SA home by power cut",
-          "domain": "Power grid",
-          "id": "power",
-          "name": "Reports of widespread power outages in SA",
-          "short": "Reports of widespread power outages in…",
-          "weight": 15
         }
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 25,
-      "trend": "steady",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -80,6 +71,12 @@
           "id": "ed",
           "name": "Three or more Adelaide emergency departments 'very busy'",
           "weight": 10
+        },
+        {
+          "domain": "Power grid",
+          "id": "power",
+          "name": "Reports of widespread power outages in SA",
+          "weight": 15
         },
         {
           "domain": "Water",
@@ -323,25 +320,14 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (prediction markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
-      "domains": [
-        "Prediction markets"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
+      "domains": [],
       "key": "korea",
-      "lit": [
-        {
-          "detail": "Will there be exactly 2 North Korea tests in November 2026? 96% (+10 pts)",
-          "domain": "Prediction markets",
-          "id": "pm",
-          "name": "Forecast markets jump on Korea conflict",
-          "short": "Forecast markets jump on Korea conflict",
-          "weight": 10
-        }
-      ],
+      "lit": [],
       "name": "Korean Peninsula conflict",
       "sa_impact": "Indirect: market shock, Australian citizens in Korea and Japan, and US-allied commitments. Little direct physical risk to SA.",
-      "score": 10,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Maritime",
@@ -384,6 +370,12 @@
           "id": "sat",
           "name": "Spy-satellite passes converging on Korea",
           "weight": 10
+        },
+        {
+          "domain": "Prediction markets",
+          "id": "pm",
+          "name": "Forecast markets jump on Korea conflict",
+          "weight": 10
         }
       ],
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
@@ -406,7 +398,7 @@
           "weight": 15
         },
         {
-          "detail": "European defence stocks +7.6% vs market over 5 days",
+          "detail": "European defence stocks +7.2% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
