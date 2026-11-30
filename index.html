@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
 <title>Early Warning</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --bg:#e9ecee; --surface:#ffffff; --sunk:#f3f5f6; --ink:#162028; --muted:#56636d; --line:#d2d8dc;
@@ -188,6 +189,138 @@ details summary{cursor:pointer;font-size:.84rem;color:var(--accent)}
 .btn:disabled{opacity:.5}
 .field{display:grid;gap:4px;margin-top:8px;font-size:.88rem}
 .field input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--sunk);color:var(--ink);width:100%}
+
+/* --- Expedition look (Dec 2026): dark, stark, square, uppercase headings ---
+   Inspired by outdoor/expedition gear sites: near-black background, off-white type,
+   thin rules, no rounded corners, colour used only for the warning level. */
+:root,:root[data-x]{
+  --bg:#0a0a0a; --surface:#121212; --sunk:#191919; --ink:#f1efea; --muted:#a19f99; --line:#2a2a2a;
+  --accent:#ece8df; --l1:#7d8b80; --l2:#5c9a68; --l3:#dcb53a; --l4:#e07a2e; --l5:#d9483d; --l3-ink:#151000;
+  --head:"Archivo","Helvetica Neue",Arial,sans-serif; --display:var(--head); --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark}
+@media (prefers-color-scheme: dark){:root{--bg:#0a0a0a;--surface:#121212;--sunk:#191919;--ink:#f1efea;--muted:#a19f99;--line:#2a2a2a;--accent:#ece8df}}
+body{font-family:var(--body);font-size:16.5px;line-height:1.6;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{gap:0;padding-top:0;max-width:880px}
+.wrap>*+*{margin-top:14px}
+a{color:var(--ink)}
+
+/* Top strip + header, like a store announcement bar and masthead */
+header{margin-top:0!important;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;gap:14px;border:0;padding:0;margin:0 calc(-1*max(16px,env(safe-area-inset-left)))}
+header .meta{order:-1;justify-content:center;background:var(--accent);color:#0a0a0a;font:600 .72rem var(--body);text-transform:uppercase;letter-spacing:.14em;padding:8px 16px;gap:4px 18px}
+header .meta b{font-weight:700}
+header>div:first-child{padding:6px max(16px,env(safe-area-inset-left)) 0;text-align:center}
+h1{font-family:var(--head);font-weight:900;font-size:2.4rem;text-transform:uppercase;letter-spacing:.14em;line-height:1}
+header .muted{font-size:.8rem!important;text-transform:uppercase;letter-spacing:.12em;margin-top:8px}
+
+/* Nav: uppercase links between thin rules */
+.jump{display:flex;justify-content:center;gap:0;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px!important}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;font:700 .74rem var(--head);text-transform:uppercase;letter-spacing:.14em;text-decoration:none;color:var(--ink);padding:13px 14px;border-bottom:2px solid transparent}
+.jump a:hover,.jump a:focus-visible{border-bottom-color:var(--accent);outline:0}
+section[id],h2[id]{scroll-margin-top:12px}
+
+/* Sections: square panels, numbered uppercase headings */
+.wrap{counter-reset:sec}
+.panel,.fold,.cat,.banner{border-radius:0;border:1px solid var(--line);background:var(--surface);box-shadow:none}
+.panel{padding:24px 22px}
+.panel>h2{counter-increment:sec}
+.panel>h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 .7rem var(--body);letter-spacing:.2em;color:var(--muted);margin-bottom:6px}
+h2,h3{font-family:var(--head);color:var(--ink)}
+h2{font-size:1.35rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;line-height:1.15}
+h3{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.sec-note{font-size:.86rem;color:var(--muted);margin:6px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.banner{border-style:solid}
+
+/* Level: the one place colour lives */
+#statusBox{border:1px solid var(--line);border-top:6px solid var(--lv,var(--line));background:var(--surface);background:linear-gradient(180deg,color-mix(in srgb,var(--lv,#000) 14%,var(--surface)),var(--surface) 70%)}
+@media (min-width:561px){.gauge-row{grid-template-columns:minmax(160px,220px) 1fr}}
+.gauge text{font-family:var(--head);font-weight:800}
+.lvl-sub{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+.lvl-name{font-family:var(--head);font-weight:900;font-size:3rem;letter-spacing:.06em}
+#lvlMean{font-size:1.08rem;font-weight:500}
+@media (max-width:560px){.gauge{width:min(190px,70%)}#lvlMean{text-align:center}}
+
+#headline{font-size:1.18rem;font-weight:600;line-height:1.45}
+#summary{color:var(--muted);max-width:none}
+
+/* What to do: square numbers, white keyline */
+.todo-panel{border-left:4px solid var(--accent)}
+.todo{gap:18px}
+.todo .n{width:30px;height:30px;border-radius:0;background:var(--accent);color:#0a0a0a;font:800 .95rem var(--head)}
+.todo b{font-weight:600;font-size:1.02rem}
+.why{font-size:.88rem;line-height:1.5;color:var(--muted)}
+
+/* Lists */
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item .t{font-weight:600;line-height:1.4}
+.item p{font-size:.92rem;color:var(--muted)}
+.item .w{font-family:var(--body);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}
+.happ .item{grid-template-columns:1fr;gap:4px}
+.happ .d{font:700 .72rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:0}
+details summary{color:var(--ink)}
+details.more{margin-top:8px}
+details.more>summary,details.fine>summary,#actMoreBox>summary,#ciSetup>summary,#readyDoneBox>summary,.ev .body details>summary{font:700 .74rem var(--head);text-transform:uppercase;letter-spacing:.14em;padding:10px 0}
+
+/* Tags and status labels: square, uppercase */
+.chip{font:700 .7rem var(--body);text-transform:uppercase;letter-spacing:.1em;border-radius:0;padding:4px 9px}
+.tag{border-radius:0;font-family:var(--body);text-transform:uppercase;letter-spacing:.08em}
+#localBox .chip{max-width:none}
+@media (max-width:560px){
+  #localBox .item[style]{grid-template-columns:1fr!important;gap:8px}
+  #localBox .chip{justify-self:start;text-align:left}
+}
+
+/* Expandable cards */
+.events{gap:0}
+.ev{border-radius:0;background:transparent;border:0;border-top:1px solid var(--line);border-left:4px solid var(--line)}
+.events>.ev:last-of-type{border-bottom:1px solid var(--line)}
+.panel .ev{background:transparent}
+.ev>summary{padding:16px 14px}
+.ev[open]{background:var(--sunk)}
+.ev .t,.al .t{font-family:var(--head);font-size:.98rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;line-height:1.3}
+.ev .one{font-size:.88rem;margin-top:4px}
+.ev .badge2{font-family:var(--head);font-size:1.4rem;font-weight:800}
+.ev .badge2 small,.al .when{font:600 .7rem var(--body);text-transform:uppercase;letter-spacing:.1em}
+.ev .body{padding:14px;border-top:1px solid var(--line)}
+.cc h4,.ev .body h4{font:700 .7rem var(--body);letter-spacing:.16em;margin-top:10px}
+.ev .body ul,.ev .body .sc,.ev .body .act{font-size:.92rem}
+.fold{border-radius:0}
+.fold>summary{font:800 .82rem var(--head);text-transform:uppercase;letter-spacing:.14em;color:var(--ink);padding:16px 18px}
+.panel .fold{border-left:0;border-right:0;background:transparent;margin-top:0}
+.panel .fold>summary{padding:14px 0}
+#lowBox{background:transparent}
+.al.focus{box-shadow:inset 0 0 0 2px var(--accent)}
+.al .new{border-radius:0;background:var(--accent);color:#0a0a0a;font-family:var(--body)}
+.word{font-family:var(--body);font-size:.68rem;letter-spacing:.12em}
+@media (max-width:560px){
+  .ev:not(.al)>summary{grid-template-columns:minmax(0,1fr) auto}
+  .ev:not(.al)>summary .t{grid-column:1;grid-row:1}
+  .ev:not(.al)>summary .chev{grid-column:2;grid-row:1}
+  .ev:not(.al)>summary .badge2{grid-column:1/-1;grid-row:2;text-align:left;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .ev:not(.al)>summary .badge2 small{display:inline}
+  .ev:not(.al)>summary .one{grid-row:3}
+}
+
+/* Buttons and links out: square, outlined or solid off-white, uppercase */
+.cta{border-radius:0;background:var(--accent);color:#0a0a0a}
+.cta b{font:800 1rem var(--head);text-transform:uppercase;letter-spacing:.12em}
+.cta span{color:#2a2a2a;opacity:1}
+.btn{border-radius:0;font:800 .9rem var(--head);text-transform:uppercase;letter-spacing:.12em}
+.btn.plain{background:var(--accent);color:#0a0a0a}
+.field input{border-radius:0;background:var(--sunk)}
+.calls{gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.calls a{border-radius:0;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;padding:14px 12px}
+.calls a:hover{background:var(--sunk)}
+.calls b{font:800 1.15rem var(--head);letter-spacing:.04em}
+.calls span{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;line-height:1.45;margin-top:4px}
+.ready label{padding:12px 4px}
+.ready b{font-weight:600}
+.ready input{border-radius:0;accent-color:var(--accent)}
+.prog{border-radius:0;height:4px}.prog i{background:var(--accent)}
+.meter{border-radius:0}
+th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
+.wrap>p.muted:last-child{text-align:center;text-transform:uppercase;letter-spacing:.12em;font-size:.68rem!important;margin-top:24px}
+@media (max-width:480px){.panel{padding:20px 16px}h1{font-size:1.9rem;letter-spacing:.1em}.lvl-name{font-size:2.4rem}body{font-size:16px}.jump{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -203,6 +336,10 @@ details summary{cursor:pointer;font-size:.84rem;color:var(--accent)}
       <span>Next: <b id="next">—</b></span>
     </div>
   </header>
+
+  <nav class="jump" aria-label="Jump to">
+    <a href="#todo">What to do</a><a href="#near">Near home</a><a href="#alerts">Phone alerts</a><a href="#next-sec">What could happen</a><a href="#sos">Emergency numbers</a>
+  </nav>
 
   <div id="stale" class="banner" hidden style="border-style:solid;border-color:var(--l4);color:var(--ink)"></div>
   <div id="banner" class="banner">Loading the latest assessment…</div>
@@ -224,46 +361,47 @@ details summary{cursor:pointer;font-size:.84rem;color:var(--accent)}
     <p class="summary" id="summary" style="margin-top:8px"></p>
   </section>
 
-  <section class="panel">
+  <section class="panel todo-panel" id="todo">
     <h2 id="actTitle">What to do now</h2>
-    <p class="sec-note">In order. Each one says why it's worth doing.</p>
+    <p class="sec-note">Most important first.</p>
     <ol class="todo" id="actList"></ol>
     <details id="actMoreBox" style="margin-top:10px" hidden><summary>More things to do at this level</summary><ol class="todo" id="actMore" style="margin-top:10px"></ol></details>
   </section>
 
   <section class="panel">
     <h2>What has actually happened</h2>
-    <p class="sec-note">Real, confirmed events from the last week that matter to us. Not predictions.</p>
+    <p class="sec-note">Confirmed events from the last week. Not predictions.</p>
     <div class="happ list" id="happened"><p class="empty">Loading…</p></div>
+    <details class="more" id="happMoreBox" hidden><summary id="happMoreSum">Show more</summary><div class="happ list" id="happMore"></div></details>
   </section>
 
-  <section class="panel side">
+  <section class="panel side" id="near">
     <h2>Near home</h2>
-    <p class="sec-note">Fire, power, water, phones and roads around us. Only things that need attention are shown.</p>
+    <p class="sec-note">Fire, power, water, phones and roads. Things that need attention are shown; normal checks are folded at the bottom.</p>
     <div class="list" id="localBox"><p class="empty">Loading…</p></div>
   </section>
 
-  <div id="alerts-sec">
-    <h2 id="alerts" style="margin-bottom:4px;scroll-margin-top:12px">Alerts sent to our phones</h2>
-    <p class="sec-note">The latest one (or the one you tapped). Tap to read it.</p>
+  <section class="panel" id="alerts-sec">
+    <h2 id="alerts">Alerts sent to our phones</h2>
+    <p class="sec-note">The latest one. Tap it to read it.</p>
     <div class="events" id="alertList"><p class="empty">Loading…</p></div>
-  </div>
+  </section>
 
   <section class="panel">
-    <h2>On watch — no action needed</h2>
-    <p class="sec-note">Early signs the system is holding on to: GPS jamming, unusual military flights and the like. One on its own is usually an exercise or routine. You only get a phone alert if different signs line up in the same place, or something is confirmed.</p>
+    <h2>On watch: no action needed</h2>
+    <p class="sec-note">Early signs like GPS jamming or unusual military flights. One on its own is usually routine; phones only get an alert when several line up.</p>
     <div class="list" id="watching"><p class="empty">Loading…</p></div>
   </section>
 
-  <section>
-    <h2 style="margin-bottom:4px">Cyber attacks: joining the dots</h2>
-    <p class="sec-note">Small cyber attacks around the world, linked into possible campaigns and read as if an enemy is doing them on purpose: what they might be after, what they could hit next, and what it would mean for us. These are ideas to test, not proven facts. Tap one for the detail.</p>
+  <section class="panel">
+    <h2>Cyber attacks: joining the dots</h2>
+    <p class="sec-note">Small attacks around the world, linked into possible campaigns. Ideas to test, not proven facts. Tap one for the detail.</p>
     <div class="events" id="campaigns"><p class="empty">Loading…</p></div>
   </section>
 
-  <section>
-    <h2 style="margin-bottom:4px">What could happen next</h2>
-    <p class="sec-note">The chance each of these gets serious enough to affect us in the next 30 days. This is a judgement, not a certainty. Tap one for what it would mean and what to do.</p>
+  <section class="panel" id="next-sec">
+    <h2>What could happen next</h2>
+    <p class="sec-note">The chance each one gets serious enough to affect us in the next 30 days. A judgement, not a certainty. Tap one for the detail.</p>
     <div class="events" id="concerns"><p class="empty">Loading…</p></div>
     <details class="fold" id="lowBox" style="margin-top:8px" hidden><summary id="lowSum">Lower risks</summary><div><div class="events" id="concernsLow"></div></div></details>
   </section>
@@ -294,7 +432,7 @@ details summary{cursor:pointer;font-size:.84rem;color:var(--accent)}
     <a class="cta" href="plan.html" style="margin-top:14px"><div><b>Our family plan →</b><br><span>Fill it in once, then print it for the fridge and the car. Works when phones don't.</span></div></a>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="sos">
     <h2>In an emergency</h2>
     <p class="sec-note">Official advice always comes first. If phones are down, use a battery or car radio.</p>
     <div class="calls">
@@ -391,6 +529,7 @@ function renderStatus(st){
   $("lvlName").style.color = has ? lc(level) : "var(--muted)";
   $("lvlSub").textContent = has ? `Level ${level} of 5 · ${trendTxt(st.trend)}` : "No assessment yet";
   $("lvlMean").textContent = has ? L.plain : "";
+  $("statusBox").style.setProperty("--lv", has ? lc(level) : "var(--line)");
   $("headline").textContent = has ? (st.headline||"").replace(/^(Normal|Watch|Elevated|High|Imminent)[, ]+(steady|rising|easing|up|down)[:,]?\s*/i,"").replace(/^./,c=>c.toUpperCase()) : "";
   $("summary").textContent = has ? (st.summary||"") : "";
   $("updated").textContent = has ? fmt(st.updatedAt) : "—";
@@ -434,7 +573,12 @@ function renderHappened(){
   const weekAgo = Date.now()-8*864e5;
   ((st&&st.events_observed)||[]).filter(e=>new Date(e.date).getTime()>=weekAgo).forEach(e=>rows.push({t:e.date, html:`<div class="item"><span class="d">${day(e.date)}</span><span><span class="t">${esc(e.title)}</span>${e.so_what?`<p>${esc(e.so_what)}</p>`:""}</span></div>`}));
   rows.sort((a,b)=>String(b.t).localeCompare(String(a.t)));
-  $("happened").innerHTML = rows.length ? rows.slice(0,8).map(r=>r.html).join("") : `<p class="empty">Nothing significant in the last week.</p>`;
+  // Newest four up front; the rest of the week folds away so the page stays short.
+  const extra = rows.slice(4,12);
+  $("happened").innerHTML = rows.length ? rows.slice(0,4).map(r=>r.html).join("") : `<p class="empty">Nothing significant in the last week.</p>`;
+  $("happMoreBox").hidden = !extra.length;
+  $("happMoreSum").textContent = `Show ${extra.length} more from this week`;
+  $("happMore").innerHTML = extra.map(r=>r.html).join("");
 }
 
 function renderWatching(l){
