@@ -292,16 +292,16 @@
     "maritime": "TimeoutError: "
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-01T16:39:00Z",
+  "generated_at": "2026-12-01T16:55:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 19,
-    "Black Sea": null,
-    "Israel & Eastern Mediterranean": 0,
+    "Baltic / Kaliningrad": 20,
+    "Black Sea": 45,
+    "Israel & Eastern Mediterranean": 7,
     "Korea": 0,
-    "Persian Gulf": 3,
+    "Persian Gulf": 5,
     "South Australia": null,
     "Sydney / NSW": null,
-    "Taiwan Strait": 3
+    "Taiwan Strait": 7
   },
   "incidents": [
     {
@@ -338,16 +338,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Peninsula Energy cyber incident disrupts Wyoming uranium operations as Osaki Electric prepares staged production restart"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Peninsula Energy"
-    },
-    {
-      "attack_reported": true,
       "confirmed": true,
       "headlines": [
         "Dexus Says Airport Data Breach Didn't Warrant $4B Stake Sale"
@@ -358,13 +348,13 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "FIFA confirm cyber attack resulting in data breach"
+        "Peninsula Energy cyber incident disrupts Wyoming uranium operations as Osaki Electric prepares staged production restart"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "FIFA"
+      "target": "Peninsula Energy"
     },
     {
       "attack_reported": true,
@@ -375,6 +365,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "DWP Adds Phone"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "FIFA confirm cyber attack resulting in data breach"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "FIFA"
     },
     {
       "attack_reported": true,
@@ -520,16 +520,16 @@
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.0,
-    "Israel": 0.7,
-    "Russia": 0.3,
-    "South Korea": 0.2,
-    "Taiwan": 0.9
+    "Israel": 0.0,
+    "Russia": 0.0,
+    "South Korea": 0.1,
+    "Taiwan": 0.7
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-02T03:00:00",
-      "avg_handover_min": 89,
-      "cleared_3h": 48,
+      "avg_handover_min": 86,
+      "cleared_3h": 49,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -548,18 +548,27 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 7,
+    "fires_active": 10,
     "fuel": {
-      "brent_aud": 134.8,
-      "change_pct": 2.0,
+      "brent_aud": 134.9,
+      "change_pct": 2.1,
       "pump_cents": 2,
       "week_ago_aud": 132.1
     },
-    "grid_demand_fall_pct": 1.6,
-    "grid_demand_mw": 1354,
-    "grid_demand_usual_mw": 1313,
+    "grid_demand_fall_pct": 0.2,
+    "grid_demand_mw": 1369,
+    "grid_demand_usual_mw": 1307,
     "grid_lor_level": 0,
     "nearby_incidents": [
+      {
+        "area": "BRIDPORT ST ELIZABETH PARK",
+        "dist": "10-25 km",
+        "event": "Structure Fire",
+        "headline": "ELIZABETH PARK : STRUCTURE FIRE",
+        "id": "F-261202-0007 ELIZABETH PARK, BRIDPORT ST (STRUCTURE FIRE)",
+        "level": null,
+        "notify": false
+      },
       {
         "area": "",
         "dist": "10-25 km",
@@ -618,23 +627,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.16,
-      "price": 0.6637
+      "change_pct": -0.13,
+      "price": 0.6639
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -3.66,
-      "price": 92.16
+      "change_pct": -3.79,
+      "price": 92.03
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.06,
-      "price": 3627.1
+      "change_pct": -0.82,
+      "price": 3635.7
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -8.97,
-      "price": 19.99
+      "change_pct": -8.83,
+      "price": 20.02
     }
   },
   "national_shocks": {
@@ -664,8 +673,8 @@
       "Florida bird flu quarantine covers backyard flocks as nearly 1.8 million chickens face cull - The Cool Down"
     ],
     "aviation_halt": [
-      "WATCH LIVE: FAA administrator testifies on national ground stop, new air traffic control system - PBS",
       "FAA Contractor Says Router ‘Incompatibility’ Caused Nationwide Stoppage Last Month - Forbes",
+      "WATCH LIVE: FAA administrator testifies on national ground stop, new air traffic control system - PBS",
       "FAA contractor blames incompatible routers for nationwide ground stop - CNN"
     ],
     "bank_outage": [
@@ -680,13 +689,18 @@
     ],
     "breach_au": [
       "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Accountants Daily",
-      "Bendigo Bank fined A$8m over accountability failures linked to cyberattack - Pinsent Masons",
-      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily"
+      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily",
+      "Bell Financial clients have their tax file numbers hacked - AFR"
     ],
     "cables": [
-      "Indonesia, Singapore, and the Regional Effort to Protect Subsea Cables - Australian Institute of International Affairs",
       "Ghana's Banking Under Digital Siege: What the November 2026 Attacks Reveal, and What Security Consultant Richard Kumadoe Says Must Change - Modern Ghana",
-      "SEA-ME-WE 5 connectivity to Pakistan restored after latest failure - Developing Telecoms"
+      "Indonesia, Singapore, and the Regional Effort to Protect Subsea Cables - Australian Institute of International Affairs",
+      "India's digital future depends on securing vulnerable undersea cable networks - The Assam Tribune"
+    ],
+    "chem": [
+      "OPCW launches guidelines to prevent misuse of chemicals across global supply chains - Organisation for the Prohibition of Chemical Weapons",
+      "Who is Bassam al-Hassan, the Syrian general arrested in Lebanon? - Al Jazeera",
+      "Iran Urges Action against Israel on Chemical Weapons Remembrance Day - Tasnim"
     ],
     "cloud": [
       "This Week: Microsoft Code Red, SolarWinds Avior - UC Today",
@@ -700,8 +714,8 @@
     ],
     "cyber_au": [
       "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Accountants Daily",
-      "Bendigo Bank fined A$8m over accountability failures linked to cyberattack - Pinsent Masons",
-      "Peninsula Energy cyber incident disrupts Wyoming uranium operations as Osaki Electric prepares staged production restart - Industrial Cyber"
+      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily",
+      "Dexus Says Airport Data Breach Didn't Warrant $4B Stake Sale - Law360"
     ],
     "cyber_ot": [
       "Shop freezers in seven European countries hit by cyber-attack - BBC",
@@ -719,9 +733,9 @@
       "CISA orders federal agencies to patch HFS servers by Thursday - BleepingComputer"
     ],
     "deepfake": [
+      "‘Slopaganda’ is Oxford’s word of the year, reflecting concern about flood of AI-generated content - NBC News",
       "Ministers Reject Ban on AI Deepfakes of Politicians as There's No 'Reliable' Way of Telling What's Real - Byline Times",
-      "Video of Trump slamming Papua New Guinea's politicians is an AI-fake - National Indigenous Times",
-      "‘Slopaganda’ is Oxford’s word of the year, reflecting concern about flood of AI-generated content - NBC News"
+      "Video of Trump slamming Papua New Guinea's politicians is an AI-fake - National Indigenous Times"
     ],
     "dieoff": [
       "KNUT raises concern over unexplained deaths of two learners in Teso - Education News",
@@ -738,10 +752,22 @@
       "Class I frozen food recall hits Ohio Giant Eagle, Market District stores - Yahoo",
       "Recalled turmeric pulled from shelves at Sobeys, Foodland and FreshCo in Ontario - Inside Halton"
     ],
+    "fuel_au": [
+      "The Refill Gap: Australia’s Fuel Reserve and the Test of Strategic Endurance - Australian Institute of International Affairs",
+      "Oil Supply Shock to Worsen as Inventories Fall Further Even if Conflict Ends - EnergyNow.com",
+      "Indonesian sulphur shortage threatens 600,000 tonnes of planned nickel capacity - Proactive Investors Australia"
+    ],
+    "gulf_strikes": [
+      "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates - CNBC",
+      "Saudi Arabia Destroys 2 Houthi Cruise Missiles Over Riyadh - https://houseofsaud.com/",
+      "Shafaq News..Saudi-led coalition reports Riyadh-bound missile interceptions - شفق نيوز",
+      "Saudis say they intercepted Houthi drone near key port in Jeddah - The Times of Israel",
+      "Saudi-led coalition intercepts Houthi cruise missile fired toward capital Riyadh - Anadolu Ajansı"
+    ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au",
-      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill"
+      "Mystery Pneumonia Death Sparks Concern; Trader Joe's Recall; OUD in Young People - MedPage Today",
+      "Mystery illness forces final round cancellation of college golf event in Mississippi - Golfweek"
     ],
     "masscas": [
       "10 vehicle pileup shuts down Route 24 in Portsmouth, 5 sent to area hospitals, serious second crash with injuries reported minutes earlier - Fall River Reporter",
@@ -749,7 +775,7 @@
       "Pa. man jailed after car plows into Christmas tree lighting crowd - PennLive.com"
     ],
     "medicine_shortage": [
-      "Vital pancreatic cancer drug supplies improve after shortage - BBC",
+      "Creon: Supplies of vital cancer drug improve after major shortage - BBC",
       "Urgent warning issued to anyone taking common blood pressure medications - Daily Express",
       "Germany Grants EU Blue Card to Nurses, Teachers, Dentists, Sets Low Salary Requirement to Get Kt - Legit.ng"
     ],
@@ -778,12 +804,9 @@
       "Britain is preparing its healthcare system for a large-scale war — The Independent - UA.NEWS",
       "Must our enemies push us into another war in order for us to govern together? - The Jerusalem Post"
     ],
-    "ru_signals": [
-      "Russian missile incident in Poland poses a new challenge to NATO as allies mull how to respond - thecanadianpressnews.ca"
-    ],
     "sahealth": [
-      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
+      "SA hospital among growing list of measles exposures sites - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "scams": [
@@ -800,15 +823,15 @@
       "Iran Uses Anti-Ship Cruise Missiles as 17 Tankers Hit in Hormuz - https://houseofsaud.com/",
       "US Says Struck Iranian Vessel Laying Sea Mines in Hormuz - ASHARQ AL-AWSAT English",
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
-      "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army - Anadolu Ajansı",
-      "US Says It Destroyed Iranian Drone In Strait Of Hormuz - NDTV"
+      "US Says It Destroyed Iranian Drone In Strait Of Hormuz - NDTV",
+      "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army - Anadolu Ajansı"
     ],
     "strikes": [
-      "#Video_News :-Su-27 fighter jet among military equipment damaged in weekend drone strike on Ethiopia’s Bahir Dar air base watch - Facebook",
-      "US military reportedly repelled drones at UK air base - Southern Cross",
+      "#Video_News :-Su-27 fighter jet among military equipment damaged in weekend drone strike on Ethiopia’s Bahir Dar air base\n\nwatch - Facebook",
       "Pentagon Reportedly Ignored Calls to Use Ukrainian Interceptors Before Iranian Drone Killed 6 US Troops - UNITED24 Media",
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
-      "The Atlantic: The Pentagon Ignored Ukraine’s Drone Warfare Lessons. Six U.S. Troops Died as a Result - Мілітарний"
+      "The Atlantic: The Pentagon Ignored Ukraine’s Drone Warfare Lessons. Six U.S. Troops Died as a Result - Мілітарний",
+      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle"
     ]
   },
   "prediction_markets": [
@@ -818,14 +841,14 @@
       "yes": 3.2
     },
     {
-      "d24h": -0.3,
+      "d24h": -0.1,
       "q": "Will China invade Taiwan by end of 2026?",
       "yes": 0.8
     },
     {
-      "d24h": 0.2,
+      "d24h": 0.1,
       "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
-      "yes": 3.1
+      "yes": 3.0
     },
     {
       "d24h": -2.0,
@@ -848,14 +871,14 @@
       "yes": 0.1
     },
     {
-      "d24h": -0.5,
-      "q": "Will the US officially declare war on Iran by December 31, 2026?",
-      "yes": 1.2
-    },
-    {
       "d24h": -2.0,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
       "yes": 8.5
+    },
+    {
+      "d24h": -0.5,
+      "q": "Will the US officially declare war on Iran by December 31, 2026?",
+      "yes": 1.2
     },
     {
       "d24h": 0.0,
@@ -1229,8 +1252,9 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (health and markets). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and chemical",
+      "convergence": "Signs are converging across 3 separate areas (chemical weapons, health and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat make",
       "domains": [
+        "Chemical weapons",
         "Health",
         "Markets"
       ],
@@ -1241,12 +1265,16 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)"
         },
         {
-          "detail": "Pandemic-response stocks (masks, hazmat, vaccines, tests) +9.9% vs market over 5 days",
+          "detail": "Pandemic-response stocks (masks, hazmat, vaccines, tests) +10.6% vs market over 5 days",
           "name": "Pandemic-response stocks outperforming (5 days)"
+        },
+        {
+          "detail": "Syria’s chemical weapons victims: Calls for accountability and reparations",
+          "name": "Chemical / nerve-agent attack or mass poisoning reported"
         }
       ],
-      "score": 35,
-      "trend": "down"
+      "score": 50,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1288,21 +1316,21 @@
         }
       ],
       "score": 30,
-      "trend": "up"
+      "trend": "steady"
     }
   ],
   "sectors_relative_5d": {
     "defence_au": 6.51,
-    "defence_eu": 2.5,
-    "defence_us": 2.72,
-    "pandemic": 9.9
+    "defence_eu": 2.59,
+    "defence_us": 2.94,
+    "pandemic": 10.6
   },
   "space_weather": {
     "g_forecast": 0,
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-01 16:41:00"
+    "stamp": "2026-12-01 16:57:00"
   },
   "status_pages": [
     {
@@ -1317,9 +1345,9 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
-    "Optus": 6.0,
+    "Optus": 0.0,
     "TPG": 0.0,
-    "Telstra": 2.0,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
