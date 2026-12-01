@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T19:57:00Z",
+  "generated_at": "2026-12-01T20:12:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -392,26 +392,15 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
-      "domains": [
-        "Mobilisation"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [],
       "key": "russia",
-      "lit": [
-        {
-          "detail": "Latest news from Ukraine: NATO sources claim 450,000 Russian soldiers will have died by 2026; Moscow set for a new mobilisation",
-          "domain": "Mobilisation",
-          "id": "mob",
-          "name": "Mobilisation / reservist reports (Russia / NATO)",
-          "short": "Mobilisation / reservist reports",
-          "weight": 15
-        }
-      ],
+      "lit": [],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 15,
-      "trend": "up",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -423,6 +412,12 @@
           "domain": "Military air",
           "id": "air",
           "name": "Unusual military air activity (Eastern Europe)",
+          "weight": 15
+        },
+        {
+          "domain": "Mobilisation",
+          "id": "mob",
+          "name": "Mobilisation / reservist reports (Russia / NATO)",
           "weight": 15
         },
         {
@@ -680,7 +675,7 @@
           "weight": 20
         },
         {
-          "detail": "Pandemic-response stocks (masks, hazmat, vaccines, tests) +9.2% vs market over 5 days",
+          "detail": "Pandemic-response stocks (masks, hazmat, vaccines, tests) +9.4% vs market over 5 days",
           "domain": "Markets",
           "id": "pharma",
           "name": "Pandemic-response stocks outperforming (5 days)",
@@ -832,7 +827,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "Prime minister confirms AI-powered cyberattack on government welfare systems",
+          "detail": "UK probes suspected AI-powered cyberattack on pensions department",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
