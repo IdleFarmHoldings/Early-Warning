@@ -4,7 +4,13 @@
     "Partner Portal - cyber.gov",
     "- cyber.gov"
   ],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "gps_adelaide": {
+      "median": 0.0,
+      "status": "ANOMALY",
+      "value": 16
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "A Bluebottle trial in the South China Sea would benefit Australia and Vietnam",
@@ -231,20 +237,20 @@
     }
   ],
   "failed_sources": {
-    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 400, \"message\": \"Invalid URL\", \"details\": [\"Invalid URL\"]}}",
+    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 499, \"message\": \"Token Required\", \"messageCode\": \"GWM_0003\"",
     "maritime": "TimeoutError: "
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-01T11:13:00Z",
+  "generated_at": "2026-12-01T11:28:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 15,
-    "Black Sea": null,
-    "Israel & Eastern Mediterranean": 2,
-    "Korea": 0,
-    "Persian Gulf": 6,
-    "South Australia": 12,
+    "Baltic / Kaliningrad": 21,
+    "Black Sea": 28,
+    "Israel & Eastern Mediterranean": 4,
+    "Korea": 1,
+    "Persian Gulf": 5,
+    "South Australia": 16,
     "Sydney / NSW": 0,
-    "Taiwan Strait": 0
+    "Taiwan Strait": 1
   },
   "incidents": [
     {
@@ -292,16 +298,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "DWP Adds Phone Staff After Cyber Attack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "DWP Adds Phone"
-    },
-    {
-      "attack_reported": true,
       "confirmed": true,
       "headlines": [
         "FIFA confirm cyber attack resulting in data breach"
@@ -309,6 +305,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "FIFA"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "DWP Adds Phone Staff After Cyber Attack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "DWP Adds Phone"
     },
     {
       "attack_reported": true,
@@ -363,16 +369,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Canada's government networks hit by suspected AI-driven cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Canada's"
-    },
-    {
-      "attack_reported": true,
       "confirmed": true,
       "headlines": [
         "Cyber Attack Canada: Government Confirms AI-Powered Breach"
@@ -385,11 +381,21 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Bloomberg: Canada suspends government services following an AI-powered cyberattack that disrupted a new export system"
+        "Canada's government networks hit by suspected AI-driven cyberattack"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Bloomberg"
+      "target": "Canada's"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "AI-Driven Cyberattack Hits College Board, Forcing Financial Aid Portal Offline"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "AI-Driven"
     },
     {
       "attack_reported": false,
@@ -400,21 +406,31 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Banking & payments"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": true,
+      "headlines": [
+        "SEA-ME-WE 5 connectivity to Pakistan restored after latest failure"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "SEA-ME-WE"
     }
   ],
   "internet_drop_pct": {
-    "China": 0.0,
-    "Iran": 0.0,
+    "China": 0.2,
+    "Iran": 0.3,
     "Israel": 0.0,
     "Russia": 0.0,
-    "South Korea": 0.0,
-    "Taiwan": 0.2
+    "South Korea": 0.1,
+    "Taiwan": 0.6
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-01T21:00:00",
       "avg_handover_min": 71,
-      "cleared_3h": 76,
+      "cleared_3h": 74,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -433,16 +449,16 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 9,
+    "fires_active": 8,
     "fuel": {
       "brent_aud": 134.2,
       "change_pct": 1.8,
-      "pump_cents": 1,
+      "pump_cents": 2,
       "week_ago_aud": 131.8
     },
-    "grid_demand_fall_pct": 2.1,
-    "grid_demand_mw": 1563,
-    "grid_demand_usual_mw": 1464,
+    "grid_demand_fall_pct": 3.0,
+    "grid_demand_mw": 1548,
+    "grid_demand_usual_mw": 1452,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -503,23 +519,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.05,
-      "price": 0.6651
+      "change_pct": 0.08,
+      "price": 0.6653
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -6.87,
-      "price": 89.09
+      "change_pct": -6.62,
+      "price": 89.33
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.37,
-      "price": 3679.4
+      "change_pct": 0.64,
+      "price": 3689.4
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -5.69,
-      "price": 20.71
+      "change_pct": -6.79,
+      "price": 20.47
     }
   },
   "national_shocks": {
@@ -556,8 +572,8 @@
     ],
     "bank_outage": [
       "NAB AGM: 2,500 job cuts and a $6 billion profit. Ask them why - Finance Sector Union",
-      "UK’s biggest study visa markets are now the riskiest - The PIE News",
-      "Government hikes fee for student, family visas - Information Age | ACS"
+      "ANZ-Roy Morgan Consumer Confidence increases 2.8 points to 69.5 on the Black Friday sales weekend - Roy Morgan Research",
+      "UK’s biggest study visa markets are now the riskiest - The PIE News"
     ],
     "blood": [
       "News - Walter Reed turns Army-Navy rivalry into lifesaving donations - DVIDS",
@@ -580,14 +596,14 @@
       "Sudan loses OPCW Council seat as calls mount for answers over army’s alleged use of chemical weapons - EU Reporter"
     ],
     "cloud": [
-      "Ensuring Businesses Are Prepared for the Risks of Technology Disruption - ERP Today",
       "Is ChatGPT down right now? OpenAI provides information on the status and meaning of \"Unable to load conversation\" - Revista Merca2.0",
+      "Ensuring Businesses Are Prepared for the Risks of Technology Disruption - ERP Today",
       "Your crisis management backup may share the same hidden vulnerability - Insurance Business"
     ],
     "cyber_attrib": [
       "CISA warns of hackers using AI tools to target federal agencies - BleepingComputer",
       "FBI Cyber Chief Warns Hackers Can Infiltrate Networks in Under 3 Hours, Launches 90-Day Cybersecurity Campaign - Benzinga",
-      "Busted! Alleged Aussie hackers linked to TeamPCP arrested in joint AFP-FBI-WAPF operation - Cyber Daily"
+      "Australians should prepare for online services to go down unexpectedly as threats rise, cyber agency warns - The Guardian"
     ],
     "cyber_au": [
       "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Accountants Daily",
@@ -595,9 +611,9 @@
       "Peninsula Energy cyber incident disrupts Wyoming uranium operations as Osaki Electric prepares staged production restart - Industrial Cyber"
     ],
     "cyber_ot": [
-      "Hackers plunged dozens of European supermarkets into chaos. It should worry Australians how easy it was - SMH.com.au",
-      "UK operation wards off risk of cyber-attack on supermarket fridges and freezers - The Guardian",
-      "If hackers can take over a supermarket fridge, what else is at risk? - Al Jazeera"
+      "Shop freezers in seven European countries hit by cyber-attack - BBC",
+      "Iran was behind cyber-attack on French supermarket freezers, Paris says - The Guardian",
+      "Hackers Turn Up the Heat on Refrigeration Systems - ACHR News"
     ],
     "cyber_state": [
       "Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
@@ -607,7 +623,7 @@
     "cyber_supply": [
       "Zero-day vulnerability discovered in Cacti network monitoring platform - SC Media",
       "Broadcom and CISA Flag Critical Cybersecurity Flaws - THE Journal: Technological Horizons in Education",
-      "RubyGems: Critical RCE vulnerability in the Ruby central registry - SecNews.gr"
+      "Can India turn Frontier AI into a national cybersecurity advantage? - The Hindu"
     ],
     "deepfake": [
       "Video of Trump slamming Papua New Guinea's politicians is an AI-fake - National Indigenous Times",
@@ -625,8 +641,9 @@
       "Dalaroo Metals Enters Trading Halt on 1 December 2026 Pending Capital Raising Announcement - Kalkine"
     ],
     "food_recall": [
+      "'Sheer volume' of sand products recalled due to asbestos raises alarm - ABC News & Headlines – Australian Broadcasting Corporation",
       "Class I frozen food recall hits Ohio Giant Eagle, Market District stores - Yahoo",
-      "Recalled turmeric pulled from shelves at Sobeys, Foodland and FreshCo in Ontario - Inside Halton"
+      "Ontario turmeric recall: Cold Grind spice contains banned colour Sudan I - Niagara This Week"
     ],
     "fuel_au": [
       "The Refill Gap: Australia’s Fuel Reserve and the Test of Strategic Endurance - Australian Institute of International Affairs",
@@ -668,7 +685,7 @@
     "national_outage": [
       "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales",
       "Cuba’s National Electric Grid Collapses, Reason Unknown - EnergyNow.com",
-      "What if excess renewable energy could power new industrial processes? - MIT Energy Initiative"
+      "People's Party wins Spanish election as Socialists concede defeat - TVB"
     ],
     "outage_au": [
       "How the Microsoft outage is affecting Australia - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -698,16 +715,16 @@
     "shipping_attacks": [
       "Iran Uses Anti-Ship Cruise Missiles as 17 Tankers Hit in Hormuz - https://houseofsaud.com/",
       "US Says It Destroyed Iranian Drone In Strait Of Hormuz - NDTV",
-      "U.S. Destroys Iranian Drone Boat Over Strait of Hormuz: How the Blockade Got Here - Around Prague",
       "Middle East latest: Iran's IRGC says two oil tankers hit naval mines off Oman - The National",
+      "U.S. Destroys Iranian Drone Boat Over Strait of Hormuz: How the Blockade Got Here - Around Prague",
       "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army - Anadolu Ajansı"
     ],
     "strikes": [
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
       "The Atlantic: The Pentagon Ignored Ukraine’s Drone Warfare Lessons. Six U.S. Troops Died as a Result - Мілітарний",
       "US military reportedly repelled drones at UK air base - Southern Cross",
-      "VIDEO | US forces disable ship attempting to evade Iran blockade - Baird Maritime",
-      "SpaceX, Pentagon Deny Iran Used Starlink To Strike U.S. Base - Investor's Business Daily"
+      "SpaceX, Pentagon Deny Iran Used Starlink To Strike U.S. Base - Investor's Business Daily",
+      "Pentagon Reportedly Ignored Calls to Use Ukrainian Interceptors Before Iranian Drone Killed 6 US Troops - UNITED24 Media"
     ]
   },
   "prediction_markets": [
@@ -787,9 +804,9 @@
       "yes": 9.5
     },
     {
-      "d24h": -0.3,
+      "d24h": 0.3,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 2.5
+      "yes": 2.4
     },
     {
       "d24h": -0.1,
@@ -797,9 +814,9 @@
       "yes": 3.4
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "Will Russia test a nuclear weapon by December 31 2026?",
-      "yes": 1.7
+      "yes": 1.6
     },
     {
       "d24h": 0.0,
@@ -1110,20 +1127,25 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Elevated",
+      "convergence": "Two different kinds of sign are showing together (cyber and electronic warfare). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in austra",
       "domains": [
-        "Cyber"
+        "Cyber",
+        "Electronic warfare"
       ],
       "key": "ausinfra",
       "lit": [
+        {
+          "detail": "gps_adelaide 16 vs usual 0.0",
+          "name": "GPS degradation over SA or NSW"
+        },
         {
           "detail": "- cyber.gov",
           "name": "New Australian cyber alert (ACSC)"
         }
       ],
-      "score": 15,
-      "trend": "steady"
+      "score": 40,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1191,7 +1213,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": 6.51,
-    "defence_eu": 2.72,
+    "defence_eu": 2.46,
     "defence_us": 0.07,
     "pandemic": 6.25
   },
@@ -1200,7 +1222,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-01 11:16:00"
+    "stamp": "2026-12-01 11:29:00"
   },
   "status_pages": [
     {
@@ -1214,11 +1236,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 1.1,
-    "Optus": 1.0,
-    "TPG": 0.0,
-    "Telstra": 0.0,
-    "Vodafone": 5.3
+    "Aussie Broadband": 14.6,
+    "Optus": 5.9,
+    "TPG": 15.0,
+    "Telstra": 0.1,
+    "Vodafone": 10.5
   },
   "us_departure_orders": [
     "Belarus"
