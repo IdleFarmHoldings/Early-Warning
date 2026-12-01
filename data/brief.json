@@ -109,7 +109,7 @@
         "2026-11-28 United Kingdom: U.K.’s biggest-spending government department confirms it was hit by a cyberattack (same pattern)",
         "2026-11-28 United Kingdom: pCloud Pass Hit by Cyberattack, Exposing User Emails and Triggering Suspicious Login Alerts (same pattern)"
       ],
-      "incidents_7d": 27,
+      "incidents_7d": 26,
       "official_warning": true,
       "score": 100,
       "sectors": [
@@ -232,19 +232,19 @@
   ],
   "failed_sources": {
     "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 400, \"message\": \"Invalid URL\", \"details\": [\"Invalid URL\"]}}",
-    "maritime": "InvalidStatusCode: server rejected WebSocket connection: HTTP 503"
+    "maritime": "TimeoutError: "
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-01T07:58:00Z",
+  "generated_at": "2026-12-01T08:13:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 34,
-    "Black Sea": 33,
-    "Israel & Eastern Mediterranean": 5,
-    "Korea": 1,
-    "Persian Gulf": 2,
-    "South Australia": 2,
-    "Sydney / NSW": 0,
-    "Taiwan Strait": 0
+    "Baltic / Kaliningrad": 28,
+    "Black Sea": 18,
+    "Israel & Eastern Mediterranean": 4,
+    "Korea": 0,
+    "Persian Gulf": 5,
+    "South Australia": 0,
+    "Sydney / NSW": 3,
+    "Taiwan Strait": 1
   },
   "incidents": [
     {
@@ -412,19 +412,10 @@
       "target": "Canada's"
     },
     {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Bloomberg: Canada suspends government services following an AI-powered cyberattack that disrupted a new export system"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Bloomberg"
-    },
-    {
       "attack_reported": false,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
+        "Japan really 'gave a fax' during Microsoft outage",
         "The latest Microsoft outage won’t be the last – incident response must catch up"
       ],
       "needs_confirming": false,
@@ -433,9 +424,10 @@
     },
     {
       "attack_reported": false,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
-        "Is ChatGPT down right now? OpenAI provides information on the status and meaning of \"Unable to load conversation\""
+        "Is ChatGPT down right now? OpenAI provides information on the status and meaning of \"Unable to load conversation\"",
+        "Is OpenAI Down? Users Report Problems, According to Downdetector : 서비스 장애 : JKN"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -443,19 +435,19 @@
     },
     {
       "attack_reported": false,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "SEA-ME-WE 5 connectivity to Pakistan restored after latest failure"
+        "Kagoya Data Center Outage Prolongs; Users Report 'Empty Recovery'"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "SEA-ME-WE"
+      "target": "Kagoya Data Center"
     }
   ],
   "internet_drop_pct": {
-    "China": 0.9,
+    "China": 0.6,
     "Iran": 0.0,
-    "Israel": 0.1,
+    "Israel": 0.4,
     "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
@@ -463,8 +455,8 @@
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-01T18:00:00",
-      "avg_handover_min": 76,
-      "cleared_3h": 71,
+      "avg_handover_min": 74,
+      "cleared_3h": 76,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -483,16 +475,16 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 12,
+    "fires_active": 14,
     "fuel": {
       "brent_aud": 133.5,
-      "change_pct": 1.2,
+      "change_pct": 1.3,
       "pump_cents": 1,
       "week_ago_aud": 131.8
     },
-    "grid_demand_fall_pct": -5.1,
-    "grid_demand_mw": 1419,
-    "grid_demand_usual_mw": 1286,
+    "grid_demand_fall_pct": -3.3,
+    "grid_demand_mw": 1466,
+    "grid_demand_usual_mw": 1375,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -500,7 +492,7 @@
         "dist": "10-25 km",
         "event": "Grass Fire",
         "headline": "EST 13 ROSE CCT, BLAKEVIEW : GRASS FIRE",
-        "id": "F-261201-0133 Blakeview,   (Grass Fire)",
+        "id": "F-261201-0133 BLAKEVIEW,   (GRASS FIRE)",
         "level": null,
         "notify": false
       },
@@ -555,25 +547,25 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 1154,
+    "rooftop_pv_mw": 1009,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.0,
-      "price": 0.6648
+      "change_pct": -0.01,
+      "price": 0.6647
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -6.78,
-      "price": 89.17
+      "change_pct": -6.71,
+      "price": 89.24
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.18,
-      "price": 3672.4
+      "change_pct": 0.22,
+      "price": 3673.7
     },
     "VIX": {
       "big_move": false,
@@ -609,24 +601,24 @@
       "Two more cases of bird flu confirmed at sites near Driffield in East Yorkshire - BBC"
     ],
     "aviation_halt": [
-      "L3Harris Points to Router Incompatibility as Cause of FAA Ground Stop That Disrupted 20,000 Flights - BigGo Finance",
       "L3Harris blames router incompatibility in US ground stop - Reuters",
+      "L3Harris Points to Router Incompatibility as Cause of FAA Ground Stop That Disrupted 20,000 Flights - BigGo Finance",
       "L3Harris blames router incompatibility in US ground stop - The Straits Times"
     ],
     "bank_outage": [
       "NAB AGM: 2,500 job cuts and a $6 billion profit. Ask them why - Finance Sector Union",
-      "Australia imposes $1,200 onshore visa fee to curb migration, visa overstays - The Straits Times",
-      "Hong Leong Bank reports service outage, card payments and ATMs unaffected - The Malaysian Reserve"
+      "ANZ-Roy Morgan Consumer Confidence increases 2.8 points to 69.5 on the Black Friday sales weekend - Roy Morgan Research",
+      "Government hikes fee for student, family visas - Information Age | ACS"
     ],
     "blood": [
       "News - Walter Reed turns Army-Navy rivalry into lifesaving donations - DVIDS",
       "Seoul picks 'Bloom Red' as 2027 color - The Korea Times",
       "CBS Detroit Day of Giving supports the work of the American Red Cross - CBS News"
     ],
-    "cables": [
-      "Indonesia, Singapore, and the Regional Effort to Protect Subsea Cables - Australian Institute of International Affairs",
-      "Viettel, Singtel begin construction of 2,500km VTS subsea cable - Data Center Dynamics",
-      "Viettel and Singtel sign contracts to build 2,500km VTS subsea cable - Developing Telecoms"
+    "breach_au": [
+      "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Accountants Daily",
+      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily",
+      "‘Truly sorry’: Iconic Aussie brand hacked - The Courier Mail"
     ],
     "chem": [
       "Sudan loses OPCW Council seat as calls mount for answers over army’s alleged use of chemical weapons - EU Reporter",
@@ -636,12 +628,12 @@
     "cloud": [
       "The latest Microsoft outage won’t be the last – incident response must catch up - IT Pro",
       "Is ChatGPT down right now? OpenAI provides information on the status and meaning of \"Unable to load conversation\" - Revista Merca2.0",
-      "Ensuring Businesses Are Prepared for the Risks of Technology Disruption - ERP Today"
+      "Japan really 'gave a fax' during Microsoft outage - IOL"
     ],
     "cyber_attrib": [
-      "Spy agency warns active Russian hackers targeting Australian industry - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Australians should prepare for online services to go down unexpectedly as threats rise, cyber agency warns - The Guardian",
       "Busted! Alleged Aussie hackers linked to TeamPCP arrested in joint AFP-FBI-WAPF operation - Cyber Daily",
-      "CISA, FBI warn that Iran-linked hackers are expanding target set for water, energy - Cybersecurity Dive"
+      "ASD warns of Russian ‘Berserk Bear’ cyberattacks - AFR"
     ],
     "cyber_au": [
       "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Accountants Daily",
@@ -661,31 +653,31 @@
     "cyber_supply": [
       "Zero-day vulnerability discovered in Cacti network monitoring platform - SC Media",
       "Broadcom and CISA Flag Critical Cybersecurity Flaws - THE Journal: Technological Horizons in Education",
-      "Can India turn Frontier AI into a national cybersecurity advantage? - The Hindu"
+      "SAP GitHub Breach Exposes Critical Software Supply Chain Risks - varindia"
     ],
     "deepfake": [
       "Video of Trump slamming Papua New Guinea's politicians is an AI-fake - National Indigenous Times",
       "AI-generated image of anti-Hindu arson spreads amid Bangladesh unrest - AFP Fact Check",
-      "Deepfake Bank Fraud Hits €100M as ECB AI Cyber Mandate Lands - FinanceX Magazine"
+      "Actors seek protection from “deepfake” content - vijesti.me"
     ],
     "dieoff": [
+      "Oakland police push back on serial killer rumors after multiple mysterious deaths - Yahoo",
       "Five friends’ mysterious deaths shock Westonaria! - Daily Sun",
-      "Police probe mysterious deaths of two men in Burdwan - The Avenue Mail",
-      "On the Caspian shores, mass seal deaths amid pollution and climate change - The Sun Malaysia"
+      "Police probe mysterious deaths of two men in Burdwan - The Avenue Mail"
     ],
     "flash": [
       "Dalaroo Metals Enters Trading Halt on 1 December 2026 Pending Capital Raising Announcement - Kalkine",
       "China's Quanzhu surges nearly 98% over 10 sessions with 8 limit-ups, drawing Shanghai Stock Exchange scrutiny and trading halt for verification - BigGo Finance",
-      "Canadian Investment Regulatory Organization Trading Halt - FMAN.WT.U - The Manila Times"
+      "Canadian Investment Regulatory Organization Trading Halt - CUEX - Yahoo Finance Singapore"
     ],
     "food_recall": [
-      "Recalled turmeric pulled from shelves at Sobeys, Foodland and FreshCo in Ontario - Inside Halton",
-      "New food and product recalls for items sold at popular Canadian retailers - Inside Halton"
+      "'Sheer volume' of sand products recalled due to asbestos raises alarm - ABC News & Headlines – Australian Broadcasting Corporation",
+      "New food and product recalls for items sold at popular Canadian retailers - Inside Halton",
+      "Ontario turmeric recall: Cold Grind spice contains banned colour Sudan I - Niagara This Week"
     ],
     "fuel_au": [
       "The Refill Gap: Australia’s Fuel Reserve and the Test of Strategic Endurance - Australian Institute of International Affairs",
-      "Indonesian sulphur shortage threatens 600,000 tonnes of planned nickel capacity - Proactive Investors Australia",
-      "The Hormuz Crude Volume Debate Masks the Real Shortage of Refined Fuels: Russell - EnergyNow.com"
+      "Indonesian sulphur shortage threatens 600,000 tonnes of planned nickel capacity - Proactive Investors Australia"
     ],
     "gulf_strikes": [
       "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates - CNBC",
@@ -704,10 +696,6 @@
       "10 vehicle pileup shuts down Route 24 in Portsmouth, 5 sent to area hospitals, serious second crash with injuries reported minutes earlier - Fall River Reporter",
       "Napa County, CA – 1 Injured in Head-On Crash on Pope Valley Road in Napa CountyThe crash was reported at approximately 4:16 p.m. near 6027 Pope Valley Road. Napa County, CA – Two people were injured Sunday afternoon in a head-on collision invol - Facebook"
     ],
-    "medicine_shortage": [
-      "Vital pancreatic cancer drug supplies improve after shortage - BBC",
-      "Urgent warning issued to anyone taking common blood pressure medications - Daily Express"
-    ],
     "mobilisation": [
       "Top-Down Command, Bottom-Up Coercion: The Political Economy of China’s 2026 National Defense Mobilization Law - China Leadership Monitor",
       "UK armed forces chiefs write to former service personnel to prepare mobilisation for war with Russia - World Socialist Web Site",
@@ -723,8 +711,8 @@
       "Rappler. . Rodrigo Duterte pleads not guilty in ICC trial | The wRap Here are today's headlines – the latest news in the Philippines and around the world: * Rodrigo Duterte pleads not guilty to crimes against humanity case before ICC * ICC meets under cloud of - Facebook"
     ],
     "outage_au": [
-      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Australia’s central bank warns AI is making cyberattacks faster and easier to scale; how an outage at one - The Times of India",
+      "How the Microsoft outage is affecting Australia - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine",
       "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au"
     ],
     "reservists": [
@@ -737,22 +725,33 @@
       "SA hospital among growing list of measles exposures sites - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
+    "scams": [
+      "AI and Cyber Security: What Changes for Australian Organisations - IT Brief Australia",
+      "Australia’s Scams Prevention Framework: What Firms Must Do by March 2027 - Fintech Singapore"
+    ],
     "scams_au": [
       "How to spot an Australia Post scam in seconds - CyberShack"
     ],
     "shipping_attacks": [
-      "Projectiles Strike Saudi VLCC Dorra and Tug in Strait of Hormuz - https://houseofsaud.com/",
+      "Iran Uses Anti-Ship Cruise Missiles as 17 Tankers Hit in Hormuz - houseofsaud.com",
       "US Says It Destroyed Iranian Drone In Strait Of Hormuz - NDTV",
-      "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army - Anadolu Ajansı",
       "U.S. Destroys Iranian Drone Boat Over Strait of Hormuz: How the Blockade Got Here - Around Prague",
-      "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News"
+      "U.S. Strikes Unmanned Vessel Laying Mines in the Strait of Hormuz - The Maritime Executive",
+      "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army - Anadolu Ajansı"
+    ],
+    "strikes": [
+      "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
+      "The Atlantic: The Pentagon Ignored Ukraine’s Drone Warfare Lessons. Six U.S. Troops Died as a Result - Мілітарний",
+      "US military reportedly repelled drones at UK air base - Southern Cross",
+      "VIDEO | US forces disable ship attempting to evade Iran blockade - Baird Maritime",
+      "SpaceX, Pentagon Deny Iran Used Starlink To Strike U.S. Base - Investor's Business Daily"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": 0.1,
+      "d24h": -0.1,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 3.4
+      "yes": 3.2
     },
     {
       "d24h": -0.1,
@@ -795,7 +794,7 @@
       "yes": 6.5
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.3,
       "q": "Will Russia invade another country in 2026?",
       "yes": 1.1
     },
@@ -805,7 +804,7 @@
       "yes": 4.3
     },
     {
-      "d24h": -0.5,
+      "d24h": -0.3,
       "q": "Will Russia invade a NATO country by December 31, 2026?",
       "yes": 1.2
     },
@@ -820,9 +819,9 @@
       "yes": 0.9
     },
     {
-      "d24h": 0.5,
+      "d24h": 0.0,
       "q": "Iran-Oman Hormuz Agreement by December 31?",
-      "yes": 11.0
+      "yes": 10.5
     },
     {
       "d24h": 0.5,
@@ -830,9 +829,9 @@
       "yes": 6.0
     },
     {
-      "d24h": -0.5,
+      "d24h": -1.1,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 2.4
+      "yes": 1.8
     },
     {
       "d24h": -1.4,
@@ -1129,7 +1128,7 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
-          "detail": "European defence stocks +8.0% vs market over 5 days",
+          "detail": "European defence stocks +6.8% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
         }
       ],
@@ -1212,29 +1211,24 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and synthetic media). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, flash crash or exchange trad",
+      "convergence": "Only one kind of sign is showing (ai-enabled hacking). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading hal",
       "domains": [
-        "AI-enabled hacking",
-        "Synthetic media"
+        "AI-enabled hacking"
       ],
       "key": "ai",
       "lit": [
         {
           "detail": "Canada probes AI-powered cyberattack on export controls system",
           "name": "Reports of AI-driven hacking campaigns"
-        },
-        {
-          "detail": "Deepfake Bank Fraud Hits €100M as ECB AI Cyber Mandate Lands",
-          "name": "Deepfakes of leaders or fake official alerts"
         }
       ],
-      "score": 30,
-      "trend": "up"
+      "score": 15,
+      "trend": "down"
     }
   ],
   "sectors_relative_5d": {
     "defence_au": 6.51,
-    "defence_eu": 8.0,
+    "defence_eu": 6.84,
     "defence_us": 0.07,
     "pandemic": 6.25
   },
@@ -1243,7 +1237,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-01 08:00:00"
+    "stamp": "2026-12-01 08:14:00"
   },
   "status_pages": [
     {
@@ -1259,9 +1253,9 @@
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
     "Optus": 0.0,
-    "TPG": 0.0,
-    "Telstra": 0.0,
-    "Vodafone": 0.0
+    "TPG": 0.3,
+    "Telstra": 0.4,
+    "Vodafone": 5.3
   },
   "us_departure_orders": [
     "Belarus"
