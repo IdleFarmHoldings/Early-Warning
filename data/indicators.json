@@ -1,12 +1,11 @@
 {
-  "generated_at": "2026-12-01T11:46:00Z",
+  "generated_at": "2026-12-01T12:01:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (communications, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (roads and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
-        "Communications",
         "Roads",
         "Weather"
       ],
@@ -21,14 +20,6 @@
           "weight": 15
         },
         {
-          "detail": "TPG 74% down",
-          "domain": "Communications",
-          "id": "tel",
-          "name": "Phone / internet carrier outage",
-          "short": "Phone / internet carrier outage",
-          "weight": 10
-        },
-        {
           "detail": "Morgan Mail Road, Quondong: MORGAN MAIL RD Closed due to flooding over road; Morgan Vale Road, Danggali: MORGAN MAIL RD Closed due to flooding over road",
           "domain": "Roads",
           "id": "roads",
@@ -39,8 +30,8 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 35,
-      "trend": "up",
+      "score": 25,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -71,6 +62,12 @@
           "id": "grid",
           "name": "Tight power supply in SA (AEMO lack of reserve, level 2+)",
           "weight": 20
+        },
+        {
+          "domain": "Communications",
+          "id": "tel",
+          "name": "Phone / internet carrier outage",
+          "weight": 10
         },
         {
           "domain": "Hospitals",
@@ -566,24 +563,15 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (communications and cyber). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: nationwide flight, power, network or payments halt in australia, gps degradation over sa or nsw and sudden fall in sa electricity demand (possible large blackout).",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Communications",
         "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
         {
-          "detail": "TPG 74% down",
-          "domain": "Communications",
-          "id": "tel",
-          "name": "Phone / internet carrier outage",
-          "short": "Phone / internet carrier outage",
-          "weight": 30
-        },
-        {
-          "detail": "- cyber.gov",
+          "detail": "Glossary - cyber.gov",
           "domain": "Cyber",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
@@ -593,9 +581,15 @@
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 45,
-      "trend": "up",
+      "score": 15,
+      "trend": "down",
       "unlit": [
+        {
+          "domain": "Communications",
+          "id": "tel",
+          "name": "Phone / internet carrier outage",
+          "weight": 30
+        },
         {
           "domain": "Communications",
           "id": "tel2",
@@ -730,17 +724,16 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (australian incidents, communications and official alerts). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
         "Australian incidents",
-        "Communications",
         "Official alerts"
       ],
       "key": "cyber",
       "lit": [
         {
-          "detail": "- cyber.gov",
+          "detail": "Glossary - cyber.gov",
           "domain": "Official alerts",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
@@ -754,20 +747,12 @@
           "name": "Major Australian cyber incident reported",
           "short": "Major Australian cyber incident reported",
           "weight": 10
-        },
-        {
-          "detail": "TPG 74% down",
-          "domain": "Communications",
-          "id": "tel",
-          "name": "Phone / internet carrier outage",
-          "short": "Phone / internet carrier outage",
-          "weight": 10
         }
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 30,
-      "trend": "up",
+      "score": 20,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -806,6 +791,12 @@
           "weight": 15
         },
         {
+          "domain": "Communications",
+          "id": "tel",
+          "name": "Phone / internet carrier outage",
+          "weight": 10
+        },
+        {
           "domain": "Power grid",
           "id": "blackout",
           "name": "Sudden fall in SA electricity demand (possible large blackout)",
@@ -822,10 +813,10 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and communications). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
+      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and synthetic media). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, flash crash or exchange trading halt and market fear index jumps 25%+ in a day.",
       "domains": [
         "AI-enabled hacking",
-        "Communications"
+        "Synthetic media"
       ],
       "key": "ai",
       "lit": [
@@ -838,29 +829,23 @@
           "weight": 15
         },
         {
-          "detail": "TPG 74% down",
-          "domain": "Communications",
-          "id": "tel",
-          "name": "Phone / internet carrier outage",
-          "short": "Phone / internet carrier outage",
-          "weight": 10
+          "detail": "Deepfake Bank Fraud Hits €100M as ECB AI Cyber Mandate Lands",
+          "domain": "Synthetic media",
+          "id": "deepfake",
+          "name": "Deepfakes of leaders or fake official alerts",
+          "short": "Deepfakes of leaders or fake official…",
+          "weight": 15
         }
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 25,
+      "score": 30,
       "trend": "up",
       "unlit": [
         {
           "domain": "Mass exploitation",
           "id": "breadth",
           "name": "Exploited flaws across unusually many vendors at once",
-          "weight": 15
-        },
-        {
-          "domain": "Synthetic media",
-          "id": "deepfake",
-          "name": "Deepfakes of leaders or fake official alerts",
           "weight": 15
         },
         {
@@ -879,6 +864,12 @@
           "domain": "Cloud services",
           "id": "cloud",
           "name": "Major cloud or AI service outage",
+          "weight": 10
+        },
+        {
+          "domain": "Communications",
+          "id": "tel",
+          "name": "Phone / internet carrier outage",
           "weight": 10
         },
         {
