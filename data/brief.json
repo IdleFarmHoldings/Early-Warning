@@ -288,18 +288,20 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-01T19:08:00Z",
+  "generated_at": "2026-12-01T19:23:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 19,
-    "Black Sea": 0,
-    "Israel & Eastern Mediterranean": 6,
+    "Baltic / Kaliningrad": 9,
+    "Black Sea": 17,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 0,
-    "Persian Gulf": 6,
-    "South Australia": 0,
-    "Sydney / NSW": 6,
-    "Taiwan Strait": 0
+    "Persian Gulf": 5,
+    "South Australia": null,
+    "Sydney / NSW": 0,
+    "Taiwan Strait": 2
   },
   "incidents": [
     {
@@ -386,10 +388,9 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "Cyberattack involving AI-powered tools targets Canada’s arms export licensing portal",
-        "Cyberattack fears, regulatory push lift security stocks to new high amid strong IPO demand"
+        "Cyberattack involving AI-powered tools targets Canada’s arms export licensing portal"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -404,16 +405,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "CISA"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Canada's government hacked in suspected AI cyberattack, Carney confirms data compromised"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Canada's"
     },
     {
       "attack_reported": true,
@@ -436,6 +427,16 @@
       "target": "Cyber"
     },
     {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "College Board Hit by AI-Powered Cyberattack Exposing Student Account Information"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "College Board"
+    },
+    {
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
@@ -449,10 +450,9 @@
     },
     {
       "attack_reported": false,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "Nadella Calls Outlook Outage a “Perfect Storm.” Microsoft’s 48% Azure Growth Must Carry January",
-        "Expert on the outages at Microsoft, the FAA, and Chase: 'I do not think this is simply a coincidence'"
+        "Nadella Calls Outlook Outage a “Perfect Storm.” Microsoft’s 48% Azure Growth Must Carry January"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -471,17 +471,17 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.2,
-    "Israel": 0.7,
+    "Iran": 0.0,
+    "Israel": 0.2,
     "Russia": 0.0,
     "South Korea": 0.3,
-    "Taiwan": 1.2
+    "Taiwan": 0.7
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-02T05:00:00",
-      "avg_handover_min": 63,
-      "cleared_3h": 42,
+      "avg_handover_min": 64,
+      "cleared_3h": 41,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -494,23 +494,25 @@
     "cable_watch": [],
     "cfs_feed_ok": true,
     "cfs_warnings": [],
-    "ed_very_busy": [],
+    "ed_very_busy": [
+      "Noarlunga"
+    ],
     "fire_ban_districts": [],
     "fire_danger": {
       "Adelaide Metropolitan": "No Rating / No Rating",
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 8,
+    "fires_active": 7,
     "fuel": {
-      "brent_aud": 135.4,
-      "change_pct": 2.2,
+      "brent_aud": 135.7,
+      "change_pct": 2.4,
       "pump_cents": 2,
-      "week_ago_aud": 132.4
+      "week_ago_aud": 132.5
     },
-    "grid_demand_fall_pct": -0.6,
-    "grid_demand_mw": 1352,
-    "grid_demand_usual_mw": 1291,
+    "grid_demand_fall_pct": -1.7,
+    "grid_demand_mw": 1376,
+    "grid_demand_usual_mw": 1298,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -580,23 +582,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.25,
-      "price": 0.6631
+      "change_pct": -0.27,
+      "price": 0.663
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -3.72,
-      "price": 92.1
+      "change_pct": -3.74,
+      "price": 92.08
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.9,
-      "price": 3632.7
+      "change_pct": -0.89,
+      "price": 3633.0
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -11.84,
-      "price": 19.36
+      "change_pct": -11.52,
+      "price": 19.43
     }
   },
   "national_shocks": {
@@ -628,7 +630,7 @@
     "aviation_halt": [
       "Faulty router caused rare nationwide ground stop of US flights, FAA chief says - The Guardian",
       "FAA chief tells US lawmakers ground stop caused by bad installation - Al Jazeera",
-      "FAA Ground Stop Was a Failure That Was Decades in the Making, Experts Say - Truthout"
+      "'Ground Stop' Debacle Will Lead to Bigger Government: News Article - Independent Institute"
     ],
     "bank_outage": [
       "NAB AGM: 2,500 job cuts and a $6 billion profit. Ask them why - Finance Sector Union",
@@ -642,8 +644,8 @@
     ],
     "breach_au": [
       "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Accountants Daily",
-      "Bendigo Bank fined A$8m over accountability failures linked to cyberattack - Pinsent Masons",
-      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily"
+      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily",
+      "Bell Financial clients have their tax file numbers hacked - AFR"
     ],
     "cables": [
       "Indonesia, Singapore, and the Regional Effort to Protect Subsea Cables - Australian Institute of International Affairs",
@@ -671,9 +673,9 @@
       "Peninsula Energy cyber incident disrupts Wyoming uranium operations as Osaki Electric prepares staged production restart - Industrial Cyber"
     ],
     "cyber_ot": [
-      "Hackers plunged dozens of European supermarkets into chaos. It should worry Australians how easy it was - SMH.com.au",
       "Shop freezers in seven European countries hit by cyber-attack - BBC",
-      "UK operation wards off risk of cyber-attack on supermarket fridges and freezers - The Guardian"
+      "Who is hacking Europe’s supermarket fridges and freezers, and why? - The Guardian",
+      "Supermarket freezers and fridges in Europe hit by cyberattack - Nine.com.au"
     ],
     "cyber_state": [
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
@@ -682,8 +684,13 @@
     ],
     "cyber_supply": [
       "CISA orders federal agencies to patch HFS servers by Thursday - BleepingComputer",
-      "Broadcom and CISA Sound Alarms on Critical Cybersecurity Flaws - Campus Technology",
-      "​Over 5.5 Million WordPress Sites at Risk From Actively Exploited WP Rocket Flaw - The420"
+      "​Over 5.5 Million WordPress Sites at Risk From Actively Exploited WP Rocket Flaw - The420",
+      "Can India turn Frontier AI into a national cybersecurity advantage? - The Hindu"
+    ],
+    "deepfake": [
+      "‘Slopaganda’ is Oxford’s word of the year, reflecting concern about flood of AI-generated content - NBC News",
+      "Ministers Reject Ban on AI Deepfakes of Politicians as There's No 'Reliable' Way of Telling What's Real - Byline Times",
+      "Labour turns to AI to write government policy - The Telegraph"
     ],
     "dieoff": [
       "KNUT raises concern over unexplained deaths of two learners in Teso - Education News",
@@ -696,7 +703,6 @@
       "Dalaroo Metals Enters Trading Halt on 1 December 2026 Pending Capital Raising Announcement - Kalkine"
     ],
     "food_recall": [
-      "'Sheer volume' of sand products recalled due to asbestos raises alarm - ABC News & Headlines – Australian Broadcasting Corporation",
       "9 Food Safety Tips for Meal Prepping and Batch Cooking - Everyday Health",
       "Class I frozen food recall hits Ohio Giant Eagle, Market District stores - Yahoo"
     ],
@@ -709,22 +715,27 @@
       "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates - CNBC",
       "Houthis Kill 60 At Saudi Border Base And Riyadh Says Nothing - https://houseofsaud.com/",
       "Shafaq News..Saudi-led coalition reports Riyadh-bound missile interceptions - شفق نيوز",
-      "Saudi-led coalition intercepts Houthi cruise missile fired toward capital Riyadh - Anadolu Ajansı",
-      "Middle East latest: Iran's IRGC says two oil tankers hit naval mines off Oman - The National"
+      "Saudis say they intercepted Houthi drone near key port in Jeddah - The Times of Israel",
+      "Saudi-led coalition intercepts Houthi cruise missile fired toward capital Riyadh - Anadolu Ajansı"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au",
-      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill"
+      "Mystery Pneumonia Death Sparks Concern; Trader Joe's Recall; OUD in Young People - MedPage Today",
+      "Mystery illness forces final round cancellation of college golf event in Mississippi - Golfweek"
     ],
     "masscas": [
       "10 vehicle pileup shuts down Route 24 in Portsmouth, 5 sent to area hospitals, serious second crash with injuries reported minutes earlier - Fall River Reporter",
-      "Napa County, CA – 1 Injured in Head-On Crash on Pope Valley Road in Napa CountyThe crash was reported at approximately 4:16 p.m. near 6027 Pope Valley Road. Napa County, CA – Two people were injured Sunday afternoon in a head-on collision invol - Facebook",
+      "Napa County, CA – 1 Injured in Head-On Crash on Pope Valley Road in Napa CountyThe crash was reported at approximately 4:16 p.m. near 6027 Pope Valley Road.\n\nNapa County, CA – Two people were injured Sunday afternoon in a head-on collision involving a Toyota Prius and another vehicle on Pope Valley Road near Howell Mountain Road, according to California Highway Patrol dispatch records. (https://www.chp.ca.gov/)\n\nThe crash was reported at approximately 4:16 p.m. near 6027 Pope Valley Road.\n\nInitial reports described a head-on collision involving two vehicles.\n\nCHP later classified the crash as a two-vehicle collision involving major injuries, indicating that at least one person sustained serious injuries.\n\nThe southbound lane was blocked while emergency crews worked at the scene. Two tow trucks were requested to remove the damaged vehicles.\n\nThe circumstances surrounding the collision remain unclear.https://www.pacificattorneygroup.com/accident-news/napa-county-ca-1-injured-in-head-on-c - Facebook",
       "Pa. man jailed after car plows into Christmas tree lighting crowd - PennLive.com"
+    ],
+    "medicine_shortage": [
+      "Vital pancreatic cancer drug supplies improve after shortage - BBC",
+      "Urgent warning issued to anyone taking common blood pressure medications - Daily Express",
+      "Germany Grants EU Blue Card to Nurses, Teachers, Dentists, Sets Low Salary Requirement to Get Kt - Legit.ng"
     ],
     "mobilisation": [
       "Top-Down Command, Bottom-Up Coercion: The Political Economy of China’s 2026 National Defense Mobilization Law - China Leadership Monitor",
-      "Military police units among those training at Fort McCoy during November 2026 - Army.mil",
+      "The court recognized the mobilization as illegal but denied compensation of over one million hryvnias: what was the plaintiff's mistake - Судово-юридична газета",
       "Latest news from Ukraine: NATO sources claim 450,000 Russian soldiers will have died by 2026; Moscow set for a new mobilisation - Il Sole 24 ORE"
     ],
     "murray": [
@@ -738,9 +749,9 @@
       "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales"
     ],
     "outage_au": [
-      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
+      "How the Microsoft outage is affecting Australia - ABC News & Headlines – Australian Broadcasting Corporation",
       "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au",
-      "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine"
+      "Microsoft exec reveals details of outage - News.com.au"
     ],
     "reservists": [
       "Britain is preparing its healthcare system for a large-scale war — The Independent - UA.NEWS",
@@ -774,15 +785,15 @@
     ],
     "strikes": [
       "#Video_News :-Su-27 fighter jet among military equipment damaged in weekend drone strike on Ethiopia’s Bahir Dar air base\n\nwatch - Facebook",
+      "US military reportedly repelled drones at UK air base - Southern Cross",
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
-      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
       "The Atlantic: The Pentagon Ignored Ukraine’s Drone Warfare Lessons. Six U.S. Troops Died as a Result - Мілітарний",
       "Did Iran use Musk’s Starlink in attacks against US forces? - Al Jazeera"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": 0.0,
+      "d24h": 0.1,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 3.6
     },
@@ -792,9 +803,9 @@
       "yes": 0.8
     },
     {
-      "d24h": -1.1,
+      "d24h": -1.2,
       "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
-      "yes": 1.8
+      "yes": 1.7
     },
     {
       "d24h": -2.0,
@@ -852,12 +863,12 @@
       "yes": 0.9
     },
     {
-      "d24h": -3.0,
+      "d24h": -2.5,
       "q": "Iran-Oman Hormuz Agreement by December 31?",
-      "yes": 7.5
+      "yes": 8.0
     },
     {
-      "d24h": -0.4,
+      "d24h": 0.0,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
       "yes": 2.5
     },
@@ -1215,7 +1226,7 @@
         }
       ],
       "score": 35,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1258,15 +1269,15 @@
   "sectors_relative_5d": {
     "defence_au": 8.08,
     "defence_eu": 2.59,
-    "defence_us": 2.35,
-    "pandemic": 10.28
+    "defence_us": 2.25,
+    "pandemic": 10.27
   },
   "space_weather": {
     "g_forecast": 0,
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-01 19:14:00"
+    "stamp": "2026-12-01 19:25:00"
   },
   "status_pages": [
     {
@@ -1283,7 +1294,7 @@
     "Aussie Broadband": 0.0,
     "Optus": 0.0,
     "TPG": 0.0,
-    "Telstra": 0.5,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
