@@ -288,16 +288,18 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-01T23:10:00Z",
+  "generated_at": "2026-12-01T23:25:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 69,
-    "Black Sea": 30,
-    "Israel & Eastern Mediterranean": 0,
-    "Korea": 1,
-    "Persian Gulf": 5,
-    "South Australia": 7,
+    "Baltic / Kaliningrad": 75,
+    "Black Sea": null,
+    "Israel & Eastern Mediterranean": 6,
+    "Korea": 3,
+    "Persian Gulf": 3,
+    "South Australia": 9,
     "Sydney / NSW": 7,
     "Taiwan Strait": 0
   },
@@ -308,21 +310,11 @@
       "headlines": [
         "Canada warns some public websites may go offline after AI cyber threats",
         "Canada confirms data breach in AI-assisted cyberattack on government networks",
-        "Canada detects AI-powered cyberattacks, government websites at risk"
+        "Canada may take some public services offline following AI-powered hacks on government departments"
       ],
       "needs_confirming": false,
       "severity": "Info",
       "target": "Canada"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Dexus Says Airport Data Breach Didn't Warrant $4B Stake Sale"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Dexus"
     },
     {
       "attack_reported": true,
@@ -388,9 +380,9 @@
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
-        "Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says",
-        "Nadella Calls Outlook Outage a “Perfect Storm.” Microsoft’s 48% Azure Growth Must Carry January",
-        "Microsoft outage Outlook, Teams and Microsoft 365 disrupted"
+        "Microsoft says its Outlook outage will cut 365 cloud growth by up to 2 points",
+        "Microsoft Outlook outage threatens Microsoft 365 revenue growth",
+        "Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says"
       ],
       "needs_confirming": false,
       "severity": "Warning",
@@ -401,11 +393,10 @@
       "confirmed": true,
       "headlines": [
         "OpenAI Faces Second Day of ChatGPT Outages and Codex Errors",
-        "OpenAI confirms ChatGPT service disruption. Here's what's happening",
-        "ChatGPT was down — live updates on the quick OpenAI outage"
+        "OpenAI confirms ChatGPT service disruption. Here's what's happening"
       ],
       "needs_confirming": false,
-      "severity": "Warning",
+      "severity": "Info",
       "target": "AI platforms"
     },
     {
@@ -417,13 +408,23 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "OpenGov"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Karachi Protest | Malir 15 | Gas and Electricity Outage | Airport Road Traffic - Aaj News"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Karachi Protest"
     }
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.3,
+    "Iran": 0.2,
     "Israel": 0.0,
-    "Russia": 0.3,
+    "Russia": 0.4,
     "South Korea": 0.1,
     "Taiwan": 0.0
   },
@@ -431,7 +432,7 @@
     "ambulance": {
       "as_of": "2026-12-02T09:00:00",
       "avg_handover_min": 57,
-      "cleared_3h": 28,
+      "cleared_3h": 27,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -451,16 +452,16 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 8,
+    "fires_active": 7,
     "fuel": {
       "brent_aud": 138.5,
-      "change_pct": 4.3,
+      "change_pct": 4.4,
       "pump_cents": 4,
       "week_ago_aud": 132.7
     },
-    "grid_demand_fall_pct": 15.6,
-    "grid_demand_mw": 791,
-    "grid_demand_usual_mw": 718,
+    "grid_demand_fall_pct": 22.3,
+    "grid_demand_mw": 728,
+    "grid_demand_usual_mw": 705,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -468,16 +469,7 @@
         "dist": "10-25 km",
         "event": "Grass Fire",
         "headline": "EST 13 ROSE CCT, BLAKEVIEW : GRASS FIRE",
-        "id": "F-261201-0133 BLAKEVIEW,   (GRASS FIRE)",
-        "level": null,
-        "notify": false
-      },
-      {
-        "area": "42 MACMILLAN AV MAWSON LAKES",
-        "dist": "25-60 km",
-        "event": "Grass Fire",
-        "headline": "MAWSON LAKES : GRASS FIRE",
-        "id": "F-261202-0027 MAWSON LAKES, MACMILLAN AV (GRASS FIRE)",
+        "id": "F-261201-0133 Blakeview,   (Grass Fire)",
         "level": null,
         "notify": false
       }
@@ -540,8 +532,8 @@
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.96,
-      "price": 3630.6
+      "change_pct": -0.94,
+      "price": 3631.2
     },
     "VIX": {
       "big_move": false,
@@ -561,37 +553,7 @@
       ],
       "national": false
     },
-    "shocks": [
-      {
-        "code": "US",
-        "country": "United States",
-        "headlines": [
-          {
-            "at": "2026-12-01T22:43:13Z",
-            "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMk5HMmgtRnAxZ3AtbEx5OUpuSnVDNmt0TllwM3RuRmZNQk5JQUtJRHFVZzd0Z3FQRy12LXlETW9jQ1R0bGdTQTYyOTBwSWhXQWhxQjlZUDRrM1ozcTBoZUVaTG45cjVEVDZIc2hleXVhLVcybjl2UUJFSGZILVJ5RTREcWV0ektrNjFMLVB6UC1LT21lbkZDZDR6VEJzeDRITnE0MC1YeU1OUzBCYlo0d096dUtPYWZRYWF4VE1CSW1NVGV1VTJZ?oc=5",
-            "pub": "The Washington Post",
-            "title": "FAA says it has preliminary culprits for nationwide ground stop"
-          },
-          {
-            "at": "2026-12-01T20:27:11Z",
-            "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWm9PWXNrZFQ4eWktOTV2MjBPT2p1bzhJRGVmUEFydUFJc0JQanV1S19QenEzck1Qc21LczdfV2w3ZmplZ09fbmN0LXdueVBTdldMM1FUMmZVQk5IR1Yza29RXzNaN1kzRm9jZ3RudnN2TDdpRlNCMUVzSlg5eC1fVUFkTWRhdTVkNm1RcnpRYVdCTkRBZkNOLS1vZHJOQdIBowFBVV95cUxOYzFRVXd5cVM5d00wdkV4aGRQYnlFVkFYaDJjRlhsbS1uX2tyNjFmZi0ySU1WVENzendMUUNqZzNSeFEzNzF6VnNOOUpxTVBUbUJPQkpoU3lzeDRZenJVUlBqTEFEbjB5MlRDVmk4UndVU1ZIY0h4VkQ4R0hKU3drdEhWazQ3N01tVFVkZDVkT1pXc0tsN0RQOWNHSzU5RlFkWVVr?oc=5",
-            "pub": "Breaking News, Latest News and Videos",
-            "title": "FAA chief says 'bad installation' of router led to nationwide ground stop - ABC News"
-          },
-          {
-            "at": "2026-12-01T22:23:57Z",
-            "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNlBDamJYSDlpc0tCODU4Vk85bV8wWWRMX2QyMVN4WEFvQVVadEQ0T1BTX1RrdElVcy00X2tPcVN0Y2xNOVF0QXJpRlY4dV9KdnBqc200WnU3VnhDNGpHeV9NZjBROGhmaTdDQnpsX1VLdjZHOHJBVDFDcV9uWk5KYlRB?oc=5",
-            "pub": "FedScoop",
-            "title": "Improper configuration, installation led to FAA nationwide ground stop, administrator says"
-          }
-        ],
-        "level": "Possible",
-        "sector": "aviation",
-        "signals": {
-          "news": "3 outlets: FAA says it has preliminary culprits for nationwide ground stop"
-        }
-      }
-    ],
+    "shocks": [],
     "tracking_glitch": false,
     "traffic_not_normal": {}
   },
@@ -620,7 +582,7 @@
     "bank_outage": [
       "NAB AGM: 2,500 job cuts and a $6 billion profit. Ask them why - Finance Sector Union",
       "UK’s biggest study visa markets are now the riskiest - The PIE News",
-      "ANZ-Roy Morgan Consumer Confidence increases 2.8 points to 69.5 on the Black Friday sales weekend - Roy Morgan Research"
+      "Government hikes fee for student, family visas - Information Age | ACS"
     ],
     "blood": [
       "Our Blood Institute urges community members to donate blood on Giving Tuesday - KOKI FOX 23",
@@ -629,23 +591,23 @@
     ],
     "breach_au": [
       "New Balance Japan data breach spills data on 3.7 million customers - TechRadar",
-      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily",
-      "Bell Financial clients have their tax file numbers hacked - AFR"
+      "Osaic Confirms Data Breach Impacting More than 270,000 Customers - plansponsor",
+      "Bendigo Bank fined A$8m over accountability failures linked to cyberattack - Pinsent Masons"
     ],
     "cables": [
       "Indonesia, Singapore, and the Regional Effort to Protect Subsea Cables - Australian Institute of International Affairs",
-      "SEA-ME-WE 5 connectivity to Pakistan restored after latest failure - Developing Telecoms",
-      "Ghana's Banking Under Digital Siege: What the November 2026 Attacks Reveal, and What Security Consultant Richard Kumadoe Says Must Change - Modern Ghana"
+      "Ghana's Banking Under Digital Siege: What the November 2026 Attacks Reveal, and What Security Consultant Richard Kumadoe Says Must Change - Modern Ghana",
+      "India's digital future depends on securing vulnerable undersea cable networks - The Assam Tribune"
     ],
     "chem": [
       "OPCW launches guidelines to prevent misuse of chemicals across global supply chains - Organisation for the Prohibition of Chemical Weapons",
-      "Who is Bassam al-Hassan, the Syrian general arrested in Lebanon? - Al Jazeera",
+      "Former Syrian general arrested for ties to 2013 chemical attack - Al Jazeera",
       "Iran Urges Action against Israel on Chemical Weapons Remembrance Day - Tasnim"
     ],
     "cloud": [
       "Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says - CNBC",
       "OpenAI confirms ChatGPT service disruption. Here's what's happening - Android Authority",
-      "OpenAI Faces Second Day of ChatGPT Outages and Codex Errors - cwibc.co.id"
+      "Global Microsoft outage disrupts maritime communications - www.rivieramm.com"
     ],
     "cyber_attrib": [
       "CISA warns of hackers using AI tools to target federal agencies - BleepingComputer",
@@ -675,12 +637,12 @@
     "deepfake": [
       "Germany calls on EU to make AI companies like Suno pay rightsholders for AI-generated music (report) - Music Business Worldwide",
       "AI-generated kissing photos of Donald Trump and Natalie Harp go viral again - Truth or Fake - France 24",
-      "‘Slopaganda’ is Oxford’s word of the year, reflecting concern about flood of AI-generated content - Boston Herald"
+      "Quebec court clears the way for class action against Google over Carney 'deepfake' ads - CBC"
     ],
     "dieoff": [
+      "On the Caspian shores, mass seal deaths amid pollution and climate change - Science X",
       "On the Caspian shores, mass seal deaths amid pollution and climate change - France 24",
-      "Oakland police push back on serial killer rumors after multiple mysterious deaths - San Francisco Chronicle",
-      "KNUT raises concern over unexplained deaths of two learners in Teso - Education News"
+      "Oakland police push back on serial killer rumors after multiple mysterious deaths - San Francisco Chronicle"
     ],
     "flash": [
       "Türkiye's bourse brings back upward circuit breaker after 6 years | Daily Sabah - Daily Sabah",
@@ -688,9 +650,9 @@
       "Borsa Istanbul introduces upward circuit breaker - Hürriyet Daily News"
     ],
     "food_recall": [
-      "Aldi recalls 2 protein pastas in 4 states over botulism risk—check for this December date - NewsBreak: Local News & Alerts",
       "9 Food Safety Tips for Meal Prepping and Batch Cooking - Everyday Health",
-      "Recalled turmeric pulled from shelves at Sobeys, Foodland and FreshCo in Ontario - Inside Halton"
+      "Recalled turmeric pulled from shelves at Sobeys, Foodland and FreshCo in Ontario - Inside Halton",
+      "Class I frozen food recall hits Ohio Giant Eagle, Market District stores - Yahoo"
     ],
     "fuel_au": [
       "Gaza: Another harsh winter brings more preventable deaths - MSF Australia",
@@ -702,7 +664,7 @@
       "Houthis Kill 60 At Saudi Border Base And Riyadh Says Nothing - https://houseofsaud.com/",
       "Shafaq News..Saudi-led coalition reports Riyadh-bound missile interceptions - شفق نيوز",
       "Houthis Extend Ceasefire Olive Branch to Riyadh - Energy Intelligence",
-      "Saudi air defenses intercept Houthi missiles targeting Riyadh, Jazan regions - Arab News"
+      "Saudi-led coalition intercepts Houthi cruise missile fired toward capital Riyadh - Anadolu Ajansı"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -710,9 +672,9 @@
       "Mystery Pneumonia Death Sparks Concern; Trader Joe's Recall; OUD in Young People - MedPage Today"
     ],
     "masscas": [
-      "10 vehicle pileup shuts down Route 24 in Portsmouth, 5 sent to area hospitals, serious second crash with injuries reported minutes earlier - Fall River Reporter",
-      "Seattle, WA – Pedestrian Hit and Injured by Metro Bus near Eighth Avenue S and S. Jackson StreetThe accident took place near Eighth Avenue S. and S. Jackson Street at around 10:14 p.m. on November 29 Seattle, WA – A pedestrian was hospitalized after b - Facebook",
-      "Leon Medical Centers Outbreak Sickens 18, With 15 Hospitalized - Food Poisoning Bulletin"
+      "Napa County, CA – 1 Injured in Head-On Crash on Pope Valley Road in Napa CountyThe crash was reported at approximately 4:16 p.m. near 6027 Pope Valley Road.\n\nNapa County, CA – Two people were injured Sunday afternoon in a head-on collision involving a Toyota Prius and another vehicle on Pope Valley Road near Howell Mountain Road, according to California Highway Patrol dispatch records. (https://www.chp.ca.gov/)\n\nThe crash was reported at approximately 4:16 p.m. near 6027 Pope Valley Road.\n\nInitial reports described a head-on collision involving two vehicles.\n\nCHP later classified the crash as a two-vehicle collision involving major injuries, indicating that at least one person sustained serious injuries.\n\nThe southbound lane was blocked while emergency crews worked at the scene. Two tow trucks were requested to remove the damaged vehicles.\n\nThe circumstances surrounding the collision remain unclear.https://www.pacificattorneygroup.com/accident-news/napa-county-ca-1-injured-in-head-on-c - Facebook",
+      "Leon Medical Centers Outbreak Sickens 18, With 15 Hospitalized - Food Poisoning Bulletin",
+      "Seattle, WA – Pedestrian Hit and Injured by Metro Bus near Eighth Avenue S and S. Jackson StreetThe accident took place near Eighth Avenue S. and S. Jackson Street at around 10:14 p.m. on November 29\n\nSeattle, WA – A pedestrian was hospitalized after being struck by a King County Metro bus in the Chinatown-International District on Sunday night, according to the Seattle police.\n\nThe accident took place near Eighth Avenue S. and S. Jackson Street at around 10:14 p.m. on November 29.\n\nAccording to investigators, a pedestrian standing in the area stumbled and fell onto the side of a moving bus. The victim was hit by the rear wheels of the bus.\n\nWitnesses rendered aid to the victim until police and Seattle fire crews arrived at the scene. The victim was found down in the street near a bus stop.\n\nHe was taken to Harborview Medical Center with life-threatening injuries.\n\nSeattle police (https://seattlepolicejobs.com/?gad_source=1&gad_campaignid=22858905728&gbraid=0AAAABAUcaO5nTSmvRu3LWkVmpmt - Facebook"
     ],
     "medexport": [
       "Congo export ban shines light on ASX cobalt hopefuls - Herald Sun"
@@ -738,9 +700,9 @@
       "FAA pinpoints nationwide outage cause - thv11.com"
     ],
     "outage_au": [
-      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine",
-      "Australia's Optus apologises for outage that disrupted emergency calls - Reuters"
+      "How the Microsoft outage is affecting Australia - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au",
+      "Australia’s central bank warns AI is making cyberattacks faster and easier to scale; how an outage at one - The Times of India"
     ],
     "reservists": [
       "Britain is preparing its healthcare system for a large-scale war — The Independent - UA.NEWS",
@@ -748,8 +710,8 @@
       "Stateless man detained on the street in Dnipro, registered and mobilized in one day: court canceled the draft - Судово-юридична газета"
     ],
     "sahealth": [
-      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
+      "SA hospital among growing list of measles exposures sites - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "scams": [
@@ -766,8 +728,8 @@
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
       "Iran Uses Anti-Ship Cruise Missiles as 17 Tankers Hit in Hormuz - https://houseofsaud.com/",
       "US Says Struck Iranian Vessel Laying Sea Mines in Hormuz - ASHARQ AL-AWSAT English",
-      "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News",
-      "Violating Tanker Strikes Sea Mine in Strait of Hormuz - Tasnim"
+      "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army - Anadolu Ajansı",
+      "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News"
     ],
     "strikes": [
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
@@ -779,7 +741,7 @@
   },
   "prediction_markets": [
     {
-      "d24h": -0.2,
+      "d24h": -0.1,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 3.8
     },
@@ -851,10 +813,10 @@
     {
       "d24h": -3.5,
       "q": "Iran-Oman Hormuz Agreement by December 31?",
-      "yes": 6.0
+      "yes": 5.5
     },
     {
-      "d24h": 0.8,
+      "d24h": 0.3,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
       "yes": 2.5
     },
@@ -1137,7 +1099,7 @@
           "name": "Mobilisation / reservist reports (China or Taiwan)"
         },
         {
-          "detail": "Australian defence stocks +5.4% vs market over 5 days",
+          "detail": "Australian defence stocks +10.0% vs market over 5 days",
           "name": "Defence stocks outperforming (US / Australia)"
         }
       ],
@@ -1164,7 +1126,7 @@
         }
       ],
       "score": 5,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1251,10 +1213,11 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and markets). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake officia",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (ai-enabled hacking, cloud services and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese sta",
       "domains": [
         "AI-enabled hacking",
+        "Cloud services",
         "Markets"
       ],
       "key": "ai",
@@ -1266,14 +1229,18 @@
         {
           "detail": "SVRN Delisting Alert Temporarily Averted as Nasdaq Extends Trading Halt Deferral Until Hearing Outcome",
           "name": "Flash crash or exchange trading halt"
+        },
+        {
+          "detail": "Global Microsoft outage disrupts maritime communications",
+          "name": "Major cloud or AI service outage"
         }
       ],
-      "score": 25,
-      "trend": "steady"
+      "score": 35,
+      "trend": "up"
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 5.44,
+    "defence_au": 9.96,
     "defence_eu": 5.69,
     "defence_us": 2.5,
     "pandemic": 8.02
@@ -1283,7 +1250,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-01 23:15:00"
+    "stamp": "2026-12-01 23:27:00"
   },
   "status_pages": [
     {
@@ -1297,11 +1264,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.1,
     "Optus": 0.0,
     "TPG": 0.0,
     "Telstra": 0.0,
-    "Vodafone": 0.0
+    "Vodafone": 5.3
   },
   "us_departure_orders": [
     "Belarus"
