@@ -1,9 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Partner Portal - cyber.gov",
-    "- cyber.gov"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -33,62 +30,7 @@
     ],
     "bursts": []
   },
-  "chokepoints": {
-    "Bab el-Mandeb Strait": {
-      "avg_7d": 27.0,
-      "change_pct": -1.0,
-      "last_date": "2026-11-22",
-      "usual_7d": 27.3
-    },
-    "Lombok Strait": {
-      "avg_7d": 39.7,
-      "change_pct": 7.3,
-      "last_date": "2026-11-22",
-      "usual_7d": 37.0
-    },
-    "Luzon Strait": {
-      "avg_7d": 93.0,
-      "change_pct": -7.7,
-      "last_date": "2026-11-22",
-      "usual_7d": 100.7
-    },
-    "Malacca Strait": {
-      "avg_7d": 219.0,
-      "change_pct": -3.9,
-      "last_date": "2026-11-22",
-      "usual_7d": 228.0
-    },
-    "Strait of Hormuz": {
-      "avg_7d": 2.7,
-      "change_pct": -26.9,
-      "last_date": "2026-11-22",
-      "usual_7d": 3.7
-    },
-    "Suez Canal": {
-      "avg_7d": 45.6,
-      "change_pct": 5.6,
-      "last_date": "2026-11-22",
-      "usual_7d": 43.1
-    },
-    "Sunda Strait": {
-      "avg_7d": 33.7,
-      "change_pct": 0.4,
-      "last_date": "2026-11-22",
-      "usual_7d": 33.6
-    },
-    "Taiwan Strait": {
-      "avg_7d": 223.4,
-      "change_pct": -2.8,
-      "last_date": "2026-11-22",
-      "usual_7d": 229.9
-    },
-    "Torres Strait": {
-      "avg_7d": 8.7,
-      "change_pct": 0.0,
-      "last_date": "2026-11-22",
-      "usual_7d": 8.7
-    }
-  },
+  "chokepoints": {},
   "cisa": [
     "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
     "Defending Against Malicious Use of Agentic Offensive Frameworks",
@@ -107,7 +49,7 @@
       "online": 1,
       "total": 5
     },
-    "infocon": "green",
+    "infocon": null,
     "kev": {
       "all": {
         "last_7d": 15,
@@ -285,195 +227,25 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "acsc": "HTTPError: HTTP Error 503: Service Unavailable",
+    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 400, \"message\": \"Invalid URL\", \"details\": [\"Invalid URL\"]}}",
+    "maritime": "TimeoutError: ",
+    "news_watch": "RuntimeError: Fuel shortages in Australia: HTTPError: HTTP Error 503: Service Unavailable; Reservist call-ups: HTTPError"
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-01T04:52:00Z",
+  "generated_at": "2026-12-01T04:57:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 74,
+    "Baltic / Kaliningrad": 65,
     "Black Sea": null,
     "Israel & Eastern Mediterranean": 0,
-    "Korea": 0,
-    "Persian Gulf": 33,
+    "Korea": 1,
+    "Persian Gulf": 11,
     "South Australia": 7,
     "Sydney / NSW": 5,
     "Taiwan Strait": 0
   },
-  "incidents": [
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Australian central bank warns of AI-powered cyberattack risks"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Banking & payments"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Bazaarvoice"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "UK PM warns AI could outpace control after cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "UK PM"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Canada warns some public websites may go offline after detecting AI enabled cyber attack",
-        "Canada says it was targeted by 'AI-enabled' cyberattack",
-        "Canada detects suspected AI-enabled cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Canada"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Wolters Kluwer"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Cyberattack on UK welfare ministry was 'enabled using AI tools', says Burnham"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Cyberattack"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "RansomwareRadar — Real-Time Ransomware Tracker & Threat Intelligence"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "RansomwareRadar"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "EXCLUSIVE: Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "EXCLUSIVE"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "AI-powered cyberattacks are overwhelming security firms"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "AI-powered"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "AI-Driven Cyberattack Hits College Board, Forcing Financial Aid Portal Offline"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "AI-Driven"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Canadian government detects suspected AI-assisted cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Canadian"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Canada's government networks hit by suspected AI-driven cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Canada's"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "College Board hit by AI-powered cyber attack affecting personal data"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "College Board"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "‘Sophisticated’ AI hackers steal info on high school students after cracking College Board — and the timing couldn’t be worse"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Sophisticated"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": true,
-      "headlines": [
-        "Japan really 'gave a fax' during Microsoft outage",
-        "The latest Microsoft outage won’t be the last – incident response must catch up",
-        "Microsoft outage disrupts Outlook, Teams and AI services for over five hours"
-      ],
-      "needs_confirming": false,
-      "severity": "Warning",
-      "target": "Microsoft"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "Is ChatGPT down right now? OpenAI provides information on the status and meaning of \"Unable to load conversation\""
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "AI platforms"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": true,
-      "headlines": [
-        "SEA-ME-WE 5 connectivity to Pakistan restored after latest failure"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "SEA-ME-WE"
-    }
-  ],
+  "incidents": [],
   "internet_drop_pct": {
     "China": 1.5,
     "Iran": 0.0,
@@ -510,9 +282,9 @@
       "pump_cents": 1,
       "week_ago_aud": 131.8
     },
-    "grid_demand_fall_pct": -18.9,
-    "grid_demand_mw": 364,
-    "grid_demand_usual_mw": 338,
+    "grid_demand_fall_pct": -25.1,
+    "grid_demand_mw": 383,
+    "grid_demand_usual_mw": 382,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -529,7 +301,7 @@
       "air": {
         "aqi": 53,
         "peak_pm25_48h": 13,
-        "pm25": 7
+        "pm25": 6
       },
       "air_word": "Good",
       "days": [
@@ -578,13 +350,13 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -6.73,
-      "price": 89.22
+      "change_pct": -6.72,
+      "price": 89.23
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.03,
-      "price": 3666.9
+      "change_pct": 0.02,
+      "price": 3666.5
     },
     "VIX": {
       "big_move": false,
@@ -603,179 +375,7 @@
     "traffic_not_normal": {}
   },
   "nc3": "normal",
-  "news_watch": {
-    "ai_hack": [
-      "Canada warns some public websites may go offline after detecting AI enabled cyber attack - The Guardian",
-      "EXCLUSIVE: Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge - Reuters",
-      "AI-powered cyberattacks are overwhelming security firms - Mashable"
-    ],
-    "airspace": [
-      "Clip showing passengers fleeing Qatar is from February 2026 - Soch Fact Check",
-      "Qatar Airways Operates Limited Flights to and from Doha - https://safariindia.com/"
-    ],
-    "avian_au": [
-      "Two more bird flu cases confirmed at poultry sites - Yahoo News Australia",
-      "Bird flu: Two more cases confirmed on the Isle of Man - BBC",
-      "Florida bird flu quarantine covers backyard flocks as nearly 1.8 million chickens face cull - The Cool Down"
-    ],
-    "aviation_halt": [
-      "L3Harris Points to Router Incompatibility as Cause of FAA Ground Stop That Disrupted 20,000 Flights - BigGo Finance",
-      "L3Harris blames router 'incompatibility' in US ground stop - CNA",
-      "L3Harris blames router incompatibility in US ground stop - The Straits Times"
-    ],
-    "bank_outage": [
-      "NAB AGM: 2,500 job cuts and a $6 billion profit. Ask them why - Finance Sector Union",
-      "ANZ-Roy Morgan Consumer Confidence increases 2.8 points to 69.5 on the Black Friday sales weekend - Roy Morgan Research",
-      "Government hikes fee for student, family visas - Information Age | ACS"
-    ],
-    "blood": [
-      "News - Walter Reed turns Army-Navy rivalry into lifesaving donations - DVIDS",
-      "CBS Detroit Day of Giving supports the work of the American Red Cross - CBS News",
-      "Images - Walter Reed turns Army-Navy rivalry into lifesaving donations - DVIDS"
-    ],
-    "breach_au": [
-      "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Accountants Daily",
-      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily",
-      "‘Truly sorry’: Iconic Aussie brand hacked - The Courier Mail"
-    ],
-    "cables": [
-      "Viettel, Singtel begin construction of 2,500km VTS subsea cable - Data Center Dynamics",
-      "MeitY Secretary S Krishnan calls for more subsea cables amid worries about geopolitics & resilience - Moneycontrol.com",
-      "Viettel and Singtel sign contracts to build 2,500km VTS subsea cable - Developing Telecoms"
-    ],
-    "chem": [
-      "Lebanon Arrests Former Syrian General Accused of Chemical Weapons Attacks - The New York Times",
-      "Lebanon arrests Syria ex-general Bassam al-Hassan - BBC",
-      "Netanyahu pushes for renewed strikes on Iran despite Trump’s opposition: Report - Anadolu Ajansı"
-    ],
-    "cloud": [
-      "The latest Microsoft outage won’t be the last – incident response must catch up - IT Pro",
-      "Is ChatGPT down right now? OpenAI provides information on the status and meaning of \"Unable to load conversation\" - Revista Merca2.0",
-      "Microsoft outage disrupts Outlook, Teams and AI services for over five hours - DD News"
-    ],
-    "cyber_attrib": [
-      "Spy agency warns active Russian hackers targeting Australian industry - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Busted! Alleged Aussie hackers linked to TeamPCP arrested in joint AFP-FBI-WAPF operation - Cyber Daily",
-      "CISA, FBI warn that Iran-linked hackers are expanding target set for water, energy - Cybersecurity Dive"
-    ],
-    "cyber_au": [
-      "Wolters Kluwer investigating ‘potential’ cyber incident following ransomware claims - Accountants Daily",
-      "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach - Cyber Daily",
-      "AI and Cyber Security: What Changes for Australian Organisations - IT Brief Australia"
-    ],
-    "cyber_ot": [
-      "Shop freezers in seven European countries hit by cyber-attack - BBC",
-      "Iran was behind cyber-attack on French supermarket freezers, Paris says - The Guardian",
-      "Hackers Turn Up the Heat on Refrigeration Systems - ACHR News"
-    ],
-    "cyber_state": [
-      "Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
-      "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
-      "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
-    ],
-    "cyber_supply": [
-      "Zero-day vulnerability discovered in Cacti network monitoring platform - SC Media",
-      "Broadcom and CISA Flag Critical Cybersecurity Flaws - THE Journal: Technological Horizons in Education",
-      "Can India turn Frontier AI into a national cybersecurity advantage? - The Hindu"
-    ],
-    "deepfake": [
-      "Video of Trump slamming Papua New Guinea's politicians is an AI-fake - National Indigenous Times",
-      "Blanchett, Winslet and McKellen call for action against ‘malicious’ AI deepfakes - The Guardian",
-      "AI-generated image of anti-Hindu arson spreads amid Bangladesh unrest - AFP Fact Check"
-    ],
-    "dieoff": [
-      "Five friends’ mysterious deaths shock Westonaria! - Daily Sun",
-      "Police probe mysterious deaths of two men in Burdwan - The Avenue Mail",
-      "13-year-old found dead in hostel, 9-year-old collapses in school: Why are children facing cardiac emergenci... - Bhaskar English"
-    ],
-    "flash": [
-      "Dalaroo Metals Enters Trading Halt on 1 December 2026 Pending Capital Raising Announcement - Kalkine",
-      "China's Quanzhu surges nearly 98% over 10 sessions with 8 limit-ups, drawing Shanghai Stock Exchange scrutiny and trading halt for verification - BigGo Finance",
-      "Canadian Investment Regulatory Organization Trading Halt - EMR - The Manila Times"
-    ],
-    "food_recall": [
-      "'Sheer volume' of sand products recalled due to asbestos raises alarm - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Ontario turmeric recall: Cold Grind spice contains banned colour Sudan I - Niagara This Week",
-      "New food and product recalls for items sold at popular Canadian retailers - Inside Halton"
-    ],
-    "fuel_au": [
-      "The Refill Gap: Australia’s Fuel Reserve and the Test of Strategic Endurance - Australian Institute of International Affairs",
-      "Indonesian sulphur shortage threatens 600,000 tonnes of planned nickel capacity - Proactive Investors Australia",
-      "Pacific leaders say fossil-fuel shift needs funding as Fiji official rejects Australia ‘turning its back’ framing - Islands Business"
-    ],
-    "gulf_strikes": [
-      "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates - CNBC",
-      "Houthis Claim Strikes on Jeddah Port and 2 Aramco Gas Plants After Ras Isa Operation - https://houseofsaud.com/",
-      "Are Yemen’s warring parties any closer to peace as they trade attacks? - Al Jazeera",
-      "Pakistan to send troops to Riyadh as Houthis offer Saudi Arabia 7-point plan - Al-Monitor",
-      "Saudis say they intercepted Houthi drone near key port in Jeddah - The Times of Israel"
-    ],
-    "illness": [
-      "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au",
-      "Perez Hilton hospitalised with mystery illness - The Courier Mail"
-    ],
-    "masscas": [
-      "CHCF trains for large-scale incident - California Department of Corrections and Rehabilitation (.gov)",
-      "Napa County, CA – 1 Injured in Head-On Crash on Pope Valley Road in Napa CountyThe crash was reported at approximately 4:16 p.m. near 6027 Pope Valley Road. Napa County, CA – Two people were injured Sunday afternoon in a head-on collision invol - Facebook",
-      "Pa. man jailed after car plows into Christmas tree lighting crowd - PennLive.com"
-    ],
-    "medicine_shortage": [
-      "Vital pancreatic cancer drug supplies improve after shortage - BBC",
-      "Urgent warning issued to anyone taking common blood pressure medications - Daily Express"
-    ],
-    "mobilisation": [
-      "Top-Down Command, Bottom-Up Coercion: The Political Economy of China’s 2026 National Defense Mobilization Law - China Leadership Monitor",
-      "UK armed forces chiefs write to former service personnel to prepare mobilisation for war with Russia - World Socialist Web Site",
-      "Uzbekistan Passes Its First Standalone Mobilization Law - The Diplomat – Asia-Pacific Current Affairs Magazine"
-    ],
-    "murray": [
-      "SA driest state but govt ditches rainwater tanks - InDaily South Australia",
-      "Threatened frog returns to Lower Murray for the first time in decades - ABC News & Headlines – Australian Broadcasting Corporation"
-    ],
-    "national_outage": [
-      "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales",
-      "Cuba’s National Electric Grid Collapses, Reason Unknown - EnergyNow.com",
-      "Spain's right-wing parties win election to end Sanchez era | Daily Sabah - Daily Sabah"
-    ],
-    "outage_au": [
-      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Australia’s central bank warns AI is making cyberattacks faster and easier to scale; how an outage at one - The Times of India",
-      "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au"
-    ],
-    "reservists": [
-      "UK armed forces chiefs write to former service personnel to prepare mobilisation for war with Russia - World Socialist Web Site",
-      "Jets pulled inside hangars as head of the RAF beefs up security amid drone threat - Forces News",
-      "Engineering is the new Zionism: Afeka College takes on Israel's engineering shortage - CTech"
-    ],
-    "sahealth": [
-      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "SA hospital among growing list of measles exposures sites - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
-    ],
-    "scams": [
-      "AI and Cyber Security: What Changes for Australian Organisations - IT Brief Australia",
-      "Australia’s Scams Prevention Framework: What Firms Must Do by March 2027 - Fintech Singapore",
-      "Harry Styles fan fell from a balcony while posing for a photo at the concert - Українські Національні Новини (УНН)"
-    ],
-    "scams_au": [
-      "How to spot an Australia Post scam in seconds - CyberShack"
-    ],
-    "shipping_attacks": [
-      "Iran Uses Anti-Ship Cruise Missiles as 17 Tankers Hit in Hormuz - houseofsaud.com",
-      "US Says It Destroyed Iranian Drone In Strait Of Hormuz - NDTV",
-      "U.S. Destroys Iranian Drone Boat Over Strait of Hormuz: How the Blockade Got Here - Around Prague",
-      "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News",
-      "U.S. Strikes Unmanned Vessel Laying Mines in the Strait of Hormuz - The Maritime Executive"
-    ],
-    "strikes": [
-      "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
-      "US military reportedly repelled drones at UK air base - Southern Cross",
-      "VIDEO | US forces disable ship attempting to evade Iran blockade - Baird Maritime",
-      "SpaceX, Pentagon Deny Iran Used Starlink To Strike U.S. Base - Investor's Business Daily",
-      "Did Iran use Musk’s Starlink in attacks against US forces? - Al Jazeera"
-    ]
-  },
+  "news_watch": {},
   "prediction_markets": [
     {
       "d24h": 0.6,
@@ -848,9 +448,9 @@
       "yes": 1.4
     },
     {
-      "d24h": -0.7,
+      "d24h": -1.0,
       "q": "Iran-Oman Hormuz Agreement by November 30?",
-      "yes": 0.4
+      "yes": 0.1
     },
     {
       "d24h": 0.0,
@@ -873,9 +473,9 @@
       "yes": 0.1
     },
     {
-      "d24h": -0.8,
+      "d24h": -0.5,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 2.1
+      "yes": 2.4
     },
     {
       "d24h": 0.0,
@@ -1127,25 +727,20 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and inter",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
       "domains": [
-        "Markets",
-        "Mobilisation"
+        "Markets"
       ],
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Top-Down Command, Bottom-Up Coercion: The Political Economy of China’s 2026 National Defense Mobilization Law",
-          "name": "Mobilisation / reservist reports (China or Taiwan)"
-        },
-        {
-          "detail": "Australian defence stocks +6.2% vs market over 5 days",
+          "detail": "Australian defence stocks +6.3% vs market over 5 days",
           "name": "Defence stocks outperforming (US / Australia)"
         }
       ],
-      "score": 20,
-      "trend": "steady"
+      "score": 5,
+      "trend": "down"
     },
     {
       "band": "Low",
@@ -1154,63 +749,37 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuc",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Markets",
-        "Mobilisation"
+        "Markets"
       ],
       "key": "russia",
       "lit": [
-        {
-          "detail": "UK armed forces chiefs write to former service personnel to prepare mobilisation for war with Russia",
-          "name": "Mobilisation / reservist reports (Russia / NATO)"
-        },
         {
           "detail": "European defence stocks +8.0% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
         }
       ],
-      "score": 20,
-      "trend": "steady"
+      "score": 5,
+      "trend": "down"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and forecast markets jump on nuclear use.",
-      "domains": [
-        "Mobilisation"
-      ],
+      "band": "Low",
       "key": "nuclear",
-      "lit": [
-        {
-          "detail": "Top-Down Command, Bottom-Up Coercion: The Political Economy of China’s 2026 National Defense Mobilization Law",
-          "name": "Mobilisation reports (any major power)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "- cyber.gov",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (chemical weapons and health). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and",
+      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
       "domains": [
-        "Chemical weapons",
         "Health"
       ],
       "key": "bio",
@@ -1218,55 +787,26 @@
         {
           "detail": "Influenza A(H5N1) - United States of America",
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)"
-        },
-        {
-          "detail": "Lebanon Arrests Former Syrian General Accused of Chemical Weapons Attacks",
-          "name": "Chemical / nerve-agent attack or mass poisoning reported"
-        }
-      ],
-      "score": 30,
-      "trend": "steady"
-    },
-    {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber thre",
-      "domains": [
-        "Australian incidents",
-        "Official alerts"
-      ],
-      "key": "cyber",
-      "lit": [
-        {
-          "detail": "- cyber.gov",
-          "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "Bazaarvoice hack: Review platform used by hundreds of Australian retailers discloses global data breach",
-          "name": "Major Australian cyber incident reported"
-        }
-      ],
-      "score": 20,
-      "trend": "steady"
-    },
-    {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (ai-enabled hacking). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading hal",
-      "domains": [
-        "AI-enabled hacking"
-      ],
-      "key": "ai",
-      "lit": [
-        {
-          "detail": "EXCLUSIVE: Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge",
-          "name": "Reports of AI-driven hacking campaigns"
         }
       ],
       "score": 15,
-      "trend": "steady"
+      "trend": "down"
+    },
+    {
+      "band": "Low",
+      "key": "cyber",
+      "score": 0,
+      "trend": "down"
+    },
+    {
+      "band": "Low",
+      "key": "ai",
+      "score": 0,
+      "trend": "down"
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 6.23,
+    "defence_au": 6.34,
     "defence_eu": 8.0,
     "defence_us": 0.07,
     "pandemic": 6.25
@@ -1276,7 +816,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-01 04:55:00"
+    "stamp": "2026-12-01 05:04:00"
   },
   "status_pages": [
     {
@@ -1290,7 +830,7 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.4,
+    "Aussie Broadband": 0.0,
     "Optus": 0.0,
     "TPG": 0.0,
     "Telstra": 0.0,
