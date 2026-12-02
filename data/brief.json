@@ -219,13 +219,13 @@
         "other_explanations": "These may not be connected: criminal gangs, faulty systems, or reporters linking separate events can look the same. No government has confirmed this as one campaign."
       },
       "incidents": [
+        "2026-12-02 ?: Iran's hackers are gearing up for AI-powered disruption (named attacker)",
         "2026-11-23 United Kingdom: Next Plc’s Supplier Hit by Cyberattack in Latest UK Retail Breach (same pattern)",
         "2026-11-23 Europe: Supermarket Refrigeration Cyberattack Hits Six Countries in Europe (same pattern)",
         "2026-11-22 ?: Trump blames Minnesota governor, not Iran, for cyberattacks on the state's water systems - ABC News (named attacker)",
-        "2026-11-16 ?: Hackers Probe Newly Disclosed Flaws in Copeland Refrigeration Controllers (same pattern)",
-        "2026-11-13 United States: Suspected Iranian hackers lock operators out of control panels at small US water stations (named attacker)"
+        "2026-11-16 ?: Hackers Probe Newly Disclosed Flaws in Copeland Refrigeration Controllers (same pattern)"
       ],
-      "incidents_7d": 0,
+      "incidents_7d": 1,
       "official_warning": true,
       "score": 85,
       "sectors": [
@@ -292,11 +292,11 @@
     "maritime": "TimeoutError: "
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-02T14:05:00Z",
+  "generated_at": "2026-12-02T14:19:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 30,
-    "Black Sea": 53,
-    "Israel & Eastern Mediterranean": 2,
+    "Baltic / Kaliningrad": 24,
+    "Black Sea": 45,
+    "Israel & Eastern Mediterranean": 6,
     "Korea": 0,
     "Persian Gulf": 14,
     "South Australia": null,
@@ -385,6 +385,16 @@
       "target": "Universal Credit"
     },
     {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Iran's hackers are gearing up for AI-powered disruption"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Iran's"
+    },
+    {
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
@@ -395,31 +405,21 @@
       "needs_confirming": false,
       "severity": "Warning",
       "target": "Microsoft"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "Karachi Load Shedding | 16 Hours Power Outage | Electricity Crisis - Aaj News"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Karachi Load Shedding"
     }
   ],
   "internet_drop_pct": {
-    "China": 2.0,
+    "China": 2.1,
     "Iran": 0.0,
     "Israel": 0.0,
     "Russia": 0.0,
-    "South Korea": 0.0,
+    "South Korea": 0.1,
     "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-03T00:00:00",
-      "avg_handover_min": 86,
-      "cleared_3h": 67,
+      "avg_handover_min": 87,
+      "cleared_3h": 68,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -439,15 +439,15 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 9,
+    "fires_active": 10,
     "fuel": {
       "brent_aud": 140.2,
       "change_pct": 3.3,
       "pump_cents": 3,
       "week_ago_aud": 135.6
     },
-    "grid_demand_fall_pct": 3.5,
-    "grid_demand_mw": 1456,
+    "grid_demand_fall_pct": -2.1,
+    "grid_demand_mw": 1540,
     "grid_demand_usual_mw": 1396,
     "grid_lor_level": 0,
     "nearby_incidents": [
@@ -465,7 +465,7 @@
         "dist": "10-25 km",
         "event": "Structure Fire",
         "headline": "BIRDWOOD : STRUCTURE FIRE",
-        "id": "F-261202-0101 Birdwood, Cromer Rd (Structure Fire)",
+        "id": "F-261202-0101 BIRDWOOD, CROMER RD (STRUCTURE FIRE)",
         "level": null,
         "notify": false
       },
@@ -545,36 +545,40 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.19,
-      "price": 0.6626
+      "change_pct": 0.29,
+      "price": 0.6633
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -1.99,
-      "price": 92.9
+      "change_pct": -1.95,
+      "price": 92.94
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 1.76,
-      "price": 3691.5
+      "change_pct": 1.45,
+      "price": 3680.3
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -0.57,
-      "price": 19.15
+      "change_pct": -0.21,
+      "price": 19.22
     }
   },
   "national_shocks": {
     "faa": {
-      "airports": 0,
-      "ground_stops": [],
+      "airports": 1,
+      "ground_stops": [
+        {
+          "airport": "AUS",
+          "end": "9:15 am CST",
+          "reason": "low ceilings"
+        }
+      ],
       "national": false
     },
     "shocks": [],
     "tracking_glitch": false,
-    "traffic_not_normal": {
-      "AE": "DOWN"
-    }
+    "traffic_not_normal": {}
   },
   "nc3": "normal",
   "news_watch": {
@@ -596,24 +600,19 @@
       "Sean Duffy To Testify On FAA Ground Stop - Yahoo News Singapore",
       "Transportation Secretary Duffy to testify on ground stop and $50B funding request - ABC News - Breaking News, Latest News and Videos"
     ],
-    "bank_outage": [
-      "How much further could Australian home prices fall? - CommBank",
-      "The Sound of VCARB 2026 - Visa Cash App Racing Bulls Formula One Team",
-      "Australian international education earnings fall for first time since Covid - Times Higher Education"
-    ],
     "blood": [
       "U.S. Soldiers donate Blood at Camp Walker Blood Drive 2026 [Image 2 of 3] - DVIDS",
       "NATO’s rehearsal of underground warfare in anticipation of a Russian attack suggests chaos ahead - Awani International"
     ],
     "breach_au": [
-      "Kinatico Closes Cyber Incident Investigation into Legacy Cited™ Solution - Kalkine",
       "Reservation system used by many Dutch restaurants hacked; Customers scammed on WhatsApp - NL Times",
-      "Australia says OpenAI agent hacked into government website; investigations ongoing - The Straits Times"
+      "Kinatico Closes Cyber Incident Investigation into Legacy Cited™ Solution - Kalkine",
+      "Hanwha Life Data Breach Exposes Personal Information of 288 Customers and Agents - Businesskorea"
     ],
     "cables": [
       "The Pacific Islands’ Connectivity Challenge: Building Redundancy in Remote Markets - Telecom Review Asia",
-      "FLAG links up with Ciena for ECHO subsea cable - Frontier Enterprise",
-      "Vietnam Licenses MViSTA Undersea Cable: 576 Tbps Design Capacity Up 44%, $70 Million Bank MoU - Tech Times"
+      "Vietnam Licenses MViSTA Undersea Cable: 576 Tbps Design Capacity Up 44%, $70 Million Bank MoU - Tech Times",
+      "FLAG links up with Ciena for ECHO subsea cable - Frontier Enterprise"
     ],
     "chem": [
       "The dangerous delusion of downplaying Iran’s chemical threat - Israel Hayom",
@@ -625,10 +624,20 @@
       "Microsoft recoups costs of major 365 outage in 13 hours - Techzine Global",
       "Microsoft services outage could cost the company nearly $500 million in lost revenue - Mezha"
     ],
+    "cyber_attrib": [
+      "CISA warns agentic offensive frameworks accelerate cyber intrusions, urging stronger defenses across critical infrastructure - Industrial Cyber",
+      "CISA warns of hackers using AI tools to target federal agencies - BleepingComputer",
+      "NCSC Warns of Major Leap in AI Cyber Threat - DIGIT.FYI"
+    ],
     "cyber_au": [
       "Exclusive: Accenture investigating ransomware claims, after ‘single environment’ intrusion - Cyber Daily",
       "Kinatico Closes Cyber Incident Investigation into Legacy Cited™ Solution - Kalkine",
       "Ransomware Attacks Could Cost Businesses Over US$470,000 Each, Kaspersky Research Finds - SMBtech"
+    ],
+    "cyber_ot": [
+      "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian",
+      "Shop freezers in seven European countries hit by cyber-attack - BBC",
+      "Supermarket freezers and fridges in Europe hit by cyberattack - Nine.com.au"
     ],
     "cyber_state": [
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
@@ -648,12 +657,12 @@
     "dieoff": [
       "On the Caspian shores, mass seal deaths amid pollution and climate change - Science X",
       "Five people found dead at Westonaria house as police open inquest - The South African Star",
-      "Police investigate deaths of five friends in Westonaria - SABC News"
+      "KNUT raises concern over unexplained deaths of two learners in Teso - Education News"
     ],
     "flash": [
       "Canadian Investment Regulatory Organization Trading Halt - AMG.P - The Manila Times",
-      "The Circuit Breaker: What Microsoft’s Outage Teaches Law Firms about AI - CEE Legal Matters",
-      "Nasdaq Launches 23-Hour Trading as 'Always Open Market' - 조선일보"
+      "Nasdaq Launches 23-Hour Trading as 'Always Open Market' - 조선일보",
+      "All or nothing: How Korea unleashed its stock market - The Edge Malaysia"
     ],
     "food_recall": [
       "Airborne mānuka honey recalled due to a possible illegal addition to the product - Ministry for Primary Industries | MPI",
@@ -667,8 +676,8 @@
     ],
     "fuel_au": [
       "Gaza: Another harsh winter brings more preventable deaths - MSF Australia",
-      "Turkish Airlines Delays Havana Return Amid Cuba Fuel Crisis - cwibc.co.id",
-      "Turkish Airlines Delays Havana Return and Expands European Partnerships - Limapagi"
+      "Australian electric vehicle sales by month in 2026 – by model and by brand - The Driven",
+      "Turkish Airlines Delays Havana Return Amid Cuba Fuel Crisis - cwibc.co.id"
     ],
     "gulf_strikes": [
       "Saudis Down 11 Eastern Province Drones, Silent On Aramco - https://houseofsaud.com/",
@@ -680,7 +689,7 @@
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
       "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill",
-      "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
+      "Mystery Pneumonia Death Sparks Concern; Trader Joe's Recall; OUD in Young People - MedPage Today"
     ],
     "masscas": [
       "Limited ambulances, long distances: The realities of rural emergency response in Madison County - WTXL ABC 27 Tallahassee News",
@@ -692,8 +701,10 @@
     ],
     "medicine_shortage": [
       "Medicines in Short Supply: What Five APAC Regulators Recorded in 2026 - BioPharma APAC",
-      "Hanover High prepares students for careers in veterinary medicine amid shortage - Yahoo",
-      "Commission Flags Medicine Shortages in Gauteng - Wisevoter"
+      "Hanover High prepares students for careers in veterinary medicine amid shortage - Yahoo"
+    ],
+    "medshort": [
+      "Medicines in Short Supply: What Five APAC Regulators Recorded in 2026 - BioPharma APAC"
     ],
     "mobilisation": [
       "Lebanon: Hezbollah’s Mobilization Fails To Stop Government Sending Explosives Case To Judicial Council - Eurasia Review",
@@ -704,6 +715,11 @@
       "Properties in eight suburbs plunged into darkness as power is lost - Bendigo Advertiser",
       "Davidson County property tax payments, other services paused amid nationwide outage - WSMV",
       "Sri Lanka Reports 20% Drop in Elephant Deaths in 2026 - Tempo.co English"
+    ],
+    "outage_au": [
+      "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine",
+      "Australia's Optus apologises for outage that disrupted emergency calls - Reuters",
+      "Microsoft access being restored after global Outlook disruption - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "reservists": [
       "The Government of the Republic of Estonia has given permission to call up 245 reservists for defence readiness exercise Okas 26-1 – Estonian Defence Forces - Kaitsevägi",
@@ -742,8 +758,8 @@
     ],
     "strikes": [
       "Iranian drone that killed 6 US troops in Kuwait evaded air defenses: Report - A News",
-      "US military reportedly repelled drones at UK air base - Southern Cross",
       "Fano Claims Su-27 Hit at Bahir Dar - MiGFlug",
+      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
       "US forces strike Iranian drone attempting to drop sea mines in Strait of Hormuz - The Times of Israel"
     ]
@@ -765,9 +781,9 @@
       "yes": 2.7
     },
     {
-      "d24h": -1.5,
+      "d24h": -0.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
-      "yes": 9.0
+      "yes": 10.0
     },
     {
       "d24h": 0.0,
@@ -820,14 +836,14 @@
       "yes": 0.9
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 2.4
+      "yes": 2.3
     },
     {
-      "d24h": -0.3,
+      "d24h": 0.0,
       "q": "NATO/EU troops fighting in Ukraine by December 31, 2026?",
-      "yes": 3.1
+      "yes": 3.4
     },
     {
       "d24h": 0.0,
@@ -1215,7 +1231,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": 4.02,
-    "defence_eu": 3.72,
+    "defence_eu": 3.57,
     "defence_us": 2.5,
     "pandemic": 8.02
   },
@@ -1224,7 +1240,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-02 14:06:00"
+    "stamp": "2026-12-02 14:21:00"
   },
   "status_pages": [
     {
@@ -1238,11 +1254,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.8,
     "Optus": 0.0,
-    "TPG": 0.1,
+    "TPG": 0.0,
     "Telstra": 0.0,
-    "Vodafone": 5.3
+    "Vodafone": 0.0
   },
   "us_departure_orders": [
     "Belarus"
