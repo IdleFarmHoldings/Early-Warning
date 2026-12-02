@@ -288,40 +288,22 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-02T00:34:00Z",
+  "generated_at": "2026-12-02T00:49:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": null,
     "Black Sea": null,
-    "Israel & Eastern Mediterranean": 6,
-    "Korea": 3,
-    "Persian Gulf": 6,
-    "South Australia": 9,
-    "Sydney / NSW": 3,
+    "Israel & Eastern Mediterranean": 3,
+    "Korea": 2,
+    "Persian Gulf": 8,
+    "South Australia": 5,
+    "Sydney / NSW": 4,
     "Taiwan Strait": 1
   },
   "incidents": [
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Ghana Central Bank: AI-driven Cyberattack Contained"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Banking & payments"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "CISA Flags Two Exploited Security Flaws as Hackers Target Check Point Servers"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "CISA Flags Two"
-    },
     {
       "attack_reported": true,
       "confirmed": false,
@@ -373,12 +355,22 @@
       "target": "Carney"
     },
     {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Cyberattack affected 4,600 people, organizations, 125,000 documents"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Cyberattack"
+    },
+    {
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
+        "Outlook Outage's Cost Comes Into Focus as Microsoft Admits Microsoft 365 Commercial Cloud Revenue Took Nearly $500 Million Hit",
         "Quantifying the Impact of the Microsoft Outlook Outage: Potential Losses Near $500 Million; Microsoft 365 Commercial Cloud Revenue Growth Expected to Decrease b",
-        "Microsoft says its Outlook outage will cut 365 cloud growth by up to 2 points",
-        "Microsoft Outlook outage threatens Microsoft 365 revenue growth"
+        "Microsoft says its Outlook outage will cut 365 cloud growth by up to 2 points"
       ],
       "needs_confirming": false,
       "severity": "Warning",
@@ -389,11 +381,10 @@
       "confirmed": true,
       "headlines": [
         "OpenAI Faces Second Day of ChatGPT Outages and Codex Errors",
-        "OpenAI confirms ChatGPT service disruption. Here's what's happening",
-        "Is OpenAI Down? Users Report Problems, According to Downdetector Alert : 서비스 장애 : JKN"
+        "OpenAI confirms ChatGPT service disruption. Here's what's happening (Updated)"
       ],
       "needs_confirming": false,
-      "severity": "Warning",
+      "severity": "Info",
       "target": "AI platforms"
     },
     {
@@ -421,17 +412,17 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.8,
-    "Israel": 0.9,
+    "Iran": 0.7,
+    "Israel": 0.0,
     "Russia": 0.1,
     "South Korea": 0.0,
     "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-02T10:00:00",
-      "avg_handover_min": 54,
-      "cleared_3h": 45,
+      "as_of": "2026-12-02T11:00:00",
+      "avg_handover_min": 55,
+      "cleared_3h": 51,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -451,18 +442,27 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 7,
+    "fires_active": 10,
     "fuel": {
       "brent_aud": 138.6,
       "change_pct": 4.3,
       "pump_cents": 4,
       "week_ago_aud": 132.9
     },
-    "grid_demand_fall_pct": 7.6,
-    "grid_demand_mw": 655,
-    "grid_demand_usual_mw": 564,
+    "grid_demand_fall_pct": 11.6,
+    "grid_demand_mw": 618,
+    "grid_demand_usual_mw": 516,
     "grid_lor_level": 0,
     "nearby_incidents": [
+      {
+        "area": "2/194 TRIMMER PDE SEATON",
+        "dist": "25-60 km",
+        "event": "Fire",
+        "headline": "SEATON : TREE FIRE",
+        "id": "F-261202-0045 SEATON, TRIMMER PDE (TREE FIRE)",
+        "level": null,
+        "notify": false
+      },
       {
         "area": "",
         "dist": "10-25 km",
@@ -483,23 +483,23 @@
       "days": [
         {
           "date": "2026-12-02",
-          "gust": 53,
+          "gust": 55,
           "rain": 0,
           "tmax": 30,
-          "tmin": 16
+          "tmin": 17
         },
         {
           "date": "2026-12-03",
           "gust": 51,
           "rain": 0,
           "tmax": 24,
-          "tmin": 13
+          "tmin": 12
         },
         {
           "date": "2026-12-04",
-          "gust": 45,
+          "gust": 44,
           "rain": 0,
-          "tmax": 23,
+          "tmax": 22,
           "tmin": 12
         }
       ]
@@ -521,18 +521,18 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.03,
-      "price": 0.6616
+      "change_pct": 0.11,
+      "price": 0.6621
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -4.0,
-      "price": 91.83
+      "change_pct": -4.01,
+      "price": 91.82
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.15,
-      "price": 3623.5
+      "change_pct": -1.4,
+      "price": 3614.6
     },
     "VIX": {
       "big_move": false,
@@ -557,11 +557,6 @@
       "What is Artex? Experts warn AI-powered hacking is cheap, fast and easy - CBC",
       "Prime minister confirms AI-powered cyberattack on government welfare systems - SC Media"
     ],
-    "airspace": [
-      "No Gulf Airspace Closure Announced, but Iran-War Strikes and Record El Niño Complicate December Charter Planning - Avi-Go",
-      "IndiGo overtakes Air India on international routes amid Pakistan airspace closure - FlipItMoney",
-      "IndiGo flies past Air India overseas as Pakistan airspace closure bites - Livemint"
-    ],
     "avian_au": [
       "Bird Flu detected locally - Clarence Valley Independent",
       "WOAH urges stronger surveillance as bird flu outbreaks rise - The Poultry Site",
@@ -575,11 +570,11 @@
     "bank_outage": [
       "NAB AGM: 2,500 job cuts and a $6 billion profit. Ask them why - Finance Sector Union",
       "UK’s biggest study visa markets are now the riskiest - The PIE News",
-      "Government hikes fee for student, family visas - Information Age | ACS"
+      "Hong Leong Bank reports service outage, card payments and ATMs unaffected - The Malaysian Reserve"
     ],
     "blood": [
-      "Thousands of troops from numerous military organizations train at Fort McCoy during November 2026 - Army.mil",
       "Our Blood Institute urges community members to donate blood on Giving Tuesday - KOKI FOX 23",
+      "Thousands of troops from numerous military organizations train at Fort McCoy during November 2026 - Army.mil",
       "Canada’s military tests blood delivery to High Arctic | RCI - Radio-Canada"
     ],
     "breach_au": [
@@ -598,14 +593,9 @@
       "Iran Urges Action against Israel on Chemical Weapons Remembrance Day - Tasnim"
     ],
     "cloud": [
+      "Outlook Outage's Cost Comes Into Focus as Microsoft Admits Microsoft 365 Commercial Cloud Revenue Took Nearly $500 Million Hit - finance.biggo.com",
       "Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says - CNBC",
-      "OpenAI confirms ChatGPT service disruption. Here's what's happening - Android Authority",
-      "Microsoft Outlook outage threatens Microsoft 365 revenue growth - Traders Union"
-    ],
-    "cyber_attrib": [
-      "CISA warns of hackers using AI tools to target federal agencies - BleepingComputer",
-      "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws - The Hacker News",
-      "FBI Cyber Chief Warns Hackers Can Infiltrate Networks in Under 3 Hours, Launches 90-Day Cybersecurity Campaign - Benzinga"
+      "OpenAI confirms ChatGPT service disruption. Here's what's happening (Updated) - Android Authority"
     ],
     "cyber_au": [
       "Bendigo Bank fined A$8m over accountability failures linked to cyberattack - Pinsent Masons",
@@ -613,9 +603,9 @@
       "Dexus Says Airport Data Breach Didn't Warrant $4B Stake Sale - Law360"
     ],
     "cyber_ot": [
-      "UK operation wards off risk of cyber-attack on supermarket fridges and freezers - The Guardian",
+      "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian",
       "Shop freezers in seven European countries hit by cyber-attack - BBC",
-      "Hackers plunged dozens of European supermarkets into chaos. It should worry Australians how easy it was - SMH.com.au"
+      "New cyberattack on supermarket fridges sweeps across Europe - Reuters"
     ],
     "cyber_state": [
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
@@ -624,7 +614,7 @@
     ],
     "cyber_supply": [
       "CISA orders federal agencies to patch HFS servers by Thursday - BleepingComputer",
-      "​Over 5.5 Million WordPress Sites at Risk From Actively Exploited WP Rocket Flaw - The420",
+      "​Over 5.5 Million WordPress Sites at Risk From Actively Exploited WP Rocket Flaw - The 420.in",
       "Can India turn Frontier AI into a national cybersecurity advantage? - The Hindu"
     ],
     "deepfake": [
@@ -649,8 +639,8 @@
     ],
     "fuel_au": [
       "Gaza: Another harsh winter brings more preventable deaths - MSF Australia",
-      "The Refill Gap: Australia’s Fuel Reserve and the Test of Strategic Endurance - Australian Institute of International Affairs",
-      "Oil Supply Shock to Worsen as Inventories Fall Further Even if Conflict Ends - EnergyNow.com"
+      "Oil Supply Shock to Worsen as Inventories Fall Further Even if Conflict Ends - EnergyNow.com",
+      "Russia acknowledges a gasoline shortage and turns to higher fuel imports - energynews.pro"
     ],
     "gulf_strikes": [
       "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates - CNBC",
@@ -666,8 +656,8 @@
     ],
     "masscas": [
       "Napa County, CA – 1 Injured in Head-On Crash on Pope Valley Road in Napa CountyThe crash was reported at approximately 4:16 p.m. near 6027 Pope Valley Road. Napa County, CA – Two people were injured Sunday afternoon in a head-on collision invol - Facebook",
-      "Leon Medical Centers Outbreak Sickens 18, With 15 Hospitalized - Food Poisoning Bulletin",
-      "Seattle, WA – Pedestrian Hit and Injured by Metro Bus near Eighth Avenue S and S. Jackson StreetThe accident took place near Eighth Avenue S. and S. Jackson Street at around 10:14 p.m. on November 29 Seattle, WA – A pedestrian was hospitalized after b - Facebook"
+      "USS Tripoli Sailors Conduct Mass Casualty Drill [Image 1 of 10] - DVIDS",
+      "Leon Medical Centers Outbreak Sickens 18, With 15 Hospitalized - Food Poisoning Bulletin"
     ],
     "medexport": [
       "Congo export ban shines light on ASX cobalt hopefuls - Herald Sun"
@@ -675,11 +665,6 @@
     "medicine_shortage": [
       "Hanover High prepares students for careers in veterinary medicine amid shortage - Yahoo",
       "Germany Grants EU Blue Card to Nurses, Teachers, Dentists, Sets Low Salary Requirement to Get Kt - Legit News"
-    ],
-    "mobilisation": [
-      "Top-Down Command, Bottom-Up Coercion: The Political Economy of China’s 2026 National Defense Mobilization Law - China Leadership Monitor",
-      "The court recognized the mobilization as illegal but denied compensation of over one million hryvnias: what was the plaintiff's mistake - Судово-юридична газета",
-      "The Rada Proposes Discharging Illegally Mobilized Personnel - UA.NEWS"
     ],
     "murray": [
       "SA driest state but govt ditches rainwater tanks - InDaily South Australia",
@@ -689,12 +674,12 @@
     "national_outage": [
       "Properties in eight suburbs plunged into darkness as power is lost - Bendigo Advertiser",
       "Davidson County property tax payments, other services paused amid nationwide outage. Here’s what to know - WSMV",
-      "FAA pinpoints nationwide outage cause - thv11.com"
+      "FAA pinpoints nationwide outage cause - THV11"
     ],
     "outage_au": [
-      "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine",
-      "How the Microsoft outage is affecting Australia - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Australia's Optus apologises for outage that disrupted emergency calls - Reuters"
+      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au",
+      "The Microsoft outage is part of a growing trend. This is how to prepare for further disruption - SBS"
     ],
     "reservists": [
       "Britain is preparing its healthcare system for a large-scale war — The Independent - UA.NEWS",
@@ -702,8 +687,8 @@
       "Stateless man detained on the street in Dnipro, registered and mobilized in one day: court canceled the draft - Судово-юридична газета"
     ],
     "sahealth": [
-      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
+      "SA hospital among growing list of measles exposures sites - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
@@ -727,8 +712,8 @@
       "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News"
     ],
     "strikes": [
+      "US military reportedly repelled drones at UK air base - Southern Cross",
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
-      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
       "US forces respond to unauthorized drone activity at RAF Lakenheath - Military Times",
       "The Atlantic: The Pentagon Ignored Ukraine’s Drone Warfare Lessons. Six U.S. Troops Died as a Result - Мілітарний",
       "US forces strike Iranian drone attempting to drop sea mines in Strait of Hormuz - The Times of Israel"
@@ -766,12 +751,12 @@
       "yes": 1.4
     },
     {
-      "d24h": -0.2,
+      "d24h": 0.0,
       "q": "US-Iran Hormuz Agreement by November 30, 2026?",
       "yes": 0.2
     },
     {
-      "d24h": -2.0,
+      "d24h": -1.0,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
       "yes": 6.5
     },
@@ -806,12 +791,12 @@
       "yes": 0.9
     },
     {
-      "d24h": -4.5,
+      "d24h": -4.0,
       "q": "Iran-Oman Hormuz Agreement by December 31?",
       "yes": 5.5
     },
     {
-      "d24h": 0.4,
+      "d24h": 0.6,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
       "yes": 2.5
     },
@@ -831,7 +816,7 @@
       "yes": 12.5
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.1,
       "q": "Will the U.S. test a nuclear weapon by December 31 2026?",
       "yes": 1.7
     },
@@ -1061,45 +1046,35 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (aviation and shipping). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in ",
+      "convergence": "Only one kind of sign is showing (shipping). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
       "domains": [
-        "Aviation",
         "Shipping"
       ],
       "key": "mideast",
       "lit": [
         {
-          "detail": "No Gulf Airspace Closure Announced, but Iran-War Strikes and Record El Niño Complicate December Charter Planning",
-          "name": "Airspace closures reported (Iran / Israel / Gulf)"
-        },
-        {
           "detail": "Strait of Hormuz -54% vs usual (1.7/day)",
           "name": "Ship traffic through Hormuz down sharply"
         }
       ],
-      "score": 25,
-      "trend": "steady"
+      "score": 15,
+      "trend": "down"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and inter",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
       "domains": [
-        "Markets",
-        "Mobilisation"
+        "Markets"
       ],
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Top-Down Command, Bottom-Up Coercion: The Political Economy of China’s 2026 National Defense Mobilization Law",
-          "name": "Mobilisation / reservist reports (China or Taiwan)"
-        },
-        {
-          "detail": "Australian defence stocks +7.5% vs market over 5 days",
+          "detail": "Australian defence stocks +7.2% vs market over 5 days",
           "name": "Defence stocks outperforming (US / Australia)"
         }
       ],
-      "score": 20,
-      "trend": "steady"
+      "score": 5,
+      "trend": "down"
     },
     {
       "band": "Low",
@@ -1124,20 +1099,10 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and forecast markets jump on nuclear use.",
-      "domains": [
-        "Mobilisation"
-      ],
+      "band": "Low",
       "key": "nuclear",
-      "lit": [
-        {
-          "detail": "Top-Down Command, Bottom-Up Coercion: The Political Economy of China’s 2026 National Defense Mobilization Law",
-          "name": "Mobilisation reports (any major power)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1187,10 +1152,9 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber thre",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (official alerts). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / fi",
       "domains": [
-        "Australian incidents",
         "Official alerts"
       ],
       "key": "cyber",
@@ -1198,14 +1162,10 @@
         {
           "detail": "Northrop Grumman Australia SCS-200 Deployable Network Element v8.1 - cyber.gov",
           "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "Hazeldenes Cyberattack Hits Australia Poultry Supply",
-          "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 20,
-      "trend": "up"
+      "score": 10,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1226,11 +1186,11 @@
         }
       ],
       "score": 25,
-      "trend": "down"
+      "trend": "steady"
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 7.45,
+    "defence_au": 7.15,
     "defence_eu": 5.69,
     "defence_us": 2.5,
     "pandemic": 8.02
@@ -1240,7 +1200,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-02 00:38:00"
+    "stamp": "2026-12-02 00:51:00"
   },
   "status_pages": [
     {
@@ -1262,10 +1222,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": 0.0,
-    "TPG": 0.1,
-    "Telstra": 0.4,
+    "Aussie Broadband": 0.3,
+    "Optus": 1.0,
+    "TPG": 0.2,
+    "Telstra": 0.0,
     "Vodafone": 10.5
   },
   "us_departure_orders": [
