@@ -119,7 +119,8 @@ def build(latest, indicators, campaigns=None):
                                for p in (L.get("prediction_markets") or [])],
         "news_watch": news,
         "chan_chatter": _chan(L.get("chan")),
-        # NOAA scales: g_now / g_forecast are geomagnetic storm levels 0-5 (4+ is severe and is pushed).
+        # NOAA scales 0-5: g_now / g_forecast (geomagnetic storm, 4+ pushed, g_forecast_date says when), s_now (solar
+        # radiation storm, 4+ pushed), r_now (radio blackout, never pushed). Lower levels are for the digest only.
         "space_weather": L.get("space_weather"),
         # Providers' own status pages: first-hand, official. big = the provider's top severity.
         "status_pages": [{k: i.get(k) for k in ("provider", "title", "big", "started", "where", "au")}

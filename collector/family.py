@@ -6,7 +6,7 @@
 - SA Health public alerts: measles exposure sites, mosquito-borne viruses and similar.
 - Shortages of the family's own medicines (private list); food recalls go to the digest only.
 - Family travelling overseas (private list): advice raised, departures ordered, or big events where they are.
-- Severe space weather (solar storms).
+- Space weather strong enough to disrupt Starlink or the power grid (G4+ storms, S4+ radiation storms).
 - Bird flu reaching Australian poultry and fruit fly outbreaks in SA, pushed only if the family keeps animals or fruit.
 
 The family's own lists come from the EW_FAMILY secret (see common.py) and never go into a data file: this repo and
@@ -268,8 +268,9 @@ def fetch_space_weather():
 
 
 def parse_space_weather(d):
-    """NOAA scales: key '0' is now, '1'-'3' are the next days' forecast. G = geomagnetic storm (1-5),
-    R = radio blackout, S = solar radiation storm. Forecasts give probabilities, not a scale, for R and S."""
+    """NOAA scales: key '0' is now, '1'-'3' are today's and the next two days' forecast (UTC dates).
+    G = geomagnetic storm (1-5), R = radio blackout, S = solar radiation storm. Forecasts give probabilities,
+    not a scale, for R and S."""
     def num(x):
         try:
             return int(x)
@@ -277,26 +278,64 @@ def parse_space_weather(d):
             return 0
     now = d.get("0") or {}
     fc = [d.get(k) or {} for k in ("1", "2", "3")]
+    g_fc = [num((f.get("G") or {}).get("Scale")) for f in fc]
+    g_max = max(g_fc or [0])
     return {"g_now": num((now.get("G") or {}).get("Scale")), "r_now": num((now.get("R") or {}).get("Scale")),
             "s_now": num((now.get("S") or {}).get("Scale")),
-            "g_forecast": max([num((f.get("G") or {}).get("Scale")) for f in fc] or [0]),
+            "g_forecast": g_max,
+            # first forecast day reaching the highest level, so an alert can say when
+            "g_forecast_date": next((f.get("DateStamp") for f, g in zip(fc, g_fc) if g == g_max and g > 0), None),
+            "s_forecast_prob": max([num((f.get("S") or {}).get("Prob")) for f in fc] or [0]),
             "stamp": f"{now.get('DateStamp', '')} {now.get('TimeStamp', '')}".strip()}
 
 
+def _when(date_stamp, now):
+    """'later today', 'tomorrow' or a weekday name for a forecast date (NOAA days run on UTC)."""
+    try:
+        day = datetime.strptime(date_stamp, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return "in the next few days"
+    today = now.astimezone(ADL).date()
+    if day <= today:
+        return "later today"
+    if day == today + timedelta(days=1):
+        return "tomorrow"
+    return f"around {day.strftime('%A')}"
+
+
 def space_alerts(sw, state, now, first_run):
-    """Only severe (G4) or extreme (G5) geomagnetic storms. They can upset GPS, satellite links and long-distance radio
-    and strain power grids; phones and MeshCore's short-range radio usually keep working."""
+    """Pushed only when space weather is strong enough to disrupt Starlink (and other satellite services) or
+    Australian power and phone networks:
+    - severe (G4) or extreme (G5) geomagnetic storms, now or forecast: NOAA's own impact notes for these levels
+      include power-grid voltage problems and protection trips, satellite tracking problems and GPS errors for hours;
+    - severe (S4) or extreme (S5) solar radiation storms, now: satellite electronics and orientation problems.
+    Weaker storms and radio blackouts (R scale: short-wave radio on the sunlit side, not Starlink or the grid) are
+    kept in latest.json / brief.json for the page and digest only."""
     a = Alerts(state, now, first_run)
     if not sw:
         return a.out
-    g = max(sw.get("g_now") or 0, sw.get("g_forecast") or 0)
+    g_now, g = sw.get("g_now") or 0, max(sw.get("g_now") or 0, sw.get("g_forecast") or 0)
     if g >= FC["space_g_alert"]:
-        when = "now" if (sw.get("g_now") or 0) >= FC["space_g_alert"] else "forecast in the next few days"
-        a.add(f"space-g{g}", 48, f"Severe solar storm {when} (level {g} of 5)",
-              f"A {'extreme' if g == 5 else 'severe'} solar storm is {when}. GPS and maps may be off by a lot, and satellite "
-              "phones and long-distance radio can drop out. Phones and MeshCore usually keep working. Charge phones and "
-              "power banks in case the grid is affected, and do not rely on GPS alone if driving somewhere new.",
+        size = "extreme" if g == 5 else "severe"
+        if g_now >= FC["space_g_alert"]:
+            title, lead = "happening now", f"An {size} solar storm is happening now." if g == 5 else \
+                f"A {size} solar storm is happening now."
+        else:
+            w = _when(sw.get("g_forecast_date"), now)
+            title, lead = f"expected {w}", f"{'An' if g == 5 else 'A'} {size} solar storm is expected {w}. It may hit " \
+                "less hard than forecast."
+        a.add(f"space-g{g}", 48, f"Solar storm {title} (level {g} of 5)",
+              f"{lead} It can make Starlink and other satellite internet slow or drop out, throw GPS off by a lot, and "
+              "in a big one strain the power grid and cause outages. Phones and MeshCore usually keep working. Charge "
+              "phones, power banks and radios, and do not rely on GPS alone if driving somewhere new.",
               4 if g == 5 else 3, "sunny", category="cyber")
+    s = sw.get("s_now") or 0
+    if s >= FC["space_s_alert"]:
+        a.add(f"space-s{s}", 48, f"Radiation storm from the sun (level {s} of 5)",
+              f"{'An extreme' if s == 5 else 'A severe'} radiation storm from the sun is hitting satellites now. Starlink "
+              "and other satellite internet, and GPS, may drop out or be unreliable for a day or more. It is not a health "
+              "risk on the ground. Charge phones and power banks, and use calls, texts or MeshCore if the internet drops.",
+              4 if s == 5 else 3, "sunny", category="cyber")
     return a.out
 
 

@@ -95,13 +95,40 @@ def test_trips_advice_departures_and_news():
 def test_space_weather():
     d = {"-1": {"G": {"Scale": "1"}}, "0": {"DateStamp": "2026-11-29", "TimeStamp": "06:00:00", "G": {"Scale": "2"},
                                             "R": {"Scale": "0"}, "S": {"Scale": None}},
-         "1": {"G": {"Scale": "4"}}, "2": {"G": {"Scale": "1"}}, "3": {}}
+         "1": {"DateStamp": "2026-11-29", "G": {"Scale": "1"}, "S": {"Prob": "1"}},
+         "2": {"DateStamp": "2026-11-30", "G": {"Scale": "4"}, "S": {"Prob": "10"}},
+         "3": {"DateStamp": "2026-12-01", "G": {"Scale": "4"}}}
     sw = family.parse_space_weather(d)
     assert sw["g_now"] == 2 and sw["g_forecast"] == 4 and sw["s_now"] == 0
+    assert sw["g_forecast_date"] == "2026-11-30" and sw["s_forecast_prob"] == 10
     out = family.space_alerts(sw, {}, EVENING, False)
-    assert len(out) == 1 and "forecast" in out[0]["title"] and out[0]["priority"] == 3
+    assert len(out) == 1 and out[0]["title"] == "Solar storm expected tomorrow (level 4 of 5)" and out[0]["priority"] == 3
+    msg = out[0]["message"]
+    assert "Starlink" in msg and "power grid" in msg and msg.endswith("somewhere new."), "message fits uncut"
+    # a storm forecast for a later day names the day
+    later = family.space_alerts({**sw, "g_forecast_date": "2026-12-02"}, {}, EVENING, False)
+    assert "around Wednesday" in later[0]["title"]
+    # weaker storms stay off the phones
     assert family.space_alerts({"g_now": 3, "g_forecast": 3}, {}, EVENING, False) == []
-    assert family.space_alerts({"g_now": 5, "g_forecast": 0}, {}, EVENING, False)[0]["priority"] == 4
+    # extreme, happening now: higher priority
+    now5 = family.space_alerts({"g_now": 5, "g_forecast": 0}, {}, EVENING, False)
+    assert now5[0]["priority"] == 4 and "happening now" in now5[0]["title"] and now5[0]["message"].startswith("An extreme")
+    assert len(now5[0]["message"]) <= 390
+
+
+def test_space_weather_only_pushes_what_can_hit_starlink_or_the_grid():
+    # severe radiation storm: satellites (Starlink, GPS) affected
+    s4 = family.space_alerts({"g_now": 0, "g_forecast": 0, "s_now": 4}, {}, EVENING, False)
+    assert [a["title"] for a in s4] == ["Radiation storm from the sun (level 4 of 5)"]
+    assert "Starlink" in s4[0]["message"] and s4[0]["message"].endswith("if the internet drops.")
+    assert family.space_alerts({"g_now": 0, "g_forecast": 0, "s_now": 3}, {}, EVENING, False) == []
+    # radio blackouts (short-wave radio only) never push, however strong
+    assert family.space_alerts({"g_now": 0, "g_forecast": 0, "s_now": 0, "r_now": 5}, {}, EVENING, False) == []
+    # the same storm is not re-sent within 48 h; a stronger one is
+    state = {}
+    assert family.space_alerts({"g_now": 0, "g_forecast": 4, "g_forecast_date": "2026-11-30"}, state, EVENING, False)
+    assert family.space_alerts({"g_now": 4, "g_forecast": 4}, state, EVENING, False) == []
+    assert family.space_alerts({"g_now": 5, "g_forecast": 5}, state, EVENING, False)[0]["priority"] == 4
 
 
 def test_biosecurity_only_if_family_keeps_animals_or_fruit():
