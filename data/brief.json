@@ -288,16 +288,19 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-03T02:28:00Z",
+  "generated_at": "2026-12-03T02:39:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": null,
-    "Black Sea": 24,
-    "Israel & Eastern Mediterranean": 14,
+    "Black Sea": 36,
+    "Israel & Eastern Mediterranean": 11,
     "Korea": 2,
-    "Persian Gulf": 6,
-    "South Australia": 8,
+    "Persian Gulf": 4,
+    "South Australia": 9,
+    "Sydney / NSW": 3,
     "Taiwan Strait": 1
   },
   "incidents": [
@@ -313,9 +316,8 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "Monash IVF shares halted after material data breach",
         "Monash IVF in trading halt over 'material' data breach"
       ],
       "needs_confirming": false,
@@ -341,16 +343,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Monash IVF Halts"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Was patient data taken in the Monash IVF breach? The company hasn't said yet"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Was"
     },
     {
       "attack_reported": true,
@@ -424,36 +416,16 @@
       "target": "Hackers Increasingly Exploit"
     },
     {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Iran's hackers are gearing up for AI-powered disruption"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Iran's"
-    },
-    {
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
         "“We Let the World Down”: Microsoft’s Outlook Outage Could Cost Nearly $500 Million",
-        "Microsoft forecasts a 1–2-point KPI impact from Outlook outage",
-        "Microsoft Shares Test $475 Support as Outlook Outage Puts $500 Million Revenue Hit in Focus"
+        "Microsoft outage disrupts Outlook, Teams and AI services for over five hours",
+        "Microsoft forecasts a 1–2-point KPI impact from Outlook outage"
       ],
       "needs_confirming": false,
       "severity": "Warning",
       "target": "Microsoft"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "A quarter of WA jobs are exposed to AI disruption, state economists say"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Other services"
     },
     {
       "attack_reported": false,
@@ -464,6 +436,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Why"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "A quarter of WA jobs are exposed to AI disruption, state economists say"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Other services"
     },
     {
       "attack_reported": false,
@@ -496,9 +478,9 @@
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-03T12:00:00",
-      "avg_handover_min": 51,
-      "cleared_3h": 57,
+      "as_of": "2026-12-03T13:00:00",
+      "avg_handover_min": 50,
+      "cleared_3h": 62,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -521,13 +503,13 @@
     "fires_active": 8,
     "fuel": {
       "brent_aud": 139.8,
-      "change_pct": 2.3,
+      "change_pct": 2.2,
       "pump_cents": 2,
       "week_ago_aud": 136.7
     },
-    "grid_demand_fall_pct": 3.6,
-    "grid_demand_mw": 327,
-    "grid_demand_usual_mw": 396,
+    "grid_demand_fall_pct": 7.4,
+    "grid_demand_mw": 314,
+    "grid_demand_usual_mw": 407,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -535,7 +517,7 @@
         "dist": "25-60 km",
         "event": "Grass Fire",
         "headline": "FOREST RANGE : GRASS FIRE",
-        "id": "F-261203-0066 FOREST RANGE, LOBETHAL RD (GRASS FIRE)",
+        "id": "F-261203-0066 Forest Range, Lobethal Rd (Grass Fire)",
         "level": null,
         "notify": false
       },
@@ -565,7 +547,29 @@
         "pm25": 3
       },
       "air_word": "Good",
-      "days": []
+      "days": [
+        {
+          "date": "2026-12-03",
+          "gust": 50,
+          "rain": 0,
+          "tmax": 25,
+          "tmin": 13
+        },
+        {
+          "date": "2026-12-04",
+          "gust": 44,
+          "rain": 0,
+          "tmax": 23,
+          "tmin": 12
+        },
+        {
+          "date": "2026-12-05",
+          "gust": 34,
+          "rain": 0,
+          "tmax": 28,
+          "tmin": 12
+        }
+      ]
     },
     "possible_blackout": false,
     "power_news": [],
@@ -584,18 +588,18 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.11,
-      "price": 0.663
+      "change_pct": 0.12,
+      "price": 0.6631
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.31,
-      "price": 92.6
+      "change_pct": -2.29,
+      "price": 92.62
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 1.55,
-      "price": 3684.0
+      "change_pct": 1.64,
+      "price": 3687.1
     },
     "VIX": {
       "big_move": false,
@@ -630,17 +634,27 @@
     ],
     "aviation_halt": [
       "The New York Times. . Transportation Secretary Sean Duffy blamed a contractor for the nationwide ground stop last month that caused thousands of flights to be canceled. Duffy acknowledged the FAA could have done more to oversee the work. - Facebook",
-      "Sean Duffy faces Senate skepticism as he deflects blame for ground stop - The Washington Post",
-      "Trump Administration Turns Up Heat on Contractor Behind Nationwide Ground Stop - WSJ"
+      "Trump Administration Turns Up Heat on Contractor Behind Nationwide Ground Stop - WSJ",
+      "Sean Duffy faces Senate skepticism as he deflects blame for ground stop - The Washington Post"
+    ],
+    "bank_outage": [
+      "Home values post steepest fall in 40 years - Australian Broker",
+      "The Sound of VCARB 2026 - Visa Cash App Racing Bulls Formula One Team",
+      "UK’s biggest study visa markets are now the riskiest - The PIE News"
     ],
     "blood": [
       "U.S. Soldiers donate Blood at Camp Walker Blood Drive 2026 [Image 2 of 3] - DVIDS",
       "NATO’s rehearsal of underground warfare in anticipation of a Russian attack suggests chaos ahead - Awani International"
     ],
+    "breach_au": [
+      "Monash IVF in trading halt over 'material' data breach - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Fertility giant Monash IVF to pause trading on ASX after data breach - Nine.com.au",
+      "APRA to launch ‘AI war games’ on finance sector to test readiness - The Australian"
+    ],
     "cables": [
       "The Pacific Islands’ Connectivity Challenge: Building Redundancy in Remote Markets - Telecom Review Asia",
       "The coming subsea war Russia is preparing to cut Britain off from the world - UnHerd",
-      "Vietnam Licenses MViSTA Undersea Cable: 576 Tbps Design Capacity Up 44%, $70 Million Bank MoU - Tech Times"
+      "Inside Europe’s efforts to tackle Russia’s ‘shadow fleet’ - The Weekly Times"
     ],
     "chem": [
       "Syrian ex-general accused over chemical weapons use held in France - The Guardian",
@@ -650,7 +664,7 @@
     "cloud": [
       "Has Anthropic Stock Finally Recovered Its IPO Opening Price? - Disruption Banking",
       "Microsoft recoups costs of major 365 outage in 13 hours - Techzine Global",
-      "Microsoft services outage could cost the company nearly $500 million in lost revenue - Mezha"
+      "Microsoft outage disrupts Outlook, Teams and AI services for over five hours - DD News"
     ],
     "cyber_attrib": [
       "CISA warns of hackers using AI tools to target federal agencies - BleepingComputer",
@@ -663,14 +677,19 @@
       "APRA to launch ‘AI war games’ on finance sector to test readiness - The Australian"
     ],
     "cyber_ot": [
-      "Tens of thousands of UK fridges secured from hackers in secret nationwide operation - BBC",
-      "UK operation wards off risk of cyber-attack on supermarket fridges and freezers - The Guardian",
-      "Hackers plunged dozens of European supermarkets into chaos. It should worry Australians how easy it was - SMH.com.au"
+      "Iran was behind cyber-attack on French supermarket freezers, Paris says | France - The Guardian",
+      "Shop freezers in seven European countries hit by cyber-attack - BBC",
+      "Hackers Turn Up the Heat on Refrigeration Systems - ACHR News"
     ],
     "cyber_state": [
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
       "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News",
       "Sandworm Blamed for Wiper Attack on Polish Power Grid - Dark Reading"
+    ],
+    "cyber_supply": [
+      "Every day is a zero day: how AI is reshaping cyber-defence - IT Brief Australia",
+      "Chrome patches 21 critical vulnerabilities, Claude found 10 - Techzine Global",
+      "DevGating PyPI Malware Hides Until it Reaches Developers - Infosecurity Magazine"
     ],
     "deepfake": [
       "AI-generated welfare chart draws outrage from Australian social media users - AFP Fact Check",
@@ -682,10 +701,10 @@
       "Five people found dead at Westonaria house as police open inquest - The South African Star",
       "Police investigate deaths of five friends in Westonaria - SABC News"
     ],
-    "flash": [
-      "Monash IVF in trading halt over 'material' data breach - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Conneqt Health Enters Trading Halt Pending Material Capital Raising Announcement - Kalkine",
-      "Monash IVF in trading halt over ‘material’ data breach - SMH.com.au"
+    "food_recall": [
+      "Ready-to-eat mussels recalled from Woolworths stores nationally - 7NEWS",
+      "‘Do not eat’: Popular seafood product recalled from supermarket shelves - News24",
+      "Seafood favourite urgently recalled - News.com.au"
     ],
     "fruitfly_sa": [
       "Home-grown fruit movement restricted to curb fruit fly spread in South Australia - FreshPlaza",
@@ -706,7 +725,7 @@
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
       "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill",
-      "Mystery Pneumonia Death Sparks Concern; Trader Joe's Recall; OUD in Young People - MedPage Today"
+      "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
     ],
     "masscas": [
       "FEMA selects Rock County for national disaster response training - WKOW",
@@ -726,8 +745,8 @@
       "In Zakarpattia, the court recognized the mobilization of a student as illegal who could not name subjects at college - Судово-юридична газета"
     ],
     "national_outage": [
-      "Nationwide outage stalls truck processing for some Jaxport tenants - The Business Journals",
       "Cuba’s National Electric Grid Collapses, Reason Unknown - EnergyNow.com",
+      "Nationwide outage stalls truck processing for some Jaxport tenants - The Business Journals",
       "N.L. Hydro reports power restored to Bonne Bay communities - CBC"
     ],
     "outage_au": [
@@ -756,9 +775,9 @@
       "SA’s water crisis costing economy 3% of GDP, World Bank warns - Channel Africa"
     ],
     "scams": [
-      "Microsoft picks Reality Defender, Resemble AI as deepfake detection partners for Teams - Biometric Update",
       "Claims Summit adds underwriting as organisers rethink the format - Insurance Business",
-      "Fraud & Digital Identity News – KYC, Scams & Verification - FF News"
+      "Fraud & Digital Identity News – KYC, Scams & Verification - FF News",
+      "SEON Updates Fraud Checks to Let Low-Risk AI Agent Requests Through - Fintech Singapore"
     ],
     "scams_au": [
       "Retirement dreams shattered as elderly woman loses more than $800,000 in stocks scam - News24",
@@ -773,8 +792,8 @@
       "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army - Anadolu Ajansı"
     ],
     "strikes": [
-      "US military reportedly repelled drones at UK air base - Southern Cross",
       "Iranian drone that killed 6 US troops in Kuwait evaded air defenses: Report - Anadolu Ajansı",
+      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)",
       "Fano Claims Su-27 Hit at Bahir Dar - MiGFlug",
       "U.S. repelled drone incursion at British air base - The Washington Post"
@@ -832,7 +851,7 @@
       "yes": 4.3
     },
     {
-      "d24h": -0.3,
+      "d24h": -0.4,
       "q": "Will Russia invade a NATO country by December 31, 2026?",
       "yes": 1.2
     },
@@ -1125,7 +1144,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +12.6% vs market over 5 days",
+          "detail": "Australian defence stocks +12.8% vs market over 5 days",
           "name": "Defence stocks outperforming (US / Australia)"
         }
       ],
@@ -1140,24 +1159,19 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (mobilisation and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) an",
+      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
       "domains": [
-        "Mobilisation",
-        "Undersea cables"
+        "Mobilisation"
       ],
       "key": "russia",
       "lit": [
         {
           "detail": "The Government of the Republic of Estonia has given permission to call up 245 reservists for defence readiness exercise Okas 26-1 – Estonian",
           "name": "Mobilisation / reservist reports (Russia / NATO)"
-        },
-        {
-          "detail": "Russia vessel NEFRIT ~388 min",
-          "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
-      "score": 25,
-      "trend": "up"
+      "score": 15,
+      "trend": "down"
     },
     {
       "band": "Low",
@@ -1224,12 +1238,11 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (ai-enabled hacking, cloud services and fraud waves). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and cloud services). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake ",
       "domains": [
         "AI-enabled hacking",
-        "Cloud services",
-        "Fraud waves"
+        "Cloud services"
       ],
       "key": "ai",
       "lit": [
@@ -1240,18 +1253,14 @@
         {
           "detail": "Microsoft recoups costs of major 365 outage in 13 hours",
           "name": "Major cloud or AI service outage"
-        },
-        {
-          "detail": "Microsoft picks Reality Defender, Resemble AI as deepfake detection partners for Teams",
-          "name": "Surge in AI voice-clone / deepfake scams in Australia"
         }
       ],
-      "score": 30,
-      "trend": "up"
+      "score": 25,
+      "trend": "down"
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 12.64,
+    "defence_au": 12.85,
     "defence_eu": 0.33,
     "defence_us": 0.62,
     "pandemic": 8.33
@@ -1261,7 +1270,7 @@
     "g_now": 0,
     "r_now": 0,
     "s_now": 0,
-    "stamp": "2026-12-03 02:37:00"
+    "stamp": "2026-12-03 02:42:00"
   },
   "status_pages": [
     {
