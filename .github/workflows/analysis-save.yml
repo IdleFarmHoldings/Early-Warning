@@ -1,0 +1,72 @@
+name: Save analysis
+run-name: Save analysis ${{ inputs.run_id }}
+
+# Started by the scheduled Claude analysis (it cannot write files to GitHub itself). It hands over the board's
+# status object and any phone alerts, gzipped and base64-encoded; tools/save_analysis.py checks them and writes
+# data/status.json and alerts/outbox/*.json on the live-data branch. If there are alerts, the collector is
+# started so it delivers them within a minute or two (a running collector also picks them up on its own).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Analysis run id, like 20261203T0615Z"
+        required: true
+      status:
+        description: "status.json, gzip + base64 (optional)"
+        required: false
+        default: ""
+      alerts:
+        description: "JSON list of alerts, gzip + base64 (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: analysis-save
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the live data
+        uses: actions/checkout@v4
+        with:
+          ref: live-data
+          path: _data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check and write the files
+        id: save
+        env:
+          EW_DATA: _data
+          RUN_ID: ${{ inputs.run_id }}
+          STATUS_GZ: ${{ inputs.status }}
+          ALERTS_GZ: ${{ inputs.alerts }}
+          NTFY_PROACTIVE: ${{ secrets.NTFY_PROACTIVE }}
+          NTFY_REACTIVE: ${{ secrets.NTFY_REACTIVE }}
+        run: python tools/save_analysis.py
+      - name: Commit to live-data
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          cd _data
+          git config user.name "early-warning-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/status.json alerts/outbox 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -q -m "analysis: $RUN_ID"
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done
+          echo "could not push to live-data"; exit 1
+      - name: Start the collector to deliver alerts
+        if: steps.save.outputs.alerts != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run collector.yml --ref main

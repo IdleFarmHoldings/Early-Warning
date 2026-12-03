@@ -1,0 +1,144 @@
+"""Save what a Claude analysis run produced onto the live-data branch.
+
+The scheduled analysis cannot write files to GitHub directly, so it starts the "Save analysis" workflow
+(.github/workflows/analysis-save.yml) and hands it:
+  STATUS_GZ  the board's status object (data/status.json), gzipped then base64-encoded (may be empty)
+  ALERTS_GZ  a JSON list of phone alerts, gzipped then base64-encoded (may be empty); each one is
+             {"slug", "channel", "title", "message", "priority", "tags"}
+  RUN_ID     the run's UTC id, like 20261203T0615Z (alert files are named alerts/outbox/<RUN_ID>-<slug>.json)
+
+Everything is checked before anything is written, so a bad payload writes nothing and fails the workflow
+(the analysis sees the failure and says so). Usage: EW_DATA=_data python tools/save_analysis.py
+"""
+import base64
+import gzip
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+RUN_ID = re.compile(r"^\d{8}T\d{4}Z$")
+SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
+CHANNELS = ("proactive", "reactive", "both")
+MAX_ALERTS = 10
+STATUS_KEYS = ("updatedAt", "level", "levelName", "headline", "summary", "categories")
+
+
+class Invalid(ValueError):
+    pass
+
+
+def decode(blob):
+    """base64(gzip(json)) -> object; empty -> None."""
+    blob = (blob or "").strip()
+    if not blob:
+        return None
+    try:
+        return json.loads(gzip.decompress(base64.b64decode(blob, validate=True)).decode("utf-8"))
+    except Exception as e:  # noqa: BLE001 - any decoding problem is the same failure for the caller
+        raise Invalid(f"could not decode payload: {type(e).__name__}: {e}") from None
+
+
+def check_status(s):
+    if not isinstance(s, dict):
+        raise Invalid("status must be a JSON object")
+    missing = [k for k in STATUS_KEYS if k not in s]
+    if missing:
+        raise Invalid(f"status is missing {', '.join(missing)}")
+    if not isinstance(s["level"], int) or not 1 <= s["level"] <= 5:
+        raise Invalid("status level must be a whole number 1-5")
+    if not isinstance(s["categories"], list) or not s["categories"]:
+        raise Invalid("status categories must be a non-empty list")
+    return s
+
+
+def check_alerts(alerts):
+    if not isinstance(alerts, list):
+        raise Invalid("alerts must be a JSON list")
+    if len(alerts) > MAX_ALERTS:
+        raise Invalid(f"too many alerts ({len(alerts)}); at most {MAX_ALERTS}")
+    out, slugs = [], set()
+    for i, a in enumerate(alerts, 1):
+        if not isinstance(a, dict):
+            raise Invalid(f"alert {i} must be a JSON object")
+        slug = str(a.get("slug") or "")
+        if not SLUG.match(slug) or slug in slugs:
+            raise Invalid(f"alert {i}: slug must be unique, lower-case letters, digits and dashes (got {slug!r})")
+        slugs.add(slug)
+        if a.get("channel") not in CHANNELS:
+            raise Invalid(f"alert {i}: channel must be one of {', '.join(CHANNELS)}")
+        title, message = str(a.get("title") or "").strip(), str(a.get("message") or "").strip()
+        if not title or not message:
+            raise Invalid(f"alert {i}: needs a non-empty title and message")
+        p = a.get("priority")
+        if not isinstance(p, int) or not 1 <= p <= 5:
+            raise Invalid(f"alert {i}: priority must be a whole number 1-5")
+        tags = a.get("tags") or ["memo"]
+        if not isinstance(tags, list):
+            raise Invalid(f"alert {i}: tags must be a list")
+        out.append((slug, {"channel": a["channel"], "title": title, "message": message, "priority": p,
+                           "tags": [str(t) for t in tags][:5]}))
+    return out
+
+
+def private_words():
+    """The ntfy topic names (from the workflow's secrets): these must never reach the public repo."""
+    words = []
+    for var in ("NTFY_PROACTIVE", "NTFY_REACTIVE"):
+        v = (os.environ.get(var) or "").strip().rstrip("/")
+        if v:
+            words.append(v.rsplit("/", 1)[-1])
+    return [w for w in words if len(w) >= 6]
+
+
+def save(data_root, status_blob, alerts_blob, run_id):
+    """Check everything, then write. Returns the list of paths written (relative to data_root)."""
+    status, alerts = decode(status_blob), decode(alerts_blob)
+    if status is None and alerts is None:
+        raise Invalid("nothing to save: both status and alerts are empty")
+    if not RUN_ID.match(run_id or ""):
+        raise Invalid(f"run id must look like 20261203T0615Z (got {run_id!r})")
+    if status is not None:
+        check_status(status)
+    checked = check_alerts(alerts) if alerts is not None else []
+    for w in private_words():
+        if w in json.dumps(status) or w in json.dumps(alerts):
+            raise Invalid("payload contains a private ntfy topic name; refusing to write it to the public repo")
+    root = Path(data_root)
+    outbox = root / "alerts" / "outbox"
+    for slug, _ in checked:
+        rel = f"alerts/outbox/{run_id}-{slug}.json"
+        if (root / rel).exists() or (root / "alerts" / "sent" / f"{run_id}-{slug}.json").exists():
+            raise Invalid(f"{rel} already exists (alert already saved)")
+    written = []
+    if status is not None:
+        (root / "data").mkdir(parents=True, exist_ok=True)
+        (root / "data" / "status.json").write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n")
+        written.append("data/status.json")
+    if checked:
+        outbox.mkdir(parents=True, exist_ok=True)
+    for slug, a in checked:
+        (outbox / f"{run_id}-{slug}.json").write_text(json.dumps(a, indent=2, ensure_ascii=False) + "\n")
+        written.append(f"alerts/outbox/{run_id}-{slug}.json")
+    return written
+
+
+def main():
+    try:
+        written = save(os.environ.get("EW_DATA", "."), os.environ.get("STATUS_GZ"), os.environ.get("ALERTS_GZ"),
+                       os.environ.get("RUN_ID"))
+    except Invalid as e:
+        print(f"save_analysis: NOT SAVED: {e}")
+        return 1
+    alerts = sum(1 for w in written if w.startswith("alerts/"))
+    print(f"save_analysis: wrote {', '.join(written)}")
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a") as f:
+            f.write(f"alerts={alerts}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

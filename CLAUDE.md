@@ -11,6 +11,7 @@ This repo is public: never put the family's town, suburb, home coordinates or nt
 | Collector | `collector/run.py`, GitHub Actions `collector.yml` | Every 15 min: polls feeds, applies rules, pushes alerts to ntfy, writes data. Each run loops ~50 min and checks the outbox every minute, also during a full check (a watcher thread in `run.py`). |
 | Watchdog | `collector/watchdog.py`, `watchdog.yml` | Every 30 min: restarts a stalled collector, alerts if data is over 2 h old. |
 | Analysis | Scheduled Claude task "Early warning analysis" (04:39 and 16:39 Adelaide, Opus 5.5) | Reads `data/brief.json`, searches the news, updates the board and `data/status.json`, writes alerts to `alerts/outbox/`. |
+| Save analysis | `tools/save_analysis.py`, `analysis-save.yml` (manual dispatch) | The analysis can't write to GitHub itself: it dispatches this workflow with `status` and `alerts` (gzip + base64) and a `run_id`; it checks them, writes `data/status.json` and `alerts/outbox/*.json` on live-data, and starts the collector if there are alerts. |
 | Scorecard | Scheduled Claude task "Early warning monthly scorecard" | Judges last month's alerts into `data/scorecard.json`. |
 | Family page | `index.html` (+ `analytics.html`, `plan.html`) on GitHub Pages | Reads live data from the `live-data` branch via raw.githubusercontent.com. |
 | Phone alerts | ntfy.sh, topics in secrets `NTFY_PROACTIVE` / `NTFY_REACTIVE` | Proactive = "Early warning" channel; reactive = "Confirmed only". |
