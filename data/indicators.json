@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T21:14:00Z",
+  "generated_at": "2026-12-03T21:29:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -213,25 +213,25 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (military air). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
       "domains": [
-        "Military air"
+        "Markets"
       ],
       "key": "taiwan",
       "lit": [
         {
-          "detail": "raaf 6 vs usual 0.5",
-          "domain": "Military air",
-          "id": "lift",
-          "name": "Military airlift or RAAF surge",
-          "short": "Military airlift or RAAF surge",
-          "weight": 10
+          "detail": "Australian defence stocks +6.5% vs market over 5 days",
+          "domain": "Markets",
+          "id": "def",
+          "name": "Defence stocks outperforming (US / Australia)",
+          "short": "Defence stocks outperforming",
+          "weight": 5
         }
       ],
       "name": "Taiwan Strait / South China Sea crisis",
       "sa_impact": "Trade and fuel: most of Australia's refined fuel and many goods pass the South China Sea. A blockade would disrupt fuel, medicines and electronics within weeks; Australian forces could be drawn in.",
-      "score": 10,
-      "trend": "up",
+      "score": 5,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Maritime",
@@ -264,6 +264,12 @@
           "weight": 15
         },
         {
+          "domain": "Military air",
+          "id": "lift",
+          "name": "Military airlift or RAAF surge",
+          "weight": 10
+        },
+        {
           "domain": "Diplomatic",
           "id": "dep",
           "name": "New US embassy departure order (Taiwan / China)",
@@ -286,12 +292,6 @@
           "id": "blood",
           "name": "Military blood drives / field hospitals (China / Taiwan)",
           "weight": 10
-        },
-        {
-          "domain": "Markets",
-          "id": "def",
-          "name": "Defence stocks outperforming (US / Australia)",
-          "weight": 5
         },
         {
           "domain": "Cyber",
@@ -390,14 +390,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [
+        "Markets"
+      ],
       "key": "russia",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "European defence stocks +5.6% vs market over 5 days",
+          "domain": "Markets",
+          "id": "def",
+          "name": "European defence stocks outperforming (5 days)",
+          "short": "European defence stocks outperforming",
+          "weight": 5
+        }
+      ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 0,
-      "trend": "down",
+      "score": 5,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -457,12 +468,6 @@
           "domain": "State signalling",
           "id": "signals",
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "weight": 5
-        },
-        {
-          "domain": "Markets",
-          "id": "def",
-          "name": "European defence stocks outperforming (5 days)",
           "weight": 5
         },
         {
@@ -640,11 +645,12 @@
       "why": "The 2023 Optus outage cut mobile, NBN, EFTPOS and some 000 calls nationwide for 12 hours. Hostile states pre-position in critical infrastructure; GPS jamming over Australia would be a new and serious sign."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (chemical weapons and health). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "band": "High",
+      "convergence": "Signs are converging across 3 separate areas (chemical weapons, health and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more). The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and australian medicine or ppe shortage reports.",
       "domains": [
         "Chemical weapons",
-        "Health"
+        "Health",
+        "Markets"
       ],
       "key": "bio",
       "lit": [
@@ -655,6 +661,14 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)",
           "short": "WHO outbreak report",
           "weight": 15
+        },
+        {
+          "detail": "Pandemic-response stocks (masks, hazmat, vaccines, tests) +8.2% vs market over 5 days",
+          "domain": "Markets",
+          "id": "pharma",
+          "name": "Pandemic-response stocks outperforming (5 days)",
+          "short": "Pandemic stocks rising",
+          "weight": 20
         },
         {
           "detail": "Could the extradition of a former Assad adviser unlock justice for Syria’s chemical attack victims?",
@@ -675,8 +689,8 @@
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 40,
-      "trend": "down",
+      "score": 60,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Health",
@@ -688,12 +702,6 @@
           "domain": "Trade",
           "id": "exports",
           "name": "Countries restricting medical supply exports",
-          "weight": 20
-        },
-        {
-          "domain": "Markets",
-          "id": "pharma",
-          "name": "Pandemic-response stocks outperforming (5 days)",
           "weight": 20
         },
         {
