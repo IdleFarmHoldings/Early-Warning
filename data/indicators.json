@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T06:41:00Z",
+  "generated_at": "2026-12-03T06:44:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -389,26 +389,15 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
-      "domains": [
-        "Mobilisation"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [],
       "key": "russia",
-      "lit": [
-        {
-          "detail": "The Government of the Republic of Estonia has given permission to call up 245 reservists for defence readiness exercise Okas 26-1 – Estonian",
-          "domain": "Mobilisation",
-          "id": "mob",
-          "name": "Mobilisation / reservist reports (Russia / NATO)",
-          "short": "Mobilisation / reservist reports",
-          "weight": 15
-        }
-      ],
+      "lit": [],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 15,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -420,6 +409,12 @@
           "domain": "Military air",
           "id": "air",
           "name": "Unusual military air activity (Eastern Europe)",
+          "weight": 15
+        },
+        {
+          "domain": "Mobilisation",
+          "id": "mob",
+          "name": "Mobilisation / reservist reports (Russia / NATO)",
           "weight": 15
         },
         {
@@ -560,15 +555,26 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [],
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "domains": [
+        "Cyber"
+      ],
       "key": "ausinfra",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "Information security manual (December 2026) - cyber.gov",
+          "domain": "Cyber",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "short": "New Australian cyber alert",
+          "weight": 15
+        }
+      ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 0,
-      "trend": "down",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Communications",
@@ -587,12 +593,6 @@
           "id": "gps",
           "name": "GPS degradation over SA or NSW",
           "weight": 25
-        },
-        {
-          "domain": "Cyber",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "weight": 15
         },
         {
           "domain": "Mobilisation",
@@ -716,13 +716,22 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (australian incidents). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
-        "Australian incidents"
+        "Australian incidents",
+        "Official alerts"
       ],
       "key": "cyber",
       "lit": [
+        {
+          "detail": "Information security manual (December 2026) - cyber.gov",
+          "domain": "Official alerts",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "short": "New Australian cyber alert",
+          "weight": 10
+        },
         {
           "detail": "Tech Bytes: Australian banks face AI cyberattack stress tests as digital crime costs billions",
           "domain": "Australian incidents",
@@ -734,8 +743,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 10,
-      "trend": "down",
+      "score": 20,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -765,12 +774,6 @@
           "domain": "Ransomware",
           "id": "ransom",
           "name": "Australian ransomware victims above normal",
-          "weight": 10
-        },
-        {
-          "domain": "Official alerts",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
           "weight": 10
         },
         {
