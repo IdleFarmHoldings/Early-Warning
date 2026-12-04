@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T17:38:00Z",
+  "generated_at": "2026-12-04T17:53:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -384,13 +384,22 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (electronic warfare and markets). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unusual military air activity (eastern europe), mobilisation / reservist reports (russia / nato) and us nuclear command aircraft unusual.",
       "domains": [
+        "Electronic warfare",
         "Markets"
       ],
       "key": "russia",
       "lit": [
+        {
+          "detail": "gps_blacksea 80 vs usual 28.0",
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Baltic / Black Sea)",
+          "short": "GPS jamming spike",
+          "weight": 15
+        },
         {
           "detail": "European defence stocks +5.3% vs market over 5 days",
           "domain": "Markets",
@@ -402,15 +411,9 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 5,
-      "trend": "steady",
+      "score": 20,
+      "trend": "up",
       "unlit": [
-        {
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Baltic / Black Sea)",
-          "weight": 15
-        },
         {
           "domain": "Military air",
           "id": "air",
@@ -658,7 +661,7 @@
           "weight": 15
         },
         {
-          "detail": "Pandemic-response stocks (masks, hazmat, vaccines, tests) +11.8% vs market over 5 days",
+          "detail": "Pandemic-response stocks (masks, hazmat, vaccines, tests) +12.5% vs market over 5 days",
           "domain": "Markets",
           "id": "pharma",
           "name": "Pandemic-response stocks outperforming (5 days)",
