@@ -717,7 +717,9 @@ function renderConcerns(st, ind){
       <details><summary>What we watch for and why</summary><p class="why" style="margin:6px 0">${esc(w.why)}</p><ul>${w.unlit.map(i=>`<li class="why">${esc(i.name)}</li>`).join("")}</ul></details>` : "";
     const scen = (c.scenarios||[]).length ? `<h4>How it could play out</h4><div class="sc">${c.scenarios.map(x=>`<b>${x.likelihood!=null?esc(x.likelihood)+"%":""}</b><span><b style="font-family:var(--body);font-weight:600;text-align:left">${esc(x.name)}</b> — ${esc(x.sa_impact||"")}</span>`).join("")}</div>` : (w?`<h4>What it would mean for SA</h4><p class="why" style="margin:0">${esc(w.sa_impact)}</p>`:"");
     const acts = (c.actions||[]).length ? `<h4>What to do, and why</h4><div class="act">${c.actions.map(a=>`<div>${esc(a.action)}<span>${esc(a.reason||"")}</span></div>`).join("")}</div>` : "";
-    const drv = (c.drivers||[]).length ? `<h4>Why we think so</h4><ul>${c.drivers.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>` : "";
+    if (typeof c.drivers==="string") c.drivers=[c.drivers];
+    if (!Array.isArray(c.drivers)) c.drivers=[];
+    const drv = c.drivers.length ? `<h4>Why we think so</h4><ul>${c.drivers.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>` : "";
     const stripe = c.likelihood!=null ? col(c.likelihood) : (w ? col(w.score) : "var(--line)");
     const badge = c.likelihood!=null
       ? `<span class="badge2" style="color:${col(c.likelihood)}"><span class="word">${word(c.likelihood)}</span> ${esc(c.likelihood)}%${moveArrow(c)}<small>${moveTxt(c)}</small></span>`
