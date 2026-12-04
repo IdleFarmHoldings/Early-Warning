@@ -120,7 +120,9 @@ def test_australian_bank_hack_in_the_news_is_a_warning_naming_australia():
     # Australians are hit, but only news says so: a Warning saying so, not the repeating emergency alarm (24 Nov)
     assert s["severity"] == "Warning" and s["au_proof"] is True and s["news_only_critical"] is True
     out = I.incident_alerts([s], state, NOW, first_run=False)
-    assert out[0]["channels"] == ["proactive"] and out[0]["priority"] == 4 and "in Australia" in out[0]["title"]
+    # A confirmed hack of a big Australian bank also reaches the Confirmed-only channel, still without the alarm (4 Dec)
+    assert out[0]["channels"] == ["proactive", "reactive"] and out[0]["priority"] == 4 and "in Australia" in out[0]["title"]
+    assert "not confirmed any outage" in out[0]["message"]
 
 
 def test_market_moves_are_marked_for_the_digest_not_pushed():

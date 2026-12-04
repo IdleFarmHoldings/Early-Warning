@@ -46,7 +46,9 @@ file format or alert rule they depend on, update the prompts too (or tell the us
 - Cyber/outage triage weighs proximity, spread and criticality (core internet > banks/payments > major platform
   > obscure app). Critical (both channels, priority 5) needs evidence Australians are hit: a headline naming
   Australia or an Australian company, or our own telemetry. An Australian outlet running an overseas story is
-  not enough. A Microsoft-type platform outage is a Warning.
+  not enough. A Microsoft-type platform outage is a Warning. A confirmed hack of a big Australian company that many
+  people use (supermarket, bank, telco, fuel, health, government; tier 3+) also goes to the Confirmed-only channel,
+  at priority 4 with no emergency alarm (user's choice, 4 Dec 2026).
 - News alone never sets off the emergency alarm (priority 5, both channels, repeats). Critical also needs something
   measured or first-hand to agree: our own telemetry (carrier drop, SA grid demand collapse) or a provider's status
   page. A news-only incident that would be Critical goes out once as a Warning saying so, and is marked

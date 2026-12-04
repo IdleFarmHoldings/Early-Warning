@@ -331,6 +331,14 @@ def incident_alerts(scored, state, now, first_run):
         if first_run:
             continue
         crit = s["severity"] == "Critical"
+        # A confirmed hack of a big Australian company that many people use (supermarket, bank, telco, fuel,
+        # health, government; tier 3+) also goes to the Confirmed-only channel, as a normal priority 4 alert
+        # without the emergency alarm (user's choice, 4 Dec 2026, after the Woolworths breach reached only the
+        # Early warning channel). A hack has no telemetry to agree with it, so the news-only rule that keeps the
+        # emergency alarm off does not keep it off this channel; the alarm itself stays off (priority 4).
+        au_hack = (not crit and s.get("attack") and s["confirmed"] and s["criticality"] >= 3
+                   and s["proximity"] >= 2 and s.get("au_proof", False))
+        channels = ["proactive", "reactive"] if (crit or au_hack) else ["proactive"]
         top = s["headlines"][0]["title"] if s["headlines"] else ""
         where = {3: "in SA", 2: "in Australia", 1: "worldwide"}.get(s["proximity"], "")
         unclear = s["proximity"] == 2 and not s.get("au_proof", True)
@@ -344,7 +352,7 @@ def incident_alerts(scored, state, now, first_run):
         if firsthand and s["reports"] == len(firsthand):
             # Only the provider's own status page so far: say so plainly instead of "1 reports from 1 outlets".
             h = firsthand[0]
-            out.append({"key": key, "channels": ["proactive", "reactive"] if crit else ["proactive"], "category": "cyber",
+            out.append({"key": key, "channels": channels, "category": "cyber",
                         "title": f"{s['target']}: {what} {where}".strip()[:90],
                         "message": (f"{h['title']}. The company has declared a major incident on its own status page, "
                                     "so websites and apps that rely on it may not work for a while. "
@@ -354,12 +362,13 @@ def incident_alerts(scored, state, now, first_run):
                         "priority": 5 if crit else 4, "confirmed": True,
                         "tags": ["rotating_light" if crit else "warning"]})
             continue
-        out.append({"key": key, "channels": ["proactive", "reactive"] if crit else ["proactive"], "category": "cyber",
+        out.append({"key": key, "channels": channels, "category": "cyber",
                     "title": f"{s['target']}: {what} {where}".strip()[:90],
                     "message": (f"{top}. {s['reports']} reports from {s['outlets']} outlets"
                                 + (f"; also affecting {', '.join(s['sectors'][:3])}" if s["sectors"] else "")
                                 + (". Not yet clear whether Australians are affected" if unclear else "")
-                                + (". News reports only so far; our own checks have not confirmed it"
+                                + ((". Our own checks have not confirmed any outage" if au_hack else
+                                    ". News reports only so far; our own checks have not confirmed it")
                                    if s.get("news_only_critical") else "")
                                 + f". {advice} Check the board.")[:390],
                     "priority": 5 if crit else 4, "confirmed": s["confirmed"],

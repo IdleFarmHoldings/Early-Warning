@@ -212,3 +212,29 @@ def test_carrier_drop_telemetry_makes_a_phone_outage_critical():
     tele = {"Telstra": {"bgp": {"drop_pct": 45}}}
     s = by_target(I.triage(news, NOW, {}, telecom=tele))["Phone & internet networks"]
     assert s["severity"] == "Critical" and s["measured"] is True
+
+
+def test_confirmed_hack_of_big_australian_company_also_goes_to_confirmed_only():
+    """4 Dec 2026: the Woolworths breach (14 million members) reached only the Early warning channel. Confirmed hacks
+    of big Australian companies now go to both channels at priority 4, without the emergency alarm."""
+    woolies = feed("Woolworths Database of 14 Million Australian Shoppers Hacked - Bloomberg.com",
+                   "Woolworths confirms data breach by cybercriminals impacting customers - ABC News",
+                   "Woolworths hit by cyberattack on massive customer database - Nine.com.au", key="cyber_au")
+    state = {}
+    out = I.incident_alerts(I.triage(woolies, NOW, state), state, NOW, first_run=False)
+    assert len(out) == 1, out
+    assert out[0]["channels"] == ["proactive", "reactive"] and out[0]["priority"] == 4, out[0]
+    # A small company's breach stays on the Early warning channel only
+    ivf = feed("Monash IVF confirms patient data was stolen by hackers in cyberattack - ABC News",
+               "Monash IVF hacked - highly sensitive data stolen - Insurance Business",
+               "Australia's Monash IVF says cyberattack exposed sensitive patient information - Reuters", key="cyber_au")
+    state = {}
+    for a in I.incident_alerts(I.triage(ivf, NOW, state), state, NOW, first_run=False):
+        assert a["channels"] == ["proactive"], a
+    # An overseas card hack carried by an Australian paper is not an Australian hack
+    us = feed("Hackers breach US bank vendor, thousands of customers' data leaked - Herald Sun",
+              "US bank vendor hacked, customer data stolen - Reuters",
+              "Bank vendor breach hits thousands of US customers - CNN", key="cyber_au")
+    state = {}
+    for a in I.incident_alerts(I.triage(us, NOW, state), state, NOW, first_run=False):
+        assert a["channels"] == ["proactive"], a
