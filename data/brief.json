@@ -288,20 +288,32 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-04T00:37:00Z",
+  "generated_at": "2026-12-04T00:53:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": null,
-    "Black Sea": 45,
-    "Israel & Eastern Mediterranean": 3,
-    "Korea": 1,
-    "Persian Gulf": 11,
-    "South Australia": 5,
-    "Sydney / NSW": 3,
+    "Black Sea": 50,
+    "Israel & Eastern Mediterranean": 0,
+    "Korea": 2,
+    "Persian Gulf": 10,
+    "South Australia": 6,
+    "Sydney / NSW": 2,
     "Taiwan Strait": 0
   },
   "incidents": [
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "Monash IVF says breach copied health data, Medicare information may be involved"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Health & hospitals"
+    },
     {
       "attack_reported": true,
       "confirmed": false,
@@ -346,6 +358,16 @@
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
+        "Australia’s Monash IVF says cyberattack exposed sensitive patient information"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Australia"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
         "Worst fears confirmed in Monash IVF hack"
       ],
       "needs_confirming": false,
@@ -364,9 +386,8 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "Monash IVF Halts Share Trading After 'Material' Data Breach",
         "Monash IVF Halts Trading After Data Breach Detection"
       ],
       "needs_confirming": false,
@@ -395,24 +416,13 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "American Bar Association site down since Nov. 24 after AI-powered attacks",
         "American Bar Association battles AI-powered cyberattack"
       ],
       "needs_confirming": false,
       "severity": "Info",
       "target": "American Bar Association"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Perplexity Thwarts Cyberattack Executed by Autonomous AI Agent"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Perplexity Thwarts"
     },
     {
       "attack_reported": true,
@@ -443,6 +453,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Perplexity Foils Autonomous"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Autonomous AI agent cyberattack: Perplexity’s account"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Autonomous AI"
     },
     {
       "attack_reported": false,
@@ -497,7 +517,7 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.7,
+    "Iran": 0.5,
     "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
@@ -506,8 +526,8 @@
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-04T11:00:00",
-      "avg_handover_min": 60,
-      "cleared_3h": 52,
+      "avg_handover_min": 62,
+      "cleared_3h": 54,
       "p1_on_time_pct": 72.0,
       "p2_month": "Oct-26",
       "p2_on_time_pct": 52.7,
@@ -526,27 +546,18 @@
       "Mount Lofty Ranges": "Moderate / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 8,
+    "fires_active": 7,
     "fuel": {
-      "brent_aud": 136.8,
+      "brent_aud": 136.7,
       "change_pct": -0.5,
       "pump_cents": 0,
       "week_ago_aud": 137.4
     },
-    "grid_demand_fall_pct": 16.5,
-    "grid_demand_mw": 782,
-    "grid_demand_usual_mw": 615,
+    "grid_demand_fall_pct": 19.0,
+    "grid_demand_mw": 720,
+    "grid_demand_usual_mw": 577,
     "grid_lor_level": 0,
     "nearby_incidents": [
-      {
-        "area": "122C NICHOLLS RD NORTON SUMMIT",
-        "dist": "25-60 km",
-        "event": "Grass Fire",
-        "headline": "NORTON SUMMIT : GRASS FIRE",
-        "id": "F-261204-0059 NORTON SUMMIT, NICHOLLS RD (GRASS FIRE)",
-        "level": null,
-        "notify": false
-      },
       {
         "area": "YOUNGHUSBAND",
         "dist": "25-60 km",
@@ -605,18 +616,18 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.22,
-      "price": 0.6621
+      "change_pct": -0.24,
+      "price": 0.662
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -5.36,
-      "price": 90.22
+      "change_pct": -5.4,
+      "price": 90.18
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 2.07,
-      "price": 3755.6
+      "change_pct": 2.22,
+      "price": 3761.3
     },
     "VIX": {
       "big_move": false,
@@ -632,7 +643,9 @@
     },
     "shocks": [],
     "tracking_glitch": false,
-    "traffic_not_normal": {}
+    "traffic_not_normal": {
+      "AE": "DOWN"
+    }
   },
   "nc3": "normal",
   "news_watch": {
@@ -641,23 +654,20 @@
       "Australian Banks to Face AI-Powered Cyberattack Stress Tests - Crypto News Australia",
       "AWS Warns Hackers Are Targeting MCP Servers With AI Agents - Forbes"
     ],
-    "airspace": [
-      "Qatar Airways Operates Limited Flights to and from Doha - https://safariindia.com/"
-    ],
     "avian_au": [
+      "Czechia Launches Extraordinary Inspections of Imported Eggs and Poultry Meat - PoultryMed",
       "Spain confines chickens, other poultry as bird flu risk rises - A News",
-      "International Experts Call for Science-Based Trade Rules on Avian Influenza Vaccination - PoultryMed",
       "WOAH urges tighter surveillance amid rising bird flu cases - The Poultry Site"
     ],
     "aviation_halt": [
       "L3Harris, Transportation Secretary Duffy Disagree Over Ground Stop Probe - Aviation Week",
-      "Sean Duffy blames contractor for nationwide ground stop, but admits gaps in oversight - NPR",
-      "Duffy Seeks Probe of FAA Contractor After Nationwide Ground Stop - MeriTalk"
+      "Ground stop can't stop family and friends traveling to see loved one perform in Jersey Boys - 9News",
+      "Sean Duffy blames contractor for nationwide ground stop, but admits gaps in oversight - NPR"
     ],
     "bank_outage": [
       "The Domestic View: Trade-offs are getting larger - CommBank",
-      "Cadbury Extends CommBank Matildas Partnership to 2030 - Mirage News",
-      "‘Catastrophic job losses’ predicted after visa refusal spike - Times Higher Education"
+      "Cliff Notes: byte-sized growth - Westpac IQ",
+      "Cadbury Extends CommBank Matildas Partnership to 2030 - Mirage News"
     ],
     "blood": [
       "Expats feel more at home with volunteer work - China Daily",
@@ -681,11 +691,11 @@
     ],
     "cloud": [
       "The 10 Biggest Cloud Outages Of 2026 - CRN",
-      "Demetriou: Protecting your business from system outages and cyber disasters - Long Island Business News",
-      "AI Providers Could Face Direct EU Financial Oversight - PYMNTS.com"
+      "The five stages of AI disruption – and how to harness it - Cornell Chronicle",
+      "Demetriou: Protecting your business from system outages and cyber disasters - Long Island Business News"
     ],
     "cyber_attrib": [
-      "FBI warns hackers weaponizing ARTEX AI framework to automate attacks on energy, manufacturing, telecom - Industrial Cyber",
+      "Spy agency warns active Russian hackers targeting Australian industry - ABC News & Headlines – Australian Broadcasting Corporation",
       "NCSC Warns of Major Leap in AI Cyber Threat - DIGIT.FYI",
       "Busted! Alleged Aussie hackers linked to TeamPCP arrested in joint AFP-FBI-WAPF operation - Cyber Daily"
     ],
@@ -722,17 +732,17 @@
     "flash": [
       "Stealth Group Holdings Enters Trading Halt Pending Proposed Acquisition Announcement - Kalkine",
       "Monash IVF in trading halt over 'material' data breach - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Etoiles Capital Group Co., Ltd. Notified of Anticipated Delisting from The Nasdaq Stock Market - Yahoo! Finance Canada"
+      "A Flash Crash Drops Bitcoin and Ethereum - Cointribune"
     ],
     "food_recall": [
       "Seafood favourite urgently recalled - The Australian",
-      "‘Do not eat’: Popular seafood product recalled from supermarket shelves - News24",
-      "‘Illness’: Warning to seafood lovers as product is recalled - The New Daily"
+      "‘Illness’: Warning to seafood lovers as product is recalled - The New Daily",
+      "Which Samphire mussels are recalled? The 500g cooked and chilled packs sold at Woolworths - Nacionale"
     ],
     "fuel_au": [
-      "Australian mining faces diesel disruption as Fortescue targets US$1 billion in annual fuel savings - Proactive Investors Australia",
       "Philippines declares national energy emergency as Asia risks energy crisis amid Iran war - ABC News - Breaking News, Latest News and Videos",
-      "Why Australia’s House Prices Are Falling So Sharply - Bloomberg.com"
+      "Australian mining faces diesel disruption as Fortescue targets US$1 billion in annual fuel savings - Proactive Investors Australia",
+      "Why Australia’s House Prices Are Falling So Sharply - Bloomberg"
     ],
     "gulf_strikes": [
       "Four hurt in Saudi Arabia as debris from Houthi missile hits Riyadh tower - Al Jazeera",
@@ -749,7 +759,7 @@
     "masscas": [
       "How do hospitals prepare for emergencies? - Canadian Medical Association | CMA",
       "Rock County one of six communities chosen across the country to receive FEMA training - GazetteXtra",
-      "Army investigation indicates air defenses failed in deadly Kuwait attack but stops short of assigning blame - ABC News - Breaking News, Latest News and Videos"
+      "US soldiers' accounts contradict Army's finding that it made 'every effort' to deter Iranian strike - Laredo Morning Times"
     ],
     "medexport": [
       "Austria Advances Pharmacy Vaccinations From 2027 as Active Ingredient Prescription Proposal Stalls - NAVLIN DAILY",
@@ -771,9 +781,9 @@
       "Delta Air Lines hit by second tech outage in 11 days, early flights delayed - Jang"
     ],
     "outage_au": [
-      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
+      "How the Microsoft outage is affecting Australia - ABC News & Headlines – Australian Broadcasting Corporation",
       "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au",
-      "Westpac outage hits thousands of Aussies - News.com.au"
+      "The Microsoft outage is part of a growing trend. This is how to prepare for further disruption - SBS"
     ],
     "reservists": [
       "‘Draft evasion on steroids’: reservists accuse Eisenkot of betrayal over ultra-Orthodox coalition deal - Ynetnews",
@@ -784,8 +794,8 @@
       "Facing US & Russian threats, Denmark to join France-led nuclear deterrence initiative for Europe - Firstpost"
     ],
     "sahealth": [
+      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
       "Hospital and entertainment venue on alert as Adelaide measles outbreak spreads - Nine.com.au"
     ],
     "sapn": [
@@ -810,8 +820,8 @@
       "Iran Claims 5 Hormuz Mine Strikes And Won’t Name A Single Ship - https://houseofsaud.com/",
       "US Says Struck Iranian Vessel Laying Sea Mines in Hormuz - ASHARQ AL-AWSAT English",
       "Middle East latest: Four injured after debris from intercepted Houthi missile hits Riyadh tower - The National",
-      "Violating Tanker Strikes Sea Mine in Strait of Hormuz - Tasnim",
-      "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News"
+      "Strait Of Hormuz Attacks Outpace The 1980s Tanker War’s Worst Year - https://houseofsaud.com/",
+      "Violating Tanker Strikes Sea Mine in Strait of Hormuz - Tasnim"
     ],
     "strikes": [
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - United States Central Command (.mil)",
@@ -893,7 +903,7 @@
       "yes": 2.2
     },
     {
-      "d24h": 0.0,
+      "d24h": 0.3,
       "q": "NATO/EU troops fighting in Ukraine by December 31, 2026?",
       "yes": 3.4
     },
@@ -1149,19 +1159,9 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
-      "domains": [
-        "Markets"
-      ],
       "key": "taiwan",
-      "lit": [
-        {
-          "detail": "Australian defence stocks +5.8% vs market over 5 days",
-          "name": "Defence stocks outperforming (US / Australia)"
-        }
-      ],
-      "score": 5,
-      "trend": "up"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Low",
@@ -1241,7 +1241,7 @@
           "name": "New Australian cyber alert (ACSC)"
         },
         {
-          "detail": "Australian Banks to Face AI-Powered Cyberattack Stress Tests",
+          "detail": "Australia’s Monash IVF says cyberattack exposed sensitive patient information",
           "name": "Major Australian cyber incident reported"
         }
       ],
@@ -1271,7 +1271,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 5.75,
+    "defence_au": 4.7,
     "defence_eu": 4.39,
     "defence_us": 0.72,
     "pandemic": 8.23
@@ -1283,7 +1283,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-04 00:41:00"
+    "stamp": "2026-12-04 00:54:00"
   },
   "status_pages": [
     {
@@ -1306,9 +1306,9 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
-    "Optus": 5.1,
+    "Optus": 0.0,
     "TPG": 0.0,
-    "Telstra": 0.7,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
