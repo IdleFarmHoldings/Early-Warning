@@ -288,15 +288,17 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-04T13:47:00Z",
+  "generated_at": "2026-12-04T14:02:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 19,
-    "Black Sea": 50,
+    "Baltic / Kaliningrad": 18,
+    "Black Sea": 57,
     "Israel & Eastern Mediterranean": 0,
     "Korea": 0,
-    "Persian Gulf": 24,
+    "Persian Gulf": 12,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -358,16 +360,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Bad delivery: DoorDash confirms AI-powered cyber attack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Bad"
-    },
-    {
-      "attack_reported": true,
       "confirmed": false,
       "headlines": [
         "Doordash is the latest victim of an AI-powered cyberattack"
@@ -425,30 +417,10 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Mission Possible"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "EU vows to cut Russian visas 'to the minimum'. What does that actually mean?"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Other services"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "Man Who Rafted Down LA River Taken Into Custody"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Man Who Rafted"
     }
   ],
   "internet_drop_pct": {
-    "China": 1.7,
+    "China": 1.8,
     "Iran": 0.0,
     "Israel": 0.0,
     "Russia": 0.0,
@@ -458,8 +430,8 @@
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-05T00:00:00",
-      "avg_handover_min": 77,
-      "cleared_3h": 59,
+      "avg_handover_min": 76,
+      "cleared_3h": 57,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -481,13 +453,13 @@
     "fires_active": 8,
     "fuel": {
       "brent_aud": 136.1,
-      "change_pct": -0.9,
+      "change_pct": -0.8,
       "pump_cents": -1,
-      "week_ago_aud": 137.3
+      "week_ago_aud": 137.2
     },
-    "grid_demand_fall_pct": 1.5,
-    "grid_demand_mw": 1404,
-    "grid_demand_usual_mw": 1381,
+    "grid_demand_fall_pct": 0.7,
+    "grid_demand_mw": 1415,
+    "grid_demand_usual_mw": 1396,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -504,17 +476,10 @@
       "air": {
         "aqi": 36,
         "peak_pm25_48h": 13,
-        "pm25": 9
+        "pm25": 11
       },
       "air_word": "Good",
       "days": [
-        {
-          "date": "2026-12-04",
-          "gust": 45,
-          "rain": 0,
-          "tmax": 24,
-          "tmin": 13
-        },
         {
           "date": "2026-12-05",
           "gust": 33,
@@ -528,6 +493,13 @@
           "rain": 0,
           "tmax": 37,
           "tmin": 16
+        },
+        {
+          "date": "2026-12-07",
+          "gust": 72,
+          "rain": 0,
+          "tmax": 21,
+          "tmin": 10
         }
       ]
     },
@@ -548,23 +520,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.46,
-      "price": 0.6605
+      "change_pct": -0.58,
+      "price": 0.6597
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -5.32,
-      "price": 88.0
+      "change_pct": -5.1,
+      "price": 88.2
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.27,
-      "price": 3723.1
+      "change_pct": -0.9,
+      "price": 3736.8
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 4.6,
-      "price": 19.31
+      "change_pct": 3.63,
+      "price": 19.13
     }
   },
   "national_shocks": {
@@ -605,8 +577,8 @@
     ],
     "bank_outage": [
       "Bitcoin tumbles to a two-year low as Wall Street swings with Nvidia - CommBank",
-      "The UK study visa data through September 2026 in four charts - ICEF Monitor",
-      "Mission Possible: Barrister Laina Chan lays down the law with AI - Startup Daily"
+      "VIDEO: CBA boss urges spending cuts and pushes for bigger tax overhaul - ABC News & Headlines – Australian Broadcasting Corporation",
+      "The UK study visa data through September 2026 in four charts - ICEF Monitor"
     ],
     "blood": [
       "Expats feel more at home with volunteer work - China Daily",
@@ -620,12 +592,12 @@
     "cables": [
       "Tariff deadlines and Red Sea risks loom over shipping in early 2027 - Kuehne+Nagel",
       "Estonian survey finds 10 wrecks in Gulf of Finland minefield, GNSS interference cuts 2026 coverage - Baird Maritime",
-      "Fiber optic cable cut degrades internet in Porto Santo - Madeira Island News Blog"
+      "Vietnam, France discuss strategic maritime cooperation - Thông tấn xã Việt Nam (TTXVN)"
     ],
     "chem": [
       "What's behind Israel's warning about chemical weapons in Iran? - DW.com",
       "France charges Syria ex-general over chemical weapons use - The New Arab",
-      "France charges Syrian ex-general over chemical weapons attacks — judicial source - The Times of Israel"
+      "Lebanon arrests former Assad aide over 2013 chemical attack that killed hundreds - New Castle News"
     ],
     "cloud": [
       "Why Did Anthropic’s Shares Drop After Nasdaq-100 Inclusion Announcement? - Disruption Banking",
@@ -633,9 +605,9 @@
       "AI is expanding ambition, says AWS tech chief - ITWeb"
     ],
     "cyber_attrib": [
-      "Spy agency warns active Russian hackers targeting Australian industry - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Busted! Alleged Aussie hackers linked to TeamPCP arrested in joint AFP-FBI-WAPF operation - Cyber Daily",
-      "NCSC Warns of Major Leap in AI Cyber Threat - DIGIT.FYI"
+      "FBI warns hackers weaponizing ARTEX AI framework to automate attacks on energy, manufacturing, telecom - Industrial Cyber",
+      "NCSC Warns of Major Leap in AI Cyber Threat - DIGIT.FYI",
+      "Busted! Alleged Aussie hackers linked to TeamPCP arrested in joint AFP-FBI-WAPF operation - Cyber Daily"
     ],
     "cyber_au": [
       "Woolworths data breach has the potential to be largest in Australian history - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -660,22 +632,22 @@
     "deepfake": [
       "Central Bank warns of fake AI-generated videos impersonating CBSL Governor - Newswire",
       "Images of Obama sporting 'blue wave' T-shirts are AI-generated - AFP Fact Check",
-      "Chula President Brings Thai Perspective to APEC Panel on Higher Education and AI - The Malaysian Reserve"
+      "Trump takes down image from his social media platform that depicted him as a Jesus-like figure - ABC News - Breaking News, Latest News and Videos"
     ],
     "dieoff": [
-      "Five people found dead at Westonaria house as police open inquest - The South African Star",
       "El Niño Shrinks Amazon Lake by 70% - 03/12/2026 - Science and Health - Folha de S.Paulo",
+      "Anthrax Kills Seven Dairy Cows on a Farm in Añora, Córdoba, Spain's Agriculture Ministry Reports - Nature World News",
       "Botswana Suspects Water Failure in Deaths of 41 Elephants Near Diamond Mine - 매일경제"
     ],
     "flash": [
       "Santana Minerals Enters Trading Halt Pending Fast-track Approvals Act Consent Decision - Kalkine",
-      "Bitcoin Briefly Plunges 15% in Flash Crash, Narrowly Holds $50,000 as Fear Gauge Spikes to Highest Since FTX Collapse - BigGo Finance",
-      "Stealth Group Holdings Enters Trading Halt Pending Proposed Acquisition Announcement - Kalkine"
+      "Monash IVF hacked - highly sensitive data stolen - Insurance Business",
+      "Bitcoin Briefly Plunges 15% in Flash Crash, Narrowly Holds $50,000 as Fear Gauge Spikes to Highest Since FTX Collapse - BigGo Finance"
     ],
     "food_recall": [
       "Seafood favourite urgently recalled - News.com.au",
-      "Egg recall linked to salmonella upgraded to highest risk level by FDA - ABC News - Breaking News, Latest News and Videos",
-      "Food recalls to watch right now: Updated Dec. 2026 - Center for Science in the Public Interest"
+      "Food recalls to watch right now: Updated Dec. 2026 - Center for Science in the Public Interest",
+      "Bottled Water Recalled Nationwide Over Laceration Risk—What to Know - Martha Stewart"
     ],
     "fuel_au": [
       "Australian uranium technology advances as US seeks to strengthen domestic nuclear fuel supplies - Proactive Investors Australia",
@@ -683,16 +655,16 @@
       "Ukrainian strikes are exacerbating the fuel shortage in Russia, according to intelligence reports - UA.NEWS"
     ],
     "gulf_strikes": [
-      "Four hurt in Saudi Arabia as debris from Houthi missile hits Riyadh tower - Al Jazeera",
       "Houthi rebels strike central Riyadh for first time in years-long war - France 24",
+      "Four hurt in Saudi Arabia as debris from Houthi missile hits Riyadh tower - Al Jazeera",
       "Four injured by shrapnel in Riyadh as intercepted Houthi missile hits office tower - The Guardian",
       "Saudi-led coalition intercepts Houthi cruise missile over Riyadh, vows firm response - Anadolu Ajansı",
       "Saudi-led coalition intercepts Houthi cruise missile over Riyadh, vows firm response - A News"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill",
-      "Zayn Malik hospitalised with mystery illness - News.com.au"
+      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au",
+      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill"
     ],
     "masscas": [
       "Corona, CA – Minor Injuries Reported in Car Collision on Interstate 15According to California Highway Patrol logs, the pileup took place around 4:40 p.m. on December 3, 2026, on southbound Interstate 15, south of Magnolia Avenue.\n\nCorona, CA – At least one person suffered minor injuries in a multi-Vehicle collision that happened Thursday afternoon in Corona.\n\nAccording to California Highway Patrol logs, the pileup took place around 4:40 p.m. on December 3, 2026, on southbound Interstate 15, south of Magnolia Avenue.\n\nFive vehicles, including a black Jeep and a white Lexus, were involved in the accident.\n\nFirefighters and paramedics responded to the area and evaluated the motorists.\n\nAt least one of them was treated for minor injuries.\n\nAuthorities are investigating to establish the cause of the collision.https://www.pacificattorneygroup.com/accident-news/corona-ca-minor-injuries-reported-in-car-collision-on-interstate-15 - Facebook",
@@ -712,19 +684,18 @@
       "Scrapped rainwater tank requirement could leave South Australians exposed to drought, advocates warn - The Cool Down"
     ],
     "national_outage": [
-      "Nearly two centuries later, Florence reassembles famous triptych by Paolo Uccello, misunderstood genius of the Renaissance - EL PAÍS English",
       "Union Minister Pralhad Joshi Highlights India’s Renewable Energy Leadership and Investment Commitments at 31st CII Partnership Summit in Visakhapatnam - www.pib.gov.in",
       "Delta Air Lines hit by second tech outage in 11 days, early flights delayed - Jang"
     ],
     "outage_au": [
       "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine",
-      "Telstra outage Australia: From trains to EV charging, these are the services affected - SMH.com.au",
-      "Australia to strengthen telecom networks after new Optus outage - Capacity Media"
+      "Australia to strengthen telecom networks after new Optus outage - Capacity Media",
+      "Telstra outage Australia: From trains to EV charging, these are the services affected - SMH.com.au"
     ],
     "reservists": [
       "Flick plans double call-up after Yamal absence - شبكة تواصل الإخبارية",
       "UK Ministry of Defence sent letters to only half of strategic reservists — Defence24 - UA.NEWS",
-      "Required number of reservists for 2026 training exercises ensured, says deputy defense minister - Armenpress"
+      "‘Draft evasion on steroids’: reservists accuse Eisenkot of betrayal over ultra-Orthodox coalition deal - Ynetnews"
     ],
     "sahealth": [
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
@@ -748,22 +719,22 @@
       "Iran Claims 5 Hormuz Mine Strikes And Won’t Name A Single Ship - https://houseofsaud.com/",
       "Iran claims more tankers hitting sea mines in Strait of Hormuz despite U.S. military protection - CBS News",
       "Violating Tanker Strikes Sea Mine in Strait of Hormuz - Tasnim",
-      "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army - Anadolu Ajansı",
-      "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News"
+      "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News",
+      "U.S. Destroys Iranian Drone Boat Over Strait of Hormuz: How the Blockade Got Here - Around Prague"
     ],
     "strikes": [
       "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - United States Central Command (.mil)",
-      "Iranian drone that killed 6 US troops in Kuwait evaded air defenses: Report - Anadolu Ajansı",
       "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
+      "Iranian drone that killed 6 US troops in Kuwait evaded air defenses: Report - Anadolu Ajansı",
       "VIDEO | US forces disable ship attempting to evade Iran blockade - Baird Maritime",
       "US forces strike Iranian uncrewed vessel laying mines in Hormuz - Seatrade Maritime News"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": 0.0,
+      "d24h": 0.2,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 3.2
+      "yes": 3.4
     },
     {
       "d24h": 0.3,
@@ -801,7 +772,7 @@
       "yes": 1.2
     },
     {
-      "d24h": -0.6,
+      "d24h": -0.7,
       "q": "Will China invade Taiwan by June 30, 2027?",
       "yes": 4.7
     },
@@ -826,9 +797,9 @@
       "yes": 6.0
     },
     {
-      "d24h": -0.3,
+      "d24h": -1.0,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 1.5
+      "yes": 1.1
     },
     {
       "d24h": 0.0,
@@ -1111,7 +1082,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "European defence stocks +5.7% vs market over 5 days",
+          "detail": "European defence stocks +5.6% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
         }
       ],
@@ -1159,7 +1130,7 @@
           "name": "Pandemic-response stocks outperforming (5 days)"
         },
         {
-          "detail": "France charges Syrian ex-general over chemical weapons attacks — judicial source",
+          "detail": "Lebanon arrests former Assad aide over 2013 chemical attack that killed hundreds",
           "name": "Chemical / nerve-agent attack or mass poisoning reported"
         }
       ],
@@ -1211,7 +1182,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": 3.18,
-    "defence_eu": 5.65,
+    "defence_eu": 5.57,
     "defence_us": 0.72,
     "pandemic": 8.23
   },
@@ -1222,7 +1193,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-04 13:51:00"
+    "stamp": "2026-12-04 14:04:00"
   },
   "status_pages": [
     {
@@ -1246,7 +1217,7 @@
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
     "Optus": 0.0,
-    "TPG": 0.1,
+    "TPG": 0.2,
     "Telstra": 0.0,
     "Vodafone": 0.0
   },
