@@ -1,9 +1,9 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
   "acsc": [
-    "Information security manual (December 2026) - cyber.gov",
     "Acting now on post-quantum cryptography - cyber.gov",
     "Recent experiences of AI-enabled offensive security tools - cyber.gov",
+    "Information security manual (December 2026) - cyber.gov",
     "AI and the future of cryptography - cyber.gov",
     "Report Cyber - cyber.gov"
   ],
@@ -161,13 +161,13 @@
         "other_explanations": "A government has publicly linked some of these attacks to China, but not every incident here is confirmed as part of it."
       },
       "incidents": [
+        "2026-12-05 United States: American Bar Association takes website offline after AI-powered cyberattack (same pattern)",
         "2026-12-04 United States: Chinese hackers reportedly used AI to breach US government systems including FBI, CIA (named attacker)",
         "2026-12-04 United States: China-Linked Hackers Suspected in AI-Assisted CIA and FBI Breaches, NYT Reports (named attacker)",
         "2026-12-04 United States: Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies (named attacker)",
-        "2026-12-03 United Kingdom: UK bank customers hit by 737,000-card data breach (same pattern)",
-        "2026-12-02 Canada: Visa Warns of Rising AI-Enabled Fraud as Canadian Payment Threats Evolve - Fintech.ca | (same pattern)"
+        "2026-12-03 United Kingdom: UK bank customers hit by 737,000-card data breach (same pattern)"
       ],
-      "incidents_7d": 14,
+      "incidents_7d": 15,
       "official_warning": true,
       "score": 100,
       "sectors": [
@@ -288,20 +288,18 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {
-    "maritime": "TimeoutError: "
-  },
+  "failed_sources": {},
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-05T13:36:00Z",
+  "generated_at": "2026-12-05T13:51:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": 21,
-    "Black Sea": 35,
-    "Israel & Eastern Mediterranean": 13,
+    "Black Sea": 42,
+    "Israel & Eastern Mediterranean": 8,
     "Korea": 0,
-    "Persian Gulf": 5,
+    "Persian Gulf": 6,
     "South Australia": null,
     "Sydney / NSW": null,
-    "Taiwan Strait": 1
+    "Taiwan Strait": 2
   },
   "incidents": [
     {
@@ -327,19 +325,9 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Australia’s Monash IVF Hit by Cyberattack, Sensitive Patient Data Exposed"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Australia"
-    },
-    {
-      "attack_reported": true,
       "confirmed": true,
       "headlines": [
-        "China-linked hackers behind AI-powered breaches at US agencies",
+        "China-linked hackers behind AI breaches in US: reports",
         "China-linked hackers behind AI-powered breaches at US agencies, NYT reports",
         "China-linked hackers allegedly breached CIA, FBI using AI-powered tool"
       ],
@@ -351,11 +339,31 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "Australia’s Monash IVF Hit by Cyberattack, Sensitive Patient Data Exposed"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Australia"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "China-Linked Hackers Suspected Of Using AI To Breach US Government Agencies"
       ],
       "needs_confirming": false,
       "severity": "Info",
       "target": "China-Linked Hackers Suspected"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "American Bar Association takes website offline after AI-powered cyberattack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "American Bar Association"
     },
     {
       "attack_reported": true,
@@ -389,9 +397,9 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 1.6,
+    "China": 1.5,
     "Iran": 0.0,
-    "Israel": 0.2,
+    "Israel": 0.1,
     "Russia": 0.0,
     "South Korea": 0.1,
     "Taiwan": 0.0
@@ -399,8 +407,8 @@
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-06T00:00:00",
-      "avg_handover_min": 61,
-      "cleared_3h": 61,
+      "avg_handover_min": 62,
+      "cleared_3h": 57,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -424,18 +432,27 @@
       "Mount Lofty Ranges": "Extreme / Extreme"
     },
     "fire_danger_ok": true,
-    "fires_active": 9,
+    "fires_active": 10,
     "fuel": {
       "brent_aud": 139.1,
       "change_pct": 1.9,
       "pump_cents": 2,
       "week_ago_aud": 136.6
     },
-    "grid_demand_fall_pct": 1.0,
+    "grid_demand_fall_pct": 0.0,
     "grid_demand_mw": 1375,
-    "grid_demand_usual_mw": 1371,
+    "grid_demand_usual_mw": 1381,
     "grid_lor_level": 0,
     "nearby_incidents": [
+      {
+        "area": "101 FORRESTALL RD ELIZABETH DOWNS",
+        "dist": "10-25 km",
+        "event": "Structure Fire",
+        "headline": "ELIZABETH DOWNS : STRUCTURE FIRE",
+        "id": "F-261206-0004 ELIZABETH DOWNS, FORRESTALL RD (STRUCTURE FIRE",
+        "level": null,
+        "notify": false
+      },
       {
         "area": "YOUNGHUSBAND",
         "dist": "25-60 km",
@@ -532,9 +549,9 @@
   "nc3": "normal",
   "news_watch": {
     "ai_hack": [
-      "China-linked hackers behind AI-powered breaches at US agencies, NYT reports - Reuters",
+      "China-linked hackers behind AI breaches in US: reports - Michael West Media",
       "AI-powered cyberattacks: China-linked hackers suspected of breaching CIA, FBI and other US agencies - Ynetnews",
-      "China-linked hackers behind AI-powered breaches at US agencies - NST Online"
+      "American Bar Association takes website offline after AI-powered cyberattack - TechGig"
     ],
     "airspace": [
       "Air traffic resumes at Riyadh airport after temporary suspension - Roya News",
@@ -562,8 +579,8 @@
     ],
     "breach_au": [
       "Woolworths warns customers to brace for scams after data breach - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Woolworths Group Investigating cyber security incident - Woolworths Group",
-      "Woolies won’t pay ransom as hackers run riot - The Australian"
+      "Woolies won’t pay ransom as hackers run riot - The Australian",
+      "Woolworths Group Investigating cyber security incident - Woolworths Group"
     ],
     "cables": [
       "Vietnam, France discuss strategic maritime cooperation - Thông tấn xã Việt Nam (TTXVN)"
@@ -581,7 +598,7 @@
     "cyber_attrib": [
       "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times",
       "China-linked hackers behind AI-powered breaches at US agencies, NYT reports - Reuters",
-      "AI-powered cyberattacks: China-linked hackers suspected of breaching CIA, FBI and other US agencies - Ynetnews"
+      "NYT: China-linked hackers suspected of breaching CIA and FBI systems with AI - Nacionale"
     ],
     "cyber_au": [
       "Woolworths warns customers to brace for scams after data breach - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -601,7 +618,7 @@
     "cyber_supply": [
       "CISA Flags Three Critical Security Flaws in PingIDM and Microsoft Azure - The 420.in",
       "Drupal Patches Two Critical Actively Exploited Flaws - Wisevoter",
-      "CISA Flags Critical Azure API Management Flaw - Wisevoter"
+      "Post-Quantum Encryption on Cloudflare: Visitors and Origin - www.cyberkendra.com"
     ],
     "deepfake": [
       "YouTube Cuts Subscription Payouts for Fully AI-Generated Music, Expands Voice Clone Detection - Dawan Africa",
@@ -631,8 +648,8 @@
     "gulf_strikes": [
       "Loud explosion heard in Riyadh as Saudi-led coalition intercepts Houthi missile - Anadolu Ajansı",
       "Four injured by shrapnel in Riyadh as intercepted Houthi missile hits office tower - The Guardian",
-      "Coalition: Houthis attack Farasan port with ballistic missile - Arab News",
       "Houthi rebels strike central Riyadh for first time in years-long war - France 24",
+      "Coalition: Houthis attack Farasan port with ballistic missile - Arab News",
       "Saudi-led coalition says downed missile, drone headed for Riyadh region - Al Arabiya English"
     ],
     "illness": [
@@ -660,12 +677,12 @@
     "outage_au": [
       "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
       "Australia's Optus apologises for outage that disrupted emergency calls - Reuters",
-      "Westpac outage hits thousands of Aussies - News.com.au"
+      "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine"
     ],
     "reservists": [
       "IDF introduces fitness tests for reservists: what happens if they fail? - Ynetnews",
-      "WW3 fears explode as 17,000 Brits answer urgent MoD call-up - Daily Express",
-      "Thousands of veterans ignore Ministry of Defence call to prepare for war - inkl"
+      "Thousands of veterans ignore Ministry of Defence call to prepare for war - AOL.co.uk",
+      "Future journalist with a deferment was mobilized in one day and appointed a shooter: what the court decided - Судово-юридична газета"
     ],
     "ru_signals": [
       "Marchand torches 200m free record in relay, but US triumphant in Beijing - Free Malaysia Today"
@@ -690,21 +707,21 @@
       "Iran Claims 5 Hormuz Mine Strikes And Won’t Name A Single Ship - https://houseofsaud.com/",
       "Iran's Army Says U.S. F-16 Downed by American Friendly Fire; U.S. Probing Crash - Haaretz",
       "Iranian Guards say tanker explodes near Strait of Hormuz as US strikes Iranian sea drone - marketscreener.com",
-      "Iran claims more tankers hitting sea mines in Strait of Hormuz despite U.S. military protection - CBS News"
+      "U.S. Destroys Iranian Drone Boat Over Strait of Hormuz: How the Blockade Got Here - Around Prague"
     ],
     "strikes": [
       "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
-      "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM - Anadolu Ajansı",
       "Shafaq News..US forces destroy Iranian mine-laying drone boat - شفق نيوز",
+      "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM - Anadolu Ajansı",
       "US base in Poland could be a ‘bargaining chip’ with Putin - TVP World",
       "US forces destroy mine-laying drone boat in Strait of Hormuz - Stars and Stripes"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": 1.6,
+      "d24h": 1.4,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 4.9
+      "yes": 4.8
     },
     {
       "d24h": 0.3,
@@ -742,9 +759,9 @@
       "yes": 1.7
     },
     {
-      "d24h": 0.4,
+      "d24h": 0.5,
       "q": "Will Russia invade another country in 2026?",
-      "yes": 1.5
+      "yes": 1.6
     },
     {
       "d24h": 0.2,
@@ -752,7 +769,7 @@
       "yes": 4.9
     },
     {
-      "d24h": 0.3,
+      "d24h": 0.2,
       "q": "Will Russia invade a NATO country by December 31, 2026?",
       "yes": 1.1
     },
@@ -787,9 +804,9 @@
       "yes": 1.1
     },
     {
-      "d24h": 2.0,
+      "d24h": 3.0,
       "q": "Will Russia invade another country by December 31, 2027?",
-      "yes": 14.5
+      "yes": 15.5
     },
     {
       "d24h": 0.0,
@@ -1158,7 +1175,7 @@
         }
       ],
       "score": 20,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Elevated",
@@ -1171,7 +1188,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "China-linked hackers behind AI-powered breaches at US agencies, NYT reports",
+          "detail": "AI-powered cyberattacks: China-linked hackers suspected of breaching CIA, FBI and other US agencies",
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
@@ -1200,7 +1217,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-05 13:37:00"
+    "stamp": "2026-12-05 13:55:00"
   },
   "status_pages": [
     {
@@ -1214,10 +1231,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": 3.0,
+    "Aussie Broadband": 0.3,
+    "Optus": 2.0,
     "TPG": 0.0,
-    "Telstra": 0.2,
+    "Telstra": 0.4,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
