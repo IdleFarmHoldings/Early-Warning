@@ -289,17 +289,19 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-06T05:34:00Z",
+  "generated_at": "2026-12-06T05:49:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 68,
-    "Black Sea": 36,
-    "Israel & Eastern Mediterranean": 2,
+    "Baltic / Kaliningrad": 84,
+    "Black Sea": 71,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 0,
-    "Persian Gulf": 5,
+    "Persian Gulf": 12,
     "South Australia": 0,
-    "Sydney / NSW": 0,
+    "Sydney / NSW": 1,
     "Taiwan Strait": 0
   },
   "incidents": [
@@ -307,17 +309,19 @@
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
+        "Woolworths Confirms Customer Data Stolen in Cyberattack on 14 Million-Record Database",
         "Woolworths hack exposes data of 14 million Australian shoppers",
         "Woolies won’t pay ransom as hackers run riot"
       ],
       "needs_confirming": false,
-      "severity": "Info",
+      "severity": "Warning",
       "target": "Supermarkets & food"
     },
     {
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
+        "China-linked hackers suspected of using AI to breach US intelligence networks",
         "China-linked hackers used AI tool to breach US agencies, report says",
         "China-linked hackers behind AI breaches in US: reports"
       ],
@@ -390,37 +394,36 @@
       "confirmed": true,
       "headlines": [
         "Google and Microsoft Outage: 74 Countries, $7B Hit",
-        "Microsoft outage disrupts Outlook, Teams and AI services for over five hours",
         "Microsoft shares fall 2–4% as OpenAI revenue stall and cloud outage weigh"
       ],
       "needs_confirming": false,
-      "severity": "Warning",
+      "severity": "Info",
       "target": "Microsoft"
     },
     {
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
-        "Watch 9News Latest Stories - Season 2026 - Teen driver granted bail over Melbourne crash that killed pregnant woman"
+        "CNA938 Rewind - Google Cloud outage exposes risks: Are banks too dependent on Big Tech?"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Watch"
+      "target": "Google"
     }
   ],
   "internet_drop_pct": {
-    "China": 2.0,
+    "China": 1.9,
     "Iran": 0.0,
-    "Israel": 0.2,
+    "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-06T15:00:00",
-      "avg_handover_min": 59,
-      "cleared_3h": 64,
+      "as_of": "2026-12-06T16:00:00",
+      "avg_handover_min": 62,
+      "cleared_3h": 60,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -447,18 +450,28 @@
       "Mount Lofty Ranges": "Extreme / Extreme"
     },
     "fire_danger_ok": true,
-    "fires_active": 15,
+    "fires_active": 16,
     "fuel": {
       "brent_aud": 139.1,
       "change_pct": 1.9,
       "pump_cents": 2,
       "week_ago_aud": 136.6
     },
-    "grid_demand_fall_pct": 9.2,
-    "grid_demand_mw": 1390,
-    "grid_demand_usual_mw": 558,
+    "grid_demand_fall_pct": 4.3,
+    "grid_demand_mw": 1466,
+    "grid_demand_usual_mw": 624,
     "grid_lor_level": 0,
-    "nearby_incidents": [],
+    "nearby_incidents": [
+      {
+        "area": "TUNGKILLO",
+        "dist": "25-60 km",
+        "event": "Grass Fire",
+        "headline": "TUNGKILLO : GRASS FIRE",
+        "id": "F-261206-0059 Tungkillo, Randell Rd / Ayres Rd  (Grass Fire)",
+        "level": null,
+        "notify": false
+      }
+    ],
     "outlook": {
       "air": {
         "aqi": 28,
@@ -555,17 +568,17 @@
     "bank_outage": [
       "The RBA is poised to hit the pause button as economists tip rate cuts as soon as May - Capital Brief",
       "France to slash tourist visas for Russians and tighten curbs on diplomats - TVP World",
-      "US launches 'aggressive foreign labour visa fraud audit' of H-1B, PERM programmes - Deccan Herald"
+      "Spy chief warns 'we could be in for some difficult times' as wars around the world spread, overlap - Fortune"
     ],
     "blood": [
       "Tribute in London celebrates sacrifices of Syrian wartime medical workers - Arab News",
-      "These drops of blood represent compassion and sharing with the sick. - Vietnam.vn",
+      "The \"Heart of the Mountainous Region\" voluntary blood donation program is scheduled to take place on December 26th. - Vietnam.vn",
       "Military doctors are dedicated to examining and treating patients in Africa. - Vietnam.vn"
     ],
     "breach_au": [
       "Watch 9News Latest Stories - Season 2026 - Australian hostage killed after gunmen storm Pakistan mine - 9Now",
       "Woolworths hack exposes data of 14 million Australian shoppers - Daily Voice Of Asia",
-      "South Korea's 11Street Reports Data Breach Affecting 7,485 Sellers and Customers - BigGo Finance"
+      "Woolies won’t pay ransom as hackers run riot - Herald Sun"
     ],
     "chem": [
       "Syrian general behind 2013 chemical attacks detained in France - Le Monde.fr",
@@ -575,7 +588,7 @@
     "cloud": [
       "What Do Anthropic and OpenAI’s Cryptography Findings Mean for Banks? - Disruption Banking",
       "Microsoft shares fall 2–4% as OpenAI revenue stall and cloud outage weigh - PrimeXBT",
-      "Microsoft outage disrupts Outlook, Teams and AI services for over five hours - DD News"
+      "Google and Microsoft Outage: 74 Countries, $7B Hit - shattered.io"
     ],
     "cyber_attrib": [
       "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure - The Hacker News",
@@ -585,17 +598,22 @@
     "cyber_au": [
       "Woolies won’t pay ransom as hackers run riot - Adelaide Now",
       "Watch 9News Latest Stories - Season 2026 - Australian hostage killed after gunmen storm Pakistan mine - 9Now",
-      "UK spymaster warns of AI’s ‘catastrophic risks’ - Nine.com.au"
+      "Woolworths Confirms Customer Data Stolen in Cyberattack on 14 Million-Record Database - CyberSecurityNews"
     ],
     "cyber_ot": [
       "'Of extreme gravity': Hacked freezers in Europe expose a blind spot in America's food, blood, and medicine supply - Fortune",
       "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian",
-      "Hackers plunged dozens of European supermarkets into chaos. It should worry Australians how easy it was - SMH.com.au"
+      "Shop freezers in seven European countries hit by cyber-attack - BBC"
     ],
     "cyber_state": [
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
       "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
+    ],
+    "cyber_supply": [
+      "Critical Vulnerabilities, AI Risks, and Supply Chain Breaches Define This Week in Cybersecurity May 2026 - eSecurity Planet",
+      "AWS says AI agents found a zero-day. Their operator left the receipts online. - Digg",
+      "CISA Flags Three Critical Security Flaws in PingIDM and Microsoft Azure - The 420.in"
     ],
     "deepfake": [
       "New Zealand acting PM Luxon to be acting finance minister - The Straits Times",
@@ -603,8 +621,7 @@
       "PJ police probe alleged AI-generated nude images of underage girls shared on Telegram - Malay Mail"
     ],
     "dieoff": [
-      "Nearly 40 dead in Odisha hooch tragedy: Why does it take mass deaths to wake up? - NewsDrum",
-      "Missouri man dies hours after eating a cheesesteak; doctors suspect tick-linked meat allergy - NewsBreak: Local News & Alerts"
+      "Nearly 40 dead in Odisha hooch tragedy: Why does it take mass deaths to wake up? - NewsDrum"
     ],
     "flash": [
       "Bitcoin falls below $41,000 for the first time since January 2024 - TradingView",
@@ -682,14 +699,14 @@
       "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM - Anadolu Ajansı",
       "Shafaq News..US forces destroy Iranian mine-laying drone boat - شفق نيوز",
       "US forces destroy mine-laying drone boat in Strait of Hormuz - Stars and Stripes",
-      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle"
+      "Iranian Drone Defeated All Defenses at US Base in Kuwait - Envanter Medya"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": 0.6,
+      "d24h": 0.7,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 4.0
+      "yes": 4.1
     },
     {
       "d24h": -0.5,
@@ -727,7 +744,7 @@
       "yes": 1.5
     },
     {
-      "d24h": 0.2,
+      "d24h": 0.1,
       "q": "Will Russia invade another country in 2026?",
       "yes": 1.6
     },
@@ -737,7 +754,7 @@
       "yes": 5.0
     },
     {
-      "d24h": 0.0,
+      "d24h": 0.3,
       "q": "Will Russia invade a NATO country by December 31, 2026?",
       "yes": 1.4
     },
@@ -762,7 +779,7 @@
       "yes": 4.5
     },
     {
-      "d24h": 0.4,
+      "d24h": 0.8,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
       "yes": 2.1
     },
@@ -772,7 +789,7 @@
       "yes": 2.9
     },
     {
-      "d24h": 0.2,
+      "d24h": 0.1,
       "q": "Will Russia test a nuclear weapon by December 31 2026?",
       "yes": 1.1
     },
@@ -792,9 +809,9 @@
       "yes": 16.5
     },
     {
-      "d24h": 1.5,
+      "d24h": 2.0,
       "q": "Will Nick Stewart attend a US x Iran diplomatic meeting by December 31, 2026?",
-      "yes": 7.5
+      "yes": 8.0
     },
     {
       "d24h": 0.5,
@@ -1155,7 +1172,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-06 05:38:00"
+    "stamp": "2026-12-06 05:51:00"
   },
   "status_pages": [
     {
@@ -1169,11 +1186,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": 4.1,
+    "Aussie Broadband": 0.6,
+    "Optus": 0.0,
     "TPG": 0.0,
     "Telstra": 0.0,
-    "Vodafone": 10.5
+    "Vodafone": 0.0
   },
   "us_departure_orders": [
     "Belarus"
