@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T03:51:00Z",
+  "generated_at": "2026-12-06T04:07:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -389,10 +389,11 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (markets and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Markets"
+        "Markets",
+        "Undersea cables"
       ],
       "key": "russia",
       "lit": [
@@ -403,12 +404,20 @@
           "name": "European defence stocks outperforming (5 days)",
           "short": "European defence stocks outperforming",
           "weight": 5
+        },
+        {
+          "detail": "Hong Kong vessel AAI EVOLUTION ~110 min",
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Russian / Chinese vessels loitering over Baltic cables",
+          "short": "Russian / Chinese vessels loitering…",
+          "weight": 10
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 5,
-      "trend": "steady",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -474,12 +483,6 @@
           "domain": "Cyber",
           "id": "cyber",
           "name": "Russian wiper / Sandworm activity reports",
-          "weight": 10
-        },
-        {
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Russian / Chinese vessels loitering over Baltic cables",
           "weight": 10
         },
         {
@@ -568,7 +571,7 @@
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
       "score": 0,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Communications",
@@ -735,7 +738,7 @@
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
       "score": 10,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Global threat level",
