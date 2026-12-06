@@ -46,20 +46,20 @@
   "aircraft": {
     "anomalies": {
       "airlift": {
-        "median": 29.0,
-        "ratio": 1.14,
+        "median": 28.0,
+        "ratio": 1.25,
         "samples": 132,
         "status": "normal",
-        "value": 33,
-        "z": 0.3
+        "value": 35,
+        "z": 0.5
       },
       "bizjets_airborne": {
         "median": 50.0,
-        "ratio": 1.56,
+        "ratio": 1.4,
         "samples": 132,
         "status": "normal",
-        "value": 78,
-        "z": 2.4
+        "value": 70,
+        "z": 1.8
       },
       "dark_auspng": {
         "median": 0.0,
@@ -74,8 +74,8 @@
         "ratio": null,
         "samples": 132,
         "status": "normal",
-        "value": 0,
-        "z": 0.0
+        "value": 1,
+        "z": 1.0
       },
       "dark_korea": {
         "median": 0.0,
@@ -90,8 +90,8 @@
         "ratio": null,
         "samples": 132,
         "status": "normal",
-        "value": 0,
-        "z": 0.0
+        "value": 1,
+        "z": 1.0
       },
       "dark_taiwan": {
         "median": 0.0,
@@ -102,44 +102,40 @@
         "z": 0.0
       },
       "gps_adelaide": {
-        "median": 0.0,
-        "ratio": null,
-        "samples": 128,
+        "median": 2,
+        "ratio": 1.5,
+        "samples": 129,
         "status": "normal",
-        "value": 0,
-        "z": 0.0
+        "value": 3,
+        "z": 0.3
       },
       "gps_baltic": {
-        "median": 60.5,
-        "ratio": 1.04,
+        "median": 60.0,
+        "ratio": 0.85,
         "samples": 132,
         "status": "normal",
-        "value": 63,
-        "z": 0.4
+        "value": 51,
+        "z": -1.2
       },
       "gps_blacksea": {
-        "median": 20,
-        "ratio": 2.0,
-        "samples": 53,
-        "status": "normal",
-        "value": 40,
-        "z": 1.3
+        "status": "no data",
+        "value": null
       },
       "gps_gulf": {
         "median": 16.0,
         "ratio": 1.31,
-        "samples": 130,
+        "samples": 128,
         "status": "normal",
         "value": 21,
         "z": 0.4
       },
       "gps_israel": {
-        "median": 3.0,
-        "ratio": 0.67,
-        "samples": 132,
+        "median": 3,
+        "ratio": 1.0,
+        "samples": 131,
         "status": "normal",
-        "value": 2,
-        "z": -0.2
+        "value": 3,
+        "z": 0.0
       },
       "gps_korea": {
         "median": 0.0,
@@ -151,19 +147,19 @@
       },
       "gps_sydney": {
         "median": 2.0,
-        "ratio": 0.0,
+        "ratio": 1.0,
         "samples": 132,
         "status": "normal",
-        "value": 0,
-        "z": -0.7
+        "value": 2,
+        "z": 0.0
       },
       "gps_taiwan": {
         "median": 0.0,
         "ratio": null,
         "samples": 132,
         "status": "normal",
-        "value": 0,
-        "z": 0.0
+        "value": 2,
+        "z": 2.0
       },
       "mil_auspng": {
         "median": 0.0,
@@ -175,13 +171,29 @@
       },
       "mil_eeurope": {
         "median": 1.0,
-        "ratio": 2.0,
+        "ratio": 0.0,
+        "samples": 132,
+        "status": "normal",
+        "value": 0,
+        "z": -0.7
+      },
+      "mil_korea": {
+        "median": 0.0,
+        "ratio": null,
         "samples": 132,
         "status": "normal",
         "value": 2,
-        "z": 0.7
+        "z": 2.0
       },
-      "mil_korea": {
+      "mil_mideast": {
+        "median": 1.0,
+        "ratio": 1.0,
+        "samples": 132,
+        "status": "normal",
+        "value": 1,
+        "z": 0.0
+      },
+      "mil_taiwan": {
         "median": 0.0,
         "ratio": null,
         "samples": 132,
@@ -189,28 +201,12 @@
         "value": 1,
         "z": 1.0
       },
-      "mil_mideast": {
-        "median": 1.0,
-        "ratio": 2.0,
-        "samples": 132,
-        "status": "normal",
-        "value": 2,
-        "z": 0.7
-      },
-      "mil_taiwan": {
-        "median": 0.0,
-        "ratio": null,
-        "samples": 132,
-        "status": "normal",
-        "value": 0,
-        "z": 0.0
-      },
       "mil_total": {
-        "median": 276.5,
-        "ratio": 0.4,
+        "median": 272.5,
+        "ratio": 0.41,
         "samples": 132,
         "status": "normal",
-        "value": 110,
+        "value": 111,
         "z": -0.9
       },
       "navwarn_australia": {
@@ -247,11 +243,11 @@
       },
       "retreat_bizjets": {
         "median": 1.0,
-        "ratio": 1.0,
+        "ratio": 2.0,
         "samples": 132,
         "status": "normal",
-        "value": 1,
-        "z": 0.0
+        "value": 2,
+        "z": 0.7
       },
       "tankers": {
         "median": 5.0,
@@ -263,102 +259,70 @@
       }
     },
     "detail": {
-      "airlift": 33,
-      "bizjets_airborne": 78,
+      "airlift": 35,
+      "bizjets_airborne": 70,
       "bizjets_by_hub": {
         "Dallas / Houston": 13,
-        "Dubai": 2,
-        "Geneva / Zurich": 8,
+        "Dubai": 0,
+        "Geneva / Zurich": 4,
         "Hong Kong": 0,
         "London": 5,
-        "Los Angeles (Van Nuys)": 9,
+        "Los Angeles (Van Nuys)": 7,
         "Moscow": 0,
-        "New York (Teterboro)": 19,
-        "Palm Beach / Miami": 8,
-        "San Francisco Bay": 8,
+        "New York (Teterboro)": 24,
+        "Palm Beach / Miami": 11,
+        "San Francisco Bay": 4,
         "Singapore": 0,
-        "Washington DC": 26
+        "Washington DC": 27
       },
       "dark_auspng": 0,
-      "dark_eeurope": 0,
+      "dark_eeurope": 1,
       "dark_korea": 0,
-      "dark_mideast": 0,
+      "dark_mideast": 1,
       "dark_taiwan": 0,
       "errors": [],
-      "isr": 2,
+      "isr": 3,
       "mil_auspng": 1,
-      "mil_eeurope": 2,
-      "mil_korea": 1,
-      "mil_mideast": 2,
-      "mil_taiwan": 0,
-      "mil_total": 110,
+      "mil_eeurope": 0,
+      "mil_korea": 2,
+      "mil_mideast": 1,
+      "mil_taiwan": 1,
+      "mil_total": 111,
       "nc3": 0,
       "nc3_seen": [],
       "raaf": 0,
-      "retreat_bizjets": 1,
+      "retreat_bizjets": 2,
       "retreat_by_place": {
         "Auckland": 0,
-        "Hawaii": 1,
+        "Hawaii": 2,
         "Patagonia": 0,
         "Queenstown / Wanaka": 0
       },
       "tankers": 4,
       "traffic_by_hub": {
-        "Adelaide": 27,
-        "Auckland": 62,
-        "Dallas / Houston": 548,
-        "Dubai": 64,
-        "Geneva / Zurich": 422,
-        "Hong Kong": 32,
-        "London": 333,
-        "Los Angeles (Van Nuys)": 626,
-        "Melbourne": 50,
+        "Adelaide": 32,
+        "Auckland": 77,
+        "Dallas / Houston": 521,
+        "Dubai": 35,
+        "Geneva / Zurich": 390,
+        "Hong Kong": 24,
+        "London": 332,
+        "Los Angeles (Van Nuys)": 645,
+        "Melbourne": 44,
         "Moscow": 1,
-        "New York (Teterboro)": 656,
-        "Palm Beach / Miami": 718,
-        "San Francisco Bay": 393,
-        "Seoul": 47,
-        "Singapore": 26,
-        "Sydney": 96,
-        "Taipei": 48,
-        "Tokyo": 35,
-        "Washington DC": 747
+        "New York (Teterboro)": 620,
+        "Palm Beach / Miami": 687,
+        "San Francisco Bay": 380,
+        "Seoul": 45,
+        "Singapore": 24,
+        "Sydney": 91,
+        "Taipei": 43,
+        "Tokyo": 33,
+        "Washington DC": 723
       }
     }
   },
   "analyst_latest": {
-    "ASPI Strategist": [
-      {
-        "date": "Fri, 04 Dec 2026 04:30:54 +0000",
-        "link": "https://www.aspistrategist.org.au/chinas-ai-labs-cant-agree-on-what-safety-means/",
-        "title": "China’s AI labs can’t agree on what safety means"
-      },
-      {
-        "date": "Fri, 04 Dec 2026 04:06:24 +0000",
-        "link": "https://www.aspistrategist.org.au/women-have-told-us-the-truth-about-violence-justice-means-acting-on-it/",
-        "title": "Women have told us the truth about violence. Justice means acting on it"
-      },
-      {
-        "date": "Fri, 04 Dec 2026 02:57:26 +0000",
-        "link": "https://www.aspistrategist.org.au/what-nsas-post-quantum-warning-really-means-plan-dont-panic/",
-        "title": "What NSA’s post quantum warning really means: plan, don’t panic"
-      },
-      {
-        "date": "Thu, 03 Dec 2026 19:00:51 +0000",
-        "link": "https://www.aspistrategist.org.au/china-wouldnt-need-to-invade-australia-to-secure-deference/",
-        "title": "China wouldn’t need to invade Australia to secure deference"
-      },
-      {
-        "date": "Thu, 03 Dec 2026 04:32:26 +0000",
-        "link": "https://www.aspistrategist.org.au/aukus-pillar-one-critics-maths-doesnt-add-up/",
-        "title": "AUKUS Pillar One critics’ maths doesn’t add up"
-      },
-      {
-        "date": "Thu, 03 Dec 2026 01:49:11 +0000",
-        "link": "https://www.aspistrategist.org.au/anthropics-infeasible-attack-is-no-reason-to-delay-quantum-resistant-encryption/",
-        "title": "Anthropic’s infeasible attack is no reason to delay quantum-resistant encryption"
-      }
-    ],
     "Crisis Group": [
       {
         "date": "Friday, November 20, 2026 - 20:40",
@@ -395,7 +359,7 @@
       {
         "date": "Mon, 07 Dec 2026 03:00:00 +1100",
         "link": "https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet",
-        "title": "Bougainville independence: Parliament says no, Marape says not yet"
+        "title": "Bougainville independence: PNG parliament says no, Marape says not yet"
       },
       {
         "date": "Fri, 04 Dec 2026 13:00:00 +1100",
@@ -455,7 +419,7 @@
         "breaking": 0,
         "name": "Outages and hacks",
         "new_threads": 1,
-        "replies": 25,
+        "replies": 26,
         "status": "normal",
         "usual": 0,
         "z": 1.0
@@ -482,7 +446,7 @@
         "breaking": 1,
         "name": "Middle East",
         "new_threads": 3,
-        "replies": 89,
+        "replies": 111,
         "status": "normal",
         "usual": 2,
         "z": 0.7
@@ -644,7 +608,7 @@
       "total": 5
     },
     "errors": [],
-    "generated_at": "2026-12-06T21:05:19Z",
+    "generated_at": "2026-12-06T21:21:03Z",
     "infocon": "green",
     "kev": {
       "all": {
@@ -885,7 +849,7 @@
         "NL": 15610,
         "RU": 7310,
         "SE": 1658,
-        "US": 179488
+        "US": 182108
       },
       "top_ips": 100
     },
@@ -902,46 +866,46 @@
     }
   },
   "gdacs_current_orange_red": [],
-  "generated_at": "2026-12-06T21:03:00Z",
+  "generated_at": "2026-12-06T21:19:00Z",
   "gps_jamming": {
     "adelaide": {
-      "aircraft": 27,
-      "bad_pct": 0,
+      "aircraft": 34,
+      "bad_pct": 3,
       "name": "South Australia"
     },
     "baltic": {
-      "aircraft": 62,
-      "bad_pct": 63,
+      "aircraft": 63,
+      "bad_pct": 51,
       "name": "Baltic / Kaliningrad"
     },
     "blacksea": {
-      "aircraft": 10,
-      "bad_pct": 40,
+      "aircraft": 8,
+      "bad_pct": null,
       "name": "Black Sea"
     },
     "gulf": {
-      "aircraft": 47,
+      "aircraft": 33,
       "bad_pct": 21,
       "name": "Persian Gulf"
     },
     "israel": {
-      "aircraft": 45,
-      "bad_pct": 2,
+      "aircraft": 31,
+      "bad_pct": 3,
       "name": "Israel & Eastern Mediterranean"
     },
     "korea": {
-      "aircraft": 48,
+      "aircraft": 45,
       "bad_pct": 2,
       "name": "Korea"
     },
     "sydney": {
-      "aircraft": 94,
-      "bad_pct": 0,
+      "aircraft": 91,
+      "bad_pct": 2,
       "name": "Sydney / NSW"
     },
     "taiwan": {
-      "aircraft": 51,
-      "bad_pct": 0,
+      "aircraft": 45,
+      "bad_pct": 2,
       "name": "Taiwan Strait"
     }
   },
@@ -970,35 +934,6 @@
       "sectors": [],
       "severity": "Info",
       "target": "Banking & payments",
-      "velocity": 1,
-      "winding_down": false
-    },
-    {
-      "attack": false,
-      "au_proof": false,
-      "confirmed": false,
-      "criticality": 1,
-      "first_seen": "2026-12-06T14:30:35Z",
-      "headlines": [
-        {
-          "at": "2026-12-06T14:30:35Z",
-          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1XeTlLa3BVTnRZZ01yWnk4SGNVZnpaRXk0dV9KQWpLUGVWX0JSOTgtYXF5eDlTN1VnLVlGQnJ0UzJLSmRDa0VMbFNWb2ZtMVgyUjdSNExFZEE?oc=5",
-          "pub": "TRT World",
-          "title": "United Airlines reports major system outage as US air travel faces fresh disruption"
-        }
-      ],
-      "key": "united-airlines",
-      "measured": false,
-      "news_only_critical": false,
-      "outlets": 1,
-      "proximity": 0,
-      "rationale": "Proximity: outside Australia. Velocity: slow (isolated reports) - 1 reports from 1 outlets, hitting airlines. Criticality: low-dependency app (United Airlines).",
-      "reports": 1,
-      "sectors": [
-        "airlines"
-      ],
-      "severity": "Info",
-      "target": "United Airlines",
       "velocity": 1,
       "winding_down": false
     },
@@ -1034,6 +969,60 @@
       "au_proof": false,
       "confirmed": false,
       "criticality": 1,
+      "first_seen": "2026-12-06T13:37:39Z",
+      "headlines": [
+        {
+          "at": "2026-12-06T13:37:39Z",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZEZlUFZxT0hmZ0tUY1NjbjRWUEVlaFhzek5YOTAzcEJZVzlNSDNOMEdZN3VXcnYxbUdXNjlBWXp1SzBCSDM2cmRsWGtqMF9HTnc3czBQdGRsZHN3S1h2N2xCTG96M0dzTVBQdmtmMUs5bmdGd0x2cVNoM0h2Q3RDMmJBRW9pTkk?oc=5",
+          "pub": "shattered.io",
+          "title": "DoorDash Data Breach: AI Hack Spared 5 Data Types"
+        }
+      ],
+      "key": "doordash-data",
+      "measured": false,
+      "news_only_critical": false,
+      "outlets": 1,
+      "proximity": 0,
+      "rationale": "Proximity: outside Australia. Velocity: slow (isolated reports) - 1 reports from 1 outlets. Criticality: low-dependency app (DoorDash Data).",
+      "reports": 1,
+      "sectors": [],
+      "severity": "Info",
+      "target": "DoorDash Data",
+      "velocity": 1,
+      "winding_down": false
+    },
+    {
+      "attack": true,
+      "au_proof": false,
+      "confirmed": false,
+      "criticality": 1,
+      "first_seen": "2026-12-06T15:09:38Z",
+      "headlines": [
+        {
+          "at": "2026-12-06T15:09:38Z",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONnN3dVN6b0F4alNoZkFMZ1NlT1dFaEFsanJQQ29HUlNWRF9LUVVpOWRsSG5GNVNZU3lQZi1RTURQU1phQklXbS1PT3ZZZE9hTVd2T1VUMUZtb052TElMcTd4OWkxR3ZYMUYxQ2JSV0RyS2VYT0NDMl9GMVhHUjhpcUFtOGVSeVBaekEwcUtB0gGOAUFVX3lxTE42c3d1U3pvQXhqU2hmQUxnU2VPV0VoQWxqclBDb0dSU1ZEX0tRVWk5ZGxIbkY1U1lTeVBmLVFNRFBTWmFCSVdtLU9PdllkT2FNV3ZPVVQxRm1vTnZMSUxxN3g5aTFHdlgxRjFDYlJXRHJLZVhPQ0MyX0YxWEdSOGlxQW04ZVJ5UFp6QTBxS0E?oc=5",
+          "pub": "Fox News",
+          "title": "DoorDash data breach exposes personal info in AI attack"
+        }
+      ],
+      "key": "doordash",
+      "measured": false,
+      "news_only_critical": false,
+      "outlets": 1,
+      "proximity": 0,
+      "rationale": "Proximity: outside Australia. Velocity: slow (isolated reports) - 1 reports from 1 outlets. Criticality: low-dependency app (DoorDash).",
+      "reports": 1,
+      "sectors": [],
+      "severity": "Info",
+      "target": "DoorDash",
+      "velocity": 1,
+      "winding_down": false
+    },
+    {
+      "attack": true,
+      "au_proof": false,
+      "confirmed": false,
+      "criticality": 1,
       "first_seen": "2026-12-06T17:23:14Z",
       "headlines": [
         {
@@ -1053,35 +1042,6 @@
       "sectors": [],
       "severity": "Info",
       "target": "FBI",
-      "velocity": 1,
-      "winding_down": false
-    },
-    {
-      "attack": true,
-      "au_proof": false,
-      "confirmed": false,
-      "criticality": 1,
-      "first_seen": "2026-12-06T15:46:49Z",
-      "headlines": [
-        {
-          "at": "2026-12-06T15:46:49Z",
-          "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNeTM1cS1IMl9RdEstVTV4R3JYWnJNdUtRMFhXaWhlS0xmbUk0MEVjR3p3ZnlMSEFaNU5CSi1JWGlZalpOejZYUzNucmxMMzdPRkM1R0ZSS3c1Ul9BUHpreXV4cFdyQmZpRWM2NW1yb1VOWGJZNVNwY3hfWS1LRzVuZWhYendtR0JVSHRVUy1EZWx3X0tPQ2VOSlVMODBjenkzX2pTVkh0TXYwV2lXR0VURDhWblBxTnlBN01wVFY4ejNsX0JadzhfVTZqM2JCWDBHQVczMUtFWXppb09FNThJeHdYV1ZVVEhrTkg2OTRsRE5HbS1oejhNQjZncGHSAYICQVVfeXFMT3gxd3ZpbDFRNHBnVmhCWGdYQWZYWnBuUktNRnNmdVVmQ1lXZkZxN2cteFFJalpwWlIyeWRXOUdaZlJZMklZUnI0a2lIQzJ5d01QNU9lTlhkZGdGNl9rWEdDYkJCTm5FYm5MUUd3b09rTjl1MnlqQXI0dnhzS3dMOFMtcXFPeFlDWFJNeG9MbnV4NE5SSjJyel9LcEdISXJwMXJ4V1UzREhLTmJZMEtlbEx1Wkl5ODNoTlVyUlpGOUhndC1VSjE2ZE1palN6Mzluam5FU0hSYTBERVdLcXJhM18tZjV1RjJValk4NmNqM2FnczE4b2lCSGM1alJPUFlrYzZB?oc=5",
-          "pub": "The Economic Times",
-          "title": "China-linked hackers suspected of using AI tool in cyberattacks on US agencies: Report"
-        }
-      ],
-      "key": "china-linked",
-      "measured": false,
-      "news_only_critical": false,
-      "outlets": 1,
-      "proximity": 0,
-      "rationale": "Proximity: outside Australia. Velocity: slow (isolated reports) - 1 reports from 1 outlets, hitting agencies. Criticality: low-dependency app (China-linked).",
-      "reports": 1,
-      "sectors": [
-        "agencies"
-      ],
-      "severity": "Info",
-      "target": "China-linked",
       "velocity": 1,
       "winding_down": false
     },
@@ -1196,33 +1156,6 @@
       "target": "Will Burke",
       "velocity": 1,
       "winding_down": false
-    },
-    {
-      "attack": false,
-      "au_proof": false,
-      "confirmed": false,
-      "criticality": 1,
-      "first_seen": "2026-12-06T13:13:07Z",
-      "headlines": [
-        {
-          "at": "2026-12-06T13:13:07Z",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWU1mb2RuUzdVRV81T2J1UnFkcUNwVlpVT1Y2YzJma2RueGZxbHowQmJJSWg2a2ItWC1IUUpxUEMzNW5xS0RiWlZGMklDVUotczE2RmFrUUZIRE1PMDRuTVI5eHlRRkZNQlY3TFM3cXYzM3FleGk5cW1ZbF9NbHFEbmlfTEt6R0lmOU5hYmlscGpzYW9oUkRIT290MjVidzc1?oc=5",
-          "pub": "EnergyNow.com",
-          "title": "Oil Prices Up Over 3% Over Concerns About Prolonged Hormuz Disruption"
-        }
-      ],
-      "key": "oil-prices-up",
-      "measured": false,
-      "news_only_critical": false,
-      "outlets": 1,
-      "proximity": 0,
-      "rationale": "Proximity: outside Australia. Velocity: slow (isolated reports) - 1 reports from 1 outlets. Criticality: low-dependency app (Oil Prices Up).",
-      "reports": 1,
-      "sectors": [],
-      "severity": "Info",
-      "target": "Oil Prices Up",
-      "velocity": 1,
-      "winding_down": false
     }
   ],
   "internet_countries": {
@@ -1235,25 +1168,25 @@
       },
       "code": "CN",
       "ping-slash24": {
-        "baseline": 320728,
+        "baseline": 321839,
         "drop_pct": 0.0,
         "points": 37,
-        "recent": 323808
+        "recent": 323877
       }
     },
     "Iran": {
       "bgp": {
-        "baseline": 41532,
+        "baseline": 41533,
         "drop_pct": 0.0,
         "points": 73,
         "recent": 41532
       },
       "code": "IR",
       "ping-slash24": {
-        "baseline": 11695,
-        "drop_pct": 0.1,
+        "baseline": 11694,
+        "drop_pct": 0.0,
         "points": 37,
-        "recent": 11679
+        "recent": 11691
       }
     },
     "Israel": {
@@ -1265,25 +1198,25 @@
       },
       "code": "IL",
       "ping-slash24": {
-        "baseline": 4690,
+        "baseline": 4695,
         "drop_pct": 0.0,
         "points": 37,
-        "recent": 4710
+        "recent": 4700
       }
     },
     "Russia": {
       "bgp": {
         "baseline": 171028,
-        "drop_pct": 0.0,
+        "drop_pct": 0.1,
         "points": 73,
-        "recent": 171028
+        "recent": 170857
       },
       "code": "RU",
       "ping-slash24": {
         "baseline": 91906,
         "drop_pct": 0.0,
         "points": 37,
-        "recent": 91934
+        "recent": 91911
       }
     },
     "South Korea": {
@@ -1291,14 +1224,14 @@
         "baseline": 433847,
         "drop_pct": 0.0,
         "points": 73,
-        "recent": 433834
+        "recent": 433847
       },
       "code": "KR",
       "ping-slash24": {
-        "baseline": 267442,
+        "baseline": 267404,
         "drop_pct": 0.2,
         "points": 37,
-        "recent": 266889
+        "recent": 266883
       }
     },
     "Taiwan": {
@@ -1310,18 +1243,18 @@
       },
       "code": "TW",
       "ping-slash24": {
-        "baseline": 30436,
-        "drop_pct": 0.5,
+        "baseline": 30424,
+        "drop_pct": 0.7,
         "points": 37,
-        "recent": 30281
+        "recent": 30208
       }
     }
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-07T07:00:00",
-      "avg_handover_min": 51,
-      "cleared_3h": 34,
+      "avg_handover_min": 57,
+      "cleared_3h": 30,
       "hospitals": [
         {
           "avg_handover_min": 99,
@@ -1330,16 +1263,28 @@
           "over_30": 4
         },
         {
-          "avg_handover_min": 54,
-          "cleared": 4,
+          "avg_handover_min": 57,
+          "cleared": 3,
           "hospital": "Women's and Children's",
-          "over_30": 4
+          "over_30": 3
         },
         {
-          "avg_handover_min": 49,
-          "cleared": 8,
+          "avg_handover_min": 50,
+          "cleared": 5,
+          "hospital": "Lyell McEwin",
+          "over_30": 5
+        },
+        {
+          "avg_handover_min": 47,
+          "cleared": 5,
+          "hospital": "Queen Elizabeth",
+          "over_30": 5
+        },
+        {
+          "avg_handover_min": 46,
+          "cleared": 7,
           "hospital": "Flinders Medical Centre",
-          "over_30": 6
+          "over_30": 5
         },
         {
           "avg_handover_min": 41,
@@ -1348,22 +1293,10 @@
           "over_30": 2
         },
         {
-          "avg_handover_min": 34,
-          "cleared": 7,
-          "hospital": "Lyell McEwin",
-          "over_30": 6
-        },
-        {
           "avg_handover_min": 30,
           "cleared": 2,
           "hospital": "Modbury",
           "over_30": 1
-        },
-        {
-          "avg_handover_min": 28,
-          "cleared": 5,
-          "hospital": "Queen Elizabeth",
-          "over_30": 4
         }
       ],
       "p1_month": "Nov-26",
@@ -1406,29 +1339,29 @@
       }
     ],
     "demand": {
-      "fall_mw_10min": 65,
-      "fall_pct_30min": 10.1,
-      "interval": "2026/12/07 07:10:00",
-      "mw": 1277,
+      "fall_mw_10min": 90,
+      "fall_pct_30min": 14.8,
+      "interval": "2026/12/07 07:25:00",
+      "mw": 1200,
       "possible_blackout": false,
       "rooftop_pv_mw": 212,
       "solar_active": true,
-      "sun_elevation": 18.5,
-      "usual_mw": 1216
+      "sun_elevation": 21.6,
+      "usual_mw": 1172
     },
     "ed": [
       {
-        "as_of": "2026-12-07T07:00:00",
-        "avg_wait_min": 72,
+        "as_of": "2026-12-07T07:30:00",
+        "avg_wait_min": 81,
         "capacity_pct": 63.0,
         "code": "FMC",
         "hospital": "Flinders Medical Centre",
         "status": "Normal",
-        "waiting": 1
+        "waiting": 3
       },
       {
-        "as_of": "2026-12-07T07:00:00",
-        "avg_wait_min": 70,
+        "as_of": "2026-12-07T07:30:00",
+        "avg_wait_min": 69,
         "capacity_pct": 57.0,
         "code": "LMH",
         "hospital": "Lyell McEwin",
@@ -1436,48 +1369,48 @@
         "waiting": 7
       },
       {
-        "as_of": "2026-12-07T07:00:00",
-        "avg_wait_min": 67,
+        "as_of": "2026-12-07T07:30:00",
+        "avg_wait_min": 55,
         "capacity_pct": 36.0,
         "code": "MH",
         "hospital": "Modbury",
         "status": "Normal",
-        "waiting": 2
+        "waiting": 1
       },
       {
-        "as_of": "2026-12-07T07:00:00",
+        "as_of": "2026-12-07T07:30:00",
         "avg_wait_min": 28,
         "capacity_pct": 26.0,
         "code": "NHS",
         "hospital": "Noarlunga",
         "status": "Normal",
-        "waiting": 2
-      },
-      {
-        "as_of": "2026-12-07T07:00:00",
-        "avg_wait_min": 340,
-        "capacity_pct": 69.0,
-        "code": "RAH",
-        "hospital": "Royal Adelaide",
-        "status": "Very busy",
-        "waiting": 5
-      },
-      {
-        "as_of": "2026-12-07T07:00:00",
-        "avg_wait_min": 187,
-        "capacity_pct": 44.0,
-        "code": "TQEH",
-        "hospital": "Queen Elizabeth",
-        "status": "Busy",
         "waiting": 3
       },
       {
-        "as_of": "2026-12-07T07:00:00",
-        "avg_wait_min": 159,
+        "as_of": "2026-12-07T07:30:00",
+        "avg_wait_min": 41,
+        "capacity_pct": 69.0,
+        "code": "RAH",
+        "hospital": "Royal Adelaide",
+        "status": "Normal",
+        "waiting": 8
+      },
+      {
+        "as_of": "2026-12-07T07:30:00",
+        "avg_wait_min": 94,
+        "capacity_pct": 44.0,
+        "code": "TQEH",
+        "hospital": "Queen Elizabeth",
+        "status": "Normal",
+        "waiting": 4
+      },
+      {
+        "as_of": "2026-12-07T07:30:00",
+        "avg_wait_min": 117,
         "capacity_pct": 38.0,
         "code": "WCH",
         "hospital": "Women's and Children's",
-        "status": "Busy",
+        "status": "Normal",
         "waiting": 0
       }
     ],
@@ -1617,8 +1550,8 @@
     "summary": {
       "ambulance": {
         "as_of": "2026-12-07T07:00:00",
-        "avg_handover_min": 51,
-        "cleared_3h": 34,
+        "avg_handover_min": 57,
+        "cleared_3h": 30,
         "hospitals": [
           {
             "avg_handover_min": 99,
@@ -1627,16 +1560,28 @@
             "over_30": 4
           },
           {
-            "avg_handover_min": 54,
-            "cleared": 4,
+            "avg_handover_min": 57,
+            "cleared": 3,
             "hospital": "Women's and Children's",
-            "over_30": 4
+            "over_30": 3
           },
           {
-            "avg_handover_min": 49,
-            "cleared": 8,
+            "avg_handover_min": 50,
+            "cleared": 5,
+            "hospital": "Lyell McEwin",
+            "over_30": 5
+          },
+          {
+            "avg_handover_min": 47,
+            "cleared": 5,
+            "hospital": "Queen Elizabeth",
+            "over_30": 5
+          },
+          {
+            "avg_handover_min": 46,
+            "cleared": 7,
             "hospital": "Flinders Medical Centre",
-            "over_30": 6
+            "over_30": 5
           },
           {
             "avg_handover_min": 41,
@@ -1645,22 +1590,10 @@
             "over_30": 2
           },
           {
-            "avg_handover_min": 34,
-            "cleared": 7,
-            "hospital": "Lyell McEwin",
-            "over_30": 6
-          },
-          {
             "avg_handover_min": 30,
             "cleared": 2,
             "hospital": "Modbury",
             "over_30": 1
-          },
-          {
-            "avg_handover_min": 28,
-            "cleared": 5,
-            "hospital": "Queen Elizabeth",
-            "over_30": 4
           }
         ],
         "p1_month": "Nov-26",
@@ -1678,80 +1611,78 @@
       "cfs_feed_ok": true,
       "ed": [
         {
-          "as_of": "2026-12-07T07:00:00",
-          "avg_wait_min": 72,
+          "as_of": "2026-12-07T07:30:00",
+          "avg_wait_min": 81,
           "capacity_pct": 63.0,
           "hospital": "Flinders Medical Centre",
           "status": "Normal",
-          "waiting": 1
+          "waiting": 3
         },
         {
-          "as_of": "2026-12-07T07:00:00",
-          "avg_wait_min": 70,
+          "as_of": "2026-12-07T07:30:00",
+          "avg_wait_min": 69,
           "capacity_pct": 57.0,
           "hospital": "Lyell McEwin",
           "status": "Normal",
           "waiting": 7
         },
         {
-          "as_of": "2026-12-07T07:00:00",
-          "avg_wait_min": 67,
+          "as_of": "2026-12-07T07:30:00",
+          "avg_wait_min": 55,
           "capacity_pct": 36.0,
           "hospital": "Modbury",
           "status": "Normal",
-          "waiting": 2
+          "waiting": 1
         },
         {
-          "as_of": "2026-12-07T07:00:00",
+          "as_of": "2026-12-07T07:30:00",
           "avg_wait_min": 28,
           "capacity_pct": 26.0,
           "hospital": "Noarlunga",
           "status": "Normal",
-          "waiting": 2
-        },
-        {
-          "as_of": "2026-12-07T07:00:00",
-          "avg_wait_min": 340,
-          "capacity_pct": 69.0,
-          "hospital": "Royal Adelaide",
-          "status": "Very busy",
-          "waiting": 5
-        },
-        {
-          "as_of": "2026-12-07T07:00:00",
-          "avg_wait_min": 187,
-          "capacity_pct": 44.0,
-          "hospital": "Queen Elizabeth",
-          "status": "Busy",
           "waiting": 3
         },
         {
-          "as_of": "2026-12-07T07:00:00",
-          "avg_wait_min": 159,
+          "as_of": "2026-12-07T07:30:00",
+          "avg_wait_min": 41,
+          "capacity_pct": 69.0,
+          "hospital": "Royal Adelaide",
+          "status": "Normal",
+          "waiting": 8
+        },
+        {
+          "as_of": "2026-12-07T07:30:00",
+          "avg_wait_min": 94,
+          "capacity_pct": 44.0,
+          "hospital": "Queen Elizabeth",
+          "status": "Normal",
+          "waiting": 4
+        },
+        {
+          "as_of": "2026-12-07T07:30:00",
+          "avg_wait_min": 117,
           "capacity_pct": 38.0,
           "hospital": "Women's and Children's",
-          "status": "Busy",
+          "status": "Normal",
           "waiting": 0
         }
       ],
       "ed_known": 7,
-      "ed_very_busy": [
-        "Royal Adelaide"
-      ],
+      "ed_very_busy": [],
       "emergency_warnings": [],
       "fire_ban_districts": [],
       "fire_danger_ok": true,
-      "fires_active": 18,
+      "fires_active": 19,
       "fuel": {
         "brent_aud": 139.1,
         "change_pct": 1.9,
         "pump_cents": 2,
         "week_ago_aud": 136.6
       },
-      "grid_demand_fall_mw_10min": 65,
-      "grid_demand_fall_pct": 10.1,
-      "grid_demand_mw": 1277,
-      "grid_demand_usual_mw": 1216,
+      "grid_demand_fall_mw_10min": 90,
+      "grid_demand_fall_pct": 14.8,
+      "grid_demand_mw": 1200,
+      "grid_demand_usual_mw": 1172,
       "grid_lor_actual": false,
       "grid_lor_level": 0,
       "grid_rooftop_pv_mw": 212,
@@ -1833,6 +1764,16 @@
       }
     },
     "warnings": [
+      {
+        "area": "20B SEARLE RD WAIKERIE",
+        "event": "Structure Fire",
+        "headline": "WAIKERIE : STRUCTURE FIRE",
+        "id": "F-261207-0051 WAIKERIE, SEARLE RD (STRUCTURE FIRE)",
+        "lat": -34.190041,
+        "level": null,
+        "lon": 140.016194,
+        "severity": "Unknown"
+      },
       {
         "area": "VERA ST PORT PIRIE WEST",
         "event": "Grass Fire",
@@ -2017,9 +1958,9 @@
   },
   "markets": {
     "AUD/USD": {
-      "change_pct": -0.5,
+      "change_pct": -0.52,
       "prev_close": 0.662,
-      "price": 0.6587
+      "price": 0.6586
     },
     "Brent oil": {
       "change_pct": -1.41,
@@ -2049,9 +1990,9 @@
       ],
       "national": false,
       "ok": true,
-      "updated": "Sun Dec 6 21:04:31 2026 GMT"
+      "updated": "Sun Dec 6 21:20:44 2026 GMT"
     },
-    "generated_at": "2026-12-06T21:03:00Z",
+    "generated_at": "2026-12-06T21:19:00Z",
     "shocks": [],
     "tracking_glitch": false,
     "traffic": {
@@ -2060,13 +2001,13 @@
         "hubs": [
           {
             "hub": "Dubai",
-            "median": 66,
-            "ratio": 0.97,
-            "value": 64,
-            "z": -0.1
+            "median": 63,
+            "ratio": 0.56,
+            "value": 35,
+            "z": -2.1
           }
         ],
-        "ratio": 0.97,
+        "ratio": 0.56,
         "status": "normal"
       },
       "AU": {
@@ -2074,20 +2015,20 @@
         "hubs": [
           {
             "hub": "Sydney",
-            "median": 78,
-            "ratio": 1.23,
-            "value": 96,
-            "z": 1.3
+            "median": 83,
+            "ratio": 1.1,
+            "value": 91,
+            "z": 0.5
           },
           {
             "hub": "Melbourne",
-            "median": 54,
-            "ratio": 0.93,
-            "value": 50,
-            "z": -0.3
+            "median": 55,
+            "ratio": 0.8,
+            "value": 44,
+            "z": -0.7
           }
         ],
-        "ratio": 1.08,
+        "ratio": 0.95,
         "status": "normal"
       },
       "HK": {
@@ -2095,13 +2036,13 @@
         "hubs": [
           {
             "hub": "Hong Kong",
-            "median": 35,
-            "ratio": 0.91,
-            "value": 32,
-            "z": -0.4
+            "median": 34,
+            "ratio": 0.7,
+            "value": 24,
+            "z": -1.6
           }
         ],
-        "ratio": 0.91,
+        "ratio": 0.7,
         "status": "normal"
       },
       "JP": {
@@ -2109,13 +2050,13 @@
         "hubs": [
           {
             "hub": "Tokyo",
-            "median": 33,
-            "ratio": 1.06,
-            "value": 35,
-            "z": 0.3
+            "median": 36,
+            "ratio": 0.92,
+            "value": 33,
+            "z": -0.4
           }
         ],
-        "ratio": 1.06,
+        "ratio": 0.92,
         "status": "normal"
       },
       "KR": {
@@ -2123,13 +2064,13 @@
         "hubs": [
           {
             "hub": "Seoul",
-            "median": 44,
-            "ratio": 1.07,
-            "value": 47,
-            "z": 0.3
+            "median": 48,
+            "ratio": 0.94,
+            "value": 45,
+            "z": -0.3
           }
         ],
-        "ratio": 1.07,
+        "ratio": 0.94,
         "status": "normal"
       },
       "NZ": {
@@ -2137,13 +2078,13 @@
         "hubs": [
           {
             "hub": "Auckland",
-            "median": 73,
-            "ratio": 0.85,
-            "value": 62,
-            "z": -0.7
+            "median": 74,
+            "ratio": 1.05,
+            "value": 77,
+            "z": 0.2
           }
         ],
-        "ratio": 0.85,
+        "ratio": 1.05,
         "status": "normal"
       },
       "RU": {
@@ -2159,13 +2100,13 @@
         "hubs": [
           {
             "hub": "Taipei",
-            "median": 45,
-            "ratio": 1.07,
-            "value": 48,
-            "z": 0.5
+            "median": 44,
+            "ratio": 0.98,
+            "value": 43,
+            "z": -0.1
           }
         ],
-        "ratio": 1.07,
+        "ratio": 0.98,
         "status": "normal"
       },
       "UK": {
@@ -2173,13 +2114,13 @@
         "hubs": [
           {
             "hub": "London",
-            "median": 280,
-            "ratio": 1.19,
-            "value": 333,
-            "z": 0.8
+            "median": 256,
+            "ratio": 1.3,
+            "value": 332,
+            "z": 1.0
           }
         ],
-        "ratio": 1.19,
+        "ratio": 1.3,
         "status": "normal"
       },
       "US": {
@@ -2187,48 +2128,48 @@
         "hubs": [
           {
             "hub": "New York (Teterboro)",
-            "median": 726,
-            "ratio": 0.9,
-            "value": 656,
-            "z": -0.3
+            "median": 704,
+            "ratio": 0.88,
+            "value": 620,
+            "z": -0.4
           },
           {
             "hub": "Washington DC",
-            "median": 866,
-            "ratio": 0.86,
-            "value": 747,
+            "median": 848,
+            "ratio": 0.85,
+            "value": 723,
             "z": -0.6
           },
           {
             "hub": "Palm Beach / Miami",
-            "median": 634,
-            "ratio": 1.13,
-            "value": 718,
-            "z": 0.7
+            "median": 611,
+            "ratio": 1.12,
+            "value": 687,
+            "z": 0.6
           },
           {
             "hub": "Los Angeles (Van Nuys)",
-            "median": 564,
-            "ratio": 1.11,
-            "value": 626,
-            "z": 0.9
+            "median": 556,
+            "ratio": 1.16,
+            "value": 645,
+            "z": 1.1
           },
           {
             "hub": "San Francisco Bay",
             "median": 354,
-            "ratio": 1.11,
-            "value": 393,
-            "z": 0.5
+            "ratio": 1.07,
+            "value": 380,
+            "z": 0.4
           },
           {
             "hub": "Dallas / Houston",
-            "median": 623,
-            "ratio": 0.88,
-            "value": 548,
-            "z": -0.6
+            "median": 626,
+            "ratio": 0.83,
+            "value": 521,
+            "z": -0.9
           }
         ],
-        "ratio": 1.0,
+        "ratio": 0.98,
         "status": "normal"
       }
     }
@@ -2252,9 +2193,9 @@
           "title": "China-linked hackers behind AI-powered breaches at US agencies, NYT reports - GMA Network"
         },
         {
-          "date": "Sun, 06 Dec 2026 15:46:49 GMT",
-          "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNeTM1cS1IMl9RdEstVTV4R3JYWnJNdUtRMFhXaWhlS0xmbUk0MEVjR3p3ZnlMSEFaNU5CSi1JWGlZalpOejZYUzNucmxMMzdPRkM1R0ZSS3c1Ul9BUHpreXV4cFdyQmZpRWM2NW1yb1VOWGJZNVNwY3hfWS1LRzVuZWhYendtR0JVSHRVUy1EZWx3X0tPQ2VOSlVMODBjenkzX2pTVkh0TXYwV2lXR0VURDhWblBxTnlBN01wVFY4ejNsX0JadzhfVTZqM2JCWDBHQVczMUtFWXppb09FNThJeHdYV1ZVVEhrTkg2OTRsRE5HbS1oejhNQjZncGHSAYICQVVfeXFMT3gxd3ZpbDFRNHBnVmhCWGdYQWZYWnBuUktNRnNmdVVmQ1lXZkZxN2cteFFJalpwWlIyeWRXOUdaZlJZMklZUnI0a2lIQzJ5d01QNU9lTlhkZGdGNl9rWEdDYkJCTm5FYm5MUUd3b09rTjl1MnlqQXI0dnhzS3dMOFMtcXFPeFlDWFJNeG9MbnV4NE5SSjJyel9LcEdISXJwMXJ4V1UzREhLTmJZMEtlbEx1Wkl5ODNoTlVyUlpGOUhndC1VSjE2ZE1palN6Mzluam5FU0hSYTBERVdLcXJhM18tZjV1RjJValk4NmNqM2FnczE4b2lCSGM1alJPUFlrYzZB?oc=5",
-          "title": "China-linked hackers suspected of using AI tool in cyberattacks on US agencies: Report - The Economic Times"
+          "date": "Sun, 06 Dec 2026 10:43:01 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBCY0J5NE15RjFlU2htazJhUE00SkNHRWJxMVNCLTRUdUV3eDBuZHRIMEJTSWlUTTlzLVB3WTI2ZDl2YzY5QXVzaDQ1NklSY1FCMWZ0NnlWSWU2X2pHSVJSRVgtX0sxZDVJd01vbGoxekowTzJ1RTJPU3dR?oc=5",
+          "title": "Greece Probes Suspected AI-Powered Cyberattack on Government Systems - The 420.in"
         },
         {
           "date": "Sun, 06 Dec 2026 05:33:00 GMT",
@@ -2262,19 +2203,14 @@
           "title": "China-linked hackers suspected of using AI to breach US intelligence networks - The Vibes"
         },
         {
-          "date": "Sun, 06 Dec 2026 10:43:01 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBCY0J5NE15RjFlU2htazJhUE00SkNHRWJxMVNCLTRUdUV3eDBuZHRIMEJTSWlUTTlzLVB3WTI2ZDl2YzY5QXVzaDQ1NklSY1FCMWZ0NnlWSWU2X2pHSVJSRVgtX0sxZDVJd01vbGoxekowTzJ1RTJPU3dR?oc=5",
-          "title": "Greece Probes Suspected AI-Powered Cyberattack on Government Systems - The 420.in"
+          "date": "Sun, 06 Dec 2026 11:00:15 GMT",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTVpuT1V0b2EwQlFjbDB2MGNEMFpqX1FxNWR1aVBDNi1OMU51WlVYazVDN01vTEJwZ2laWUw1VXZZVmhpZVlJcUFEbDlNMHRTWUJkTmNWSGpZak9CeURyNFZCeEU0RUtTTGxPSGpoNERzcDEtdDA4WVhMNndiWHFmZVk0N0NrNHFueEVXdGh4Zk5UTXpDLXc?oc=5",
+          "title": "An AI tool called Artex can automate cyberattacks. Hackers tied to China are suspected of using it on CIA, FBI networks - MoneyWise.com"
         },
         {
           "date": "Sun, 06 Dec 2026 05:27:21 GMT",
           "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZGxsNHhxT3VjUmxVaElra3IzanF1R3pmZEo1QUhBYVlGTmhvQXV0TE5VRno1ekc4RnRDYXJ2LVBHNnQtWWlKck5ScjNsLVhCSFh2YVlZWHRPa1VIa3V5VWdublgtRTN4dGtWUzltdWt4cU0zNWVMMVd2ZXZ0bHEzcWZIVHhYc2szMUxOTnRJbWpqa19raVh0ZW9GZ0M3elZsR1HSAaoBQVVfeXFMTjMzLWhmV2JJNHVLakdIUmdVWTF4ZlZMZFVOR0wyY2Vqa212VGNZMXUxZDVLUFFXWmtSWVFnd2pQQTVpcm5kR3IxZmZOUmN5dzRzeDBweXpyZTQta2xrcFVLaVgzNHNoXzFmUFU0NmtDdUIxWHVFMi1Nd0o5eGhGMnV5LUQwTjRYOE1mX2R1d3Q4LWZybng5WWlyQkhubk9aZzV6WFBQZjdqTFE?oc=5",
           "title": "AI Helping Hackers Automate Attacks On US Targets, Warns FBI - NDTV"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 11:00:15 GMT",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTVpuT1V0b2EwQlFjbDB2MGNEMFpqX1FxNWR1aVBDNi1OMU51WlVYazVDN01vTEJwZ2laWUw1VXZZVmhpZVlJcUFEbDlNMHRTWUJkTmNWSGpZak9CeURyNFZCeEU0RUtTTGxPSGpoNERzcDEtdDA4WVhMNndiWHFmZVk0N0NrNHFueEVXdGh4Zk5UTXpDLXc?oc=5",
-          "title": "An AI tool called Artex can automate cyberattacks. Hackers tied to China are suspected of using it on CIA, FBI networks - MoneyWise.com"
         },
         {
           "date": "Sun, 06 Dec 2026 08:28:54 GMT",
@@ -2315,6 +2251,11 @@
           "date": "Sun, 06 Dec 2026 09:33:38 GMT",
           "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1wRHg4d0R6bHloVGdCR05HZDBVQzh2TGxHYjQtYVVkM0kxYkVxbGFMbk50V183cXlqcUNRcEh5OEFnOFFMNXhIVEd2Ri1vcEpCWHVNRlFiS0xGZVJwN2thMnlNVHo5MzA?oc=5",
           "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government Networks - The 420.in"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 09:01:21 GMT",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB6eUJvRFBEQVhHbzVDeVd0YVJzVFY0emNfTV9lWWxnb1NZem94cUdEZ1puZFU1bG50U3FINGJ4LU9wbXNJbGVXb2dUbExZREw5MDVzbUpUWlZadnZFa1pjX1hZbGpITnUzbG5nT2R3?oc=5",
+          "title": "FBI Expands AI Cyberattack Warning as CISA Identifies Five Hacking Frameworks - The 420.in"
         }
       ],
       "name": "AI-enabled hacking"
@@ -2325,11 +2266,6 @@
           "date": "Sun, 06 Dec 2026 19:24:09 GMT",
           "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOWUR5RDR6cXZnUFV1Q254azg2cl9jdVFSY0pmUjlpblBKWkZYaFFFcURlM1dHVU45RHRZT0RNSzFiWjBXQ0lybXZaaC1tazByeUNmWk9PbWZ1bnBiMmRTTUg3VXUyX2NBM0ZqWUVZTUg5VlVYNndONUVBZkxkTU5VR2gwRHoxc2RKT2N2UmRVWmZac2tUdW00cURoaEdtUjg?oc=5",
           "title": "Air traffic resumes at Riyadh airport after temporary suspension - Roya News"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 01:43:16 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdnlkUFBDNEdzY2pZOWdNUzE1NGh0VTRJOEpBaGg4b1Uxakg1TE92RjkwbmZ1dEROSERqLTlPUjJvaTRCcWJ1clVuQ3ktX2p2c21nNGNPSDVGcGxQd3hRblZvM3IyN1lQT3J1UlNMLUF0OU8zanluRWZkbHFfQ0llbjFqM0Fkb1hMV2FtUUZ4Y2tQS3NQTmJ6a0NzMjh4LWtFVFdn?oc=5",
-          "title": "Israel closes airspace after attacks on Iran - World Today News - Bota Sot"
         }
       ],
       "name": "Airspace closures"
@@ -2362,14 +2298,14 @@
           "title": "Ground stop lifted at O'Hare airport amid soggy weather conditions - NBC 5 Chicago"
         },
         {
-          "date": "Sun, 06 Dec 2026 17:14:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObi1OU0xVMXlvWUFuTFJHMHl5TFlUMUtGMnByYm1ETDBKenk2N3QwcWwzc1REVk4xVm5SYUpwbXRhV2QxQ21GZFJ1R2d0VVRTaUQ3Ny1WMEdlQU9MZEVIYkY5ZlFwLWI4cFdJeGZSRTNtTjJWdXQxNEpXc2ZTencwVndNallVc1ZFSXFBT2VSRW8weFFlNkpweHRTWkFlY0J2X2Z4SDFqSV8wMTNjSV9DS2J0T1N5TTRlWTlvMHBVZS1WRHEtYjNpSDRvbzFvU0Q5MGFKdlR5MEcwOHVsZ0prSUthbEZINzNr?oc=5",
-          "title": "Ground stop expires for Denver airport as flight delays continue to grow - 9News"
-        },
-        {
           "date": "Sun, 06 Dec 2026 17:56:00 GMT",
           "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWk50NzlBMXZ0QlFobzBIYzBfQXB5Smw0bTBpUm92VlAyVGRCTHk2XzlWdG53RmN6dENsMmNMOUVXYWNISjJndHFUUF9SRWRoS3lhNE1tMW1NSzZfTmZtMGxPSTByU2ZiakJhVkFZWDRsc1lBWHBQdGRmeGJYdXpBUnVPQW0ybjVCcEdGMmxScHYxTTVSTW1PTDZkV2Y?oc=5",
           "title": "Ground stop for some departures to O'Hare due to low clouds - CBS News"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 17:14:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObi1OU0xVMXlvWUFuTFJHMHl5TFlUMUtGMnByYm1ETDBKenk2N3QwcWwzc1REVk4xVm5SYUpwbXRhV2QxQ21GZFJ1R2d0VVRTaUQ3Ny1WMEdlQU9MZEVIYkY5ZlFwLWI4cFdJeGZSRTNtTjJWdXQxNEpXc2ZTencwVndNallVc1ZFSXFBT2VSRW8weFFlNkpweHRTWkFlY0J2X2Z4SDFqSV8wMTNjSV9DS2J0T1N5TTRlWTlvMHBVZS1WRHEtYjNpSDRvbzFvU0Q5MGFKdlR5MEcwOHVsZ0prSUthbEZINzNr?oc=5",
+          "title": "Ground stop expires for Denver airport as flight delays continue to grow - 9News"
         },
         {
           "date": "Sun, 06 Dec 2026 10:06:23 GMT",
@@ -2384,7 +2320,7 @@
         {
           "date": "Sun, 06 Dec 2026 13:38:27 GMT",
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYnZfSlVIYjRyV202QXdOQllaTVN0aUdjV0JaZTRXaVNIS2huWUFydE9wQkZsTTd4TkZkdHkwZ0o5dklQZ1VGb1ZfSDl4bDNBS2cwclQ3MXdBT19FNEJ4WFdiV21SUzdLV21SYmJLa2hDZG5GbzJSS3JEYy1VWUVESkJmeV81VHdCQmxISlJub29HNnI3eFJTOHJBYWxPRTRtN1h6UEdiUTFHQTQ3eU5zbUU5VzkyOHl0dF9VeTBmOE40YTNBNWxPaU1rY9IB3wFBVV95cUxOc180V0kyNjMzSk44RnhOQm5ZYm1aUkJORWdLeHNjQVQ5aFdCUTBEeExmdFhJZHhnV2xkT192cWwyRU5GbHRVa2oyYS1fejJNVUdNUWotaFh6dFoxNElPb2QzZlVoZ2hSN2hVUXZEbl9CdVJWeVI1MU4xY0QtUkZydDBjYVoxeVpBN3ljYmRuY3ZVcm9hNllIamRVRTN2czdrSGhvVU5EV2RpQTZWeDY0bldrQl93LW1WeWN2ZWM3OExVTnhJa09WOHZmanBxWHY2SmRpYzhaX05HX2lsZlJF?oc=5",
-          "title": "Ground stop issued and flight delays expected at MCO due to visibility conditions - WFTV"
+          "title": "Orlando International Airport lifts brief ground stop after morning fog - WFTV"
         },
         {
           "date": "Sun, 06 Dec 2026 17:14:34 GMT",
@@ -2432,11 +2368,6 @@
           "title": "75-Country Visa Ban: Judge Orders State to Account for Refusals - immigration-analytics.com"
         },
         {
-          "date": "Sun, 06 Dec 2026 13:13:07 GMT",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWU1mb2RuUzdVRV81T2J1UnFkcUNwVlpVT1Y2YzJma2RueGZxbHowQmJJSWg2a2ItWC1IUUpxUEMzNW5xS0RiWlZGMklDVUotczE2RmFrUUZIRE1PMDRuTVI5eHlRRkZNQlY3TFM3cXYzM3FleGk5cW1ZbF9NbHFEbmlfTEt6R0lmOU5hYmlscGpzYW9oUkRIT290MjVidzc1?oc=5",
-          "title": "Oil Prices Up Over 3% Over Concerns About Prolonged Hormuz Disruption - EnergyNow.com"
-        },
-        {
           "date": "Sun, 06 Dec 2026 17:10:16 GMT",
           "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWkxyM0dmSzZHZWx4dVYyNjQtMjFtMk9FRjRBdnhPY3Jja3U4N3M0TVJkYjRVVmNBR2ZQRU5fZk9naDlsOXZIWVZBYlBMSzlmOHl6ck8taEFvRFRlMnpOV3MzUXNiT2hrZV9YRDIzS2VfcTlBakdBOF83R3pPRXVRcS1WdXpBeUtO?oc=5",
           "title": "Australia Visa Changes Hit Students Hard And Labor Might Be Going Too Far - ИФЗ РАН"
@@ -2445,6 +2376,11 @@
           "date": "Sun, 06 Dec 2026 20:09:14 GMT",
           "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNmYzM3l4TWo3YTl5VjYtQ0l5TUJMNl9hYkZMbm9YM2ZhT19reUNUdF9HNnBFdkNfZ2p3eHFEa3RZQ3dHYkwyUXpLTFduMWV3OTg4YmJUUTVPX0lBdHlzYloyRG5IZFhPVlBMaWlmXzg1RldZZllPMFA5RDZseW1mQ1RpbDAtLXR2TEpfT3hHT0VnRHBwRUpxc1Z4RVZVdGpZZFAyRNIBqgFBVV95cUxQUDJId3hJeUZQc1hlWjUybTJOcE1ud294bnNOcFFYdTZxT0pIWW1aMmlNMTA2YjEtb1I0bll1WmR3UHZqMVV3WlhkbmI4S0hZUkc0T2FNYWkyd2JPaGdLQUdYckt4dWxfSEdkVWg1ZXVUZU5rZEJ5cDBiNEZ2TXN1cWVkQUVCVDhEU0JjZEtaMl9QRFhCQnI3QW5aQVF3WGw2eUdRTllNUGI1QQ?oc=5",
           "title": "What Visa Doubters Got Wrong - Simply Wall St"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 21:00:24 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1VRmhzWWQwQTM5VFpxMm9lcVduSy1QekZYUVNDZ1JDWElOT1hXWlgtZURIZ1EtMk1DTUR0T0l4NXFEYUo1RTFIZE1vdm0yRjNyREE?oc=5",
+          "title": "Italian tour guide arrested in Etosha for violating immigration laws Staff Reporter An Italian man was arrested at the Ombika Gate in Etosha National Park, Outjo district, this weekend for operating a tour without a work visa. \"An Italian male suspect was found op - Instagram"
         },
         {
           "date": "Sun, 06 Dec 2026 14:46:37 GMT",
@@ -2482,6 +2418,11 @@
     "breach_au": {
       "items": [
         {
+          "date": "Sun, 06 Dec 2026 21:01:30 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQU5JREVyVWM1WXNSSkdKQ0t3U1dySzZIRFBWMFRlYXFvU09oVm9ySmRnMUdJcDhpVGIxWlR3VVlieHlrSTZUZ0dQbnVva3FzYXZiWG12UDVmS3dDM2FVRUF2dnZVMHhka2EzQ1JpYThOMlJ5blhDU2lmcjZVMWVTLTMxQ005aU9hNEhUcHhrR19ZMEIydzNJMDZLQTk5elJxbWdUOFdzbXVQb0ZKMERCZkVCc2tVNmhJ?oc=5",
+          "title": "Liberty Mutual investigates data breach after hackers email customers - BleepingComputer"
+        },
+        {
           "date": "Sun, 06 Dec 2026 08:13:40 GMT",
           "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPdnhyUDVvQ0pxMkhfMlVMeUJEMzd2RC14ZngtdmZOSXR2Rm1jZ2hFSG9WUHRMVkdnejNtRlVtLUVxRGxQUnFSTDdadk5GWjR6a2pKRFA0YVNqelp6Y0NDUlc0dXdYYmVCZU10SHVoZWUxSm5rWTE4UW0zN0xGcDBkWld3eVhqbUhqRC1tSmtPRDk2WGFsRmQwWFM4ZW41RGxTZ1R4ejJsMExKRk4yRzBBQk5XVUVfVWRpMEszNHctbUdsTWMzblcyXzlhYjBnclVMNm5uS3Vkd0JsZlNDTXd1TnI1bldRNXNxVXBuaTNzeXBicTZsb01xX0V0T3VBU25H?oc=5",
           "title": "Data breach at $233m Monash IVF sparks fears 30 doctors will defect to rival clinic - The Australian"
@@ -2490,11 +2431,6 @@
           "date": "Sun, 06 Dec 2026 12:14:10 GMT",
           "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcTdjUXJfeTVNLV9IanlmZFQ5NlVwMkU2cG9nN1FKY1NFN2xCNUhZVnozaDRDU3EzUXZad3d3X1czUnFkN2twTHJ5V0tHU2ZrRlNNcVpNRnVaUWhWSzNIMXgtdUVpbUw5Y0EwTnZoRWlvalEtWDdDSmpwNENEbkwyYlpFM25PSlBVWlA0dmhUY3J0QnFQQzkwbHhXZG95SlBkNUcxUHRlRDVVeW8xTk9JaWtfRFh3dHV4TGRpTGNWRV9ERTVf?oc=5",
           "title": "Hackers may have taken millions of Woolies shoppers’ data - The Nightly"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 15:13:25 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOMEF0a0piaWJTeklwRHVVUG0wZzh6MEdYdHRTZ1pXY3pKS0N2bjJGYlRkc19MVkpRcm84RWZoMUJUZ1pTaEJPMy1LaENZNkJoQldBNUF1TWhEQWZEUHRLMS1BdmFqOGMyTl9tdFFlbmhOd2I5blVEZWJEalczb1FlbE45MXBic1ZPSkxaT0E1N0NpOURNOTVILVN5NnNuQkdMZ3cw?oc=5",
-          "title": "Monash IVF data breach exposes fertility, patient data - BleepingComputer"
         },
         {
           "date": "Sun, 06 Dec 2026 19:37:50 GMT",
@@ -2522,6 +2458,11 @@
           "title": "LeakWatch Week 49/2026: Data Breach and Hardware Leaks - igor´sLAB"
         },
         {
+          "date": "Sun, 06 Dec 2026 15:13:25 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOMEF0a0piaWJTeklwRHVVUG0wZzh6MEdYdHRTZ1pXY3pKS0N2bjJGYlRkc19MVkpRcm84RWZoMUJUZ1pTaEJPMy1LaENZNkJoQldBNUF1TWhEQWZEUHRLMS1BdmFqOGMyTl9tdFFlbmhOd2I5blVEZWJEalczb1FlbE45MXBic1ZPSkxaT0E1N0NpOURNOTVILVN5NnNuQkdMZ3cw?oc=5",
+          "title": "Monash IVF data breach exposes fertility, patient data - BleepingComputer"
+        },
+        {
           "date": "Sun, 06 Dec 2026 04:02:05 GMT",
           "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSU9RZkllMXpoWXVCeXVxYzZjRHNaRW1takV6TWtlcGViZGdzVklqR0txbWN3OEtjZS1LdDZsbmlGY0V4WHJhcFZieG1Gc0xMMkF2bm9OMHhialZRUXBXZDMwYzVNcEJid2JjU0QwdUtWSXVSQU8zM19IdXFicmRaLTh2WFBWcDg5UG55RQ?oc=5",
           "title": "Watch 9News Latest Stories - Season 2026 - Australian hostage killed after gunmen storm Pakistan mine - 9Now"
@@ -2537,24 +2478,19 @@
           "title": "Real cost of a retail cyberattack: customer trust, not just lost data - Cybersecurity Insiders"
         },
         {
-          "date": "Sun, 06 Dec 2026 12:15:19 GMT",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObV96Q2NMOG9hODkwcFpFc0hZZlJzYVFmRDV4WUxER1IzMlQ0STFMc0ZnczZIQ0NrZTY3MXRFamd1UUJBc3RUYWdXMmY0VU9IOXdOOGVFSUwyZTV6OG81TVRLbHBKTlRxRmZweEdncTJxOFNINUZuN2hWenZMUE5LMDRoR0Z4ZnFEQ1V6elEtOXdQT1VxWjBka2JuOTFZVk1aNkdZbk9UTHRoamJBa2NtNENSMWZoZw?oc=5",
-          "title": "South Africa’s Transnet Declares Force Majeure After Cyberattack - Bloomberg"
-        },
-        {
           "date": "Sun, 06 Dec 2026 12:05:44 GMT",
           "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQc1ItMmVhbk9SQVVaTm9NSHJEVkFUQzZWcm9yOV9pM2paUWZYOWlZRzMwWXJrRzJ1dy1SWDYwSnVoaGtqMjFXY29MQVZib0lUSUhQeVotb0daRld2TmlIbENUTzY0TVh3a3ZwREZieDRZWUNyMzFNRkt4bHVvZThoQVVxOVZDb180MTdlUkU5aDd0Z3FuRTNOZnEwcDg?oc=5",
           "title": "Gift cards at major Dutch retailers unusable through at least Monday after cyberattack - NL Times"
         },
         {
-          "date": "Sun, 06 Dec 2026 18:36:49 GMT",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRExQRkhRSWNDeXY2d19td1ZrYVhEMnFMMHJDNHpGUlFGSFlrSzU2aGJjMW40bkswSXV0UnpvMFhVSk8wN3RZOU82NUxXRWJzaFVDQ3lQXzZsOWMzdkxfZ1psOHVMRkdWQTZONEpTNVhlZ0VkVm96cDVkaDQwU20zNV91ek40VWdqQkx6dUFUNlpxZGZIQjIwWXhZQmNiU0FXQTBqLW4tQV9jV2hQ?oc=5",
-          "title": "Principal Financial Group hit by cyberattack, takes systems offline - BleepingComputer"
-        },
-        {
           "date": "Sun, 06 Dec 2026 08:10:14 GMT",
           "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQYjZ4cHBGdUdHOXdGZGVLMDB4Z2hUa0hfSW5lX0tsUjhUWGUzQWtIeV82a2llNkdNQjk5UEpWSXk0YXZhWVpsZGNPYW5tVE5QMkh0ZlVUOUY2TzNCcVR6ODB6b3daTTVMOTRoQVF4anNDUld3UXFhWmJoU2pYVkZpd201NElhNGt3Nm1LV3pWODdxWjBHZUNpTUd3?oc=5",
           "title": "Rakuten Securities reveals the cause of its 4.4 million record data breach - Pasquale Pillitteri"
+        },
+        {
+          "date": "Sat, 05 Dec 2026 22:58:58 GMT",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbi1Ib0k0dnE4dmZuTm9xVnBHaXhuMUpYUDlSeldJX01tRTdoTUlhSFVKenJzT2g4RVMxejlHMUJvWmRXQ3FjU0pPS19aSnh3WmJBdjhJQ1hDQTNkcGZ4ZDBkZEtTQnd3NmZlUXNyOU56U2pCZmJxQlRNQXM0VDNXUmpNN1JTNFd3N1RYT0hfX3BFNW9XWW5IaGl0TEk?oc=5",
+          "title": "Woolworths hack exposes data of 14 million Australian shoppers - Daily Voice Of Asia"
         }
       ],
       "name": "Hacks at Australian companies"
@@ -2587,6 +2523,11 @@
           "title": "MI6 chief warns of ‘catastrophic risk’ of AI developing chemical weapons and accuses Russia of sabotage - The Independent"
         },
         {
+          "date": "Sun, 06 Dec 2026 21:13:22 GMT",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNLXoxQ3pUT2h2TFpVVTVTQzVHUkVsU3dMZXk0UU9LVi04YUNBUHlTVnRQV3hPWkNPOHpkNUlYNTZRVkJxbzRDb0dkX0R3dEwxWkowMDBaTjNfWjNlVjRQaFRteXRTX2tiMkNERkhhdFprSHJoaTZ5QTFQckV0OW1uSUFEYThjaWVZWmNCdHZNdFdPLXZ4MS02VkFBVkktT2dZNGdDSzd6WmwtZlYycGZ2dWtYaUZOQWZXYjlTaEdB?oc=5",
+          "title": "Do Israel’s Herbicide Spraying Operations in Quneitra Amount to a War Crime? - The Syrian Observer"
+        },
+        {
           "date": "Sun, 06 Dec 2026 00:23:52 GMT",
           "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNRm1vLTMxVXFOQXl2OGVheE45cTZtTjJqcTZDdUJPWVY4a2J6ZGx3YVVrT2JEbjRXWXZNdDZkRVc4QjRDLUJmMGxVQmJNeWExUElVbkEzekFiaWR5Mm1GdnJoLTRKOFh4eWdfOHFHTjIwU2ZvS1lTOVNNUTBfYmxPQV9TdjN0SXpoazg2SkVNb29UZWl2RGlTb3dNT0J6MU43YTRWdVo4SFNQRjFWRjJkM3R0T0FaczI5amdzUTNBV2JpSlNHY01FTlktalhOc3JNYVE?oc=5",
           "title": "Syrian general behind 2013 chemical attacks detained in France - Le Monde.fr"
@@ -2600,11 +2541,6 @@
           "date": "Sun, 06 Dec 2026 12:19:04 GMT",
           "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZ3B4cVVZaURPOFdXcVN2NnR0TTdQMVRKY0Q4cF9pZlpIVC1sZERqQVd2bjFySnZuWXFfTzE5cmc0RVMzTmZVS01TMFdxM2x4ME43M2ZxUjNtci1DWF9MWXZGc1FrMWJyWklmV2oxQlppSVlOclhPUlNrNkNNMnNYM0lrWGFzSmdyaU83bnc5UTBrblNJbWt0NTJQRUppM1NZVGxYQmVXSDBIVkFJMW56X3BaZGJ0dURjUlE?oc=5",
           "title": "Japanese civil group holds testimony seminar to expose WWII crimes - 巴士的報"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 12:16:30 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9iemQ3SUVESGU5LVZIMGtpYmRRaDY1eFU5Ul83QWNNTU5uREcwNGpCbS1henJKZHFlNnppdUNYSVBfczlBVVdkdWRYaUdFbTNi?oc=5",
-          "title": "Israeli Military Officials Accuse Katz of Using the “Iranian Chemical Threat” for Political Purposes - شبكة يافا الإخبارية"
         }
       ],
       "name": "Chemical weapons & mass poisoning"
@@ -2622,11 +2558,6 @@
           "title": "\"You have to get used to living with discomfort\": AWS executive on the AI revolution - CTech"
         },
         {
-          "date": "Sun, 06 Dec 2026 17:45:42 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxON0pOMXg5V0gxVDVUWExkV2Jlb0ZNMWtqSWYwSENpWElpTFhiV1BnMDh0YktoaHQwSlRHbVNqeE5KTVYzcVV4Mkc4ZnpTNnpWTXB2WjRGa2pEUkNxa2YwRXF5VnR6aTNISEVZd1lZc2w0QlR3VDhpM0Jmc0hLWkd2eVc3NUJOYWxTVkJwa3dCNkY2ejZsNXRLVEp2Y0pHd2tNYVg3djltb0FpdjIyUXVJNlBKdw?oc=5",
-          "title": "MSFT Stock Falls 3.7% as OpenAI Revenue Report Raises Questions Over Microsoft's 24% Stake - FinanceFeeds"
-        },
-        {
           "date": "Sun, 06 Dec 2026 08:09:43 GMT",
           "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRjhDZnhPV2lyUHgyX3BXQjg2REw2bnh6TUZ3LWlUT2dQTWdVenFKOHJiaE5PeGhnVzc5VU5wWnVzQnZBdmRuX1YtMFFjUkpBczVSS1A2dlVyU1F1b3JTWGotT3o4SFhJOHNyWUx2c0JRY0NDLVhISDdmZjVtRUhPQ3I1VUdBMmdkMVgxeFAxTHc3ZUZX?oc=5",
           "title": "Bitcoin pares losses after Anthropic, OpenAI cryptography statement - ForkLog"
@@ -2642,24 +2573,9 @@
           "title": "Why Anthropic Is a Must-Own Stock - Nasdaq"
         },
         {
-          "date": "Sun, 06 Dec 2026 12:27:34 GMT",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZW9zOWcyNE1pRTlyVmJNRjJIUzNWVmF4MjlSMkRVRkZkOFh0TkpYeTBxWVBGTFdXb3VwZ0dRR0xwUFNKZVZFVlEzTEZSTUZseXJrbmZLTkpURjV4TjlJOVpCYjBZWnB6VWlhWXlGNEhEdEdoTWFKY29JY1V5N2FaemJQNmNaNi1vS3ZybGUzcV9RcnBYZC1xUw?oc=5",
-          "title": "OpenAI and Anthropic Accelerate Move to Post-Quantum Encryption - Dawan Africa"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 06:11:24 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE53VUh5NUFwXy16SHhkQVViUDFnTGlnUVEwc2MwUHJJdjVCbnBIZG5WLVFHVnhNMjVkVzRCM29zclQtSlRKRGlyUmxnNHl1WGxKSHJR?oc=5",
-          "title": "Can the OA collaboration fend off the \"gray rhino\" of AI? - 36Kr"
-        },
-        {
           "date": "Sun, 06 Dec 2026 07:24:42 GMT",
           "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPR1h1Zm43NGlwcExEa0tvWFhMM09Mc0QyY09QSC1lOVlJU2RXVWt4UHo2ODJiWjUweG80cU5CV0M4SmtkUFpNcV8zTjJ4b3lhZ0pGbVpsNTlVQlUzY0EtcHV4R1RSWlBWVm1SQlR3cWhoNEJLaXdzdldrQzctYzI0YnlB?oc=5",
           "title": "MuncieToySwap_Bright_Dec.5_2026_-9.jpg - Ball State Daily News"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 14:30:35 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1XeTlLa3BVTnRZZ01yWnk4SGNVZnpaRXk0dV9KQWpLUGVWX0JSOTgtYXF5eDlTN1VnLVlGQnJ0UzJLSmRDa0VMbFNWb2ZtMVgyUjdSNExFZEE?oc=5",
-          "title": "United Airlines reports major system outage as US air travel faces fresh disruption - TRT World"
         },
         {
           "date": "Sun, 06 Dec 2026 10:41:15 GMT",
@@ -2670,6 +2586,26 @@
           "date": "Sun, 06 Dec 2026 07:24:42 GMT",
           "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPV1E0bnBWNFNCN2NwZDNFamE5NU9FbFlIZ1poVlctNFZ6SkcyVktfcmtYckpzMHE3c2hGeXF6Znoxa2lObDhYQU1WazNQaWhEdUtZUnd1aG05ai1mZ2Foc3VGT3c1SkZZSVNtVXBONllGU2tzaTRaRnI5UlpVQ3ZRRDJB?oc=5",
           "title": "MuncieToySwap_Bright_Dec.5_2026_-12.jpg - Ball State Daily News"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 07:24:42 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYTl3eEJNbFVQUW1CYTBHeW9pNGQ1cVBveWdQNDJfVmdCNUpwcHk1S3Jnd2RjekNGQXFtTFdKcDdsNGowdVlPRzFFSWF1ZzNxV1dnc1g1ZzdjQTBCazhsZTJQSjVpSjRMMmZyZlVPVDVWVWFwVEhGLUtodWVQbC1lRFhB?oc=5",
+          "title": "MuncieToySwap_Bright_Dec.5_2026_-1.jpg - Ball State Daily News"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 07:24:41 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOcURrcG1La19DYy1RUDdrZEU3S2tqQTNIWmtGckpHNDFTME5TdGJ0RXhLelJKUFYtY0s1SXZTUXB4MVl6aUJldjFMRGVJREtJNWtVREFOQWFYVlM1Zzh5Rk1OWXFfcDRNWi1JdTdZaHhqWjVPYkxhTG02R0ZINnBfSDN3?oc=5",
+          "title": "MuncieToySwap_Bright_Dec.5_2026_-8.jpg - Ball State Daily News"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 07:24:42 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNXzF1Z05qaG9tdVhPUExMMFlOaXFXbl9wZlR3UTMwTkQ4WTNoT2M2TklCMmktbXZqeDV4UzBBaGRXX0wxcXpRUW43TC1fU1FKWEEwSHU1cWZVTHpzcU13eTFjNlp3T0REd1hDcDNyZ1lOM1VobkNTYWNBQVMtTzBBN3N3?oc=5",
+          "title": "MuncieToySwap_Bright_Dec.5_2026_-5.jpg - Ball State Daily News"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 07:24:42 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPMFlWa0Rwb3Z4dmNWM3p5ek5OU25hVnNVN3J1WlUwYlF1SVhqUEY3NHVnM011alNqWTRUMjJSNWlwMHdzcmZDdUNLYlRYSU9QREVRcG02NDlSSUloWTgyZDVVRnVrSU9GSksteDh0N2lUX0lTTGdYYVI1T05LQ0Q5a0lB?oc=5",
+          "title": "MuncieToySwap_Bright_Dec.5_2026_-2.jpg - Ball State Daily News"
         }
       ],
       "name": "Major cloud & AI service outages"
@@ -2706,14 +2642,14 @@
           "title": "AI-powered cyberattacks: China-linked hackers suspected of breaching CIA, FBI and other US agencies - Ynetnews"
         },
         {
+          "date": "Sat, 05 Dec 2026 17:59:29 GMT",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN2hOY2VaZ2lTelNBeEY2UW9VY2tBUEttVU9Mal9mdmFvTVdJaUdTaS01Z1dmZnhabmluc2JNcDNWQVpWb2VBWkVTS044SGRyeEpheHBFazJEbThvejZfZGxhWG56RDlEeXB2cWo5Ty1XS2x2eDluSXZFOFJ2cVhCazBJalk2a3VLMWFkTERHRFZFbUw2ZHF6TEhvUlZiTnl3SEszRFFPOGZSbGNtdmVibk91NmJKS3h0NUNPUDBR?oc=5",
+          "title": "China-linked hackers behind AI-powered breaches at US agencies, NYT reports - Reuters"
+        },
+        {
           "date": "Sun, 06 Dec 2026 14:23:35 GMT",
           "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBhQWJTY181N1hyaXR2MUFmWE91MVRhT1M3UVVjYjc0Z1FJcXZMUkt4MzFUWnhwRHZCVFpDZDJHTm43dDhRSmFOZkx5OVEtWWxtcDBDRXg5U0pOdw?oc=5",
           "title": "China-linked hackers suspected in cyber attacks on CIA, FBI systems - Cryptonews.net"
-        },
-        {
-          "date": "Fri, 04 Dec 2026 20:11:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN2hOY2VaZ2lTelNBeEY2UW9VY2tBUEttVU9Mal9mdmFvTVdJaUdTaS01Z1dmZnhabmluc2JNcDNWQVpWb2VBWkVTS044SGRyeEpheHBFazJEbThvejZfZGxhWG56RDlEeXB2cWo5Ty1XS2x2eDluSXZFOFJ2cVhCazBJalk2a3VLMWFkTERHRFZFbUw2ZHF6TEhvUlZiTnl3SEszRFFPOGZSbGNtdmVibk91NmJKS3h0NUNPUDBR?oc=5",
-          "title": "China-linked hackers behind AI-powered breaches at US agencies, NYT reports - Reuters"
         },
         {
           "date": "Sun, 06 Dec 2026 05:54:16 GMT",
@@ -2771,19 +2707,9 @@
           "title": "Monash IVF data breach exposes fertility, patient data - BleepingComputer"
         },
         {
-          "date": "Sun, 06 Dec 2026 18:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYktCQWowY1V5VUlyT2RXTzh1LW5RWE5CSnBHaE1MS0Nkb255NXVkRGVHR2hLT0ZFN21FdDFyUVZWQW9iaE9PWEJIc2htclVzX2M0VEk5US1UVmp2TWd4aVQ4amZ2aXQ4VGhqaEFXNmVMZVdhWnFCajVpeV9WVjR0REdpNUR3RWlLSWltSUdwdlhoLWNZS0NuNw?oc=5",
-          "title": "Australia’s cyber resilience conversation has changed - iTnews"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 07:58:11 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE81SjV1ckM4NGVlaV82TU9NWnMwTzJaMEZDNV9MRTJ6OE12Q2VWRGZpMnViNm8tcHFmSVNQOFhaQTFSbVZtbUlYQ3JxSWh0eVFhdUNOaVRuM0M0aHh5ckhZ?oc=5",
-          "title": "(P3V9N8.MI) latest stock news and headlines - Yahoo Finance Australia"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 11:18:05 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQM2JMc1Awb1FoMnRXX2YxdldyT0VpUlFtVmpiOHdRRE9jdjA5bk0zZjRzd0MxaGRPS1FoTjhKdlJWWkpBeE9hbllLY3Jpa2JpeUNGaE1Wa0hFTm15S0lpVmpGRjluQ0gweEJVTzVOYjJMWFA5bjdjb2lxbUEwNHhmcnZkdVNBMUZqMVI4?oc=5",
-          "title": "If data breaches are the new norm, what can you do? - Pickr"
+          "date": "Sun, 06 Dec 2026 13:22:29 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8td1lnVm42MGMyTXNrNEY4QW03SDgwLURZelBKVjhFVklReERZdkZLcE9fNW16V3M1UVpKSEQ1M3FsWmNYdmF0T2JTbEtYVjJmYTFiOXcxd2VoSDltSnYwTg?oc=5",
+          "title": "(VY89VB.MI) interactive stock chart - Yahoo Finance Australia"
         },
         {
           "date": "Sun, 06 Dec 2026 06:19:00 GMT",
@@ -2791,9 +2717,9 @@
           "title": "Roche Investigates Possible Cyber Incident as Monash IVF Reports Patient Data Theft - TradingView"
         },
         {
-          "date": "Sun, 06 Dec 2026 10:32:09 GMT",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQYzAtM1l4U0U2VERSd0Fab1g2MERQWkZrb0R4SmpYT3FoUmdYYnJzTnZsdDB5Ti1LVjlfOGtQVWY3TTNDZW51ZjZPcVlER19BdHp4R05jWVlkZTQtV3RqUHd3Z0tjdDZ5NUdwMTdHMktoOVJHa2hJaVA1dV9tYVI4Y0RVS2EyQm5zOUZRWg?oc=5",
-          "title": "Watch 9News Latest Stories - Season 2026 - Aussie man killed in Pakistan hostage situation identified - 9Now"
+          "date": "Sun, 06 Dec 2026 04:02:05 GMT",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSU9RZkllMXpoWXVCeXVxYzZjRHNaRW1takV6TWtlcGViZGdzVklqR0txbWN3OEtjZS1LdDZsbmlGY0V4WHJhcFZieG1Gc0xMMkF2bm9OMHhialZRUXBXZDMwYzVNcEJid2JjU0QwdUtWSXVSQU8zM19IdXFicmRaLTh2WFBWcDg5UG55RQ?oc=5",
+          "title": "Watch 9News Latest Stories - Season 2026 - Australian hostage killed after gunmen storm Pakistan mine - 9Now"
         },
         {
           "date": "Sun, 06 Dec 2026 08:43:29 GMT",
@@ -2801,14 +2727,9 @@
           "title": "Australian supermarket chain Woolworths says 14 million Australian customers’ data exposed in cyber breach - Asia Insurance Post"
         },
         {
-          "date": "Sun, 06 Dec 2026 02:02:39 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYkw1WFQ3aXRJdjJuLXBobzAxOUxHd3N5TVVwcjFvRWZDYkp6R3dnOHY4LUpUbkFBeUhHbUc1cnZoVGI2V19wTjZ5d0RSWnRUTm5aZnY1VkxETU9Lbk9Lc0RjVDFpd0drMHl0OEVldVV0cG4wTnZZVm5La3p6OVZiWU5INGRUY3J5SUJJY1hTVVJ5MXJ2ZVRNX2xrZ0dfSGR5Y3dB?oc=5",
-          "title": "UK spymaster warns of AI’s ‘catastrophic risks’ - Nine.com.au"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 12:04:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQTjk4UTVaMUhOOW95ZFc5ajhCWnljcE9hdzBrTmxTUnJHRWNVSG5MdDNJT1Y4QWowbnhaSzF0SUNwbk9pYlhoN0Fudlh0N090aU01eGpRbjJ2c3k1R0g2MS16RVZGVFJuZlVZLU9BaTJlOVp6elZVa1dYUFgySi1EMDlxb0tXUlB4SU91S1Jzd0s2M0tPNy0yU3JlbTNqN2g4RTlIejNUTEtIWGVuU3ZmZ19NRTR2N0FQcWtva0xBQVMwdlY5dmdwekRsMXNya0lJZk1LZmx3MUdnTjRzUkV5YjhDQWU2YlJ4WDJVN090UlF3eVdhZUV6Q0RJS000QQ?oc=5",
-          "title": "Big move in protecting Aussies online - The Australian"
+          "date": "Sun, 06 Dec 2026 13:05:54 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0wNHZoQkFOcDV4WFNZTDVaN0lPWkJYeWQ2VERqbW00eXBGbVFjcFlwdmExWlRzWjVvZjhOWnFMSHpZelRab0h6NnpNVDNXQVEzd09ta19YNFpkYjg?oc=5",
+          "title": "PowerBank Corp. R (F3H.HA) latest stock news and headlines - Yahoo Finance Australia"
         },
         {
           "date": "Sun, 06 Dec 2026 18:28:38 GMT",
@@ -2821,19 +2742,34 @@
           "title": "Woolworths hack exposes data of 14 million Australian shoppers - Daily Voice Of Asia"
         },
         {
-          "date": "Sun, 06 Dec 2026 05:59:20 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9NRE1oWFl3a2lRWm85ZUs0QlhRa29yaFJ6MnMxbC1oeGZQd01mUVBHU0xiNmdMaWtDSGxzVTRDRWl0TWVReEtNbTlaanRMZmcyQldhbzd0bUtiRnlELTNrSg?oc=5",
-          "title": "(041918.TW) interactive stock chart - Yahoo Finance Australia"
-        },
-        {
           "date": "Sun, 06 Dec 2026 06:00:01 GMT",
           "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1LTW44RlNhVnBSM3g3LWJhZmtOZVZJeEVDU1FMbzVpV2o4Zm5NWC01UUUtTDM0TWtOMDM0YTl3Q0RVeWNiQmQzUlVITjUyb2g5eXFEbzV6UG4xNEdKZ0VGWkJmbG9DOENJeWJ0ZzhDdWQ5cXkwLW8ta1FYVTZQZ9IBgwFBVV95cUxQQ2FOU1dfcWdTSGlQZVpUamd6bmVvbXlpYk50SVU4WlY4TnlSeUV5clpWclp2dFIyWGdqdnlqSFFVa19iU0wzWVBQTWJYaFJYNE0tU2Z2SEM2MmZoNEhhM3loSFpEOWIwMjJRNVlrMGhNTEZLUlhTVXZ4cmQybFdfOUpJZw?oc=5",
           "title": "From drugmakers to IVF clinics, cyberattacks put sensitive patient data at risk - CNBC"
         },
         {
-          "date": "Sun, 06 Dec 2026 04:02:05 GMT",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSU9RZkllMXpoWXVCeXVxYzZjRHNaRW1takV6TWtlcGViZGdzVklqR0txbWN3OEtjZS1LdDZsbmlGY0V4WHJhcFZieG1Gc0xMMkF2bm9OMHhialZRUXBXZDMwYzVNcEJid2JjU0QwdUtWSXVSQU8zM19IdXFicmRaLTh2WFBWcDg5UG55RQ?oc=5",
-          "title": "Watch 9News Latest Stories - Season 2026 - Australian hostage killed after gunmen storm Pakistan mine - 9Now"
+          "date": "Sun, 06 Dec 2026 13:37:39 GMT",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZEZlUFZxT0hmZ0tUY1NjbjRWUEVlaFhzek5YOTAzcEJZVzlNSDNOMEdZN3VXcnYxbUdXNjlBWXp1SzBCSDM2cmRsWGtqMF9HTnc3czBQdGRsZHN3S1h2N2xCTG96M0dzTVBQdmtmMUs5bmdGd0x2cVNoM0h2Q3RDMmJBRW9pTkk?oc=5",
+          "title": "DoorDash Data Breach: AI Hack Spared 5 Data Types - shattered.io"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 15:09:38 GMT",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONnN3dVN6b0F4alNoZkFMZ1NlT1dFaEFsanJQQ29HUlNWRF9LUVVpOWRsSG5GNVNZU3lQZi1RTURQU1phQklXbS1PT3ZZZE9hTVd2T1VUMUZtb052TElMcTd4OWkxR3ZYMUYxQ2JSV0RyS2VYT0NDMl9GMVhHUjhpcUFtOGVSeVBaekEwcUtB0gGOAUFVX3lxTE42c3d1U3pvQXhqU2hmQUxnU2VPV0VoQWxqclBDb0dSU1ZEX0tRVWk5ZGxIbkY1U1lTeVBmLVFNRFBTWmFCSVdtLU9PdllkT2FNV3ZPVVQxRm1vTnZMSUxxN3g5aTFHdlgxRjFDYlJXRHJLZVhPQ0MyX0YxWEdSOGlxQW04ZVJ5UFp6QTBxS0E?oc=5",
+          "title": "DoorDash data breach exposes personal info in AI attack - Fox News"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 16:15:02 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBHZnFWeDBrNVgzSmNudXZDbVl0bS03eUJvLWR2VkJPUjQwOW9yOHRfSUstVzVkQWt3ZEhkdVJOdVU5eDBUOWdCclZyLVpiUlZTU05HMmZRdlJfMHk2SkE?oc=5",
+          "title": "Standard BioTools Inc. R (FLB0.MU) interactive stock chart - Yahoo Finance Australia"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 11:01:03 GMT",
+          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNU2dhMTRVdHJBWXdZajB5bmg5QUt4d2NkcTlrRnIxS0hTcVBFVEZVR1RBaDZUQkEzUHBNTERoNEl2OENLVTY0RUtoZkFLbnJhZ21rZ2kteVhMVWRtbEhnZUVJdWxCMjhOdFVjeGtsTzF3ZWd0U3l5eGJMaHlsQ2Zybg?oc=5",
+          "title": "Big move in protecting Aussies online - Yahoo News Australia"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 01:57:03 GMT",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQekVIVEFJRm5yaXdsQlVPeWZORHJlbTFRV3VUZ094SEpjcFh5TUU3UGs3ZThZaEp0RTV4ak1aZ1ZtYktnMl9yS2tfaHIxWElvVmxqUGFpMl9DNnNWdl9HT2trU255NmE0b1duU2NSTEI0bzFDMkF3VWpITXB2MEVKc2dvQjl6aW9lalQ3V1RFcDlVY1k?oc=5",
+          "title": "DoorDash AI Breach: 4 Countries, 0 User Counts Public - shattered.io"
         }
       ],
       "name": "Australian cyber incidents"
@@ -2956,11 +2892,6 @@
           "title": "Cyberattack Targeting Poland’s Energy Grid Used a Wiper - ZERO DAY"
         },
         {
-          "date": "Mon, 26 Jan 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVUFDRVY3UGtKbzFlQWsxNUZNZkNXOHd3TWM4ZXdkYU9hUUYxNXZRYTNyRlRFclVPc28zOS0wR0wyaTZqTFB6OTZNUEo4WE55V3VpSHFSZmVLelFFYVZoTk5GbHBqZkZHZ1YxbHZ6cjBHMnFVRE1IRHBGMnBEdThkNXZhN28?oc=5",
-          "title": "Sandworm APT Group Targeting Poland’s Power Grid with DynoWiper Malware - CyberSecurityNews"
-        },
-        {
           "date": "Fri, 30 Jan 2026 08:00:00 GMT",
           "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbF84YVczamRxOUxKWnFHV3I5SHUyT2UwTm1pZS13aHZ5VDFHZ2w0cGw4UHU0RTlJQWk0ZTJuNkRvNFFrc0h5dHh2Q21hSXlNcEltem1GcG80R1Bhb3R5OXJBTU9Ua3JCSkdQY1Y4c3NPc3NRMDFwTVc0Q3ZwTW5Hd0U1dWJBcDM4QkRycmk3Yw?oc=5",
           "title": "DynoWiper update: Technical analysis and attribution - ESET"
@@ -2994,6 +2925,11 @@
           "date": "Fri, 07 Nov 2025 08:00:00 GMT",
           "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdEhtM3lHYjE5UjFWVE43MlR0YUxwRjdjb0VPbkdPODNqNG5lSkpTRTBOcmFBTVNZX1kyVm1nOGFvYjFPMjN0RDhGTXFMVXZFWWtRUDZpOUdqVUN2Q0hzZUp6SnpGenBxdUtWU1FreTJEa2dqaHZPWTJLNUhXTHhvZ1FGT1BEVV9tcmhuLXhCWF9WOHR1R2NreXJ2LXZ3a3p0SFhPbTExOXllWWNCZUlfeVR3VnQ1cDU0WFoxNEZBUlJXdWU1M3J1RjVQYmRXQ3BibWFqbUoxT0g?oc=5",
           "title": "ESET APT report finds state-backed hackers escalate cyberattacks, target Ukraine’s grain and energy sectors - Industrial Cyber"
+        },
+        {
+          "date": "Tue, 31 Jan 2023 08:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQbXA5bU5HS2ZfQWJ4X0U3QlYtMEtaeENxQS1mSnJjbXVlVTd4WkFzRVJ2TE54UE1na09EZVVkS2t1MlEyblRmODJaQ0hzX1pTTWV2d0VQdUJMMXJzcU5CS0FhenhaeHg5RkZNMW1JMHpGZHN3UU5oWU1nX1N5S2hOdjZzNzNjd0dQbGtJOWl0c0hveE5TM3NSbWxUOXViRHZWanZLblRQY09pMXBiTE8xQlpYM2JEVnpzUm1uRTB6X0NVSW9UTkVzTkZ3eU5BXzF3QjhPSjVSQ3FYTGZrVW1ESEJLVVdCdGJvaDJrMmVkemNJaV9rT2pTa3B4SlV0Y1E5MFlnSkpESDMwZ3VoUVZZNkFZYUVjWTZzbjQ2Vm5aTzFoUQ?oc=5",
+          "title": "UAC-0082 (Sandworm APT Group) Targets Ukrainian National Information Agency “Ukrinform” in a Series of Cyber Attacks Leveraging Multiple Wiper Malware Strains - SOC Prime"
         }
       ],
       "name": "State hackers & pre-positioning"
@@ -3041,9 +2977,14 @@
     "deepfake": {
       "items": [
         {
+          "date": "Sun, 06 Dec 2026 20:51:02 GMT",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0zS21hclB0UW5fOTc2bzEyZFlIckJLUWJEZFlNS2Q0QTJiNmJucGpxbUg1RjdycFRqZXg1Q0Jiemp1QW96QmhpZXQ2TmFsZ3ppN0laZ1I5Q2oxZVB6cVNFSWRoZUpoY0MtdU1aaTFabFZCWGE2SkJwQXJQbFN3QQ?oc=5",
+          "title": "'So Cute': Trump Raves About AI Babies In Bizarre Social Media Dump - Yahoo"
+        },
+        {
           "date": "Sun, 06 Dec 2026 18:38:07 GMT",
-          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE11LUJqVkR5eGxGaXkxN0JESXZ4ZllKbEtjZG5Na1ZuaW1XeFpsYk42eW1lZWl0Sk5ETWJUM0xUSmZqZGZYTjh6NEtsOWwzcXZKdmNrTzRFVGM3eWpZaFBPLWVVdUxrbjdaSU5EQXJ0dklNMTA5MmRQcmdiNA?oc=5",
-          "title": "Benjamin Netanyahu cites far Right Nick Fuentes to suggest Israel is weaker without him - The Jerusalem Post"
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5nMGg5WmdCNzNOWEdpeEhpeFlOTW8ydGh2ckxzZnFST1BBLUxWWVBob0JHRG1mZkVrZC1zajdHeTVzQTd0dGp3X3l1SlhhVHM1REVVTVFvMFA?oc=5",
+          "title": "The Jerusalem Post - The Jerusalem Post"
         },
         {
           "date": "Sun, 06 Dec 2026 11:14:22 GMT",
@@ -3064,11 +3005,6 @@
           "date": "Sun, 06 Dec 2026 10:00:00 GMT",
           "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9lMEVWeFlMR1R1M2JnRkU4d0JHT0Y0RV9zS1E2azlSaEpPVjE3ZVZFdUc1Y0ptVVlGMUhjWWZpd3BKdVUteVpqRndzRWVGWU02dGhINFJsMFZmbnNkY3RGVWxZdFJoRGN1MFAzVTVtUUJyVDg?oc=5",
           "title": "U.S. Copyright Law won't cover solely AI-generated art - Mashable"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 09:14:14 GMT",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZWVSc2VpeGcwd0dzMkNJS1hoRi0tLXhuNkZNejcyMGIwX2RRM2VWOC1GNm9Ma0M4ejJjTjBLTlQtU3phYzFXYXRlN25pVlY0SnlRUXgzU2VVMGNvZ0lxVC05VFBwRFNEZ29kM0ZQeVNmZlZvVnl5VVFjWE16X015YVlpMVllaE1TM2RvNGU5YnZFUVRKOE1VTW9MUDNNeXgySzRMdGZxUkZ6WGRZa3Z6Y0V3UjBEN3M?oc=5",
-          "title": "Jamaat accuses govt of breaking promise with repeated energy price hikes - The Business Standard"
         }
       ],
       "name": "Deepfakes of leaders & fake alerts"
@@ -3104,11 +3040,6 @@
     },
     "food_recall": {
       "items": [
-        {
-          "date": "Sun, 06 Dec 2026 09:45:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNU2VuUmZnZEtTekc3SnRIaVZfRGhPOWxzV1Q1MkMzdk4wLXJfaUZLdkRRWVBCTDRFZFljN25sUEJYaXNDUXNjTjh5M09fUmpwSG1mOGNrUWJtOXR6YzBOdmVEQWp2eVBMVi1kSVp6OVZaNmtIVkx4bm16cEVWa082SWdRRnNndEd1VmtmV0E3LWV1QTU2dkgxTUpZal84NnUyRDlHc0Q3aDhVQmRpWjVUa3Z6ZHMydkRaVGpVQnAtRTFYS0x2SlZPMU1BYnJiams5a1NpdEhuVHJQVDBaRXpiSXpOYkxmdUhaOTJaa3RlRHk3Q3ByaXRMd2lsVWxzbWR1MGlsaE5aNDBTckE1?oc=5",
-          "title": "Discarded opener recalled to Test squad for New Zealand series - The Australian"
-        },
         {
           "date": "Sun, 06 Dec 2026 08:46:39 GMT",
           "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZXBISU02a2NkcVNFZllNQnl6NG5rWnFJaW1FOUVoVnFJaGYycmR3bkhLb1dhWUZmbjExTXVjUmpuSkRqZWg5TktRWkdIaWdKUWdvcGl2ZFVqZl9qMnJ0NVRIcjFWRF9TcGdPU2hMWG9uQmJDZG1tdE1jTU5IczRsQWR1V0FIcUU4Z3NuNGdGNUw4RFJJMVhvMTFPMUhBVEpRQXZUdmVxQUItdXdVdjlxR2VHY3BHSDRHOXZUVGtOTlJ1TFNuT3dIRmFYdGZ1Z2dq0gHWAUFVX3lxTE8zZmdUZHpCb096WnhxLVo0T2NHeGxrbW9MVU9yRWc5XzI2U2FYeG5LTjltYWFDWDl1YXo5VDdNbmI2VDh2aVV4MlpiVVI2ZkRyeEpxdE10WVlhU2J3V2ZXZ3NtMWJWS0FqX0ZtRkM1Tmo2OHdOM29ZRnQ4YTZCQjVyYnRxUERlOWk0VjBTMy01U0VEYkxEOXBGZTdSc1Zwb29IX1B2OW96Z2paSXVBZldETWVydncyNjJNdU9Tb3NYYUNhVC1rUUF6TV9rOUxTdWF2TThFeGc?oc=5",
@@ -3168,6 +3099,11 @@
           "title": "Was Riyadh's Faisaliah Tower hit by a drone? Yes, a day after the Houthis threatened it - Nacionale"
         },
         {
+          "date": "Sun, 06 Dec 2026 21:04:43 GMT",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBZYTdYN1pKTFduWVZVQjJtMDJJTVNkTHRTc3FhNUpVaWowZ2tSSlhKb1phMmNRVDlTSjkwYjM4UHNOTVp0djdYY0F4UEJKYWhCRC1xeDduS0VYNlQ5ejh3QnBpMnpHSHlrbUZvV0dyM3llUQ?oc=5",
+          "title": "World news today, 6 Dec: Houthi drone attack on Riyadh - DNE Africa"
+        },
+        {
           "date": "Thu, 03 Dec 2026 04:27:29 GMT",
           "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbC13T0NQVUsxQVRTZHc2VTFUQi1NeHdfOGpKeGtEcGI5aUFWdVZlWnB6ODFqVEhFUVJJV1l1Mnh4ajZrOTZnbzVuWUhJcDBlZjYyRlU1dmlESDZoRDhvb1Y5b1diN2JCTDdJd1ZkMjAxXzZ5Ni14cGhaZ0l4Y2lwbUhNajRKLXRxd3VndVJsU0tCdktrUE1nUjRra1lxWEpMWXhDR0F5cUk5TVZi?oc=5",
           "title": "Four injured by shrapnel in Riyadh as intercepted Houthi missile hits office tower - The Guardian"
@@ -3186,11 +3122,6 @@
           "date": "Sun, 06 Dec 2026 19:42:39 GMT",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbklkOHBoeXdqaHl1Vkx3QVktVjJvRzlpQzBxYnBidl9SaGpwVHhYUC0tNmhjeGZwUDBWU2MtSGFONlBwTFIyYnhVTDdMUnlRZEotVnV5dldsRWVjQnJWdXNSMm9qNDNaUW9WamlZTmpGdklpSDdtTmZJM1llZlJ4bTFyWXB4RDZVMjEzLTgzNGdXU0tldkRONjdYOW41RDNwWnhNYy1sR1RQelNnMzByaHE5aw?oc=5",
           "title": "Muslim World League, Gulf bloc condemn Houthi strike on Riyadh tower - Arab News"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 16:18:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVHNOTWV5a25nX0hSSG1HRlltQmtOM2JxWFFMaDZiWTc4a0U0WmRhWG42N0lkQ3NMdE1ON0lIMWhHN0cwMHJMWXlWOE1jNTZjdmdNY2ZHaXJpTVc4ZlFVb0FDd2pYc2lPM2dYdjB3VEk5Rkk1TnRXRWJEalpyYjd2VXduVGoxd3dnWXJsWDhVeTFFM3NUeVIyM2xRY3Rzdm9haVJGNGMzRC0?oc=5",
-          "title": "Riyadh’s Faisaliah tower struck by drone, report says - Middle East Eye"
         },
         {
           "date": "Sun, 06 Dec 2026 19:43:17 GMT",
@@ -3262,14 +3193,14 @@
           "title": "Woman arrested after elderly woman suffers fatal stab wounds at property on Central Coast - News24"
         },
         {
-          "date": "Sun, 06 Dec 2026 20:37:07 GMT",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQS21KejZfUy1DaWF4WFE4NG1Za0JBMTQ3VGJPa0ZCbXY0ekF1cU5YTU1QQ3BPQ3FtMi1RdkhNTHZUNXVpZzBvMVh3NWdtU19ncVZqUDNYamJJclVVRC1LZzVnYjM2MF9lRWJoNVZTZWpNbGtRUS1UemZNcWh5OEZ3STU1Mm5RQUZIZDhkWHRkUVVHYXJoRVNtb3c1RQ?oc=5",
-          "title": "Three hospitalized after major crash on Santiago Canyon Road in Orange - New Santa Ana"
-        },
-        {
           "date": "Sun, 06 Dec 2026 09:56:19 GMT",
           "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBLZmtmb19IMVZsbWp4LVo1c3BOcG05ODVRVEs0c3lfNVh0eE03MDJWc01wd0JZU0JOSEN0T1huQWVRa1JqQnZRa2JtbnVxUXE2OGdFamR3YzFvWEgyRHVSUmNmMGlFSG56UThiSVV1QktVem1jYjV0TVhXQQ?oc=5",
           "title": "Nasser Hospital: A Lifeline Under Attack - خبرگزاری بین المللی قرآن"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 20:37:07 GMT",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQS21KejZfUy1DaWF4WFE4NG1Za0JBMTQ3VGJPa0ZCbXY0ekF1cU5YTU1QQ3BPQ3FtMi1RdkhNTHZUNXVpZzBvMVh3NWdtU19ncVZqUDNYamJJclVVRC1LZzVnYjM2MF9lRWJoNVZTZWpNbGtRUS1UemZNcWh5OEZ3STU1Mm5RQUZIZDhkWHRkUVVHYXJoRVNtb3c1RQ?oc=5",
+          "title": "Three hospitalized after major crash on Santiago Canyon Road in Orange - New Santa Ana"
         }
       ],
       "name": "Mass casualty declarations"
@@ -3296,7 +3227,7 @@
       "items": [
         {
           "date": "Sun, 06 Dec 2026 18:25:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxONUVDQU9EbVU1RzZWb2VVc013M2h4azlqUFpneF9icjlVRnVrMUh4VGNMMzcyb2pfS2ExaGloNDlpX3FoU0dpaU9BcS1xRWxmZnVLRVJBaTNwMGthY3N4dDZYY2ZVcElVSmRmbzUxT0FRQlNGcGVTVldxS1ZtLVZhX1ZaRXJoY3ZfNV9CZzVyemo0MFRFZnRvQTRjLVd3Wm14YWpDalJoNTN6RklXSkRrU25MWFk2OEdBelhDWUdwZHZyX1drakZPT0RNNC3SAcwBQVVfeXFMTjVFQ0FPRG1VNUc2Vm9lVXNNdzNoeGs5alBaZ3hfYnI5VUZ1azFIeFRjTDM3Mm9qX0thMWhpaDQ5aV9xaFNHaWlPQXEtcUVsZmZ1S0VSQWkzcDBrYWNzeHQ2WGNmVXBJVUpkZm81MU9BUUJTRnBlU1ZXcUtWbS1WYV9WWkVyaGN2XzVfQmc1cnpqNDBURWZ0b0E0Yy1Xd1pteGFqQ2pSaDUzekZJV0pEa1NuTFhZNjhHQXpYQ1lHcGR2cl9Xa2pGT09ETTQt?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNejd3c1ZwcnU3UHFIS2kyRkd5Nk9PQ2N5TXpMQzJldHhEZXFuNHpxV0t3ZjMxSnV3aHhBOFBDQXViY1A0YTV6bmJhY2FYME9vbDEwUHJjZVNZb3NReWhiXzkxUGhhelR3ZkdMRFM1aWJMeW9Bc1g1Y1VWaDdPRXUzd1J4aE91YVR4Y3NocVBQNlphaE43TGprc3lncjcyZURWdVZ2bXB5V3cwYXQxWU9TYTNEMTloY1ZXb1dOQ2tTZktLWUZ2SHI00gHMAUFVX3lxTE41RUNBT0RtVTVHNlZvZVVzTXczaHhrOWpQWmd4X2JyOVVGdWsxSHhUY0wzNzJval9LYTFoaWg0OWlfcWhTR2lpT0FxLXFFbGZmdUtFUkFpM3Awa2Fjc3h0NlhjZlVwSVVKZGZvNTFPQVFCU0ZwZVNWV3FLVm0tVmFfVlpFcmhjdl81X0JnNXJ6ajQwVEVmdG9BNGMtV3dabXhhakNqUmg1M3pGSVdKRGtTbkxYWTY4R0F6WENZR3BkdnJfV2tqRk9PRE00LQ?oc=5",
           "title": "Drapatyi discusses frontline situation, changes to mobilization and prospects for ending the war - Головне в Україні"
         },
         {
@@ -3390,44 +3321,9 @@
           "title": "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation"
         },
         {
-          "date": "Tue, 17 Nov 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUGlIYXl4RFl1WXEyanJKNHZva3lfbUNnbTV5OGlIdjkwMHRzSWp6R3JseDNqUzNJZUpVZUEteHVZQjY0OHpiUFFuUzZRVTA2QXJyLWFaaWdQR3Raa1NZbmNhYk8zWktiT1F2X3czUFFGVXMzdC10T2JrUU5rbEZzS2ZqM3Zma3dpTGZkQ2ZRbElFUDJpNGhFb0xOdlRtUENRS2d1eA?oc=5",
-          "title": "Why local manufacturing is critical to Australia’s energy transition - Energy Magazine"
-        },
-        {
           "date": "Fri, 11 Sep 2026 07:00:00 GMT",
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVnZNRnlwaGZnaENseTczdWVFQTI4SWRnczF2d1RabjdDN3pQRUktRVNtSkRnLUc1NWxBTFBhM2pPTXV2MWRIUjBIRHFrZjRXcDZiVl93VXV3cU9fb2ZqVHlfejVsTzB2UUhpa01zcVVUVWs1dkNHZlloWlBmSnpBbkRSWjJvd0NfN0hGVGFURFgxaUsyd29ua01mUUpDZ2NtUlFVVlNpeUd0bHhpSzNJZU1DV3BjMUlIMjNMUA?oc=5",
           "title": "Australia's Optus apologises for outage that disrupted emergency calls - Reuters"
-        },
-        {
-          "date": "Tue, 10 Nov 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPZktfd2RGV2tPcTJTZlJVWGhBUTFRX3gzS0d3MU9BRV82UjFnODFoVVNveVg2RHZ6MFRFcGNxRmxnSy1aRjJ0RnhtdFhvQ0pWaU8xQlJVREtCZ1ZpLXUtd3ZKbHhzTXVFVWNOWnJrTnlGeF8tSk9CWTdES1F2RVFnLWVoVENOcG1qMVZqYlBqREJtbFdjanlMWHY3NG53UW1NbngycU1CcXh2ajhaNUQxeENFZnN1THhMY3c0T0l0QmxJV0VLNGxGczRqRHN0TkI0VFEwdDZMdUd6UdIB3wFBVV95cUxOeGpIMEktZnBwRzJsOXhHVmt5MFJ2akpvNGNwaTdwbVM5UEV1bUN1Sm1nanY3blNoelJPeW9yR1QyRWs4Zm8yVjBaWURqdE1vcmN2UFdLNW84S040VTY3Tnp3WWtZQS1aOElLNmdheDloVlgydEd6VWV0cEN5eFRmM3dMNWdTUXREb0N0cVFVZmtTLVBRVl9KMUYyV2huUkM2Q3RyZ0I4UFlQVG5rOFRUQUtabnAtZzVZN0lMRmNzUWwxMUU4OGoxUGlxUHM5S01PVlgyU01xdVFNOTZORVBv?oc=5",
-          "title": "Westpac outage hits thousands of Aussies - News.com.au"
-        },
-        {
-          "date": "Fri, 13 Nov 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRE1EVUZWYXJDLVdvdDhadEpIVHRxZWhmaHI5TmRGbGItS0hPOGZPQWZEYnhRYmJPWXk3Y2JDLXZqaGttQnFTZFBpZ0QzWWhSZy1DLUU5aVVPWlkyVjVtVG1uUHpfM2hqcFN2VlJYazVTN19jaHBYUXFDWm1EU3p2UzhYSHJuclFrZldoVXV0VUdsdzByelkwYkRNcWtlTFY3d3c?oc=5",
-          "title": "Microsoft ‘deeply sorry’ for global outage, rules out cyberattack and AI - Nine.com.au"
-        },
-        {
-          "date": "Fri, 13 Nov 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOM3F4TFRXWnpKS2t3eHZSTUlCMHdlR0lGTldfeUdtUUgtemxpODc2bF9KVzFPMFF0engyLUhSTDl1di1XaUxYLUNIRUtrTzBUdkFXY0hmQzh1eDRyZDVuZlZBRnMtaldBV1p6ZkcyZ0QwM2N0WnpIZ0pmTUthR3RmNHdsVTVDV25WUnJqM2t3NU15MHdfZlVGU3ptdUd1cHpMOXJjajRxOWhRN01FeFVLVnBsZFl6VDROcF9hbHlSOGdvRkp0dk0wZXVVd2FpWkFYa3BlVUd3?oc=5",
-          "title": "The Microsoft outage is part of a growing trend. This is how to prepare for further disruption - SBS"
-        },
-        {
-          "date": "Tue, 10 Nov 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16N01Jb0J1TElET21kUzhWcjVQVk5HckRnY0QwWU51VzZLNVlILXI1azJPalVCMV9obW1HMWRTaVY2emdqWGNER2UxbGdvWXFma1VYMUFtS3NKdw?oc=5",
-          "title": "Outages and other issues reported in Australia’s Big Four banks - Cryptonews.net"
-        },
-        {
-          "date": "Mon, 30 Nov 2026 10:48:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMi2wJBVV95cUxPd0Z1bncya05saGtzNHVBSzBLdHV5SG1YVmZYWWZ1Q096NXgzMmhhejhRc1FEOWVxMlgySmhJQW5UQUlaRWxkLVlIdG5VempHRzVoMER1eDNIQVhGckd1SXF2TFZJR3Nwc28tcnVjcFFLb3pDRlJhM3R1WkVnMHB0Zy1DS21GcEdMdUlsRmE2cUI2SjBxM2IxQ3h3cXNWd20wVFZoc0VlWVRNQlppYVJZUWwwZDhmMUdpc2lOX1UzeF9LWDJabnpiSWZwQzZnQzNDNy1QUEcxNHh3Z0luNHY4b01YZDYxQWVSSFZSTTEzWm52ZWRlOVR2UGNLYXB5Tk03OHF5SzVMX3oteHh1SlhVQmhiTWNGaHh3MHRqY1o5ZHcxNzNhRV9MNWNGai1ZeVBHdXZCelNkb2poUU5rVFV4UVprTUNnODBJS2paZ1dwZm9xMGRZY1V4d1RvNNIB4AJBVV95cUxObUw4UFFLUW44VlNoOVpxNFVZbUhnRHZBaUhsaE5xN1VxZnFRT3hyQ1NsUkxPNXhDRnhESElNV2EwOTNuRFpULV9hb2ozcHRRdExraUdmblRXTTVvbW9aNXp4dGlqaFF2X1EzQzV6MDZpWWloWjVzaXhkd2pCT3M5Ny1pa3dLYzBJa3ZrSThMbWlfTzlPQ3Q0TmFtbDVxcnFvcHgxQ1BxbC1QcXZIdHVva3NIXzlwU3FYbGZIZGhJSnRib1hTYXFfSzRGZ1Z0M2ozSTVETFlHWGNtQ3VBYzNmUXEtT0czT253VVMybU56VVYxNHp4SXhzbHdwMU1pZE14WnZjWTN0NEhfQ1dFZ3hHSFBiNzNIMHUtaTZ1UFN4WlFwQWd4S1o4NlBjTnc0VDNHY2dXUTR6Vmlfa2NRNmxhUWJrcU9JWVBzeENOSzR3OGE0N1Q5VjctSzVqbXBCUkdW?oc=5",
-          "title": "Australia’s central bank warns AI is making cyberattacks faster and easier to scale; how an outage at one - The Times of India"
-        },
-        {
-          "date": "Wed, 16 Sep 2026 07:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBTLTItemRtaGZwQ0dTd1ZqQmMxYkxyWlBUN01lNDhxRENlYXl0bFdMNGZFZ0dtcC1ETkkzY0ZIQnFLMlJwWU93bXFXSEtFMGhBV3BJWi1FV0NmYktycGYwRHpldmJ1WFZiTnRUUVBkaU1hVDI3RFFXNA?oc=5",
-          "title": "Australia to strengthen telecom networks after new Optus outage - Capacity Media"
         },
         {
           "date": "Wed, 08 Jul 2026 07:00:00 GMT",
@@ -3435,14 +3331,49 @@
           "title": "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine"
         },
         {
+          "date": "Wed, 08 Jul 2026 07:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9DcHROaEw1VEFWeEVXZlcxbFdLT0lqSTZRa3BHU21NZnJQVm5KQmJBZTJUMUZteXZMS2J0Smp2ZTk5aUxDblhvMHNTTF9GR29mN2FDNlNybG9HUQ?oc=5",
+          "title": "Trains and emergency calls affected after major outage at Australia's largest telecoms company - BBC"
+        },
+        {
+          "date": "Wed, 16 Sep 2026 07:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBTLTItemRtaGZwQ0dTd1ZqQmMxYkxyWlBUN01lNDhxRENlYXl0bFdMNGZFZ0dtcC1ETkkzY0ZIQnFLMlJwWU93bXFXSEtFMGhBV3BJWi1FV0NmYktycGYwRHpldmJ1WFZiTnRUUVBkaU1hVDI3RFFXNA?oc=5",
+          "title": "Australia to strengthen telecom networks after new Optus outage - Capacity Media"
+        },
+        {
+          "date": "Tue, 13 Oct 2026 07:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVUVJaG9Hbm9jSm9CYnBjTE5JcHdZbmxmNzAyb1E3NTlBaGRMUkV3YU1XMGdjaFFSNVJ5NC0yckEyaVlDMkh2cFRfYTN4TWh5bFJEQTd4Wk5DTkhTaUx5aHpiU1YtVmFKcm5UbVhIT3dURG1oa0Zkcjd1ZDU4YmdDRDQtakZkZU5HdU52bkd1aUxCQVliV0FkOU5oa0hFdllt?oc=5",
+          "title": "Telstra outage cost Australia more than half a billion dollars, modelling finds - Nine.com.au"
+        },
+        {
           "date": "Wed, 23 Sep 2026 06:32:35 GMT",
           "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRFMzQ1czeTRBdmpQdmhVUW9EalZiUGF1TVhDcVR6UHRNSWRrZjl4V291MnBCNU12MjBZOFViRDFUMkk0dUN4WkpxZXBzTTQyWFc0U0dvRWlaRFVhM1J3UzJKSEcyWFMzQ2xpTnJTTHFHMUpBOWtwWEl4R25Fa05seG9aRVhEdXVFa2o5X2NDRk1YODFWMTNNSl9kV1RhZ0JRSV9CNU13a0k5MzVf?oc=5",
           "title": "Big Four bank issues update after major outage - The Nightly"
         },
         {
+          "date": "Wed, 08 Jul 2026 07:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQTnZLRlN1dGxaLVo5UW16bUJPSl9tV1JFQ2RTeW5CRExfQ0dNS3d2aXdmUGtRRkRkMC1DUHN3SFdFWkZ3cTJHMVNqamdtS1pzNnJ1dVNmem8zdkNWenJoRDlHajNaaGNzdThIakZqREw2b0tYN1JkbmZKOXVkTnpvcG8yclFmWUtnUHh1MVdBdl9lRklUaDFHclk5eG02b3BSTDdYQjBrXzY1bGVLQ014cHZ2S0V6RnFhVzJSaXdIM1lFQktydG9nR2l6QjdVVE1yUGM1TU5MUG9tZVRF?oc=5",
+          "title": "Telstra outage Australia: From trains to EV charging, these are the services affected - SMH.com.au"
+        },
+        {
+          "date": "Tue, 17 Nov 2026 08:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUGlIYXl4RFl1WXEyanJKNHZva3lfbUNnbTV5OGlIdjkwMHRzSWp6R3JseDNqUzNJZUpVZUEteHVZQjY0OHpiUFFuUzZRVTA2QXJyLWFaaWdQR3Raa1NZbmNhYk8zWktiT1F2X3czUFFGVXMzdC10T2JrUU5rbEZzS2ZqM3Zma3dpTGZkQ2ZRbElFUDJpNGhFb0xOdlRtUENRS2d1eA?oc=5",
+          "title": "Why local manufacturing is critical to Australia’s energy transition - Energy Magazine"
+        },
+        {
+          "date": "Fri, 10 Jul 2026 07:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBWa3R1eVV0OFpVZVVFS2xXQ1I1emtJQVVteWllMXJ0VUw2Y05LRkQwNzByUWhpb2gzSUVNOW9DaTNOS3cyMGtGSTNINU5tdG55VWh5Y3N6NEZkQl9CSjhLV3ZtRC1CTXli?oc=5",
+          "title": "Australia: Telstra outage stops trains, blocks emergency calls - World Socialist Web Site"
+        },
+        {
           "date": "Tue, 10 Nov 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNYzBkSEhRMUhaS2pFWm1CTm1hajRjNkNjVkF3YUw4RVBWSHFwZFFITGl2RHVoYTdUYV82WUwyeDNFNkRIM24xRmtQTHh5WWpMa05pbi13VGJiZG43cGgySFQ0Z2QyMkFwZHd1MTd6RzdXOEJvOWh1TW5PSmpmVEhMT2lLOFY1Y2ZmMzRIOHhJRWJFX2h6RHJGWFd1UG5ndFIzZU44WGNteDVpRVVDMlp4RNIBtgFBVV95cUxOYzE2TGlfNnlRV3ZRTG9WLVBSN1l2YUxMcWl1aDl2cHVtSElvQ1ZOOUFHaE5VcEdTMEM3TlFYY3NrZTUwVl9NYVZiSzJGME9neEE4eXI3UkxwbnBDaWxITG1hX3ZySG9RLWRPTVYtQ2FkMHhKQld6SGFSbTlwUHBPOFBQSGlCa3lSWWZvbEtyeTEzQ0tDZTVWdlhvUzh6aFI0c19Va0dIaFRkVkIwRDNDTVZBTXpDdw?oc=5",
-          "title": "Westpac hit by outage as customers grumble ‘this is happening way too often’ - 7NEWS"
+          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPZktfd2RGV2tPcTJTZlJVWGhBUTFRX3gzS0d3MU9BRV82UjFnODFoVVNveVg2RHZ6MFRFcGNxRmxnSy1aRjJ0RnhtdFhvQ0pWaU8xQlJVREtCZ1ZpLXUtd3ZKbHhzTXVFVWNOWnJrTnlGeF8tSk9CWTdES1F2RVFnLWVoVENOcG1qMVZqYlBqREJtbFdjanlMWHY3NG53UW1NbngycU1CcXh2ajhaNUQxeENFZnN1THhMY3c0T0l0QmxJV0VLNGxGczRqRHN0TkI0VFEwdDZMdUd6UdIB3wFBVV95cUxOeGpIMEktZnBwRzJsOXhHVmt5MFJ2akpvNGNwaTdwbVM5UEV1bUN1Sm1nanY3blNoelJPeW9yR1QyRWs4Zm8yVjBaWURqdE1vcmN2UFdLNW84S040VTY3Tnp3WWtZQS1aOElLNmdheDloVlgydEd6VWV0cEN5eFRmM3dMNWdTUXREb0N0cVFVZmtTLVBRVl9KMUYyV2huUkM2Q3RyZ0I4UFlQVG5rOFRUQUtabnAtZzVZN0lMRmNzUWwxMUU4OGoxUGlxUHM5S01PVlgyU01xdVFNOTZORVBv?oc=5",
+          "title": "Westpac outage hits thousands of Aussies - News.com.au"
+        },
+        {
+          "date": "Thu, 09 Jul 2026 07:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNajNtYjQ4N21TOHpzQXZsQ2NqTVhVZXctMlIyVWFPVmdGTkJwbnNzVFhTZllIa21mZDJ3bVc1MUhSY3lpem1oQkRUZkw2NkRORkl4SHEzVGRBeFlDSW82eF9HME9oVjUyNTRIa1c5RmRTdFdDbXNWMmd0SjFnUXc5RUpEU3RSS1Z3MDQ5LUpBU2Z3UWd4ZWFuSE9xcHlyQlBBRTFSMmZQLXA0U0ZxY051c2QxUkdiakRYbmRZWG5hdVZwU3BHMlpxY2FKb0Ric2hfNnc?oc=5",
+          "title": "Telstra outage reveals a dangerous gap in Australia's digital resilience - Independent Australia"
         },
         {
           "date": "Mon, 21 Sep 2026 07:00:00 GMT",
@@ -3450,14 +3381,14 @@
           "title": "HubX keeps clients flying as Telstra outage hits millions of Australians - Medianet News Hub"
         },
         {
-          "date": "Thu, 19 Nov 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMEpHbnNMeks0aHV4T0xwTkZGS3JLWklBNUNvOXc5SmljcHVJNWFZVV9MRHZrY1RFWFRzMkZmVnBPRUpmTFlySHZWLVZnOUk1dG9wWXBTQTAtOG9fTVZ2SVdmLTFQX19QNmo4blI2RXY5UnBFTDduVUVSdjBqUXlRdm1CSjRSVVdkRkxXME5LLTFJV3JoR0lsVFpydm4?oc=5",
-          "title": "Alice Springs and Katherine local news briefing: Friday, November 20, 2026 - ABC News & Headlines – Australian Broadcasting Corporation"
+          "date": "Fri, 17 Jul 2026 07:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOLTI4NTM1T0xyTzR2UXplWWljeFVLdDJUQkUzX2NkdlNURy1pRGdvM1NoMXRsNzVrRHd1SUFncDlmTXhVT0stY3RaSXF5RGRiR0k0QzdMRzZWYlJfbTY0a1FOaTF4RWltdndnLXBLcS1hR244SGVWYUhicmFobWJWRzJTdWVDSEFETGJHSVk2bjVlRjIzS21sSlF1dDNPQnlSYVdGWmV3cmJVN2tMV1RHSktYY24?oc=5",
+          "title": "Neglected software update caused widespread Telstra network outage, CEO tells Senate inquiry - The Guardian"
         },
         {
-          "date": "Sat, 14 Nov 2026 08:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOUUh3Rzd5T28yYTE1U29maFNoQmJqQmk2bDdDZ2JnMm45N2FWRjRDX2g2YlhmUTd6aHltSVI2eDNxeU84TVl4NzBCbnZ6Ynd0dzNTd0RLVUlpUWlmYjAycVRZM1BZQTRPcGt5MWRFTmMtYmhzRDBZZk00STRqS1AyX0k5OURYanJmV2plTUwycWtMdG9GcURRbjZvMDM4OVBqT0N2NW1xMC03STBCcURnM1ZjbS0xU1JSWUNudEtZNl9mOVNQTlVNYlp5a3NwS2x1bFRFbC16OUlSempxcTFRZmZqY1IxMDg2azQ3VjFub9IB9AFBVV95cUxOcVVNVUo1TlQwYzZ0LVh1dzVIRmVzdmNMTmFJemFvNXptNElkWXV6ZC1WVHN0NkF4TXZnSWRMd0Fpd2x0RVdySVU0RzRCT2daQ05MYmxVVXFaTlNJb0RpU2RfV2QwcDlodkhwRVV3YndsRkptZUF1OEtzVDhTc1BudTJpUF9iRDJsOXpfdVJqU3Q5WVo1dnVKV3hIemRfVGZHOUdxc1dRUzZjakJNTW9KQzBwZ1BPWE51b2VnYkgxWkRrYzVNM2FoeVNzOUw1bnZxVHpBWWhGT2Z3bkxwM0dtSGFnaDE2a29YanRuTnVUdEszZjNO?oc=5",
-          "title": "Microsoft exec reveals details of outage - News.com.au"
+          "date": "Thu, 09 Jul 2026 07:00:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMktyVUxDMVJTeUwzV2hiV0o4emVMOXZHeE1URlBkdGZwSE82dE9DdW9Na1p4a1JVZGpUUkZhVDBETEZyTVo5enpDazNacUg0dGw0bk5ucDJLNWJ2R1M0RU9sMU00S3ZrQ1h0OFd1SFYwMmNmWHYyb3ZPcFZETlpyZXhhRW5aMkFnRUZ2cWRyRWhCdVd4N2dMbFd5bXVYNjBLZzJvbFZfVWZVSERmZll2VWVrMl9BdVJBN2c?oc=5",
+          "title": "How a nationwide Telstra outage rocked the Australian economy – and what we can learn - The Conversation"
         }
       ],
       "name": "Australian service outages"
@@ -3470,14 +3401,14 @@
           "title": "Flyers place Vladar on injured reserve, call up Kolosov - FlyingFishHockey"
         },
         {
-          "date": "Sun, 06 Dec 2026 10:45:29 GMT",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYXd4bTgwakVMNlNXcDh5X2NwODR3RGF0ZzVEN09RcFlFX3psaEVwLWM0ajFnOWZaNVZLbjc5OW9JcnAzWjgyWThqM2JJN05iN3BPMFBCM1BMX0JJNUhIOTdOYzNUUHVId09iRnNUTGc5VV9CeHRmSThWNVhLTGxOUHJ6XzhRR1ZRZHppUzM4TmYyUEo0Tm9SbDc2c3YwVlNfLWRZOXRPLUlORDVrclIwdXZ3MFlDbGc?oc=5",
-          "title": "Latvia to practice military mobilization this weekend / Article - Latvian Public Media"
-        },
-        {
           "date": "Sun, 06 Dec 2026 10:00:00 GMT",
           "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQ2hxUGkwOXhiV2R4QTR4QjJPbVRQM21ncDBCWENSd2tqWUlkWlRRWFY2cHlwYldBWW8wWlRzQ3JacGhRaFlZT3M1aG9XS2N2Qi02VUU4SVg2MDdkakRmOV92S185Q0hnYk83a3F6bHZ6ZHhFUGp5RXdaLVp4YVV5anlqbEhhT1U?oc=5",
           "title": "Conscription rules for UK men refusing to fight as WW3 fears explode - AOL.co.uk"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 10:45:29 GMT",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYXd4bTgwakVMNlNXcDh5X2NwODR3RGF0ZzVEN09RcFlFX3psaEVwLWM0ajFnOWZaNVZLbjc5OW9JcnAzWjgyWThqM2JJN05iN3BPMFBCM1BMX0JJNUhIOTdOYzNUUHVId09iRnNUTGc5VV9CeHRmSThWNVhLTGxOUHJ6XzhRR1ZRZHppUzM4TmYyUEo0Tm9SbDc2c3YwVlNfLWRZOXRPLUlORDVrclIwdXZ3MFlDbGc?oc=5",
+          "title": "Latvia to practice military mobilization this weekend / Article - Latvian Public Media"
         },
         {
           "date": "Sun, 06 Dec 2026 16:00:04 GMT",
@@ -3490,9 +3421,9 @@
           "title": "Taiwan to publish 2027 reservist training details next week - Taiwan News"
         },
         {
-          "date": "Sun, 06 Dec 2026 10:00:00 GMT",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTnFjNnFrNS12V3gxeFg4LWJqT3p4UkdVTllIR29qQjZ1bkxYenlhTWVoMVdlMVhzUE9VTE5KdzVQZlJJSW5tSXdGREVLZmU2cGJfek5HSU1IR3BlaGloNlNKdGVKT0lNQVVCblotd25wMFdVeHQ3bjV3V0lNMzVUSFpQSzJ3TGljcDR1VHdUZE1CVGPSAZMBQVVfeXFMT05xYzZxazUtdld4MXhYOC1iak96eFJHVU5ZSEdvakI2dW5MWHp5YU1laDFXZTFYc1BPVUxOSnc1UGZSSUlubUl3RkRFS2ZlNnBiX3pOR0lNSEdwZWhpaDZTSnRlSk9JTUFVQm5aLXducDBXVXh0N241d1dJTTM1VEhaUEsyd0xpY3A0dVR3VGRNQlRj?oc=5",
-          "title": "Conscription rules for UK men refusing to fight as WW3 fears explode - Daily Express"
+          "date": "Sat, 05 Dec 2026 22:07:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdzNHclgwSGJLN0R5YnNRSWp0RVl4OHNiRXdCNTJWR1FGa0I4eFBvLV9waUp6NHdpenRfaXM3TFBEdjZVMmp3OGpPZkxWN1NZUjZBMXBGcHU1UUxyNFQydmJwUDQ0YUZLTmVpVU5XdVRvcTZXY3hOZVlkN0U1UF9XU2RQOA?oc=5",
+          "title": "People’s Army in Crossfire: Is the IDF Eroding? - The Times of Israel"
         }
       ],
       "name": "Reservist call-ups"
@@ -3575,29 +3506,19 @@
     "shipping_attacks": {
       "items": [
         {
-          "date": "Sat, 05 Dec 2026 22:40:50 GMT",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
-          "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com"
-        },
-        {
           "date": "Sun, 06 Dec 2026 08:21:33 GMT",
           "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRklsTVpDNFNBWDZ3bDFqeVZBVXV2M1NkRi1vcWRKRUQ5VFlyOEgyekxyeWdWLTN3TDdmZDJ1ZktqZC1RYzQ1RDhqUUJzNHJNRGdXRXp5aWY5TWlFWDRSejJKQkhWUHVMb0xsc0NkYlNscUFxMkpVeTE1NlkxTTVrdzBMNzdjeW14dEk0UWIwMjg?oc=5",
           "title": "Middle East latest: IRGC claims five tankers exploded and caught fire near Strait of Hormuz - The National"
         },
         {
-          "date": "Sun, 06 Dec 2026 12:13:41 GMT",
-          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNMzBsM3Z0Y1BhTEM2eFJ5RHVTU1dvNG0waW1TSTNDTk1USXdoNW1YcmJkSXkxcmwtWHloMlc5MWcwWUFBUHVRWUFKNmFLYzR1bzlRMmhTeWZ1X0lZMEE2SU9tWTk1eHk3dTYwd3hEVE9zYURSbHd3TXZTeFdkZGtSVF91UWtaaHF0N1BDalloZXJGeDdCdGVpRWRzRDZzNG8tQTFNMFlpSFVoVUtveG42TThtRFdseXVqZ3ZYWG91NHdEZHJuY2kwY2tOVmxwb0dtb3JfSWVQdWtRcnFLNE14WGxR0gHnAUFVX3lxTE9kSThUdzNGWUFIQXBvblFiYVMtc3pZVWlBUFNuV3dNVVZmQVRUOFhSNHF2bTU2T1hyVnJJUEJQaU9laklkSUdlRlU3Slh4VFV0M2ZJYUdFRmVHT0pCWmJhQWJPb244Mk9VQjlKWjRqX2kyQ1N1Y1FnTUU2OEh1aWp4b2U1RjNOMDRTakF6MW10akI2bmJqQXZRVy1xb2cxSXl3NEgxLXlrQk4tSExhdndIYkZXZHYtOVpVc1pwMVlKQ1FnY0ZtbkdlbDJJNGJQQTItc2RaZzBiUzR6ZUVwMFhUbVY0TEF1dw?oc=5",
-          "title": "Oil tanker strikes naval mine after ignoring warnings, catches fire in Hormuz: Iran - The Economic Times"
+          "date": "Sat, 05 Dec 2026 22:40:50 GMT",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
+          "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com"
         },
         {
           "date": "Thu, 03 Dec 2026 18:04:49 GMT",
           "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBYenk0TVBpMVVDY2lvYW1ubkU2czJobE8yczlrb1Q0cVFnWkstNnRlR05LZmJkN0NTWHJzWk5sX1RMbHRFaGFqSVRxX0trMWhSXzdzb2Iwc1hWVGF2YXJHZE5EOA?oc=5",
           "title": "Iran Claims 5 Hormuz Mine Strikes And Won’t Name A Single Ship - https://houseofsaud.com/"
-        },
-        {
-          "date": "Sun, 06 Dec 2026 04:51:02 GMT",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORzZyT1RZV3lFSUh1dG1WWC1uRlduRXgyODhFOVRrcU5ZZnN2d3JxWjBtZ09pVS1wOEtZZjUzUk40T1FmZHlwSzJKbVozaWVjYnRVYTdoa3c4eVJDd1NsTjBpbldKOTU2QzJpUTd0bl91dl95VUhvLWcxc252QWFJYllCTm15cnNtd3V3YnRFOGhlWV9JTkk3bzFobnNjQjZTSmF3a2JYYlRLcElXcHRaTGdxQ3lnWDN6YUHSAbwBQVVfeXFMTmY0NUtJQXYwemJTczlpWmJLclNabF9VVld1dzhxOXR0cUNod19jdzZ6WUM0Tm1zZkx2VXlXNkhPSC1pRGxKQjlzX1JhREhaSmkwYUZyNllDUmxnY2J2NXdEbjd5VGlwNUZaYk9sWHZOSS0zbURWQlNRNVduUk0xS1Zzb0Raem9HdzdrcnlMUFZjbDNrYlJUalpibzVaYUJKa1NaWHZHN3RPTjhjdHZiS01UeDZyX2tuSmFGWFc?oc=5",
-          "title": "Persian Gulf tense as explosions, fires rock five oil tankers in Hormuz - Rediff.com"
         },
         {
           "date": "Sun, 06 Dec 2026 11:03:06 GMT",
@@ -3608,6 +3529,11 @@
           "date": "Sun, 06 Dec 2026 10:02:17 GMT",
           "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ015dlZ6Zy11bFpMNTNzVkV0cmFWOHFRVGlEcXlDdnRfYWRyZ1JVUnVNblNWVFp1NkxWOU9sM0dwaDUteGEzRHJtMkJwVm56emN6VHlsNTlSRjMzZ0NtM2h3dUZIX05aQVloYU1KZDV5bDZwdEJ1bVBhV1JvQkE4UnBZdnlibThuaUhPbkYyRFo5RFlodWNRTkdZS2poY1R1VmNaNmxqYVdaVlk?oc=5",
           "title": "Iranian army says tanker hits mine east of Hormuz, ISNA - marketscreener.com"
+        },
+        {
+          "date": "Sun, 06 Dec 2026 04:51:02 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORzZyT1RZV3lFSUh1dG1WWC1uRlduRXgyODhFOVRrcU5ZZnN2d3JxWjBtZ09pVS1wOEtZZjUzUk40T1FmZHlwSzJKbVozaWVjYnRVYTdoa3c4eVJDd1NsTjBpbldKOTU2QzJpUTd0bl91dl95VUhvLWcxc252QWFJYllCTm15cnNtd3V3YnRFOGhlWV9JTkk3bzFobnNjQjZTSmF3a2JYYlRLcElXcHRaTGdxQ3lnWDN6YUHSAbwBQVVfeXFMTmY0NUtJQXYwemJTczlpWmJLclNabF9VVld1dzhxOXR0cUNod19jdzZ6WUM0Tm1zZkx2VXlXNkhPSC1pRGxKQjlzX1JhREhaSmkwYUZyNllDUmxnY2J2NXdEbjd5VGlwNUZaYk9sWHZOSS0zbURWQlNRNVduUk0xS1Zzb0Raem9HdzdrcnlMUFZjbDNrYlJUalpibzVaYUJKa1NaWHZHN3RPTjhjdHZiS01UeDZyX2tuSmFGWFc?oc=5",
+          "title": "Persian Gulf tense as explosions, fires rock five oil tankers in Hormuz - Rediff.com"
         },
         {
           "date": "Fri, 04 Dec 2026 00:17:00 GMT",
@@ -3625,11 +3551,6 @@
           "title": "U.S. Destroys Iranian Drone Boat Over Strait of Hormuz: How the Blockade Got Here - Around Prague"
         },
         {
-          "date": "Sat, 05 Dec 2026 21:51:23 GMT",
-          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkTFR4U3ViaEhsMHZKR0dYcjhRemZrcUdiYzNvWVZMWE5hb3dlZUc5Tk9RNnE0ZmlfN29yTk12U1E2X3Z1LUtKeGg3ZFhqajJRZmV4ZkUyMXBFTTBoTThjYkZRQ0xhcHU0Q3RENmF1Y1lxUQ?oc=5",
-          "title": "Iran Claims It Trapped US Drone Boat Sent To Rescue F-16 Pilot Near Hormuz - https://houseofsaud.com/"
-        },
-        {
           "date": "Tue, 01 Dec 2026 04:03:36 GMT",
           "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9mRU51ejRGS2NReHJoa2xkMFl6X0xIYWRzaU5tMzkyMW9scmdXTXBZSFEtdzRBX1lJQVduZkNKbDVQM2E2anRYSnMtdkhCd2hfUUJkSGN6T3JfN1k?oc=5",
           "title": "Iran Uses Anti-Ship Cruise Missiles as 17 Tankers Hit in Hormuz - houseofsaud.com"
@@ -3640,14 +3561,24 @@
           "title": "Strait Of Hormuz Attacks Outpace The 1980s Tanker War’s Worst Year - https://houseofsaud.com/"
         },
         {
+          "date": "Sat, 05 Dec 2026 21:51:23 GMT",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkTFR4U3ViaEhsMHZKR0dYcjhRemZrcUdiYzNvWVZMWE5hb3dlZUc5Tk9RNnE0ZmlfN29yTk12U1E2X3Z1LUtKeGg3ZFhqajJRZmV4ZkUyMXBFTTBoTThjYkZRQ0xhcHU0Q3RENmF1Y1lxUQ?oc=5",
+          "title": "Iran Claims It Trapped US Drone Boat Sent To Rescue F-16 Pilot Near Hormuz - https://houseofsaud.com/"
+        },
+        {
           "date": "Sat, 21 Nov 2026 08:00:00 GMT",
           "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPT25tR284UTNyRzU1TFlqY2E2MzVHSE1OSEFmdHdpc0g5UHJjd3FORUcwVHlwODRtTHMxX1d6YXdxY0trYk42b1FqMmJOaEFIRDVKY3Q2TFFOeEJ4OUFqakhaYmN1UlpNYU55R1lrVUxVMnhyYTdVSjBiY0FhTHZZT1pzRmRMbjFnUE9ZSUlPVVZoNzEzdkRXbW1JSVdfX3A0dExHYl9pQ0dDWVXSAbABQVVfeXFMTXdLRTZWdnFuc1hSNkhCUC0tRUh3a1dLMW5KTG5kSmFwaW8yQW1aVGNyV3dKT0x4YlVDMnhJTkk1eTZzWHFMZ2Q4ZnplVzRSUWRGY3NCVTl6eHlUekcxNVZCdDNkblJ2bWh0MGdPQ1U3UWhsSHlPQ1hQM2JMZk1Fc24wWF92ME1xLWpvUk1SZnViX0MwZUtWNmotakI4dGlZNzd0amZVZ3FGQ25CS2RmRmI?oc=5",
           "title": "Tankers hit in Strait of Hormuz as Iran tightens grip on shipping - Al Jazeera"
         },
         {
-          "date": "Sat, 05 Dec 2026 04:54:25 GMT",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaEV6S1R2b0tIeEhMWWFEdjZsTVRVX1BTaktTVldBb3lyV2VjMUlTaVFxcWhLNlFILU1mb2hhdUFxRldlQ2tfWjgzTGRjUlMtb1RfRFNhcjVRZFBLR3R3eU5xdkRiR1JBVktpOWkzRnNLdnZGQUlya0Q5aHNielhxZG1JWnNCaG1uUlpibEswaDNJS3FfRUsyUmFfbEo4YWV5V2kzSVJkeEVRNGNHc2pLNEhYVU9Nd0Nad0p2elln?oc=5",
-          "title": "U.S. Destroys Second Iranian Mine-Laying Sea Drone in Strait of Hormuz Within a Week - Defense Mirror"
+          "date": "Thu, 03 Dec 2026 17:26:00 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPeUtqanF2YlFIX2x5eWl3M1lpTlZseGlJaU85eDlXajFrSGRLZFl5UkJBbXE3blpGQTRTM18wSmQyazhfZmpBUVQ4bE9JYmQ4MDdEVEhfVk5Temw2M3pzc0hRdC1JY1BKTUsxdS12TFBfeEFkOG5GRzJ3dm1HOTBpenB6UWNKUFUySkZ0Sng2ZlJRdUhUaFg2QnctdnBFX2xZREs4QUl1OW5HX2syV0xHMWFqSHNYcVhpN3NaNlRmU0Y?oc=5",
+          "title": "‘Ghost ships’ litter Strait of Hormuz as crews flee vessels under US blockade - The Independent"
+        },
+        {
+          "date": "Sun, 29 Nov 2026 07:11:13 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeW45Y2RJZGppandRbTktd2hCSjExX0dQWndzOFFvXzFuMnFlVmNBX1RlS0RLYVRBRDBZbDBiMG9tVFc3YmdxNHhOVy1tSE5ldnFpWTQwR0V3ZlRNUEt6WjI1SjA0Rk1hWnk1X3VNcDdlUmtiV3J4bGNESF8wM1hodV90VUtYNW8zbk5QUjQ2X2VUd09HblpHUDJMMi1nVEhMUlduXzdZZG9aZ9IBrwFBVV95cUxQcWhEZWR3c0xZbUNlMm5rVE5la0NqQVREbmVYSmRaZmp1WHU1VnZkQWVjNV9lbDlVSE9TSE1leUl0NHVRMWYyZGhvb0RSeEdpSWdMUnp0cUNKYjhDRnFaSzJpRlU4LV9IN0VHV2NVRkdIeDJndU4wWkE2eVk0WlpkRFE5ZGxGYWtqRGZHYXBidXVyUGthSV9rSFBUVGJxaV9SczdXc0ZCeUZqZmRHMmFZ?oc=5",
+          "title": "Violating Tanker Strikes Sea Mine in Strait of Hormuz - Tasnim"
         }
       ],
       "name": "Attacks on tankers and ships"
@@ -3739,7 +3670,7 @@
       "question": "Will the U.S. invade Iran before 2027?",
       "topic": "mideast",
       "url": "https://polymarket.com/event/will-the-us-invade-iran-before-2027",
-      "volume": 82886080,
+      "volume": 82886640,
       "yes_pct": 5.2
     },
     {
@@ -3751,7 +3682,7 @@
       "yes_pct": 0.9
     },
     {
-      "change_24h": -0.1,
+      "change_24h": 0.0,
       "question": "US-Iran Final Nuclear Deal by December 31, 2026?",
       "topic": "mideast",
       "url": "https://polymarket.com/event/us-iran-final-nuclear-deal-by-20260621201254412",
@@ -3759,12 +3690,12 @@
       "yes_pct": 2.3
     },
     {
-      "change_24h": 4.0,
+      "change_24h": 2.0,
       "question": "NATO x Russia military clash by December 31, 2026?",
       "topic": "russia",
       "url": "https://polymarket.com/event/nato-x-russia-military-clash-in-2025",
-      "volume": 4325448,
-      "yes_pct": 16.0
+      "volume": 4332910,
+      "yes_pct": 14.0
     },
     {
       "change_24h": 0.0,
@@ -3789,6 +3720,14 @@
       "url": "https://polymarket.com/event/us-iran-hormuz-agreement-byptptpt-20260803235957575",
       "volume": 1022901,
       "yes_pct": 3.6
+    },
+    {
+      "change_24h": -0.2,
+      "question": "Will the US officially declare war on Iran by December 31, 2026?",
+      "topic": "mideast",
+      "url": "https://polymarket.com/event/will-the-us-officially-declare-war-on-iran-by",
+      "volume": 1009159,
+      "yes_pct": 1.5
     },
     {
       "change_24h": 0.1,
@@ -3863,7 +3802,7 @@
       "yes_pct": 1.7
     },
     {
-      "change_24h": -0.5,
+      "change_24h": -1.0,
       "question": "Will Russia invade another country by December 31, 2027?",
       "topic": "russia",
       "url": "https://polymarket.com/event/will-russia-invade-another-country-in-2026",
@@ -4458,15 +4397,18 @@
       "partial_errors": [
         "cyber.gov.au: TimeoutError: The read operation timed out (using news search instead)"
       ],
-      "secs": 20.6
+      "secs": 20.5
     },
     "aircraft": {
       "ok": true,
-      "secs": 34.3
+      "secs": 33.3
     },
     "analysts": {
       "ok": true,
-      "secs": 13.4
+      "partial_errors": [
+        "ASPI Strategist: HTTPError: HTTP Error 503: Service Unavailable"
+      ],
+      "secs": 20.8
     },
     "campaigns": {
       "ok": true
@@ -4477,23 +4419,23 @@
     },
     "chokepoints": {
       "ok": true,
-      "secs": 0.1
+      "secs": 0.0
     },
     "cisa": {
       "ok": true,
-      "secs": 0.2
+      "secs": 0.9
     },
     "cyber": {
       "ok": true,
-      "secs": 3.5
+      "secs": 3.9
     },
     "faa": {
       "ok": true,
-      "secs": 0.3
+      "secs": 0.2
     },
     "gdacs": {
       "ok": true,
-      "secs": 1.6
+      "secs": 1.7
     },
     "gps": {
       "ok": true,
@@ -4504,14 +4446,14 @@
     },
     "internet": {
       "ok": true,
-      "secs": 3.0
+      "secs": 3.5
     },
     "local_sa": {
       "ok": true,
       "partial_errors": [
         "incidents: RuntimeError: cfs.geohub.sa.gov.au: ValueError: map service is empty (not trusted, see note above); data.eso.sa.gov.au: ValueError: not JSON (feed says: SA ESS - File Unavailable        Fil"
       ],
-      "secs": 52.5
+      "secs": 55.6
     },
     "maritime": {
       "error": "TimeoutError: ",
@@ -4523,7 +4465,7 @@
     },
     "news_watch": {
       "ok": true,
-      "secs": 18.9
+      "secs": 13.5
     },
     "outlook": {
       "ok": true,
@@ -4531,7 +4473,7 @@
     },
     "prediction_markets": {
       "ok": true,
-      "secs": 1.8
+      "secs": 1.6
     },
     "satellites": {
       "ok": true,
@@ -4540,7 +4482,7 @@
     },
     "sectors": {
       "ok": true,
-      "secs": 2.0
+      "secs": 1.7
     },
     "shocks": {
       "ok": true
@@ -4554,15 +4496,15 @@
     },
     "telecom": {
       "ok": true,
-      "secs": 3.1
+      "secs": 10.6
     },
     "uk_advice": {
       "ok": true,
-      "secs": 0.1
+      "secs": 0.5
     },
     "ukmto": {
       "ok": true,
-      "secs": 1.5
+      "secs": 1.4
     },
     "us_advisories": {
       "ok": true,
@@ -4574,7 +4516,7 @@
     },
     "who": {
       "ok": true,
-      "secs": 0.4
+      "secs": 0.7
     }
   },
   "space_weather": {
@@ -4584,7 +4526,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-06 21:03:00"
+    "stamp": "2026-12-06 21:21:00"
   },
   "status_pages": {
     "active": [
@@ -4616,7 +4558,7 @@
         "recent": 1546
       },
       "ping-slash24": {
-        "baseline": 717,
+        "baseline": 716,
         "drop_pct": 0.0,
         "points": 37,
         "recent": 720
@@ -4631,7 +4573,7 @@
         "recent": 20589
       },
       "ping-slash24": {
-        "baseline": 97,
+        "baseline": 99,
         "drop_pct": 0.0,
         "points": 37,
         "recent": 104
@@ -4646,10 +4588,10 @@
         "recent": 13509
       },
       "ping-slash24": {
-        "baseline": 9205,
+        "baseline": 9209,
         "drop_pct": 0.0,
         "points": 37,
-        "recent": 9213
+        "recent": 9215
       }
     },
     "Telstra": {
@@ -4661,10 +4603,10 @@
         "recent": 52334
       },
       "ping-slash24": {
-        "baseline": 1992,
-        "drop_pct": 0.0,
+        "baseline": 1993,
+        "drop_pct": 0.1,
         "points": 37,
-        "recent": 1996
+        "recent": 1991
       }
     },
     "Vodafone": {
@@ -4677,9 +4619,9 @@
       },
       "ping-slash24": {
         "baseline": 19,
-        "drop_pct": 0.0,
+        "drop_pct": 5.3,
         "points": 37,
-        "recent": 20
+        "recent": 18
       }
     }
   },
