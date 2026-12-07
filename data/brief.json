@@ -291,17 +291,19 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-07T19:22:00Z",
+  "generated_at": "2026-12-07T19:28:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 12,
-    "Black Sea": 8,
+    "Baltic / Kaliningrad": 21,
+    "Black Sea": 15,
     "Israel & Eastern Mediterranean": 0,
     "Korea": 0,
     "Persian Gulf": 22,
     "South Australia": 0,
-    "Sydney / NSW": 3,
+    "Sydney / NSW": 0,
     "Taiwan Strait": 2
   },
   "incidents": [
@@ -352,8 +354,8 @@
       "confirmed": true,
       "headlines": [
         "A cloud outage can stop business – but will it trigger cyber cover?",
-        "U.S. companies face rising cyberattack pressure as AI-driven breaches spread",
-        "AI coding startup Cognition wants companies to hack themselves before attackers do"
+        "AI coding startup Cognition wants companies to hack themselves before attackers do",
+        "AI hackers trigger new FBI alarm over encryption flaws"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -380,16 +382,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "DoorDash"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Artex AI tool: how researchers made it hack itself"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Artex AI"
     },
     {
       "attack_reported": true,
@@ -470,13 +462,13 @@
     "fire_danger_ok": true,
     "fires_active": 22,
     "fuel": {
-      "brent_aud": 139.6,
-      "change_pct": 3.4,
+      "brent_aud": 139.5,
+      "change_pct": 3.3,
       "pump_cents": 3,
       "week_ago_aud": 135.0
     },
-    "grid_demand_fall_pct": 1.2,
-    "grid_demand_mw": 1344,
+    "grid_demand_fall_pct": 0.3,
+    "grid_demand_mw": 1357,
     "grid_demand_usual_mw": 1334,
     "grid_lor_level": 0,
     "nearby_incidents": [],
@@ -533,18 +525,18 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -1.32,
-      "price": 90.42
+      "change_pct": -1.53,
+      "price": 90.23
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.15,
-      "price": 3788.9
+      "change_pct": 0.11,
+      "price": 3787.4
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 9.6,
-      "price": 23.75
+      "change_pct": 9.18,
+      "price": 23.66
     }
   },
   "national_shocks": {
@@ -569,22 +561,9 @@
       ],
       "national": false
     },
-    "shocks": [
-      {
-        "code": "AE",
-        "country": "United Arab Emirates",
-        "headlines": [],
-        "level": "Possible",
-        "sector": "aviation",
-        "signals": {
-          "traffic": "airborne traffic near Dubai about 44% of normal"
-        }
-      }
-    ],
+    "shocks": [],
     "tracking_glitch": false,
-    "traffic_not_normal": {
-      "AE": "DOWN"
-    }
+    "traffic_not_normal": {}
   },
   "nc3": "normal",
   "news_watch": {
@@ -608,11 +587,6 @@
       "American Airlines flights resume after brief IT outage led to nationwide ground stop - ABC News - Breaking News, Latest News and Videos",
       "US lawmakers agree to require anti-collision tech on planes after Washington crash - Reuters"
     ],
-    "bank_outage": [
-      "'Do no harm': MYEFO to avoid adding to the RBA's challenge - CommBank",
-      "Westpac Shares Looking To Shift Momentum At Key Trendline - TheBull.com.au",
-      "Steve Georgallis appointed Women's State of Origin coach for Westpac NSW Blues Women - New South Wales Rugby League"
-    ],
     "blood": [
       "Germany Orders 16 More Protected Field Hospitals From Rheinmetall - The Defense Post",
       "Sudan Sends Troops to Blue Nile as RSF Offensive Nears State Capital - The Defense Post",
@@ -622,11 +596,6 @@
       "Home - Woolworths Group",
       "Hacked personal data of 10m Woolworths customers offered for sale on dark web - The Guardian",
       "Hackers advertising data of 10.3 million Woolworths customers on dark web - ABC News & Headlines – Australian Broadcasting Corporation"
-    ],
-    "cables": [
-      "Guest Paper | Charting an India-Netherlands Partnership for Subsea Cable Protection - The Hague Centre for Strategic Studies",
-      "Telecom Egypt announces two subsea cable landings - Developing Telecoms",
-      "Musk Says Starlink V4 “Should Be Able to Beat Undersea Cable.” Jamie Dimon Wants to Test It - TIKR.com"
     ],
     "chem": [
       "Russia’s PM Mikhail Mishustin grants special status to Defense Ministry research center linked to development of Novichok nerve agent - https://theins.press/en",
@@ -650,8 +619,8 @@
     ],
     "cyber_ot": [
       "'Of extreme gravity': Hacked freezers in Europe expose a blind spot in America's food, blood, and medicine supply - Fortune",
-      "Tens of thousands of UK fridges secured from hackers in secret nationwide operation - BBC",
-      "UK operation wards off risk of cyber-attack on supermarket fridges and freezers - The Guardian"
+      "Shop freezers in seven European countries hit by cyber-attack - BBC",
+      "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian"
     ],
     "cyber_state": [
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
@@ -661,22 +630,12 @@
     "cyber_supply": [
       "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw - Dark Reading",
       "CVE-2026-145693: Microsoft Exchange Zero-Day Exploited in Active Attacks - SOC Prime",
-      "Microsoft Exchange hit by zero-day critical vulnerability - Cybernews"
-    ],
-    "deepfake": [
-      "Viral video of 'immigrant camp clearout' is AI-generated - www.aap.com.au",
-      "AI-generated planning objections highlight need for trusted government data - THINK Digital Partners",
-      "President Donald Trump shared an AI-generated Christmas movie spoof featuring Ronald Reagan as a guardian angel and himself as George Bailey. - The Lufkin Daily News"
+      "Microsoft Warns of Exchange Server Zero-Day Already Exploited in Attacks - أراجيك - Arageek"
     ],
     "flash": [
       "Olympio Metals Requests Trading Halt Pending Capital Raise Announcement - Kalkine",
       "Canadian Investment Regulatory Organization Trading Halt - GZD - The Manila Times",
       "Strike Energy Requests Trading Halt Pending Underwritten Institutional Placement and Share Purchase Plan - Kalkine"
-    ],
-    "food_recall": [
-      "Which canned vegetables are recalled? One lot of Augason Farms Vegetable Medley, over undeclared wheat - Nacionale",
-      "This food product at Costco is being recalled and you can get a full refund - Yahoo News Canada",
-      "From humble beginnings to family’s first doctor - Free Malaysia Today"
     ],
     "fuel_au": [
       "Russia's Tatneft Caps Gasoline at 50 Liters a Customer Amid Fuel Shortage - Around Prague",
@@ -712,39 +671,22 @@
     "medshort": [
       "Algorae launches AI tool it says can forecast Australia's next medicine shortage - PharmaDispatch",
       "Algorae Pharmaceuticals Launches GapWatch Medicine Shortage Risk Intelligence Platform Across Australia and New Zealand - Kalkine",
-      "Algorae Pharmaceuticals Launches GapWatch to Help Forecast Medicine Shortages - TradingView"
+      "Asia Pacific Roundup: TGA seeks feedback on regulating patient-matched medical devices - RAPS"
     ],
     "mobilisation": [
       "Deported Ukrainian Men to Be Handed Straight to Mobilisation Offices - News.by",
       "A man with diabetes and a stomach ulcer was mobilized the day after the medical commission – the court recognized the fitness conclusion as illegal - Судово-юридична газета",
       "Thousands of Ukrainians may lose their exemption: Koretskyi explains who will be affected by new rules - ukranews"
     ],
-    "murray": [
-      "Up to 400 homes, shops and tourist accommodation proposed for Murray Bridge - Glam Adelaide"
-    ],
     "national_outage": [
       "Power outages hit suburbs across Perth including Chidlow, Gidgegannup, Mount Helena as temperatures soar - The West Australian",
       "50 Uri villages hit by power outage - Brighter Kashmir",
       "Rally, discussion meeting mark Satkhira Free Day - Bangladesh Sangbad Sangstha (BSS)"
     ],
-    "outage_au": [
-      "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Australia's Optus apologises for outage that disrupted emergency calls - Reuters",
-      "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine"
-    ],
     "reservists": [
       "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - Toronto Star",
       "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - Winnipeg Sun",
       "Calvin Bailey reports more than 17,000 responses to strategic reserve contact drive - www.labourhome.co.uk"
-    ],
-    "sahealth": [
-      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
-    ],
-    "sapn": [
-      "FlixBus Launches Overnight Melbourne to Adelaide Service With Fares From $54.99 - Rus Tourism News",
-      "Original Power Calls for 40-Degree Power Cut Ban - Wisevoter"
     ],
     "scams": [
       "Stakk signs three-year deal with Remitly - The Australian",
@@ -773,7 +715,7 @@
   },
   "prediction_markets": [
     {
-      "d24h": -1.1,
+      "d24h": -1.0,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 4.0
     },
@@ -788,7 +730,7 @@
       "yes": 2.4
     },
     {
-      "d24h": -4.0,
+      "d24h": -3.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 6.5
     },
@@ -803,7 +745,7 @@
       "yes": 1.1
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.3,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
       "yes": 3.5
     },
@@ -885,6 +827,15 @@
   ],
   "quakes_m6_24h": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-07T19:28:00Z",
+      "channels": [
+        "proactive"
+      ],
+      "confirmed": false,
+      "message": "Hong Kong-flagged vessel BAI LU ZUO loitered in the Sydney southern cable protection zone, and now: Optus netw",
+      "title": "UNCONFIRMED: possible undersea cable incident"
+    },
     {
       "at": "2026-12-07T18:12:00Z",
       "channels": [
@@ -1055,15 +1006,6 @@
       "confirmed": true,
       "message": "Severe heatwave warning for South Australia. Check bom.gov.au/sa/warnings for the detail and timing, and secur",
       "title": "Bureau warning for our area"
-    },
-    {
-      "at": "2026-12-05T03:37:00Z",
-      "channels": [
-        "proactive"
-      ],
-      "confirmed": true,
-      "message": "Forecast near home tomorrow: 36 C with gusts to 60 km/h. That is bad fire weather. Tonight: check the CFS fire",
-      "title": "Tomorrow: hot and windy"
     }
   ],
   "scenarios": [
@@ -1235,8 +1177,8 @@
   "sectors_relative_5d": {
     "defence_au": -3.05,
     "defence_eu": 5.62,
-    "defence_us": 4.16,
-    "pandemic": 5.51
+    "defence_us": 4.1,
+    "pandemic": 5.53
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1245,7 +1187,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-07 19:26:00"
+    "stamp": "2026-12-07 19:29:00"
   },
   "status_pages": [
     {
@@ -1260,10 +1202,10 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.1,
-    "Optus": 0.0,
-    "TPG": 0.2,
-    "Telstra": 0.0,
-    "Vodafone": 0.0
+    "Optus": 10.2,
+    "TPG": 0.5,
+    "Telstra": 0.1,
+    "Vodafone": 5.6
   },
   "us_departure_orders": [
     "Belarus"
