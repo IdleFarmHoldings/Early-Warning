@@ -11,7 +11,7 @@
     "gps_gulf": {
       "median": 7,
       "status": "ANOMALY",
-      "value": 28
+      "value": 25
     }
   },
   "analyst": {
@@ -296,18 +296,20 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-07T02:52:00Z",
+  "generated_at": "2026-12-07T03:08:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 85,
-    "Black Sea": 71,
+    "Baltic / Kaliningrad": 90,
+    "Black Sea": 67,
     "Israel & Eastern Mediterranean": 5,
     "Korea": 1,
-    "Persian Gulf": 28,
+    "Persian Gulf": 25,
     "South Australia": 0,
     "Sydney / NSW": 0,
-    "Taiwan Strait": 1
+    "Taiwan Strait": 0
   },
   "incidents": [
     {
@@ -352,6 +354,26 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "FBI"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "China-linked hackers suspected of using AI tool in cyberattacks on US agencies: Report"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "China-linked"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "ArtexPot"
     },
     {
       "attack_reported": true,
@@ -415,8 +437,8 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.5,
-    "Iran": 1.1,
+    "China": 0.7,
+    "Iran": 1.0,
     "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
@@ -426,7 +448,7 @@
     "ambulance": {
       "as_of": "2026-12-07T13:00:00",
       "avg_handover_min": 55,
-      "cleared_3h": 68,
+      "cleared_3h": 67,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -449,16 +471,16 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 21,
+    "fires_active": 23,
     "fuel": {
       "brent_aud": 139.1,
       "change_pct": 1.9,
       "pump_cents": 2,
       "week_ago_aud": 136.6
     },
-    "grid_demand_fall_pct": 67.6,
-    "grid_demand_mw": 29,
-    "grid_demand_usual_mw": 290,
+    "grid_demand_fall_pct": -27.3,
+    "grid_demand_mw": 94,
+    "grid_demand_usual_mw": 275,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -466,8 +488,17 @@
         "dist": "25-60 km",
         "event": "Grass Fire",
         "headline": "RIVERTON : GRASS FIRE",
-        "id": "F-261207-0110 RIVERTON, ETTRICK RD (GRASS FIRE)",
+        "id": "F-261207-0110 Riverton, Ettrick Rd (Grass Fire)",
         "level": null,
+        "notify": false
+      },
+      {
+        "area": "",
+        "dist": "25-60 km",
+        "event": "Grass Fire",
+        "headline": "Advice:Bushfire RIVERTON - Return with Caution",
+        "id": "F-261207-0110 Riverton, Ettrick Rd (Grass Fire)",
+        "level": "Advice",
         "notify": false
       },
       {
@@ -482,7 +513,7 @@
     ],
     "outlook": {
       "air": {
-        "aqi": 31,
+        "aqi": 32,
         "peak_pm25_48h": 10,
         "pm25": 6
       },
@@ -521,17 +552,15 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 1977,
+    "rooftop_pv_mw": 2029,
     "sawater_news": [],
-    "watch_and_act": [
-      "Watch and Act:Bushfire RIVERTON - Prepare to Leave"
-    ]
+    "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.64,
-      "price": 0.6578
+      "change_pct": -0.58,
+      "price": 0.6582
     },
     "Brent oil": {
       "big_move": false,
@@ -540,8 +569,8 @@
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.27,
-      "price": 3793.4
+      "change_pct": 0.42,
+      "price": 3799.2
     },
     "VIX": {
       "big_move": false,
@@ -587,8 +616,7 @@
     ],
     "blood": [
       "Tribute in London celebrates sacrifices of Syrian wartime medical workers - Arab News PK",
-      "The \"Heart of the Mountainous Region\" voluntary blood donation program is scheduled to take place on December 26th. - Vietnam.vn",
-      "Military doctors are dedicated to examining and treating patients in Africa. - Vietnam.vn"
+      "The \"Heart of the Mountainous Region\" voluntary blood donation program is scheduled to take place on December 26th. - Vietnam.vn"
     ],
     "breach_au": [
       "Woolworths Group Investigating cyber security incident - Woolworths Group",
@@ -601,7 +629,7 @@
       "Musk Says Starlink V4, Not V3, Should Beat Undersea Cable - ShiftDelete.Net"
     ],
     "chem": [
-      "Stepping onto an island in western Japan, tourists squeal with joy at the sight of hundreds of fluffy rabbits, but few realize the land was once home to a secret chemical weapons factory for the country's Imperial Army. Read more in the comments section. - Facebook",
+      "Stepping onto an island in western Japan, tourists squeal with joy at the sight of hundreds of fluffy rabbits, but few realize the land was once home to a secret chemical weapons factory for the country's Imperial Army.\n\nRead more in the comments section. - Facebook",
       "British spies tracking 'catastrophic risks' involving AI and chemical weapons, MI6 chief warns - Sky News",
       "🇮🇱🇮🇷 Israel's president warns of Iranian chemical weapons. But where is the evidence? Herzog claims Tehran is developing chemical weapons targeting Jews, invoking the Holocaust to underline the threat. Yet reports indicate that some U.S. officials questio - X"
     ],
@@ -611,9 +639,9 @@
       "\"You have to get used to living with discomfort\": AWS executive on the AI revolution - CTech"
     ],
     "cyber_attrib": [
+      "CIA, FBI and Agriculture Department Networks Breached by China-Linked Hackers Using AI Security Tool - 조선일보",
       "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure - The Hacker News",
-      "FBI Warns AI Is Helping Hackers Automate Attacks on US Targets - Bloomberg",
-      "China-linked hackers reportedly use AI to breach US agencies, including CIA and FBI - The Times of Israel"
+      "FBI Warns AI Is Helping Hackers Automate Attacks on US Targets - Bloomberg"
     ],
     "cyber_au": [
       "Woolworths Group Investigating cyber security incident - Woolworths Group",
@@ -649,6 +677,9 @@
       "From humble beginnings to family’s first doctor - Free Malaysia Today",
       "Jake Weatherald recalled for NZ Tests after brilliant Sheffield Shield show | Cricket - Hindustan Times"
     ],
+    "fuel_au": [
+      "Industry celebrates relief as government defers road user charge increase - www.ownerdriver.com.au"
+    ],
     "gulf_strikes": [
       "Houthis strike Riyadh’s Al Faisaliah Tower and power plant on Saudi resort island - The Guardian",
       "Riyadh’s iconic Faisaliah Tower struck by drone in Houthi attack - Sight Magazine",
@@ -658,8 +689,8 @@
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill",
-      "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
+      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au",
+      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill"
     ],
     "masscas": [
       "Nine months in Gaza with Red Cross - New Zealand Red Cross",
@@ -667,9 +698,9 @@
       "Three hospitalized after major crash on Santiago Canyon Road in Orange - New Santa Ana"
     ],
     "medicine_shortage": [
-      "Algorae Pharmaceuticals Launches GapWatch Medicine Shortage Risk Intelligence Platform Across Australia and New Zealand - Kalkine",
+      "Can GapWatch Help Forecast Medicine Shortages? Algorae Pharmaceuticals Ltd (ASX:1AI) Launches the Platform - Kalkine",
       "Algorae Pharmaceuticals Launches GapWatch to Help Forecast Medicine Shortages - Small Caps",
-      "Daily Special: New Murchison Gold, EAU Lithium, Algorae Pharmaceuticals, Stelar Metals, Temas Resources - Sharecafe"
+      "Algorae Pharmaceuticals Launches GapWatch Medicine Shortage Risk Intelligence Platform Across Australia and New Zealand - Kalkine"
     ],
     "medshort": [
       "Algorae Pharmaceuticals Launches GapWatch Medicine Shortage Risk Intelligence Platform Across Australia and New Zealand - Kalkine",
@@ -686,8 +717,8 @@
     ],
     "national_outage": [
       "Zelensky warns that Russia could cause a nationwide blackout - Informat.ro",
-      "50 Uri villages hit by power outage - Brighter Kashmir",
-      "Pub beer garden 'plunged into darkness' by new car wash - Wales Online"
+      "Pub beer garden 'plunged into darkness' by new car wash - Wales Online",
+      "50 Uri villages plunged into darkness after power line suffers damage - Rising Kashmir"
     ],
     "outage_au": [
       "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -715,27 +746,27 @@
       "Middle East latest: IRGC claims five tankers exploded and caught fire near Strait of Hormuz - The National",
       "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com",
       "Iran Claims 5 Hormuz Mine Strikes And Won’t Name A Single Ship - https://houseofsaud.com/",
-      "Oil tanker strikes naval mine after ignoring warnings, catches fire in Hormuz: Iran - The Economic Times",
-      "Iran says tanker caught fire after mine collision in Hormuz — Anadolu - UA.NEWS"
+      "Iran says tanker caught fire after mine collision in Hormuz — Anadolu - UA.NEWS",
+      "Iranian army says tanker hits mine east of Hormuz, ISNA - marketscreener.com"
     ],
     "strikes": [
       "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
       "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM - Anadolu Ajansı",
       "Shafaq News..US forces destroy Iranian mine-laying drone boat - شفق نيوز",
-      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
-      "US forces destroy mine-laying drone boat in Strait of Hormuz - Stars and Stripes"
+      "US forces destroy mine-laying drone boat in Strait of Hormuz - Stars and Stripes",
+      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": -0.5,
+      "d24h": -0.1,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 4.3
+      "yes": 4.7
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "Will China invade Taiwan by end of 2026?",
-      "yes": 1.1
+      "yes": 1.0
     },
     {
       "d24h": 0.0,
@@ -753,9 +784,9 @@
       "yes": 8.5
     },
     {
-      "d24h": -0.6,
+      "d24h": -0.7,
       "q": "China x Taiwan military clash before 2027?",
-      "yes": 1.2
+      "yes": 1.1
     },
     {
       "d24h": -0.4,
@@ -768,7 +799,7 @@
       "yes": 1.4
     },
     {
-      "d24h": 0.1,
+      "d24h": 0.0,
       "q": "Will Russia invade another country in 2026?",
       "yes": 1.7
     },
@@ -1018,19 +1049,14 @@
   ],
   "scenarios": [
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (bushfire, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lin",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (roads and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme ",
       "domains": [
-        "Bushfire",
         "Roads",
         "Weather"
       ],
       "key": "local",
       "lit": [
-        {
-          "detail": "Watch and Act:Bushfire RIVERTON - Prepare to Leave",
-          "name": "CFS Watch and Act in SA"
-        },
         {
           "detail": "Extreme Fire Weather Warning for North East Pastoral fire district for 07 December; Severe heatwave warning for South Australia",
           "name": "Bureau severe weather or heatwave warning for SA"
@@ -1040,8 +1066,8 @@
           "name": "Fire, flood or storm road closures in SA"
         }
       ],
-      "score": 35,
-      "trend": "steady"
+      "score": 25,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1053,7 +1079,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 28 vs usual 7",
+          "detail": "gps_gulf 25 vs usual 7",
           "name": "GPS jamming spike (Gulf / Israel)"
         },
         {
@@ -1087,12 +1113,11 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (markets, mobilisation and undersea cables). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic ",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuc",
       "domains": [
         "Markets",
-        "Mobilisation",
-        "Undersea cables"
+        "Mobilisation"
       ],
       "key": "russia",
       "lit": [
@@ -1103,14 +1128,10 @@
         {
           "detail": "European defence stocks +5.3% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
-        },
-        {
-          "detail": "Russia vessel TSIRKON ~149 min",
-          "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
-      "score": 30,
-      "trend": "up"
+      "score": 20,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1204,7 +1225,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 0.67,
+    "defence_au": 0.41,
     "defence_eu": 5.27,
     "defence_us": 3.81,
     "pandemic": 8.21
@@ -1216,7 +1237,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-07 02:56:00"
+    "stamp": "2026-12-07 03:09:00"
   },
   "status_pages": [
     {
@@ -1230,9 +1251,9 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.3,
     "Optus": 0.0,
-    "TPG": 0.1,
+    "TPG": 0.0,
     "Telstra": 0.3,
     "Vodafone": 0.0
   },
@@ -1273,9 +1294,9 @@
     {
       "active": true,
       "first_seen": "2026-12-05T04:55:00Z",
-      "last_seen": "2026-12-07T02:52:00Z",
+      "last_seen": "2026-12-07T03:08:00Z",
       "region": "the Middle East",
-      "text": "GPS jamming over Persian Gulf: 28% of 57 aircraft affected for 45+ min (usual ~7%)",
+      "text": "GPS jamming over Persian Gulf: 25% of 56 aircraft affected for 45+ min (usual ~7%)",
       "what": "GPS jamming"
     }
   ],
