@@ -7,7 +7,13 @@
     "Information security manual (December 2026) - cyber.gov",
     "Report Cyber - cyber.gov"
   ],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "gps_gulf": {
+      "median": 8,
+      "status": "ANOMALY",
+      "value": 40
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "Australian AI model pitched for secure work shows signs of Chinese foundation",
@@ -292,20 +298,19 @@
     }
   ],
   "failed_sources": {
-    "maritime": "TimeoutError: ",
-    "satellites": "HTTPError: HTTP Error 500: Internal Server Error"
+    "maritime": "TimeoutError: "
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-07T17:14:00Z",
+  "generated_at": "2026-12-07T17:30:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 11,
-    "Black Sea": null,
+    "Baltic / Kaliningrad": 15,
+    "Black Sea": 20,
     "Israel & Eastern Mediterranean": 4,
     "Korea": 0,
-    "Persian Gulf": 25,
-    "South Australia": null,
+    "Persian Gulf": 40,
+    "South Australia": 0,
     "Sydney / NSW": null,
-    "Taiwan Strait": 0
+    "Taiwan Strait": 4
   },
   "incidents": [
     {
@@ -334,16 +339,6 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Aussie fashion brand stung in data breach"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Aussie"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "LG Energy Solution restarts seven plants after cyberattack halts global production"
       ],
       "needs_confirming": false,
@@ -355,8 +350,8 @@
       "confirmed": true,
       "headlines": [
         "A cloud outage can stop business – but will it trigger cyber cover?",
-        "AI coding startup Cognition wants companies to hack themselves before attackers do",
-        "AI hackers trigger new FBI alarm over encryption flaws"
+        "U.S. companies face rising cyberattack pressure as AI-driven breaches spread",
+        "AI coding startup Cognition wants companies to hack themselves before attackers do"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -378,11 +373,11 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "HashiCorp CI Breach Exposes Signing Keys for Terraform and Vault"
+        "Cyberattacks hamper Asia Inc. – from factory floors to listings"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "HashiCorp CI"
+      "target": "Cyberattacks"
     },
     {
       "attack_reported": false,
@@ -400,16 +395,16 @@
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.0,
-    "Israel": 0.2,
+    "Israel": 0.3,
     "Russia": 0.2,
     "South Korea": 0.2,
-    "Taiwan": 0.9
+    "Taiwan": 1.3
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-08T03:00:00",
-      "avg_handover_min": 79,
-      "cleared_3h": 31,
+      "avg_handover_min": 80,
+      "cleared_3h": 29,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -424,9 +419,7 @@
     ],
     "cfs_feed_ok": true,
     "cfs_warnings": [],
-    "ed_very_busy": [
-      "Noarlunga"
-    ],
+    "ed_very_busy": [],
     "fire_ban_districts": [],
     "fire_danger": {
       "Adelaide Metropolitan": "No Rating / No Rating",
@@ -435,14 +428,14 @@
     "fire_danger_ok": true,
     "fires_active": 21,
     "fuel": {
-      "brent_aud": 139.9,
+      "brent_aud": 139.8,
       "change_pct": 3.6,
       "pump_cents": 3,
-      "week_ago_aud": 135.1
+      "week_ago_aud": 135.0
     },
-    "grid_demand_fall_pct": 0.9,
-    "grid_demand_mw": 1359,
-    "grid_demand_usual_mw": 1314,
+    "grid_demand_fall_pct": 2.9,
+    "grid_demand_mw": 1331,
+    "grid_demand_usual_mw": 1304,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -493,23 +486,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.43,
-      "price": 0.6592
+      "change_pct": -0.5,
+      "price": 0.6587
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -0.91,
-      "price": 90.8
+      "change_pct": -1.0,
+      "price": 90.71
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.05,
-      "price": 3781.3
+      "change_pct": 0.03,
+      "price": 3784.5
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 8.81,
-      "price": 23.58
+      "change_pct": 7.98,
+      "price": 23.4
     }
   },
   "national_shocks": {
@@ -518,29 +511,16 @@
       "ground_stops": [],
       "national": false
     },
-    "shocks": [
-      {
-        "code": "AE",
-        "country": "United Arab Emirates",
-        "headlines": [],
-        "level": "Possible",
-        "sector": "aviation",
-        "signals": {
-          "traffic": "airborne traffic near Dubai about 31% of normal"
-        }
-      }
-    ],
+    "shocks": [],
     "tracking_glitch": false,
-    "traffic_not_normal": {
-      "AE": "DOWN"
-    }
+    "traffic_not_normal": {}
   },
   "nc3": "normal",
   "news_watch": {
     "ai_hack": [
       "AI coding startup Cognition wants companies to hack themselves before attackers do - Axios",
       "Cyberattacks Impact Tesla and Apple Suppliers - ForkLog",
-      "China-linked hackers behind AI-powered breaches at U.S. agencies, NYT reports - 朝日新聞"
+      "AI hacking tool linked to US government breaches leaves loud fingerprints, Huntress finds - IT Security Guru"
     ],
     "airspace": [
       "Air Traffic Resumes Over Riyadh After Temporary Airspace Closure - Avi-Go",
@@ -563,9 +543,9 @@
       "High Court rules for Commonwealth Bank in shareholders' continuous disclosure class actions - Australasian Lawyer"
     ],
     "blood": [
-      "In 2001, a Texas man made his first blood donation; more than 25 years later, Gary Asbury has donated blo - The Times of India",
-      "Tribute in London celebrates sacrifices of Syrian wartime medical workers - Arab News PK",
-      "Roke Telkom Marks 20 Years with Free Medical Camp, Blood Donation Drive - Nilepost"
+      "Germany Orders 16 More Protected Field Hospitals From Rheinmetall - The Defense Post",
+      "Sudan Sends Troops to Blue Nile as RSF Offensive Nears State Capital - The Defense Post",
+      "Australia Orders $115M of Naval Strike Missiles From Local Kongsberg Factory - The Defense Post"
     ],
     "breach_au": [
       "Home - Woolworths Group",
@@ -607,11 +587,6 @@
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
       "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
     ],
-    "cyber_supply": [
-      "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw - Dark Reading",
-      "CVE-2026-145693: Microsoft Exchange Zero-Day Exploited in Active Attacks - SOC Prime",
-      "Microsoft Warns of Exchange Server Zero-Day Already Exploited in Attacks - أراجيك - Arageek"
-    ],
     "deepfake": [
       "Viral video of 'immigrant camp clearout' is AI-generated - www.aap.com.au",
       "AI-generated planning objections highlight need for trusted government data - THINK Digital Partners",
@@ -641,15 +616,7 @@
     "illness": [
       "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know - Patch",
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au"
-    ],
-    "masscas": [
-      "9 separate mass shootings across US leave 9 dead, 60 injured over the weekend - ABC News - Breaking News, Latest News and Videos",
-      "Nine months in Gaza with Red Cross - New Zealand Red Cross",
-      "Doctors At One Of Gaza’s Last Hospitals Speak Out After Deadly Attack - Genocide Watch"
-    ],
-    "medexport": [
-      "Europe Turns to Industrial Policy to Reduce Its Dependence on Foreign Medicines - EU Today"
+      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill"
     ],
     "medicine_shortage": [
       "Algorae launches AI tool it says can forecast Australia's next medicine shortage - PharmaDispatch",
@@ -664,7 +631,7 @@
     "mobilisation": [
       "A man with diabetes and a stomach ulcer was mobilized the day after the medical commission – the court recognized the fitness conclusion as illegal - Судово-юридична газета",
       "Drapatyi discusses frontline situation, changes to mobilization and prospects for ending the war - Головне в Україні",
-      "Thousands of Ukrainians may lose their exemption: Koretskyi explains who will be affected by new rules - ukranews"
+      "Ukraine Faces Severe Troop Shortages, Russian Analyst Says - Военное дело"
     ],
     "national_outage": [
       "Power outages hit suburbs across Perth including Chidlow, Gidgegannup, Mount Helena as temperatures soar - The West Australian",
@@ -677,7 +644,7 @@
       "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine"
     ],
     "reservists": [
-      "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - The Lethbridge Herald",
+      "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - thecanadianpressnews.ca",
       "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - The Spec",
       "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - Winnipeg Sun"
     ],
@@ -691,7 +658,8 @@
       "Original Power Calls for 40-Degree Power Cut Ban - Wisevoter"
     ],
     "scams": [
-      "Stakk signs three-year deal with Remitly - The Australian"
+      "Stakk signs three-year deal with Remitly - The Australian",
+      "Meta Removes 1.5 Million Under-16 Accounts in Australia - UrduPoint"
     ],
     "scams_au": [
       "Woolworths, the fresh hacks people, has issued a new statement as stolen customer data surfaces on the dark web - iTWire",
@@ -729,7 +697,7 @@
       "yes": 2.4
     },
     {
-      "d24h": -9.5,
+      "d24h": -7.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 6.5
     },
@@ -819,9 +787,9 @@
       "yes": 5.5
     },
     {
-      "d24h": -1.0,
+      "d24h": 0.0,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
-      "yes": 10.5
+      "yes": 11.5
     }
   ],
   "quakes_m6_24h": [],
@@ -1031,25 +999,30 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (shipping). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "convergence": "Two different kinds of sign are showing together (electronic warfare and shipping). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet bl",
       "domains": [
+        "Electronic warfare",
         "Shipping"
       ],
       "key": "mideast",
       "lit": [
         {
+          "detail": "gps_gulf 40 vs usual 8",
+          "name": "GPS jamming spike (Gulf / Israel)"
+        },
+        {
           "detail": "Strait of Hormuz -54% vs usual (1.7/day)",
           "name": "Ship traffic through Hormuz down sharply"
         }
       ],
-      "score": 15,
-      "trend": "steady"
+      "score": 25,
+      "trend": "up"
     },
     {
       "band": "Low",
       "key": "taiwan",
       "score": 0,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1113,7 +1086,7 @@
         }
       ],
       "score": 60,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1166,8 +1139,8 @@
   "sectors_relative_5d": {
     "defence_au": -0.13,
     "defence_eu": 5.62,
-    "defence_us": 3.65,
-    "pandemic": 4.46
+    "defence_us": 3.48,
+    "pandemic": 4.81
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1176,7 +1149,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-07 17:17:00"
+    "stamp": "2026-12-07 17:31:00"
   },
   "status_pages": [
     {
@@ -1198,11 +1171,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 1.0,
     "Optus": 3.0,
     "TPG": 0.5,
-    "Telstra": 0.3,
-    "Vodafone": 11.1
+    "Telstra": 0.4,
+    "Vodafone": 15.8
   },
   "us_departure_orders": [
     "Belarus"
