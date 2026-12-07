@@ -11,7 +11,7 @@
     "gps_gulf": {
       "median": 9.0,
       "status": "ANOMALY",
-      "value": 39
+      "value": 43
     }
   },
   "analyst": {
@@ -297,18 +297,20 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-07T18:03:00Z",
+  "generated_at": "2026-12-07T18:18:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 10,
-    "Black Sea": null,
-    "Israel & Eastern Mediterranean": 2,
+    "Baltic / Kaliningrad": 6,
+    "Black Sea": 42,
+    "Israel & Eastern Mediterranean": 4,
     "Korea": 0,
-    "Persian Gulf": 39,
+    "Persian Gulf": 43,
     "South Australia": 0,
     "Sydney / NSW": null,
-    "Taiwan Strait": 0
+    "Taiwan Strait": 3
   },
   "incidents": [
     {
@@ -337,6 +339,16 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "From JPMorgan to LG: Tracking Global Cyberattacks and Outages"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "From JPMorgan"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "LG Energy Solution restarts seven plants after cyberattack halts global production"
       ],
       "needs_confirming": false,
@@ -349,7 +361,7 @@
       "headlines": [
         "AI coding startup Cognition wants companies to hack themselves before attackers do",
         "A cloud outage can stop business – but will it trigger cyber cover?",
-        "AI hackers trigger new FBI alarm over encryption flaws"
+        "U.S. companies face rising cyberattack pressure as AI-driven breaches spread"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -366,6 +378,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "FBI"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "DoorDash suffers massive data breach in AI-powered cyberattack: 273 million users exposed"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "DoorDash"
     },
     {
       "attack_reported": true,
@@ -388,25 +410,15 @@
       "needs_confirming": false,
       "severity": "Warning",
       "target": "AI platforms"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "OECD warns AI security incidents could disrupt lending and growth"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "OECD"
     }
   ],
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.0,
     "Israel": 0.6,
-    "Russia": 0.1,
+    "Russia": 0.0,
     "South Korea": 0.2,
-    "Taiwan": 1.2
+    "Taiwan": 1.1
   },
   "local_sa": {
     "ambulance": {
@@ -436,14 +448,14 @@
     "fire_danger_ok": true,
     "fires_active": 21,
     "fuel": {
-      "brent_aud": 139.8,
+      "brent_aud": 139.7,
       "change_pct": 3.5,
       "pump_cents": 3,
       "week_ago_aud": 135.0
     },
-    "grid_demand_fall_pct": 2.3,
-    "grid_demand_mw": 1301,
-    "grid_demand_usual_mw": 1293,
+    "grid_demand_fall_pct": 0.7,
+    "grid_demand_mw": 1322,
+    "grid_demand_usual_mw": 1298,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -494,23 +506,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.47,
-      "price": 0.6589
+      "change_pct": -0.44,
+      "price": 0.6591
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -1.27,
-      "price": 90.47
+      "change_pct": -1.05,
+      "price": 90.67
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.23,
-      "price": 3774.6
+      "change_pct": -0.17,
+      "price": 3776.9
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 13.24,
-      "price": 24.54
+      "change_pct": 13.11,
+      "price": 24.51
     }
   },
   "national_shocks": {
@@ -519,7 +531,18 @@
       "ground_stops": [],
       "national": false
     },
-    "shocks": [],
+    "shocks": [
+      {
+        "code": "AE",
+        "country": "United Arab Emirates",
+        "headlines": [],
+        "level": "Possible",
+        "sector": "aviation",
+        "signals": {
+          "traffic": "airborne traffic near Dubai about 50% of normal"
+        }
+      }
+    ],
     "tracking_glitch": false,
     "traffic_not_normal": {
       "AE": "DOWN"
@@ -529,8 +552,8 @@
   "news_watch": {
     "ai_hack": [
       "AI coding startup Cognition wants companies to hack themselves before attackers do - Axios",
-      "Cyberattacks Impact Tesla and Apple Suppliers - ForkLog",
-      "AI hacking tool linked to US government breaches leaves loud fingerprints, Huntress finds - IT Security Guru"
+      "DoorDash suffers massive data breach in AI-powered cyberattack: 273 million users exposed - Tom's Guide",
+      "Cyberattacks Impact Tesla and Apple Suppliers - ForkLog"
     ],
     "airspace": [
       "Air Traffic Resumes Over Riyadh After Temporary Airspace Closure - Avi-Go",
@@ -554,8 +577,8 @@
     ],
     "blood": [
       "Germany Orders 16 More Protected Field Hospitals From Rheinmetall - The Defense Post",
-      "Give a Little, Give Life: Blood Donation Event Returns to CFB Esquimalt - Pacific Navy News",
-      "Sudan Sends Troops to Blue Nile as RSF Offensive Nears State Capital - The Defense Post"
+      "Sudan Sends Troops to Blue Nile as RSF Offensive Nears State Capital - The Defense Post",
+      "Australia Orders $115M of Naval Strike Missiles From Local Kongsberg Factory - The Defense Post"
     ],
     "breach_au": [
       "Home - Woolworths Group",
@@ -579,8 +602,8 @@
     ],
     "cyber_attrib": [
       "FBI warned hackers are using AI to automate attacks on U.S. targets - Quartz",
-      "FBI and CIA Systems Reportedly Targeted by China-Linked Hackers Using Repurposed ARTEX AI Framework - Crowdfund Insider",
-      "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure - The Hacker News"
+      "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure - The Hacker News",
+      "FBI and CIA Systems Reportedly Targeted by China-Linked Hackers Using Repurposed ARTEX AI Framework - Crowdfund Insider"
     ],
     "cyber_au": [
       "Home - Woolworths Group",
@@ -669,6 +692,11 @@
       "Australia's Optus apologises for outage that disrupted emergency calls - Reuters",
       "Telstra mobile outage disrupts services across Australia - Australian Cyber Security Magazine"
     ],
+    "reservists": [
+      "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - thecanadianpressnews.ca",
+      "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - Winnipeg Sun",
+      "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - The Spec"
+    ],
     "sahealth": [
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
       "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -703,7 +731,7 @@
   },
   "prediction_markets": [
     {
-      "d24h": -0.9,
+      "d24h": -1.1,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 4.0
     },
@@ -718,7 +746,7 @@
       "yes": 2.4
     },
     {
-      "d24h": -8.5,
+      "d24h": -4.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 6.5
     },
@@ -1028,7 +1056,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 39 vs usual 9.0",
+          "detail": "gps_gulf 43 vs usual 9.0",
           "name": "GPS jamming spike (Gulf / Israel)"
         },
         {
@@ -1037,7 +1065,7 @@
         }
       ],
       "score": 25,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1141,7 +1169,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "China-linked hackers behind AI-powered breaches at U.S. agencies, NYT reports",
+          "detail": "DoorDash suffers massive data breach in AI-powered cyberattack: 273 million users exposed",
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
@@ -1160,8 +1188,8 @@
   "sectors_relative_5d": {
     "defence_au": -0.13,
     "defence_eu": 5.62,
-    "defence_us": 3.37,
-    "pandemic": 3.69
+    "defence_us": 3.54,
+    "pandemic": 3.21
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1170,17 +1198,9 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-07 18:08:00"
+    "stamp": "2026-12-07 18:20:00"
   },
   "status_pages": [
-    {
-      "au": false,
-      "big": false,
-      "provider": "Cloudflare",
-      "started": "2026-12-07T16:12:55Z",
-      "title": "Cloudflare Network Interconnect Performance Issues",
-      "where": "Paris, France - (CDG)"
-    },
     {
       "au": false,
       "big": false,
