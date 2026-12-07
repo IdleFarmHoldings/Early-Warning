@@ -292,16 +292,17 @@
     }
   ],
   "failed_sources": {
-    "maritime": "TimeoutError: "
+    "maritime": "TimeoutError: ",
+    "satellites": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-07T16:59:00Z",
+  "generated_at": "2026-12-07T17:14:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 9,
-    "Black Sea": 38,
-    "Israel & Eastern Mediterranean": 7,
+    "Baltic / Kaliningrad": 11,
+    "Black Sea": null,
+    "Israel & Eastern Mediterranean": 4,
     "Korea": 0,
-    "Persian Gulf": 14,
+    "Persian Gulf": 25,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -384,26 +385,6 @@
       "target": "HashiCorp CI"
     },
     {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "China-linked hackers behind AI-powered breaches at U.S. agencies, NYT reports"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "China-linked"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Cyberattacks hamper Asia Inc. – from factory floors to listings"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Cyberattacks"
-    },
-    {
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
@@ -419,22 +400,23 @@
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.0,
-    "Israel": 0.0,
-    "Russia": 0.0,
-    "South Korea": 0.1,
-    "Taiwan": 0.8
+    "Israel": 0.2,
+    "Russia": 0.2,
+    "South Korea": 0.2,
+    "Taiwan": 0.9
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-08T03:00:00",
-      "avg_handover_min": 84,
-      "cleared_3h": 33,
+      "avg_handover_min": 79,
+      "cleared_3h": 31,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
       "status": "Slow"
     },
     "bom": [
+      "Strong Wind Warning for coastal waters between Cape Jaffa and SA-VIC Border and for Spencer Gulf for 09 December",
       "Severe heatwave warning for South Australia"
     ],
     "cable_watch": [
@@ -451,16 +433,16 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 22,
+    "fires_active": 21,
     "fuel": {
       "brent_aud": 139.9,
       "change_pct": 3.6,
       "pump_cents": 3,
-      "week_ago_aud": 135.0
+      "week_ago_aud": 135.1
     },
-    "grid_demand_fall_pct": -0.0,
-    "grid_demand_mw": 1371,
-    "grid_demand_usual_mw": 1327,
+    "grid_demand_fall_pct": 0.9,
+    "grid_demand_mw": 1359,
+    "grid_demand_usual_mw": 1314,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -516,18 +498,18 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -0.98,
-      "price": 90.73
+      "change_pct": -0.91,
+      "price": 90.8
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.02,
-      "price": 3784.2
+      "change_pct": -0.05,
+      "price": 3781.3
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 10.8,
-      "price": 24.01
+      "change_pct": 8.81,
+      "price": 23.58
     }
   },
   "national_shocks": {
@@ -544,7 +526,7 @@
         "level": "Possible",
         "sector": "aviation",
         "signals": {
-          "traffic": "airborne traffic near Dubai about 16% of normal"
+          "traffic": "airborne traffic near Dubai about 31% of normal"
         }
       }
     ],
@@ -558,7 +540,7 @@
     "ai_hack": [
       "AI coding startup Cognition wants companies to hack themselves before attackers do - Axios",
       "Cyberattacks Impact Tesla and Apple Suppliers - ForkLog",
-      "AI hacking tool linked to US government breaches leaves loud fingerprints, Huntress finds - IT Security Guru"
+      "China-linked hackers behind AI-powered breaches at U.S. agencies, NYT reports - 朝日新聞"
     ],
     "airspace": [
       "Air Traffic Resumes Over Riyadh After Temporary Airspace Closure - Avi-Go",
@@ -605,6 +587,11 @@
       "A sudden outage confuses Cloud users Anthropic identifies the cause of the malfunction and restores services - المتداول العربي",
       "ChatGPT, Claude report service disruption: what's happening? - TradingView"
     ],
+    "cyber_attrib": [
+      "FBI warned hackers are using AI to automate attacks on U.S. targets - Quartz",
+      "FBI and CIA Systems Reportedly Targeted by China-Linked Hackers Using Repurposed ARTEX AI Framework - Crowdfund Insider",
+      "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure - The Hacker News"
+    ],
     "cyber_au": [
       "Home - Woolworths Group",
       "Tech Bytes: Woolworths data breach exposes Australia's cybersecurity vulnerabilities as tougher privacy rules loom - Proactive financial news",
@@ -621,14 +608,14 @@
       "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
     ],
     "cyber_supply": [
-      "CVE-2026-145693: Microsoft Exchange Zero-Day Exploited in Active Attacks - SOC Prime",
       "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw - Dark Reading",
+      "CVE-2026-145693: Microsoft Exchange Zero-Day Exploited in Active Attacks - SOC Prime",
       "Microsoft Warns of Exchange Server Zero-Day Already Exploited in Attacks - أراجيك - Arageek"
     ],
     "deepfake": [
       "Viral video of 'immigrant camp clearout' is AI-generated - www.aap.com.au",
       "AI-generated planning objections highlight need for trusted government data - THINK Digital Partners",
-      "DeepBrain AI sharpens deepfake detector for Korean faces - Aju Press"
+      "President Donald Trump shared an AI-generated Christmas movie spoof featuring Ronald Reagan as a guardian angel and himself as George Bailey. - The Lufkin Daily News"
     ],
     "flash": [
       "Olympio Metals Requests Trading Halt Pending Capital Raise Announcement - Kalkine",
@@ -652,13 +639,13 @@
       "Houthis report 15 killed in Saudi strikes as drone intercepted over Riyadh - chinadailyhk"
     ],
     "illness": [
+      "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know - Patch",
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill",
-      "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
+      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au"
     ],
     "masscas": [
-      "Nine months in Gaza with Red Cross - New Zealand Red Cross",
       "9 separate mass shootings across US leave 9 dead, 60 injured over the weekend - ABC News - Breaking News, Latest News and Videos",
+      "Nine months in Gaza with Red Cross - New Zealand Red Cross",
       "Doctors At One Of Gaza’s Last Hospitals Speak Out After Deadly Attack - Genocide Watch"
     ],
     "medexport": [
@@ -677,7 +664,7 @@
     "mobilisation": [
       "A man with diabetes and a stomach ulcer was mobilized the day after the medical commission – the court recognized the fitness conclusion as illegal - Судово-юридична газета",
       "Drapatyi discusses frontline situation, changes to mobilization and prospects for ending the war - Головне в Україні",
-      "Ukraine Faces Severe Troop Shortages, Russian Analyst Says - Военное дело"
+      "Thousands of Ukrainians may lose their exemption: Koretskyi explains who will be affected by new rules - ukranews"
     ],
     "national_outage": [
       "Power outages hit suburbs across Perth including Chidlow, Gidgegannup, Mount Helena as temperatures soar - The West Australian",
@@ -692,16 +679,19 @@
     "reservists": [
       "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - The Lethbridge Herald",
       "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - The Spec",
-      "Canucks place Zeev Buium on injured reserve - Daily Faceoff"
+      "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - Winnipeg Sun"
     ],
     "sahealth": [
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
       "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
+    "sapn": [
+      "FlixBus Launches Overnight Melbourne to Adelaide Service With Fares From $54.99 - Rus Tourism News",
+      "Original Power Calls for 40-Degree Power Cut Ban - Wisevoter"
+    ],
     "scams": [
-      "Stakk signs three-year deal with Remitly - The Australian",
-      "Why PM Modi Want Police To Study Gen Z? Understanding Youth And The Limits Of Policing - Outlook India"
+      "Stakk signs three-year deal with Remitly - The Australian"
     ],
     "scams_au": [
       "Woolworths, the fresh hacks people, has issued a new statement as stolen customer data surfaces on the dark web - iTWire",
@@ -712,7 +702,7 @@
       "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com",
       "Iran Claims 5 Hormuz Mine Strikes And Won’t Name A Single Ship - https://houseofsaud.com/",
       "ADNOC L&S says one missing, 11 injured in Strait of Hormuz ship attack - Baird Maritime",
-      "Trump is exercising \"strategic patience\" as Iran's oil revenue will run out by end of year, CIA says - CBS News"
+      "Middle East latest: Jordan’s FM says Israel is region’s ‘new bully’ - The National"
     ],
     "strikes": [
       "U.S. Forces Kill 2 in Strike on Alleged Drug Boat in the Caribbean - USNI News",
@@ -724,7 +714,7 @@
   },
   "prediction_markets": [
     {
-      "d24h": -1.1,
+      "d24h": -1.2,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 4.0
     },
@@ -739,7 +729,7 @@
       "yes": 2.4
     },
     {
-      "d24h": -11.0,
+      "d24h": -9.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 6.5
     },
@@ -759,9 +749,9 @@
       "yes": 3.7
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "Will the US officially declare war on Iran by December 31, 2026?",
-      "yes": 1.4
+      "yes": 1.3
     },
     {
       "d24h": -0.1,
@@ -836,6 +826,15 @@
   ],
   "quakes_m6_24h": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-07T17:14:00Z",
+      "channels": [
+        "proactive"
+      ],
+      "confirmed": false,
+      "message": "4 automatic warning signs showing. None confirmed:\n• NEW Illness cluster: 'Mystery Illness' Making Massachuset",
+      "title": "Warning signs building: Pandemic, biological or chemical emergency"
+    },
     {
       "at": "2026-12-07T11:31:00Z",
       "channels": [
@@ -1006,15 +1005,6 @@
       "confirmed": true,
       "message": "Since the publication of the previous Disease Outbreak News on 20 November 2026, additional confirmed cases an",
       "title": "WHO outbreak report: Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo"
-    },
-    {
-      "at": "2026-12-04T18:11:00Z",
-      "channels": [
-        "proactive"
-      ],
-      "confirmed": null,
-      "message": "Woolworths hack (14 million member records) still means scam texts and emails. Gulf: Iran reportedly now targe",
-      "title": "Daily digest: Level 3 Elevated"
     }
   ],
   "scenarios": [
@@ -1056,20 +1046,10 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
-      "domains": [
-        "Mobilisation"
-      ],
+      "band": "Low",
       "key": "taiwan",
-      "lit": [
-        {
-          "detail": "Taiwan to expand reservist training, retain 14-day program",
-          "name": "Mobilisation / reservist reports (China or Taiwan)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Low",
@@ -1106,7 +1086,7 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
+      "band": "High",
       "convergence": "Signs are converging across 3 separate areas (chemical weapons, health and trade). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers",
       "domains": [
         "Chemical weapons",
@@ -1120,6 +1100,10 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)"
         },
         {
+          "detail": "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know",
+          "name": "Unknown illness / pneumonia cluster reported"
+        },
+        {
           "detail": "Algorae launches AI tool it says can forecast Australia's next medicine shortage",
           "name": "Australian medicine or PPE shortage reports"
         },
@@ -1128,8 +1112,8 @@
           "name": "Chemical / nerve-agent attack or mass poisoning reported"
         }
       ],
-      "score": 40,
-      "trend": "steady"
+      "score": 60,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1182,8 +1166,8 @@
   "sectors_relative_5d": {
     "defence_au": -0.13,
     "defence_eu": 5.62,
-    "defence_us": 3.93,
-    "pandemic": 3.72
+    "defence_us": 3.65,
+    "pandemic": 4.46
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1192,7 +1176,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-07 17:00:00"
+    "stamp": "2026-12-07 17:17:00"
   },
   "status_pages": [
     {
@@ -1214,11 +1198,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 1.0,
-    "Optus": 4.0,
-    "TPG": 0.4,
-    "Telstra": 0.0,
-    "Vodafone": 0.0
+    "Aussie Broadband": 0.0,
+    "Optus": 3.0,
+    "TPG": 0.5,
+    "Telstra": 0.3,
+    "Vodafone": 11.1
   },
   "us_departure_orders": [
     "Belarus"
