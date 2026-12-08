@@ -1,12 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Acting now on post-quantum cryptography | cyber.gov.au - Cyber.gov.au",
-    "Information security manual (December 2026) - Cyber.gov.au",
-    "Recent experiences of AI-enabled offensive security tools - Cyber.gov.au",
-    "AI and the future of cryptography | cyber.gov.au - Cyber.gov.au",
-    "Report Cyber - Cyber.gov.au"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -292,16 +286,16 @@
     }
   ],
   "failed_sources": {
-    "maritime": "TimeoutError: "
+    "acsc": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-08T15:00:00Z",
+  "generated_at": "2026-12-08T15:15:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 22,
-    "Black Sea": 26,
-    "Israel & Eastern Mediterranean": 7,
+    "Baltic / Kaliningrad": 21,
+    "Black Sea": 25,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 0,
-    "Persian Gulf": 13,
+    "Persian Gulf": 23,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -312,22 +306,12 @@
       "confirmed": true,
       "headlines": [
         "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks",
-        "Australia Post reveals 5m customers affected by cyber-attack while Woolworths shuts down online shopping over new incident",
-        "Woolworths shuts down website and rewards program after cyber attack"
+        "Woolworths shuts down website and rewards program after cyber attack",
+        "Australia Post reveals 5m customers affected by cyber-attack while Woolworths shuts down online shopping over new incident"
       ],
       "needs_confirming": false,
       "severity": "Warning",
       "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Hackers Are Exploiting A Critical Microsoft Exchange Flaw To Hijack Email Accounts, Forcing Microsoft To Revive A Previously Removed Security Protection"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Microsoft"
     },
     {
       "attack_reported": true,
@@ -420,20 +404,62 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "AhnLab"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": true,
+      "headlines": [
+        "Are multi-day outages Microsoft’s new normal?",
+        "Hackers Are Exploiting A Critical Microsoft Exchange Flaw To Hijack Email Accounts, Forcing Microsoft To Revive A Previously Removed Security Protection",
+        "Key facts: Microsoft AI Spending, Cloud Outage Impact, Agent Initiative"
+      ],
+      "needs_confirming": false,
+      "severity": "Warning",
+      "target": "Microsoft"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Genuine disruption missing from AWS re:Invent 2026"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Amazon Web Services"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Is OpenAI Down? Users Report Problems, According to Downdetector : 서비스 장애 : JKN"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "AI platforms"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "What health data resilience looks like when a vendor goes down"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "What"
     }
   ],
   "internet_drop_pct": {
-    "China": 1.2,
+    "China": 1.1,
     "Iran": 0.0,
-    "Israel": 0.0,
-    "Russia": 0.1,
+    "Israel": 0.1,
+    "Russia": 0.0,
     "South Korea": 0.2,
-    "Taiwan": 0.0
+    "Taiwan": 0.1
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-09T01:00:00",
-      "avg_handover_min": 64,
+      "avg_handover_min": 63,
       "cleared_3h": 59,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
@@ -456,28 +482,18 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 22,
+    "fires_active": 21,
     "fuel": {
       "brent_aud": 136.9,
-      "change_pct": -0.8,
+      "change_pct": -0.9,
       "pump_cents": -1,
-      "week_ago_aud": 138.0
+      "week_ago_aud": 138.2
     },
-    "grid_demand_fall_pct": 0.6,
-    "grid_demand_mw": 1399,
-    "grid_demand_usual_mw": 1415,
+    "grid_demand_fall_pct": 3.2,
+    "grid_demand_mw": 1363,
+    "grid_demand_usual_mw": 1401,
     "grid_lor_level": 0,
-    "nearby_incidents": [
-      {
-        "area": "17A GOULD RD ELIZABETH PARK",
-        "dist": "10-25 km",
-        "event": "Structure Fire",
-        "headline": "ELIZABETH PARK : STRUCTURE FIRE",
-        "id": "F-261209-0006 ELIZABETH PARK, GOULD RD (STRUCTURE FIRE)",
-        "level": null,
-        "notify": false
-      }
-    ],
+    "nearby_incidents": [],
     "outlook": {
       "air": {
         "aqi": 43,
@@ -526,23 +542,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.2,
-      "price": 0.6573
+      "change_pct": -0.28,
+      "price": 0.6568
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": 0.22,
-      "price": 90.09
+      "change_pct": 0.17,
+      "price": 90.04
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.45,
-      "price": 3802.0
+      "change_pct": 0.69,
+      "price": 3811.1
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -5.33,
-      "price": 22.02
+      "change_pct": -3.44,
+      "price": 22.46
     }
   },
   "national_shocks": {
@@ -566,9 +582,9 @@
       "Air traffic resumes at Riyadh airport after temporary suspension - Roya News"
     ],
     "avian_au": [
-      "Central Victoria local news briefing: Tuesday December 8, 2026 - ABC News & Headlines – Australian Broadcasting Corporation",
       "Hong Kong suspends poultry imports from parts of Canada and UK - The Poultry Site",
-      "Hong Kong Suspends Poultry Imports Amid H5N1 Avian Influenza Outbreaks in Germany and Portugal - 巴士的報"
+      "Hong Kong Suspends Poultry Imports Amid H5N1 Avian Influenza Outbreaks in Germany and Portugal - 巴士的報",
+      "$1.4m laid for business bird flu protections - Inside Government NZ"
     ],
     "aviation_halt": [
       "Indian carrier SpiceJet's auditor quits, flights grounded as Iran war takes a toll - CNBC",
@@ -587,8 +603,8 @@
     ],
     "breach_au": [
       "Australia Post hacked, data of 5 million customers accessed - Nine.com.au",
-      "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks - BBC",
-      "Australia Post hack exposes data of 5 million Australians - ABC News & Headlines – Australian Broadcasting Corporation"
+      "Woolworths shuts down website and rewards program after cyber attack - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Australia Post says data accessed in cyber incident - iTnews"
     ],
     "cables": [
       "Subsea Cable Assets secures first contract in Brazil - Riviera Maritime Media",
@@ -600,6 +616,11 @@
       "Sudan war: A chemical-weapons probe is needed, but a truce must come first - Middle East Eye",
       "Germany Warns Russia Could Use Deadly Novichok Nerve Agent Against Defense Companies Arming Ukraine - UNITED24 Media"
     ],
+    "cloud": [
+      "Genuine disruption missing from AWS re:Invent 2026 - InfoWorld",
+      "Are multi-day outages Microsoft’s new normal? - Computerworld",
+      "Key facts: Microsoft AI Spending, Cloud Outage Impact, Agent Initiative - TradingView"
+    ],
     "cn_signals": [
       "How can Britain prepare for war when millions can't afford to eat? - The National Scot"
     ],
@@ -609,9 +630,9 @@
       "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times"
     ],
     "cyber_au": [
-      "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks - BBC",
       "Australia Post says data accessed in cyber incident - iTnews",
-      "Australia Post cyber attack: Customer and employee information exposed in security incident - 7NEWS"
+      "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks - BBC",
+      "Woolworths shuts down website and rewards program after cyber attack - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "cyber_state": [
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
@@ -621,12 +642,7 @@
     "cyber_supply": [
       "Microsoft revives Exchange zero-day mitigation it told admins to remove - iTnews",
       "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw - Dark Reading",
-      "Microsoft warns of active attacks exploiting critical Exchange vulnerability - no patch available - Computing UK"
-    ],
-    "deepfake": [
-      "Deepfake scam decision tree and family safe-word planner - Bitdefender",
-      "After musing about moon, Trump Org plans tower on planet's far side - Bradenton Herald",
-      "Fully AI-generated music to lose YouTube subscription revenue - Daily Voice Of Asia"
+      "Hackers Are Exploiting A Critical Microsoft Exchange Flaw To Hijack Email Accounts, Forcing Microsoft To Revive A Previously Removed Security Protection - Wccftech"
     ],
     "dieoff": [
       "Mysterious Deaths of Two Students in IIT Roorkee in India Raise Concerns of Human Rights Violations - Human Rights Research Center | HRRC",
@@ -637,6 +653,11 @@
       "Magellan Infrastructure Fund Lifts Trading Halt as Market Making Resumes After Technical Issues Resolved - Kalkine",
       "Magellan Infrastructure Fund MICH Units Placed in Trading Halt Due to Market Making Operational Issues - Kalkine",
       "South Korea's Xplus Plummets on Trading-Halt Fears After Creditor Files $680,000 Bankruptcy Petition Over Bonds Due in 2028 - BigGo Finance"
+    ],
+    "food_recall": [
+      "Hino Australia amends dates for product recall of 300 Series trucks - Big Rigs",
+      "FDA Announces Nationwide Cereal Recall After Reports of Choking and Dental Injuries - Health.com",
+      "22 Cereals Sold at Walmart, Aldi, Amazon and Other Retailers Recalled After Reports of Choking - Yahoo"
     ],
     "fruitfly_sa": [
       "SA Warns of Rising Mosquito Numbers in Adelaide - Wisevoter"
@@ -658,11 +679,6 @@
       "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know - Patch",
       "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au"
     ],
-    "masscas": [
-      "Radiology needs seat at table for mass casualty care - AuntMinnie",
-      "Protecting Patients During Digital Darkness: Insights from the Field - ECRI",
-      "GPHC doctor urges review of mass-casualty plan as MV Barima families describe trauma - Guyana Chronicle"
-    ],
     "medexport": [
       "Singapore seeks more deals to protect essential supplies - PRESS Insider"
     ],
@@ -670,9 +686,22 @@
       "Algorae launches AI tool it says can forecast Australia's next medicine shortage - BiotechDispatch",
       "Global Regulators and Industry Leaders Convene in Taipei to Strengthen Drug Supply Chain Resilience - GeneOnline"
     ],
+    "medshort": [
+      "Algorae launches AI tool it says can forecast Australia's next medicine shortage - BiotechDispatch"
+    ],
+    "mobilisation": [
+      "“Volunteers aren’t enough.” Ukraine is seeking mobilisation reserves - Defence24.com",
+      "Pahlavi calls for renewed mobilization ahead of January uprising anniversary - Iran International",
+      "Russian Offensive Campaign Assessment, December 7, 2026 - Institute for the Study of War"
+    ],
     "murray": [
       "South Australia launches new FloodAware SA platform - Spatial Source",
       "Up to 400 homes, shops and tourist accommodation proposed for Murray Bridge - Glam Adelaide"
+    ],
+    "national_outage": [
+      "Gold Coast homes plunged into darkness after wild storms lash city - 1029 Hot Tomato",
+      "Corpus Christi meeting agendas and videos unavailable due to nationwide technology outage - KRIS 6 News Corpus Christi",
+      "Self-generated electricity: What are the latest obstacles? - Telquel.ma"
     ],
     "outage_au": [
       "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -680,19 +709,28 @@
       "Australia's Optus apologises for outage that disrupted emergency calls - Reuters"
     ],
     "reservists": [
+      "Haredi draft and the reservist burden: What Jerusalem's exodus teaches Israel - The Jerusalem Post",
       "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - thecanadianpressnews.ca",
-      "Injury-plagued Vancouver Canucks call up centre Cootes ahead of world juniors - Toronto Star",
-      "Injury-plagued Vancouver Canucks call up centre Cootes ahead of world juniors - Winnipeg Sun"
+      "Injury-plagued Vancouver Canucks call up centre Cootes ahead of world juniors - Toronto Star"
+    ],
+    "sahealth": [
+      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
+      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
+    ],
+    "sapn": [
+      "Substance-Fuelled Attacker Apologises To Officers Injured In Adelaide Bus Hijacking | 10 News - Network Ten",
+      "Planned power outage tomorrow in Almonte - Oldies 107.7"
     ],
     "scams": [
+      "Australia kickstarts ID document monitoring, management pilot after breaches - Biometric Update",
       "Incode and Purdue lab to build deepfake detection benchmark - Biometric Update",
-      "GCash and Ria Waive Remittance Fees from 26 Countries Until 31 December - Fintech News Philippines",
-      "Meta Removes 1.5 Million Under-16 Accounts in Australia - UrduPoint"
+      "GCash and Ria Waive Remittance Fees from 26 Countries Until 31 December - Fintech News Philippines"
     ],
     "scams_au": [
       "Payment redirection scams nearly double, according to CommBank and the AFP - Ticker News",
-      "Australia Post Hacked, Personal Data of Around 5 Million Customers Exposed in Cyberattack - CyberSecurityNews",
-      "Scams to watch out for - The Riverine Grazier"
+      "Scams to watch out for - The Riverine Grazier",
+      "Meta - Whatsapp Launches Scam Alert Feature t - Moomoo"
     ],
     "shipping_attacks": [
       "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence",
@@ -700,6 +738,13 @@
       "Iran hits five ships in Gulf of Oman targeting STS operations - Seatrade Maritime News",
       "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com",
       "Middle East latest: Four injured in Houthi drone attack on gas facility in Saudi Arabia - The National"
+    ],
+    "strikes": [
+      "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
+      "U.S. Forces Kill 2 in Strike on Alleged Drug Boat in the Caribbean - USNI News",
+      "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM - Anadolu Ajansı",
+      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
+      "Bahir Dar Air Base Strike: Fano Claims an Ethiopian Su-27 Destroyed - MiGFlug"
     ]
   },
   "prediction_markets": [
@@ -734,9 +779,9 @@
       "yes": 1.6
     },
     {
-      "d24h": 0.2,
+      "d24h": 0.0,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
-      "yes": 3.8
+      "yes": 3.6
     },
     {
       "d24h": -0.2,
@@ -784,9 +829,9 @@
       "yes": 3.0
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.3,
       "q": "Will Russia test a nuclear weapon by December 31 2026?",
-      "yes": 1.5
+      "yes": 1.4
     },
     {
       "d24h": 0.0,
@@ -1029,7 +1074,7 @@
       "band": "Low",
       "key": "mideast",
       "score": 0,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1052,7 +1097,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "European defence stocks +6.0% vs market over 5 days",
+          "detail": "European defence stocks +5.9% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
         }
       ],
@@ -1066,26 +1111,17 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Report Cyber - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Elevated",
-      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: countries restricting medical supply exports, pandemic-response stocks outperforming (5 days) and chemical / nerve-agent attack or mass poisoning repor",
+      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: countries restricting medical supply exports, pandemic-response stocks outperforming (5 days) and chemica",
       "domains": [
-        "Health"
+        "Health",
+        "Trade"
       ],
       "key": "bio",
       "lit": [
@@ -1096,17 +1132,20 @@
         {
           "detail": "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know",
           "name": "Unknown illness / pneumonia cluster reported"
+        },
+        {
+          "detail": "Algorae launches AI tool it says can forecast Australia's next medicine shortage",
+          "name": "Australian medicine or PPE shortage reports"
         }
       ],
-      "score": 35,
-      "trend": "down"
+      "score": 45,
+      "trend": "up"
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (australian incidents, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewall",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (australian incidents and ransomware). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat le",
       "domains": [
         "Australian incidents",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -1116,16 +1155,12 @@
           "name": "Australian ransomware victims above normal"
         },
         {
-          "detail": "Report Cyber - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        },
-        {
           "detail": "Australia Post says data accessed in cyber incident",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 30,
-      "trend": "steady"
+      "score": 20,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1156,9 +1191,9 @@
   ],
   "sectors_relative_5d": {
     "defence_au": -2.72,
-    "defence_eu": 6.05,
-    "defence_us": 3.74,
-    "pandemic": 3.56
+    "defence_eu": 5.93,
+    "defence_us": 3.78,
+    "pandemic": 3.54
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1167,7 +1202,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-08 15:02:00"
+    "stamp": "2026-12-08 15:19:00"
   },
   "status_pages": [
     {
@@ -1181,10 +1216,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.4,
     "Optus": 1.0,
     "TPG": 0.3,
-    "Telstra": 0.0,
+    "Telstra": 1.1,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
