@@ -7,7 +7,13 @@
     "AI and the future of cryptography | cyber.gov.au - Cyber.gov.au",
     "Report Cyber - Cyber.gov.au"
   ],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "gps_gulf": {
+      "median": 6.0,
+      "status": "ANOMALY",
+      "value": 25
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "In a war, China–Russia cooperation could stretch Japan’s defences",
@@ -183,8 +189,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "AI-driven hacking",
         "overloading websites (DDoS)",
+        "AI-driven hacking",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -291,20 +297,34 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-08T16:28:00Z",
+  "generated_at": "2026-12-08T16:43:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 12,
+    "Baltic / Kaliningrad": 11,
     "Black Sea": 17,
     "Israel & Eastern Mediterranean": 2,
     "Korea": 0,
-    "Persian Gulf": 18,
+    "Persian Gulf": 25,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
   },
   "incidents": [
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "Microsoft Exchange Zero-Day Lets Hackers Hijack Email And There's No Patch",
+        "Are multi-day outages Microsoft’s new normal?",
+        "Hackers Are Exploiting A Critical Microsoft Exchange Flaw To Hijack Email Accounts, Forcing Microsoft To Revive A Previously Removed Security Protection"
+      ],
+      "needs_confirming": false,
+      "severity": "Warning",
+      "target": "Microsoft"
+    },
     {
       "attack_reported": true,
       "confirmed": false,
@@ -339,9 +359,10 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
-        "5M Exposed by Australia Post Data Breach"
+        "5M Exposed by Australia Post Data Breach",
+        "AI agents — The Next Prime Target for Hackers in 2027, Warns AhnLab"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -358,6 +379,46 @@
       "target": "From JPMorgan"
     },
     {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Fortra revokes cobalt strike licenses following AI-driven cyberattack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Fortra"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Fortra Revokes All"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "America's telecom giants are holding off AI hackers — for now"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "America's"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Indian Financial Sector Warned of AI-Driven Cyberattack Risks"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Indian Financial Sector"
+    },
+    {
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
@@ -366,17 +427,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Amazon Web Services"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": true,
-      "headlines": [
-        "Are multi-day outages Microsoft’s new normal?",
-        "Key facts: Microsoft AI Spending, Cloud Outage Impact, Agent Initiative"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Microsoft"
     },
     {
       "attack_reported": false,
@@ -392,6 +442,16 @@
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
+        "Video interview: LogicMonitor's John Grosshans on autonomous IT, outage blast radius and keeping a human in the loop"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Video"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
         "What health data resilience looks like when a vendor goes down"
       ],
       "needs_confirming": false,
@@ -400,18 +460,18 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.5,
+    "China": 0.0,
     "Iran": 0.1,
-    "Israel": 0.2,
+    "Israel": 0.0,
     "Russia": 0.0,
-    "South Korea": 0.3,
-    "Taiwan": 0.9
+    "South Korea": 0.1,
+    "Taiwan": 0.8
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-09T02:00:00",
-      "avg_handover_min": 61,
-      "cleared_3h": 49,
+      "as_of": "2026-12-09T03:00:00",
+      "avg_handover_min": 62,
+      "cleared_3h": 46,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -434,13 +494,13 @@
     "fires_active": 22,
     "fuel": {
       "brent_aud": 136.9,
-      "change_pct": -1.0,
+      "change_pct": -1.1,
       "pump_cents": -1,
       "week_ago_aud": 138.4
     },
-    "grid_demand_fall_pct": -1.5,
-    "grid_demand_mw": 1331,
-    "grid_demand_usual_mw": 1361,
+    "grid_demand_fall_pct": 1.8,
+    "grid_demand_mw": 1307,
+    "grid_demand_usual_mw": 1357,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -491,23 +551,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.19,
-      "price": 0.6574
+      "change_pct": -0.22,
+      "price": 0.6572
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -0.52,
-      "price": 89.42
+      "change_pct": -0.2,
+      "price": 89.71
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.45,
-      "price": 3801.9
+      "change_pct": 0.5,
+      "price": 3803.7
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -0.17,
-      "price": 23.22
+      "change_pct": -1.07,
+      "price": 23.01
     }
   },
   "national_shocks": {
@@ -524,19 +584,22 @@
     },
     "shocks": [],
     "tracking_glitch": false,
-    "traffic_not_normal": {
-      "AE": "DOWN"
-    }
+    "traffic_not_normal": {}
   },
   "nc3": "normal",
   "news_watch": {
+    "ai_hack": [
+      "Fortra revokes cobalt strike licenses following AI-driven cyberattack - SC Media",
+      "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack - The Hacker News",
+      "Fortra revokes all Cobalt Strike licenses after ‘AI-driven’ security incident - The Record from Recorded Future News"
+    ],
     "airspace": [
       "Air traffic resumes at Riyadh airport after temporary suspension - Roya News"
     ],
     "avian_au": [
       "Unreleased CSIRO report proposed a hybrid livestock gene bank model - Beef Central",
-      "Bird flu detections rise in Europe after slow start, EFSA says - Yahoo",
-      "Central Victoria local news briefing: Tuesday December 8, 2026 - ABC News & Headlines – Australian Broadcasting Corporation"
+      "Central Victoria local news briefing: Tuesday December 8, 2026 - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Hong Kong suspends poultry imports from parts of Canada and UK - The Poultry Site"
     ],
     "aviation_halt": [
       "Indian carrier SpiceJet's auditor quits, flights grounded as Iran war takes a toll - CNBC",
@@ -550,8 +613,18 @@
     ],
     "blood": [
       "Germany Orders 16 Mobile Field Hospitals from Rheinmetall - Israel Defense",
-      "UK Trains Ukrainian Pilots to Become Military Flight Instructors - The Defense Post",
+      "Germany Revives Army Air Defense Branch Disbanded in 2012 - The Defense Post",
       "The mark of Vietnamese military medical services in South Sudan. - Vietnam.vn"
+    ],
+    "breach_au": [
+      "Australia Post hacked, data of 5 million customers accessed - Nine.com.au",
+      "Australia Post says data accessed in cyber incident - iTnews",
+      "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks - BBC"
+    ],
+    "cables": [
+      "Mauritius announces new subsea cable - Developing Telecoms",
+      "Subsea Cable Assets secures first contract in Brazil - Riviera Maritime Media",
+      "Fiber-optic cables redefining power in Mediterranean | Daily Sabah - Daily Sabah"
     ],
     "chem": [
       "Ghana President John Dramani Mahama Visits OPCW - Mirage News",
@@ -561,15 +634,15 @@
     "cloud": [
       "Genuine disruption missing from AWS re:Invent 2026 - InfoWorld",
       "Are multi-day outages Microsoft’s new normal? - Computerworld",
-      "Key facts: Microsoft AI Spending, Cloud Outage Impact, Agent Initiative - TradingView"
+      "Video interview: LogicMonitor's John Grosshans on autonomous IT, outage blast radius and keeping a human in the loop - iTWire"
     ],
     "cn_signals": [
       "How can Britain prepare for war when millions can't afford to eat? - The National Scot"
     ],
     "cyber_attrib": [
       "CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts - The Hacker News",
-      "FBI Warns AI Is Helping Hackers Automate Attacks on US Targets - Bloomberg.com",
-      "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times"
+      "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times",
+      "FBI Warns AI Is Helping Hackers Automate Attacks on US Targets - Bloomberg.com"
     ],
     "cyber_au": [
       "Australia Post says data accessed in cyber incident - iTnews",
@@ -586,9 +659,14 @@
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
       "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
     ],
+    "cyber_supply": [
+      "When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks - BleepingComputer",
+      "Microsoft revives Exchange zero-day mitigation it told admins to remove - iTnews",
+      "Microsoft Exchange Zero-Day Lets Hackers Hijack Email And There's No Patch - HotHardware"
+    ],
     "deepfake": [
-      "Deepfake scam decision tree and family safe-word planner - Bitdefender",
       "Equity says government's AI labelling taskforce must include trade unions - www.labourhome.co.uk",
+      "Deepfake scam decision tree and family safe-word planner - Bitdefender",
       "Taskforce for labelling AI-generated content criticised by Equity - The Stage"
     ],
     "dieoff": [
@@ -610,9 +688,9 @@
       "SA Warns of Rising Mosquito Numbers in Adelaide - Wisevoter"
     ],
     "fuel_au": [
+      "Sydney Fuel Crisis: Panic Buying Erupts as Prices Hit $2.35 – ACCC Put on Notice Over 'Price Gouging' - Sydney Times",
       "STOCKS HOLD STEADY: BOWEN UNVEILS ‘SPOT CARGO’ EMERGENCY FUND TO SECURE FUEL SUPPLY By Political Correspondent - Sydney Times",
-      "MG HS 2027: Range consolidated for popular midsizer to better rival Jaecoo J7, Haval H6 and Chery Tiggo 7 - Chasing Cars",
-      "Unions Must Get Their Facts Straight On Fuel Tax Credit - Mirage News"
+      "MG HS 2027: Range consolidated for popular midsizer to better rival Jaecoo J7, Haval H6 and Chery Tiggo 7 - Chasing Cars"
     ],
     "gulf_strikes": [
       "Houthis strike Riyadh’s Al Faisaliah Tower and power plant on Saudi resort island | Saudi Arabia - The Guardian",
@@ -663,7 +741,7 @@
     "reservists": [
       "Injury-plagued Vancouver Canucks call up centre Cootes ahead of world juniors - thecanadianpressnews.ca",
       "Haredi draft and the reservist burden: What Jerusalem's exodus teaches Israel - The Jerusalem Post",
-      "Canucks place defenceman Buium on injured reserve; call up Cootes from Abbotsford - The Lethbridge Herald"
+      "Injury-plagued Vancouver Canucks call up centre Cootes ahead of world juniors - Winnipeg Sun"
     ],
     "sahealth": [
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
@@ -674,10 +752,15 @@
       "Iconic South Australian Attraction Damaged During Post-Power Outage Surge | 10 News - Network Ten",
       "Planned power outage tomorrow in Almonte - Oldies 107.7"
     ],
+    "scams": [
+      "Australia kickstarts ID document monitoring, management pilot after breaches - Biometric Update",
+      "Incode and Purdue lab to build deepfake detection benchmark - Biometric Update",
+      "GCash and Ria Waive Remittance Fees from 26 Countries Until 31 December - Fintech News Philippines"
+    ],
     "scams_au": [
       "Payment redirection scams nearly double, according to CommBank and the AFP - Ticker News",
-      "Scams to watch out for - The Riverine Grazier",
-      "Meta - Whatsapp Launches Scam Alert Feature t - Moomoo"
+      "Australia Post Hacked, Personal Data of Around 5 Million Customers Exposed in Cyberattack - CyberSecurityNews",
+      "Scams to watch out for - The Riverine Grazier"
     ],
     "shipping_attacks": [
       "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence",
@@ -685,13 +768,20 @@
       "Iran hits five ships in Gulf of Oman targeting STS operations - Seatrade Maritime News",
       "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com",
       "Middle East latest: Four injured in Houthi drone attack on gas facility in Saudi Arabia - The National"
+    ],
+    "strikes": [
+      "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
+      "U.S. Forces Kill 2 in Strike on Alleged Drug Boat in the Caribbean - USNI News",
+      "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM - Anadolu Ajansı",
+      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
+      "Bahir Dar Air Base Strike: Fano Claims an Ethiopian Su-27 Destroyed - MiGFlug"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": -0.2,
+      "d24h": -0.1,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 3.8
+      "yes": 3.9
     },
     {
       "d24h": 0.0,
@@ -699,12 +789,12 @@
       "yes": 0.9
     },
     {
-      "d24h": -0.6,
+      "d24h": -0.7,
       "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
-      "yes": 1.8
+      "yes": 1.7
     },
     {
-      "d24h": 2.0,
+      "d24h": 1.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 8.5
     },
@@ -714,9 +804,9 @@
       "yes": 8.5
     },
     {
-      "d24h": 0.4,
+      "d24h": 0.5,
       "q": "China x Taiwan military clash before 2027?",
-      "yes": 1.5
+      "yes": 1.6
     },
     {
       "d24h": 0.2,
@@ -769,9 +859,9 @@
       "yes": 3.0
     },
     {
-      "d24h": -0.3,
+      "d24h": -0.2,
       "q": "Will Russia test a nuclear weapon by December 31 2026?",
-      "yes": 1.4
+      "yes": 1.5
     },
     {
       "d24h": 0.0,
@@ -1017,9 +1107,19 @@
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "domains": [
+        "Electronic warfare"
+      ],
       "key": "mideast",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "gps_gulf 25 vs usual 6.0",
+          "name": "GPS jamming spike (Gulf / Israel)"
+        }
+      ],
+      "score": 10,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1034,25 +1134,20 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (markets and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mob",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Markets",
-        "Undersea cables"
+        "Markets"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "European defence stocks +6.7% vs market over 5 days",
+          "detail": "European defence stocks +7.0% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
-        },
-        {
-          "detail": "Russia vessel TSIRKON ~250 min",
-          "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
-      "score": 15,
-      "trend": "up"
+      "score": 5,
+      "trend": "down"
     },
     {
       "band": "Low",
@@ -1128,27 +1223,37 @@
       "trend": "steady"
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, reports of ai-driven hacking campaigns and deepfakes of leaders or fake official alerts.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (ai-enabled hacking, fraud waves and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-",
       "domains": [
+        "AI-enabled hacking",
+        "Fraud waves",
         "Markets"
       ],
       "key": "ai",
       "lit": [
         {
+          "detail": "Fortra revokes cobalt strike licenses following AI-driven cyberattack",
+          "name": "Reports of AI-driven hacking campaigns"
+        },
+        {
           "detail": "Magellan Infrastructure Fund Lifts Trading Halt as Market Making Resumes After Technical Issues Resolved",
           "name": "Flash crash or exchange trading halt"
+        },
+        {
+          "detail": "Incode and Purdue lab to build deepfake detection benchmark",
+          "name": "Surge in AI voice-clone / deepfake scams in Australia"
         }
       ],
-      "score": 10,
-      "trend": "down"
+      "score": 30,
+      "trend": "up"
     }
   ],
   "sectors_relative_5d": {
     "defence_au": -2.72,
-    "defence_eu": 6.74,
-    "defence_us": 4.7,
-    "pandemic": 2.61
+    "defence_eu": 6.96,
+    "defence_us": 4.62,
+    "pandemic": 2.64
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1157,7 +1262,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-08 16:33:00"
+    "stamp": "2026-12-08 16:43:00"
   },
   "status_pages": [
     {
@@ -1171,10 +1276,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": 3.1,
-    "TPG": 0.3,
-    "Telstra": 1.1,
+    "Aussie Broadband": 0.4,
+    "Optus": 0.0,
+    "TPG": 0.1,
+    "Telstra": 0.3,
     "Vodafone": 5.6
   },
   "us_departure_orders": [
