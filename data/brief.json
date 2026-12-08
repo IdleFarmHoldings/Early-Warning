@@ -7,7 +7,13 @@
     "AI and the future of cryptography | cyber.gov.au - cyber.gov",
     "Report Cyber - cyber.gov"
   ],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "gps_gulf": {
+      "median": 9.0,
+      "status": "ANOMALY",
+      "value": 48
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "Time is China’s hidden advantage in critical minerals",
@@ -183,8 +189,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "AI-driven hacking",
         "overloading websites (DDoS)",
+        "AI-driven hacking",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -291,19 +297,17 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {
-    "maritime": "TimeoutError: "
-  },
+  "failed_sources": {},
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-08T03:42:00Z",
+  "generated_at": "2026-12-08T03:45:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 67,
-    "Black Sea": 42,
-    "Israel & Eastern Mediterranean": 0,
+    "Baltic / Kaliningrad": null,
+    "Black Sea": 44,
+    "Israel & Eastern Mediterranean": 5,
     "Korea": 0,
-    "Persian Gulf": 27,
-    "South Australia": 0,
-    "Sydney / NSW": 6,
+    "Persian Gulf": 48,
+    "South Australia": 2,
+    "Sydney / NSW": 7,
     "Taiwan Strait": 0
   },
   "incidents": [
@@ -311,9 +315,9 @@
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
+        "Woolworths app and website now down days after major cyber hack",
         "Woolworths data breach hits 10.3 million customer records",
-        "Woolies Reacted Mostly Well To 'Inevitable' Data Breach But Bungled Rewards App Lockouts",
-        "‘Nobody is safe’: Woolworths hack exposes cyber flaws"
+        "Woolies Reacted Mostly Well To 'Inevitable' Data Breach But Bungled Rewards App Lockouts"
       ],
       "needs_confirming": true,
       "severity": "Warning",
@@ -331,16 +335,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "From JPMorgan to LG: Tracking Global Cyberattacks and Outages"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "From JPMorgan"
-    },
-    {
-      "attack_reported": true,
       "confirmed": true,
       "headlines": [
         "AI coding startup Cognition wants companies to hack themselves before attackers do",
@@ -350,6 +344,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Other services"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Monash IVF patient data accessed in cyber-attack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Monash IVF"
     },
     {
       "attack_reported": true,
@@ -385,6 +389,16 @@
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
+        "How Hybrid Cloud Helps SMBs Modernize Without Disruption"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "How Hybrid Cloud"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
         "Planned power outage tomorrow in Almonte"
       ],
       "needs_confirming": false,
@@ -403,8 +417,8 @@
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-08T14:00:00",
-      "avg_handover_min": 55,
-      "cleared_3h": 48,
+      "avg_handover_min": 58,
+      "cleared_3h": 47,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -434,9 +448,9 @@
       "pump_cents": 1,
       "week_ago_aud": 135.0
     },
-    "grid_demand_fall_pct": 39.5,
-    "grid_demand_mw": 119,
-    "grid_demand_usual_mw": 258,
+    "grid_demand_fall_pct": 2.8,
+    "grid_demand_mw": 191,
+    "grid_demand_usual_mw": 257,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -480,25 +494,25 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 2112,
+    "rooftop_pv_mw": 2544,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.31,
-      "price": 0.6566
+      "change_pct": -0.32,
+      "price": 0.6565
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -0.32,
-      "price": 89.6
+      "change_pct": -0.3,
+      "price": 89.62
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.74,
-      "price": 3812.9
+      "change_pct": 0.62,
+      "price": 3808.4
     },
     "VIX": {
       "big_move": false,
@@ -512,22 +526,9 @@
       "ground_stops": [],
       "national": false
     },
-    "shocks": [
-      {
-        "code": "AE",
-        "country": "United Arab Emirates",
-        "headlines": [],
-        "level": "Possible",
-        "sector": "aviation",
-        "signals": {
-          "traffic": "airborne traffic near Dubai about 26% of normal"
-        }
-      }
-    ],
+    "shocks": [],
     "tracking_glitch": false,
-    "traffic_not_normal": {
-      "AE": "DOWN"
-    }
+    "traffic_not_normal": {}
   },
   "nc3": "normal",
   "news_watch": {
@@ -535,11 +536,6 @@
       "Woolworths customer data hits dark web as hackers demand up to US$300,000 - Proactive financial news",
       "Meritz Securities: AI-Driven Hacking Spurs Security Boom — Lifts Samsung SDS Target Price to ₩320,000 (approximately $240) - BigGo Finance",
       "Harder, better, faster, stronger: AI ushers in new era of hacking - Korea JoongAng Daily"
-    ],
-    "airspace": [
-      "Air traffic resumes at Riyadh airport after temporary suspension - Roya News",
-      "Qatar Airways Operates Limited Flights to and from Doha - https://safariindia.com/",
-      "Qatar Airways Runs Limited Flight Schedule to and from Doha - https://safariindia.com/"
     ],
     "avian_au": [
       "Hong Kong suspends poultry imports from parts of Canada and UK - The Poultry Site",
@@ -558,8 +554,8 @@
     ],
     "blood": [
       "Germany Orders 16 More Protected Field Hospitals From Rheinmetall - The Defense Post",
-      "Sudan Sends Troops to Blue Nile as RSF Offensive Nears State Capital - The Defense Post",
-      "Ukraine Shoots Down 80 Percent of Russian Jet-Powered Drones: Army Chief - The Defense Post"
+      "Give a Little, Give Life: Blood Donation Event Returns to CFB Esquimalt - Pacific Navy News",
+      "Sudan Sends Troops to Blue Nile as RSF Offensive Nears State Capital - The Defense Post"
     ],
     "breach_au": [
       "‘Nobody is safe’: Woolworths hack exposes cyber flaws - The Australian",
@@ -618,7 +614,7 @@
     ],
     "flash": [
       "Magellan Infrastructure Fund Lifts Trading Halt as Market Making Resumes After Technical Issues Resolved - Kalkine",
-      "Magellan Infrastructure Fund MICH Units Placed in Trading Halt Due to Market Making Operational Issues - Kalkine",
+      "Airlie Australian Share Fund Resumes Market Making After Trading Halt Lifted on 8 December 2026 - Kalkine",
       "Behind the Memory Stock Flash Crash: Bernstein Slashes Targets on Four Major Chipmakers, Micron Downgraded, NAND Warning Sounds First - BigGo Finance"
     ],
     "food_recall": [
@@ -641,7 +637,7 @@
     "illness": [
       "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know - Patch",
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au"
+      "148 aboard Florida-bound cruise ship sickened by ‘unknown’ GI outbreak: CDC - The Hill"
     ],
     "masscas": [
       "Radiology needs seat at table for mass casualty care - AuntMinnie",
@@ -673,8 +669,8 @@
     ],
     "national_outage": [
       "Gold Coast homes plunged into darkness after wild storms lash city - 1029 Hot Tomato",
-      "Households plunged into darkness as power cut hits area of city - Yahoo News UK",
-      "Power outages hit suburbs across Perth including Chidlow, Gidgegannup, Mount Helena as temperatures soar - The West Australian"
+      "Power outages hit suburbs across Perth including Chidlow, Gidgegannup, Mount Helena as temperatures soar - The West Australian",
+      "Alternative Agenda Access for December 8th, 2026 Meetings - Whatcom County"
     ],
     "outage_au": [
       "Calls for 'automatic compensation' following telco outages - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -709,8 +705,8 @@
       "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com",
       "Iran Claims 5 Hormuz Mine Strikes And Won’t Name A Single Ship - https://houseofsaud.com/",
       "ADNOC L&S says one missing, 11 injured in Strait of Hormuz ship attack - Baird Maritime",
-      "Persian Gulf tense as explosions, fires rock five oil tankers in Hormuz - Rediff.com",
-      "Two tankers confirmed struck, Iran claims VLCC sinking in Hormuz - Seatrade Maritime News"
+      "Two tankers confirmed struck, Iran claims VLCC sinking in Hormuz - Seatrade Maritime News",
+      "Persian Gulf tense as explosions, fires rock five oil tankers in Hormuz - Rediff.com"
     ],
     "strikes": [
       "U.S. Forces Kill 2 in Strike on Alleged Drug Boat in the Caribbean - USNI News",
@@ -787,9 +783,9 @@
       "yes": 0.7
     },
     {
-      "d24h": -2.8,
+      "d24h": -2.9,
       "q": "Iran-Oman Hormuz Agreement by December 31?",
-      "yes": 6.2
+      "yes": 6.1
     },
     {
       "d24h": -0.2,
@@ -802,9 +798,9 @@
       "yes": 3.0
     },
     {
-      "d24h": 2.3,
+      "d24h": 2.5,
       "q": "Will Russia test a nuclear weapon by December 31 2026?",
-      "yes": 4.0
+      "yes": 4.2
     },
     {
       "d24h": 1.0,
@@ -1039,19 +1035,24 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (shipping). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "convergence": "Two different kinds of sign are showing together (electronic warfare and shipping). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet bl",
       "domains": [
+        "Electronic warfare",
         "Shipping"
       ],
       "key": "mideast",
       "lit": [
         {
+          "detail": "gps_gulf 48 vs usual 9.0",
+          "name": "GPS jamming spike (Gulf / Israel)"
+        },
+        {
           "detail": "Strait of Hormuz -54% vs usual (1.7/day)",
           "name": "Ship traffic through Hormuz down sharply"
         }
       ],
-      "score": 15,
-      "trend": "steady"
+      "score": 25,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1076,20 +1077,25 @@
       "trend": "steady"
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (markets and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mob",
       "domains": [
-        "Markets"
+        "Markets",
+        "Undersea cables"
       ],
       "key": "russia",
       "lit": [
         {
           "detail": "European defence stocks +5.6% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
+        },
+        {
+          "detail": "Russia vessel TSIRKON ~336 min",
+          "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
-      "score": 5,
-      "trend": "down"
+      "score": 15,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1101,7 +1107,7 @@
       "band": "Low",
       "key": "ausinfra",
       "score": 0,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Elevated",
@@ -1126,7 +1132,7 @@
         }
       ],
       "score": 45,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1177,7 +1183,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": -3.94,
+    "defence_au": -3.75,
     "defence_eu": 5.62,
     "defence_us": 3.69,
     "pandemic": 2.13
@@ -1189,7 +1195,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-08 03:44:00"
+    "stamp": "2026-12-08 03:48:00"
   },
   "status_pages": [
     {
@@ -1206,7 +1212,7 @@
     "Aussie Broadband": 0.0,
     "Optus": 5.1,
     "TPG": 0.0,
-    "Telstra": 0.4,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
