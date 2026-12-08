@@ -114,8 +114,8 @@
     "kev": {
       "all": {
         "last_7d": 5,
-        "ratio": 0.56,
-        "usual_7d": 9
+        "ratio": 0.45,
+        "usual_7d": 11
       },
       "edge": {
         "last_7d": 0,
@@ -125,8 +125,8 @@
       "ransomware_linked_7d": 0,
       "vendors": {
         "last_7d": 3,
-        "ratio": 0.43,
-        "usual_7d": 7
+        "ratio": 0.38,
+        "usual_7d": 8
       }
     }
   },
@@ -291,19 +291,17 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {
-    "gdacs": "ParseError: not well-formed (invalid token): line 1, column 0"
-  },
+  "failed_sources": {},
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-07T23:55:00Z",
+  "generated_at": "2026-12-08T00:10:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": null,
-    "Black Sea": 33,
-    "Israel & Eastern Mediterranean": 5,
+    "Black Sea": 40,
+    "Israel & Eastern Mediterranean": 2,
     "Korea": 1,
-    "Persian Gulf": 28,
-    "South Australia": 4,
-    "Sydney / NSW": 3,
+    "Persian Gulf": 25,
+    "South Australia": 5,
+    "Sydney / NSW": 5,
     "Taiwan Strait": 0
   },
   "incidents": [
@@ -404,8 +402,8 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.1,
-    "Israel": 0.2,
+    "Iran": 0.4,
+    "Israel": 0.6,
     "Russia": 0.1,
     "South Korea": 0.1,
     "Taiwan": 0.0
@@ -413,8 +411,8 @@
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-08T10:00:00",
-      "avg_handover_min": 51,
-      "cleared_3h": 36,
+      "avg_handover_min": 50,
+      "cleared_3h": 37,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -436,18 +434,28 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 20,
+    "fires_active": 19,
     "fuel": {
-      "brent_aud": 137.6,
-      "change_pct": 1.9,
+      "brent_aud": 137.5,
+      "change_pct": 1.8,
       "pump_cents": 2,
-      "week_ago_aud": 135.1
+      "week_ago_aud": 135.0
     },
-    "grid_demand_fall_pct": 23.4,
-    "grid_demand_mw": 352,
-    "grid_demand_usual_mw": 650,
+    "grid_demand_fall_pct": 17.9,
+    "grid_demand_mw": 362,
+    "grid_demand_usual_mw": 630,
     "grid_lor_level": 0,
-    "nearby_incidents": [],
+    "nearby_incidents": [
+      {
+        "area": "WASLEYS",
+        "dist": "25-60 km",
+        "event": "Grass Fire",
+        "headline": "WASLEYS : GRASS FIRE",
+        "id": "F-261208-0037 WASLEYS, CONGDON RD / PRATT RD  (GRASS FIRE)",
+        "level": null,
+        "notify": false
+      }
+    ],
     "outlook": {
       "air": {
         "aqi": 41,
@@ -489,25 +497,25 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 1299,
+    "rooftop_pv_mw": 1782,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.6,
-      "price": 0.6581
+      "change_pct": -0.11,
+      "price": 0.6579
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.48,
-      "price": 89.36
+      "change_pct": -2.43,
+      "price": 89.4
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.51,
-      "price": 3802.6
+      "change_pct": 0.59,
+      "price": 3805.6
     },
     "VIX": {
       "big_move": false,
@@ -517,14 +525,8 @@
   },
   "national_shocks": {
     "faa": {
-      "airports": 1,
-      "ground_stops": [
-        {
-          "airport": "LGA",
-          "end": "7:00 pm EST",
-          "reason": "wind"
-        }
-      ],
+      "airports": 0,
+      "ground_stops": [],
       "national": false
     },
     "shocks": [],
@@ -589,7 +591,7 @@
     "cyber_au": [
       "The key steps Woolworths customers should take after data breach - Nine.com.au",
       "Tech Bytes: Woolworths data breach exposes Australia's cybersecurity vulnerabilities as tougher privacy rules loom - Proactive financial news",
-      "Australians caught up in DoorDash data breach - Information Age | ACS"
+      "Australia's Woolworths data breach exposes customers' personal information - Retail Asia"
     ],
     "cyber_ot": [
       "'Of extreme gravity': Hacked freezers in Europe expose a blind spot in America's food, blood, and medicine supply - Fortune",
@@ -602,9 +604,9 @@
       "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
     ],
     "cyber_supply": [
+      "Microsoft revives Exchange zero-day mitigation it told admins to remove - iTnews",
       "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw - Dark Reading",
-      "CVE-2026-145693: Microsoft Exchange Zero-Day Exploited in Active Attacks - SOC Prime",
-      "Microsoft Sounds Alarm on CVSS 9.3 Exchange Zero-Day With No Patch in Sight - BigGo Finance"
+      "CVE-2026-145693: Microsoft Exchange Zero-Day Exploited in Active Attacks - SOC Prime"
     ],
     "deepfake": [
       "Viral video of 'immigrant camp clearout' is AI-generated - www.aap.com.au",
@@ -648,8 +650,8 @@
       "Charter Bus Crash On I-81 In Lebanon County Sends About 15 People To Hospitals - Hoodline"
     ],
     "medexport": [
-      "Singapore seeks more deals to protect essential supplies - PRESS Insider",
-      "Europe Turns to Industrial Policy to Reduce Its Dependence on Foreign Medicines - EU Today"
+      "Europe Turns to Industrial Policy to Reduce Its Dependence on Foreign Medicines - EU Today",
+      "Singapore seeks more deals to protect essential supplies - PRESS Insider"
     ],
     "medicine_shortage": [
       "Algorae launches AI tool it says can forecast Australia's next medicine shortage - BiotechDispatch",
@@ -671,8 +673,8 @@
     ],
     "national_outage": [
       "Gold Coast homes plunged into darkness after wild storms lash city - 1029 Hot Tomato",
-      "Power outages hit suburbs across Perth including Chidlow, Gidgegannup, Mount Helena as temperatures soar - The West Australian",
-      "Households plunged into darkness as power cut hits area of city - Yahoo News UK"
+      "Households plunged into darkness as power cut hits area of city - Yahoo News UK",
+      "Power outages hit suburbs across Perth including Chidlow, Gidgegannup, Mount Helena as temperatures soar - The West Australian"
     ],
     "outage_au": [
       "Australia's Optus apologises for outage that disrupted emergency calls - Reuters",
@@ -695,7 +697,7 @@
     "scams": [
       "Stakk signs three-year deal with Remitly - The Australian",
       "Incode and Purdue lab to build deepfake detection benchmark - Biometric Update",
-      "NCCIA Warns of AI Voice Cloning Scams After Safety Sessions - UrduPoint"
+      "Meta Removes 1.5 Million Under-16 Accounts in Australia - UrduPoint"
     ],
     "scams_au": [
       "Payment redirection scams nearly double, according to CommBank and the AFP - Ticker News",
@@ -707,19 +709,19 @@
       "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com",
       "Middle East latest: Iran's Foreign Minister to visit Iraq this week - The National",
       "Iran Claims 5 Hormuz Mine Strikes And Won’t Name A Single Ship - https://houseofsaud.com/",
-      "Persian Gulf tense as explosions, fires rock five oil tankers in Hormuz - Rediff.com"
+      "ADNOC L&S says one missing, 11 injured in Strait of Hormuz ship attack - Baird Maritime"
     ],
     "strikes": [
       "U.S. Forces Kill 2 in Strike on Alleged Drug Boat in the Caribbean - USNI News",
       "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
       "U.S. forces destroy 2nd Iranian sea drone suspected of laying mines in Hormuz Strait - Xinhua",
       "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM - Anadolu Ajansı",
-      "US forces destroy mine-laying drone boat in Strait of Hormuz - Stars and Stripes"
+      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": -0.7,
+      "d24h": -0.4,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 4.0
     },
@@ -734,9 +736,9 @@
       "yes": 2.3
     },
     {
-      "d24h": -3.5,
+      "d24h": -5.0,
       "q": "NATO x Russia military clash by December 31, 2026?",
-      "yes": 7.5
+      "yes": 6.5
     },
     {
       "d24h": 0.0,
@@ -744,7 +746,7 @@
       "yes": 8.5
     },
     {
-      "d24h": 0.1,
+      "d24h": 0.3,
       "q": "China x Taiwan military clash before 2027?",
       "yes": 1.2
     },
@@ -754,12 +756,12 @@
       "yes": 3.5
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.3,
       "q": "Will the US officially declare war on Iran by December 31, 2026?",
-      "yes": 1.2
+      "yes": 1.1
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "Will Russia invade another country in 2026?",
       "yes": 1.6
     },
@@ -789,7 +791,7 @@
       "yes": 1.3
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
       "yes": 1.6
     },
@@ -1064,7 +1066,7 @@
         }
       ],
       "score": 15,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1175,11 +1177,11 @@
         }
       ],
       "score": 30,
-      "trend": "up"
+      "trend": "steady"
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": -2.58,
+    "defence_au": -3.4,
     "defence_eu": 5.27,
     "defence_us": 3.69,
     "pandemic": 2.13
@@ -1191,7 +1193,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-07 23:58:00"
+    "stamp": "2026-12-08 00:13:00"
   },
   "status_pages": [
     {
@@ -1207,8 +1209,8 @@
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
     "Optus": 0.0,
-    "TPG": 0.1,
-    "Telstra": 0.4,
+    "TPG": 0.0,
+    "Telstra": 0.5,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
