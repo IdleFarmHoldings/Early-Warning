@@ -7,13 +7,7 @@
     "AI and the future of cryptography | cyber.gov.au - Cyber.gov.au",
     "Report Cyber - Cyber.gov.au"
   ],
-  "aircraft_flags": {
-    "gps_gulf": {
-      "median": 6,
-      "status": "ANOMALY",
-      "value": 33
-    }
-  },
+  "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
       "In a war, China–Russia cooperation could stretch Japan’s defences",
@@ -189,8 +183,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -297,20 +291,34 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-08T17:03:00Z",
+  "generated_at": "2026-12-08T17:18:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 17,
-    "Black Sea": 31,
-    "Israel & Eastern Mediterranean": 5,
+    "Baltic / Kaliningrad": 12,
+    "Black Sea": 24,
+    "Israel & Eastern Mediterranean": 12,
     "Korea": 0,
-    "Persian Gulf": 33,
+    "Persian Gulf": 26,
     "South Australia": null,
     "Sydney / NSW": null,
-    "Taiwan Strait": 4
+    "Taiwan Strait": 3
   },
   "incidents": [
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "Woolworths still reeling from cyber attack as online services remain shut down",
+        "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks",
+        "Thai ‘suitcase murder’ trial begins; Woolworths cyber attack; Australia Post data breach"
+      ],
+      "needs_confirming": false,
+      "severity": "Warning",
+      "target": "Supermarkets & food"
+    },
     {
       "attack_reported": true,
       "confirmed": true,
@@ -322,16 +330,6 @@
       "needs_confirming": false,
       "severity": "Warning",
       "target": "Microsoft"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Supermarkets & food"
     },
     {
       "attack_reported": true,
@@ -347,16 +345,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Five million customers caught up in Australia Post cyber attack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Five"
-    },
-    {
-      "attack_reported": true,
       "confirmed": true,
       "headlines": [
         "5M Exposed by Australia Post Data Breach",
@@ -365,6 +353,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Other services"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Five million customers caught up in Australia Post cyber attack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Five"
     },
     {
       "attack_reported": true,
@@ -473,13 +471,13 @@
     "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.1,
-    "Taiwan": 0.8
+    "Taiwan": 0.9
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-09T03:00:00",
       "avg_handover_min": 57,
-      "cleared_3h": 42,
+      "cleared_3h": 40,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -492,7 +490,9 @@
     "cable_watch": [],
     "cfs_feed_ok": true,
     "cfs_warnings": [],
-    "ed_very_busy": [],
+    "ed_very_busy": [
+      "Modbury"
+    ],
     "fire_ban_districts": [],
     "fire_danger": {
       "Adelaide Metropolitan": "Moderate / Moderate",
@@ -506,9 +506,9 @@
       "pump_cents": -1,
       "week_ago_aud": 138.5
     },
-    "grid_demand_fall_pct": 1.8,
-    "grid_demand_mw": 1307,
-    "grid_demand_usual_mw": 1349,
+    "grid_demand_fall_pct": 3.4,
+    "grid_demand_mw": 1286,
+    "grid_demand_usual_mw": 1332,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -559,23 +559,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.19,
-      "price": 0.6574
+      "change_pct": -0.16,
+      "price": 0.6576
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": 0.08,
-      "price": 89.96
+      "change_pct": -0.04,
+      "price": 89.85
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.28,
-      "price": 3795.5
+      "change_pct": 0.29,
+      "price": 3795.6
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -1.76,
-      "price": 22.85
+      "change_pct": -3.48,
+      "price": 22.45
     }
   },
   "national_shocks": {
@@ -621,18 +621,18 @@
     ],
     "blood": [
       "Germany Orders 16 Mobile Field Hospitals from Rheinmetall - Israel Defense",
-      "UK Trains Ukrainian Pilots to Become Military Flight Instructors - The Defense Post",
-      "Germany Revives Army Air Defense Branch Disbanded in 2012 - The Defense Post"
+      "Germany Revives Army Air Defense Branch Disbanded in 2012 - The Defense Post",
+      "The mark of Vietnamese military medical services in South Sudan. - Vietnam.vn"
     ],
     "breach_au": [
       "Australia Post hacked, data of 5 million customers accessed - Nine.com.au",
-      "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks - BBC",
-      "Australia Post says data accessed in cyber incident - iTnews"
+      "Australia Post says data accessed in cyber incident - iTnews",
+      "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks - BBC"
     ],
     "cables": [
       "Internet outage among some providers not thought to be related to subsea cable - Shetland News",
-      "Mauritius announces new subsea cable - Developing Telecoms",
-      "Subsea Cable Assets secures first contract in Brazil - Riviera Maritime Media"
+      "Subsea Cable Assets secures first contract in Brazil - Riviera Maritime Media",
+      "Mauritius announces new subsea cable - Developing Telecoms"
     ],
     "chem": [
       "Ghana President John Dramani Mahama Visits OPCW - Mirage News",
@@ -705,7 +705,7 @@
       "Riyadh’s iconic Faisaliah Tower struck by drone in Houthi attack - Sight Magazine",
       "Saudi Arabia's iconic skyscraper struck by drone in Houthi attack - SBS",
       "Houthis Fire Ballistic Missile At Riyadh And Air Defences Blow It Up - https://houseofsaud.com/",
-      "Saudi-Led Coalition Says It Downed Houthi Ballistic Missile Fired at Riyadh - The Defense Post"
+      "Four hurt in Saudi Arabia as debris from Houthi missile hits Riyadh tower - Al Jazeera"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -757,6 +757,7 @@
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
+      "Woolworths still reeling from cyber attack as online services remain shut down - ABC News & Headlines – Australian Broadcasting Corporation",
       "Iconic South Australian Attraction Damaged During Post-Power Outage Surge | 10 News - Network Ten",
       "Planned power outage tomorrow in Almonte - Oldies 107.7"
     ],
@@ -767,15 +768,15 @@
     ],
     "scams_au": [
       "Payment redirection scams nearly double, according to CommBank and the AFP - Ticker News",
-      "Scams to watch out for - The Riverine Grazier",
-      "Meta - Whatsapp Launches Scam Alert Feature t - Moomoo"
+      "Australia Post Hacked, Personal Data of Around 5 Million Customers Exposed in Cyberattack - CyberSecurityNews",
+      "Scams to watch out for - The Riverine Grazier"
     ],
     "shipping_attacks": [
       "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence",
       "Oil tanker catches fire after striking sea mine near Strait of Hormuz - AzerNews",
       "Iran hits five ships in Gulf of Oman targeting STS operations - Seatrade Maritime News",
-      "Middle East latest: Four injured in Houthi drone attack on gas facility in Saudi Arabia - The National",
-      "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com"
+      "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz - DW.com",
+      "Middle East latest: Four injured in Houthi drone attack on gas facility in Saudi Arabia - The National"
     ],
     "strikes": [
       "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
@@ -867,9 +868,9 @@
       "yes": 3.0
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.3,
       "q": "Will Russia test a nuclear weapon by December 31 2026?",
-      "yes": 1.5
+      "yes": 1.4
     },
     {
       "d24h": 0.0,
@@ -1115,25 +1116,35 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
       "domains": [
-        "Electronic warfare"
+        "Markets"
       ],
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 33 vs usual 6",
-          "name": "GPS jamming spike (Gulf / Israel)"
+          "detail": "US defence stocks +5.0% vs market over 5 days",
+          "name": "US defence stocks outperforming (5 days)"
         }
       ],
-      "score": 10,
-      "trend": "up"
+      "score": 5,
+      "trend": "down"
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
+      "domains": [
+        "Markets"
+      ],
       "key": "taiwan",
-      "score": 0,
-      "trend": "steady"
+      "lit": [
+        {
+          "detail": "US defence stocks +5.0% vs market over 5 days",
+          "name": "Defence stocks outperforming (US / Australia)"
+        }
+      ],
+      "score": 5,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1260,8 +1271,8 @@
   "sectors_relative_5d": {
     "defence_au": -2.72,
     "defence_eu": 7.16,
-    "defence_us": 4.88,
-    "pandemic": 2.28
+    "defence_us": 5.0,
+    "pandemic": 1.7
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1270,7 +1281,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-08 17:07:00"
+    "stamp": "2026-12-08 17:20:00"
   },
   "status_pages": [
     {
@@ -1284,8 +1295,8 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.3,
-    "Optus": 6.2,
+    "Aussie Broadband": 0.8,
+    "Optus": 7.2,
     "TPG": 0.1,
     "Telstra": 0.2,
     "Vodafone": 0.0
