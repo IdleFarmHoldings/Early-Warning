@@ -62,7 +62,9 @@ file format or alert rule they depend on, update the prompts too (or tell the us
 - CFS fires near home, including suburban house fires, must alert. Emergency-level alerts repeat twice.
   Ordinary CFS incidents push a phone note only under 10 km from home (`notify_radius_km`); farther ones (out to
   60 km, house fires to 25 km) show on the page and board only. Watch and Act and Emergency Warnings still alert
-  out to 150 km.
+  out to 150 km. CFS alerts carry the fire's location (`map`, from the public CAP feed): the phone note gets a "Map"
+  button (Google Maps pin) and the tapped alert on the family page draws a map with 5/10 km rings. Home is never sent:
+  "How far am I?" uses the phone's own location, and "Remember as home" is kept in that phone's browser only.
 - Family checks (`collector/family.py`): hacks at companies the family uses, medicine shortages and trips come
   from the private `EW_FAMILY` secret and are marked `private`: they go to phones only, the public alert log gets
   "Private family alert", and state keys use hashes, never the names. Also: heatwave (3 days of 35 C+) and hot-night

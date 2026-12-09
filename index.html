@@ -336,6 +336,13 @@ details.more>summary,details.fine>summary,#actMoreBox>summary,#ciSetup>summary,#
 th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
 .wrap>p.muted:last-child{text-align:center;text-transform:uppercase;letter-spacing:.12em;font-size:.68rem!important;margin-top:24px}
 @media (max-width:480px){.panel{padding:20px 16px}h1{font-size:1.9rem;letter-spacing:.1em}.lvl-name{font-size:2.4rem}body{font-size:16px}.jump{justify-content:flex-start}}
+/* Fire map inside a CFS phone alert */
+.firemap-wrap{display:grid;gap:6px}
+.firemap{height:260px;border:1px solid var(--line);border-radius:8px;background:var(--sunk)}
+.firemap-wrap .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+.firemap-wrap button{font:inherit;font-size:.85rem;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.firemap-wrap .note{font-size:.85rem;color:var(--muted);margin:0}
+.firemap-wrap .dist{font-weight:600;margin:0}
 </style>
 </head>
 <body>
@@ -843,7 +850,91 @@ const FEED_NAMES = {acsc:"Australian cyber alerts (ACSC)", navwarn:"military nav
   chokepoints:"shipping chokepoints", prediction_markets:"forecast markets",
   incidents:"outage and cyber incident check", campaigns:"cyber campaign tracker", outlook:"weather outlook", faa:"FAA airport status (US flights)", shocks:"nationwide shutdown check", chan:"online chatter (4chan)"};
 const QS = new URLSearchParams(location.search);
-const LINKED = QS.get("alert") ? {id:QS.get("alert"), title:QS.get("t")||"Alert", message:QS.get("m")||"", priority:Number(QS.get("p"))||3} : null;
+const LINKED = QS.get("alert") ? {id:QS.get("alert"), title:QS.get("t")||"Alert", message:QS.get("m")||"", priority:Number(QS.get("p"))||3,
+  ...(QS.get("lat") && QS.get("lon") ? {map:{lat:Number(QS.get("lat")), lon:Number(QS.get("lon"))}} : {})} : null;
+
+// --- Fire map for CFS alerts: the fire, rings at 5 and 10 km, and (only if you ask) where you are. ---
+// Home is never in this public page: "Remember as home" saves a spot on this phone only (browser storage).
+const mapPt = a => { const m = a && a.map; const lat = Number(m && m.lat), lon = Number(m && m.lon);
+  return m && isFinite(lat) && isFinite(lon) && Math.abs(lat)<=90 && Math.abs(lon)<=180 ? {lat, lon} : null; };
+const gmaps = p => `https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(5)}%2C${p.lon.toFixed(5)}`;
+const HOME_KEY = "ew-home-on-this-phone";
+function savedHome(){ try{ const h = JSON.parse(localStorage.getItem(HOME_KEY)||"null"); return h && isFinite(h.lat) && isFinite(h.lon) ? h : null; }catch(e){ return null; } }
+function kmBetween(a, b){ const r = x=>x*Math.PI/180, dLat = r(b.lat-a.lat), dLon = r(b.lon-a.lon);
+  const h = Math.sin(dLat/2)**2 + Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLon/2)**2; return 12742*Math.asin(Math.sqrt(h)); }
+function compass(a, b){ const r = x=>x*Math.PI/180, y = Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat));
+  const x = Math.cos(r(a.lat))*Math.sin(r(b.lat)) - Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon));
+  const deg = (Math.atan2(y, x)*180/Math.PI + 360) % 360;
+  return ["north","north-east","east","south-east","south","south-west","west","north-west"][Math.round(deg/45) % 8]; }
+const kmText = k => k < 1 ? "under 1 km" : `about ${k < 10 ? k.toFixed(1) : Math.round(k)} km`;
+let leafletReady = null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  if(leafletReady) return leafletReady;
+  leafletReady = new Promise((ok, fail) => {
+    const css = document.createElement("link"); css.rel = "stylesheet";
+    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+    js.onload = ok; js.onerror = () => { leafletReady = null; fail(); }; document.head.appendChild(js);
+  });
+  return leafletReady;
+}
+function mapBlock(a){ const p = mapPt(a); if(!p) return "";
+  return `<div class="firemap-wrap" data-lat="${p.lat}" data-lon="${p.lon}">
+    <div class="firemap" role="img" aria-label="Map of where the fire is"></div>
+    <p class="dist" hidden></p>
+    <div class="btns"><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Open in Google Maps</a>
+      <button type="button" data-act="me">How far am I?</button><button type="button" data-act="home" hidden>Remember this spot as home</button></div>
+    <p class="note">Red dot: the fire. Dashed rings: 5 and 10 km from it. Your location is used only on this phone, and only if you tap the button.</p></div>`; }
+function drawFireMap(wrap){
+  if(wrap._map) { setTimeout(()=>wrap._map.invalidateSize(), 50); return; }
+  const fire = {lat:Number(wrap.dataset.lat), lon:Number(wrap.dataset.lon)}, el = wrap.querySelector(".firemap");
+  loadLeaflet().then(() => {
+    if(wrap._map) return;
+    const m = wrap._map = L.map(el, {scrollWheelZoom:false}).setView([fire.lat, fire.lon], 11);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+    L.control.scale({imperial:false}).addTo(m);
+    [5, 10].forEach(k => {
+      L.circle([fire.lat, fire.lon], {radius:k*1000, color:"#c8312b", weight:1.5, dashArray:"6 6", fill:false, interactive:false}).addTo(m);
+      L.tooltip({permanent:true, direction:"center"}).setLatLng([fire.lat + k/111.2, fire.lon]).setContent(`${k} km`).addTo(m); });
+    L.circleMarker([fire.lat, fire.lon], {radius:9, color:"#fff", weight:2, fillColor:"#c8312b", fillOpacity:1}).bindTooltip("Fire").addTo(m);
+    const home = savedHome();
+    if(home) showPoint(wrap, home, "Home");
+  }).catch(() => { el.outerHTML = `<p class="note">The map could not load. Use "Open in Google Maps" instead.</p>`; });
+}
+function showPoint(wrap, p, label){
+  const fire = {lat:Number(wrap.dataset.lat), lon:Number(wrap.dataset.lon)}, m = wrap._map;
+  const k = kmBetween(p, fire), out = wrap.querySelector(".dist");
+  wrap._lines = {...(wrap._lines||{}), [label]: `The fire is ${kmText(k)} ${compass(p, fire)} of ${label === "Home" ? "home" : "you"} in a straight line.`};
+  out.textContent = ["Home", "You"].map(x => wrap._lines[x]).filter(Boolean).join(" ");
+  out.hidden = false;
+  if(!m) return;
+  (wrap["_mk"+label] || []).forEach(x => x.remove());
+  wrap["_mk"+label] = [
+    L.circleMarker([p.lat, p.lon], {radius:7, color:"#fff", weight:2, fillColor: label === "Home" ? "#1d3a4f" : "#2a7de1", fillOpacity:1}).bindTooltip(label, {permanent:true, direction:"right"}).addTo(m),
+    L.polyline([[p.lat, p.lon], [fire.lat, fire.lon]], {color: label === "Home" ? "#1d3a4f" : "#2a7de1", weight:2, dashArray:"2 6"}).addTo(m)];
+  m.fitBounds([[p.lat, p.lon], [fire.lat, fire.lon]], {padding:[30, 30], maxZoom:13});
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".firemap-wrap button"); if(!b) return;
+  const wrap = b.closest(".firemap-wrap");
+  if(b.dataset.act === "me"){
+    if(!navigator.geolocation){ wrap.querySelector(".note").textContent = "This phone's browser cannot share its location. Use Open in Google Maps."; return; }
+    b.disabled = true; b.textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(pos => {
+      wrap._me = {lat:pos.coords.latitude, lon:pos.coords.longitude};
+      showPoint(wrap, wrap._me, "You"); b.disabled = false; b.textContent = "Update my location";
+      wrap.querySelector('[data-act="home"]').hidden = false;
+    }, () => { b.disabled = false; b.textContent = "How far am I?";
+      wrap.querySelector(".note").textContent = "Location was not shared. You can allow it in the browser settings, or use Open in Google Maps."; },
+    {enableHighAccuracy:false, timeout:15000, maximumAge:60000});
+  } else if(b.dataset.act === "home" && wrap._me){
+    try{ localStorage.setItem(HOME_KEY, JSON.stringify({lat:+wrap._me.lat.toFixed(4), lon:+wrap._me.lon.toFixed(4)})); b.textContent = "Saved as home on this phone"; b.disabled = true; }
+    catch(err){ b.textContent = "Could not save on this phone"; }
+  }
+});
+document.addEventListener("toggle", e => { const d = e.target;
+  if(d.matches && d.matches("details.al[open]")) d.querySelectorAll(".firemap-wrap").forEach(drawFireMap); }, true);
 let focusDone = false;
 const prColor = p => p>=5?"var(--l5)":p>=4?"var(--l4)":p>=3?"var(--l3)":"var(--line)";
 function renderAlerts(list){
@@ -859,13 +950,16 @@ function renderAlerts(list){
     const when = a.pending ? "just now" : fmt(a.sent_at||a.at);
     return `<details class="ev al${isLinked?" focus":""}" data-id="${esc(a.id)}" style="border-left-color:${prColor(a.priority)}"${(isLinked&&!focusDone)||open.has(a.id)?" open":""}>
       <summary><span class="t">${esc(a.title)}${isLinked?`<span class="new">you tapped this</span>`:""}</span><span class="chev" aria-hidden="true">›</span><span class="when">${esc(when)}</span></summary>
-      <div class="body"><p style="white-space:pre-line">${esc(a.message||"")}</p>${a.pending?`<p class="why">The page is still catching up with this alert; it will appear in the list within a few minutes.</p>`:""}</div></details>`; };
+      <div class="body"><p style="white-space:pre-line">${esc(a.message||"")}</p>${mapBlock(a)}${a.pending?`<p class="why">The page is still catching up with this alert; it will appear in the list within a few minutes.</p>`:""}</div></details>`; };
   // Show one alert up top: the one tapped in a notification, otherwise the newest. Everything else goes in one tab.
   const topIdx = LINKED ? Math.max(0, al.findIndex(a=>a.id===LINKED.id)) : 0;
   const top = al[topIdx], older = al.filter((_, i)=>i!==topIdx);
   tone("alerts-sec", (top.priority||0)>=3 ? prColor(top.priority) : "var(--l2)");
   sub("alerts-sec", `Latest: ${top.title} · ${top.pending?"just now":fmt(top.sent_at||top.at)}`);
+  const keep = {}; box.querySelectorAll("details.al").forEach(d => { const w = d.querySelector(".firemap-wrap"); if(w && w._map) keep[d.dataset.id] = w; });
   box.innerHTML = row(top) + (older.length ? `<details class="fold" data-id="__older"${open.has("__older")?" open":""}><summary>Previous alerts (${older.length})</summary><div class="events">${older.map(row).join("")}</div></details>` : "");
+  box.querySelectorAll("details.al").forEach(d => { const w = d.querySelector(".firemap-wrap"), k = keep[d.dataset.id];
+    if(w && k){ w.replaceWith(k); } if(d.open) d.querySelectorAll(".firemap-wrap").forEach(drawFireMap); });
   if(LINKED && !focusDone){
     $("alerts-sec").open = true;
     const el = box.querySelector(`details.focus`);

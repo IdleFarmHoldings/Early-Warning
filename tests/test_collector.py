@@ -968,3 +968,63 @@ def test_ambulance_handover_and_monthly_on_time():
     assert localsa.parse_ambulance([{"UNKNOWN": "26113019", "HOSP_SHORT": "RAH", "CLR": "20", "ACT": "93", "Plus30Min": "20"}])["status"] == "Very slow"
     quiet = localsa.parse_ambulance([])
     assert quiet["hospitals"] == [] and "status" not in quiet and quiet["p1_on_time_pct"] is None
+
+
+def test_cfs_alerts_carry_a_map():
+    """CFS phone alerts get a Map button (Google Maps pin on the fire) and the tap-through link carries the fire's
+    location so the family page can draw it. Home is never part of either."""
+    from datetime import timedelta as _td
+    from urllib.parse import parse_qs, urlparse
+    import run, home, common
+    now = now_utc().replace(second=0, microsecond=0)
+    warn = [{"id": "F-1 KERS", "headline": "KERSBROOK : GRASS FIRE", "event": "Grass Fire", "area": "KERSBROOK",
+             "level": None, "lat": -34.6812345, "lon": 138.8512345},
+            {"id": "W-2", "headline": "Emergency Warning - Bushfire at Cudlee Creek", "event": "Bushfire", "area": "CUDLEE CREEK",
+             "level": "Emergency Warning", "lat": -34.83, "lon": 138.82}]
+    sm = {"nearby_incidents": [{"id": "F-1 KERS", "headline": "KERSBROOK : GRASS FIRE", "event": "Grass Fire",
+                                "area": "KERSBROOK", "level": None, "dist": "5-10 km", "notify": True},
+                               {"id": "F-9", "headline": "NOWHERE : GRASS FIRE", "event": "Grass Fire", "area": "NOWHERE",
+                                "level": None, "dist": None, "notify": True}],
+          "emergency_warnings": ["Emergency Warning - Bushfire at Cudlee Creek"], "watch_and_act_near": []}
+    out = {a["title"]: a for a in run.local_alerts({"summary": sm, "warnings": warn}, {}, now, False)}
+    assert out["CFS Emergency Warning"]["map"] == {"lat": -34.83, "lon": 138.82}
+    near = out["CFS: Grass Fire at Kersbrook"]
+    assert near["map"] == {"lat": -34.68123, "lon": 138.85123}
+    assert "map" not in out["CFS: Grass Fire at Nowhere"], "no location in the feed: no map, alert still sent"
+    url = run.map_url(run.map_point(near))
+    assert url == "https://www.google.com/maps/search/?api=1&query=-34.68123%2C138.85123" and "," not in url
+    q = parse_qs(urlparse(run.click_url({**near, "id": "x"})).query)
+    assert q["lat"] == ["-34.68123"] and q["lon"] == ["138.85123"]
+    assert "lat" not in parse_qs(urlparse(run.click_url({"id": "y", "title": "t", "message": "m"})).query)
+    assert run.map_point({"map": {"lat": "bad"}}) is None and run.map_point({"map": {"lat": 200, "lon": 0}}) is None
+
+    calls = []
+    orig = run.push
+    run.push = lambda ch, t, m, **kw: calls.append(kw) or True
+    try:
+        run.send({**near, "channels": ["proactive"]}, dry_run=False)
+        run.send({"title": "t", "message": "m", "channels": ["proactive"]}, dry_run=False)
+    finally:
+        run.push = orig
+    assert calls[0]["actions"] == [("Map", url)] and calls[1]["actions"] is None
+
+    # ntfy header: one view action, no stray commas inside the URL
+    sent = {}
+
+    class Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    orig_open = common.urllib.request.urlopen
+    common.urllib.request.urlopen = lambda req, timeout=0: sent.update(req.headers) or Resp()
+    import os
+    os.environ["NTFY_PROACTIVE"] = "test-topic"
+    try:
+        assert common.push("proactive", "T", "M", actions=[("Map", url)])
+    finally:
+        common.urllib.request.urlopen = orig_open
+        os.environ.pop("NTFY_PROACTIVE")
+    assert sent["Actions"] == f"view, Map, {url}, clear=true" and sent["Actions"].count(",") == 3
+
+    # emergency repeats keep the map
+    reps = home.nag_files([{**out["CFS Emergency Warning"], "channels": ["proactive"]}], now)
+    assert reps and all(p["map"] == {"lat": -34.83, "lon": 138.82} for _, p in reps)

@@ -107,8 +107,9 @@ def _ascii(s):
     return s.encode("ascii", "ignore").decode()
 
 
-def push(channel, title, message, priority=3, tags=None, click=None, dry_run=False):
-    """Send to ntfy. channel is 'proactive' or 'reactive'. Returns True if sent."""
+def push(channel, title, message, priority=3, tags=None, click=None, actions=None, dry_run=False):
+    """Send to ntfy. channel is 'proactive' or 'reactive'. actions: [(label, url)] shown as buttons under the
+    notification (ntfy "view" actions; URLs must not contain commas). Returns True if sent."""
     topic = os.environ.get("NTFY_PROACTIVE" if channel == "proactive" else "NTFY_REACTIVE", "").strip()
     if dry_run or not topic:
         print(f"[push skipped: {'dry run' if dry_run else 'no topic'}] {channel}: {title} | {message}")
@@ -118,6 +119,8 @@ def push(channel, title, message, priority=3, tags=None, click=None, dry_run=Fal
         headers["Tags"] = ",".join(tags)
     if click:
         headers["Click"] = click
+    if actions:
+        headers["Actions"] = "; ".join(f"view, {_ascii(label)}, {url}, clear=true" for label, url in actions[:3])
     req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=message.encode("utf-8"),
                                  headers=headers, method="POST")
     for attempt in range(3):

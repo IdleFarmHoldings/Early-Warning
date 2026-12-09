@@ -56,6 +56,22 @@ def alert_id(alert, now):
     return base if base[:8].isdigit() else f"{now:%Y%m%dT%H%M}-{base}"
 
 
+def map_point(alert):
+    """(lat, lon) of a fire or other place an alert is about, or None. Fire locations come from the public CFS feed."""
+    m = alert.get("map")
+    try:
+        lat, lon = float(m["lat"]), float(m["lon"])
+    except (TypeError, KeyError, ValueError):
+        return None
+    return (lat, lon) if -90 <= lat <= 90 and -180 <= lon <= 180 else None
+
+
+def map_url(pt):
+    """Google Maps pin for a place. The phone's own blue dot shows where you are, and the place card gives the drive time.
+    The comma is encoded because ntfy separates action fields with commas."""
+    return f"https://www.google.com/maps/search/?api=1&query={pt[0]:.5f}%2C{pt[1]:.5f}"
+
+
 def click_url(alert):
     """Tapping a notification opens the family page at that alert. The title and message ride along in the link
     so the page can show it at once, even before GitHub Pages has published the latest data."""
@@ -63,17 +79,23 @@ def click_url(alert):
     c = alert.get("click")
     if isinstance(c, str) and c.startswith(base):
         return c
-    q = urllib.parse.urlencode({"alert": alert.get("id", ""), "t": alert.get("title", "")[:120],
-                                "m": alert.get("message", "")[:700], "p": alert.get("priority", 3)})
+    q = {"alert": alert.get("id", ""), "t": alert.get("title", "")[:120],
+         "m": alert.get("message", "")[:700], "p": alert.get("priority", 3)}
+    pt = map_point(alert)
+    if pt:  # the family page draws a map of the fire for the tapped alert
+        q.update(lat=f"{pt[0]:.5f}", lon=f"{pt[1]:.5f}")
+    q = urllib.parse.urlencode(q)
     return f"{base}?{q}#alerts"
 
 
 def send(alert, dry_run):
     alert.setdefault("id", alert_id(alert, now_utc()))
     sent = {}
+    pt = map_point(alert)
     for ch in alert["channels"]:
         sent[ch] = push(ch, alert["title"], alert["message"], priority=alert.get("priority", 3),
-                        tags=alert.get("tags"), click=click_url(alert), dry_run=dry_run)
+                        tags=alert.get("tags"), click=click_url(alert),
+                        actions=[("Map", map_url(pt))] if pt else None, dry_run=dry_run)
     return sent
 
 
@@ -423,19 +445,30 @@ def local_alerts(loc, state, now, first_run):
     cd = state.setdefault("cooldown", {})
     day = now.strftime("%Y-%m-%d")
     out = []
+    # Where each CFS fire or warning is (already public in the CFS feed), so its phone alert can carry a map.
+    where = {}
+    for w in (loc or {}).get("warnings") or []:
+        try:
+            pt = {"lat": round(float(w["lat"]), 5), "lon": round(float(w["lon"]), 5)}
+        except (TypeError, KeyError, ValueError):
+            continue
+        for k in (w.get("id"), w.get("headline")):
+            if k:
+                where.setdefault(k, pt)
 
-    def add(key, hours, title, message, priority, tag):
+    def add(key, hours, title, message, priority, tag, place=None):
         last = cd.get(key)
         if last and now - datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) < timedelta(hours=hours):
             return
         cd[key] = iso(now)
         if not first_run:
             out.append({"key": key, "channels": ["proactive"], "category": "nature", "title": title[:90],
-                        "message": message[:390], "priority": priority, "confirmed": True, "tags": [tag]})
+                        "message": message[:390], "priority": priority, "confirmed": True, "tags": [tag],
+                        **({"map": place} if place else {})})
 
     for w in sm.get("emergency_warnings", [])[:3]:
         add("cfs-ew-" + "".join(ch for ch in w.lower() if ch.isalnum())[:40], 12, "CFS Emergency Warning",
-            f"{w}. Check alert.sa.gov.au and ABC Radio Adelaide 891 AM and follow CFS advice now.", 5, "fire")
+            f"{w}. Check alert.sa.gov.au and ABC Radio Adelaide 891 AM and follow CFS advice now.", 5, "fire", where.get(w))
     for w in sm.get("watch_and_act_near", [])[:3]:
         if w in sm.get("emergency_warnings", []):
             continue
@@ -443,7 +476,7 @@ def local_alerts(loc, state, now, first_run):
         add("cfs-wa-" + "".join(ch for ch in w.lower() if ch.isalnum())[:40], 12,
             "CFS Watch and Act near home" if close else "CFS Watch and Act",
             f"{w}. Conditions are changing: check alert.sa.gov.au and ABC Radio Adelaide 891 AM, and be ready to act on your bushfire plan.",
-            5 if close else 4, "fire")
+            5 if close else 4, "fire", where.get(w))
     for i in [i for i in sm.get("nearby_incidents", []) if i.get("notify") is not False][:3]:
         if i.get("level") in ("Watch and Act", "Emergency Warning"):
             continue  # already alerted above
@@ -456,7 +489,7 @@ def local_alerts(loc, state, now, first_run):
             f"CFS is responding to a {(i.get('event') or 'fire').lower()} at {place}{dist}. No warning has been issued. "
             "If you're nearby, check the Alert SA app and watch for smoke.",
             3 if re.search(localsa.VEGETATION, (i.get("event") or "") + " " + (i.get("headline") or ""), re.I) else 4,
-            "fire_engine")
+            "fire_engine", where.get(i.get("id")) or where.get(i.get("headline")))
     for d, r in (sm.get("worst_fire_danger") or {}).items():
         if r in CONFIG["local"]["fdr_alert"]:
             add(f"fdr-{d}-{day}-{r}", 20, f"{r} fire danger: {d}",

@@ -237,5 +237,6 @@ def nag_files(alerts, now):
             out.append((f"{now:%Y%m%dT%H%MZ}-{stem}-repeat{n}.json", {
                 "channel": "both" if len(ch) == 2 else ch[0], "title": f"REPEAT {n}: {al['title']}"[:90],
                 "message": al["message"], "priority": 5, "tags": al.get("tags") or ["rotating_light"],
-                "source": "collector", "not_before": iso(now + timedelta(minutes=mins))}))
+                "source": "collector", "not_before": iso(now + timedelta(minutes=mins)),
+                **({"map": al["map"]} if al.get("map") else {})}))
     return out
