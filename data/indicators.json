@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:42:00Z",
+  "generated_at": "2026-12-09T17:57:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -599,7 +599,7 @@
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
       "score": 35,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Communications",
@@ -660,9 +660,10 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: countries restricting medical supply exports, pandemic-response stocks outperforming (5 days) and chemical / nerve-agent attack or mass poisoning reported.",
+      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: pandemic-response stocks outperforming (5 days), chemical / nerve-agent attack or mass poisoning reported and australian medicine or ppe shortage reports.",
       "domains": [
-        "Health"
+        "Health",
+        "Trade"
       ],
       "key": "bio",
       "lit": [
@@ -681,19 +682,21 @@
           "name": "Unknown illness / pneumonia cluster reported",
           "short": "Illness cluster",
           "weight": 20
+        },
+        {
+          "detail": "Zimbabwe stands firm on January 2027 lithium concentrate export ban",
+          "domain": "Trade",
+          "id": "exports",
+          "name": "Countries restricting medical supply exports",
+          "short": "Medical export curbs",
+          "weight": 20
         }
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 35,
-      "trend": "down",
+      "score": 55,
+      "trend": "up",
       "unlit": [
-        {
-          "domain": "Trade",
-          "id": "exports",
-          "name": "Countries restricting medical supply exports",
-          "weight": 20
-        },
         {
           "domain": "Markets",
           "id": "pharma",
@@ -789,7 +792,7 @@
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
       "score": 65,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Exploited vulnerabilities",
@@ -877,7 +880,7 @@
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
       "score": 40,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Mass exploitation",
