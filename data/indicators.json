@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T12:24:00Z",
+  "generated_at": "2026-12-09T12:40:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -103,22 +103,13 @@
       "why": "The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (aviation and electronic warfare). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (aviation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
       "domains": [
-        "Aviation",
-        "Electronic warfare"
+        "Aviation"
       ],
       "key": "mideast",
       "lit": [
-        {
-          "detail": "gps_gulf 34 vs usual 7.0",
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Gulf / Israel)",
-          "short": "GPS jamming spike",
-          "weight": 10
-        },
         {
           "detail": "Iran war airspace closures added 73.3 million km and 68,605 flight hours for airlines, IATA study finds",
           "domain": "Aviation",
@@ -130,8 +121,8 @@
       ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 20,
-      "trend": "steady",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Military air",
@@ -144,6 +135,12 @@
           "id": "air",
           "name": "Unusual military air activity over the region",
           "weight": 15
+        },
+        {
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Gulf / Israel)",
+          "weight": 10
         },
         {
           "domain": "Communications",
@@ -216,9 +213,8 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (military air and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
+      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
       "domains": [
-        "Military air",
         "Mobilisation"
       ],
       "key": "taiwan",
@@ -230,20 +226,12 @@
           "name": "Mobilisation / reservist reports (China or Taiwan)",
           "short": "Mobilisation / reservist reports",
           "weight": 15
-        },
-        {
-          "detail": "raaf 4 vs usual 0.0",
-          "domain": "Military air",
-          "id": "lift",
-          "name": "Military airlift or RAAF surge",
-          "short": "Military airlift or RAAF surge",
-          "weight": 10
         }
       ],
       "name": "Taiwan Strait / South China Sea crisis",
       "sa_impact": "Trade and fuel: most of Australia's refined fuel and many goods pass the South China Sea. A blockade would disrupt fuel, medicines and electronics within weeks; Australian forces could be drawn in.",
-      "score": 25,
-      "trend": "up",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Maritime",
@@ -267,6 +255,12 @@
           "domain": "Military air",
           "id": "air",
           "name": "Unusual military air activity near Taiwan",
+          "weight": 10
+        },
+        {
+          "domain": "Military air",
+          "id": "lift",
+          "name": "Military airlift or RAAF surge",
           "weight": 10
         },
         {
@@ -412,7 +406,7 @@
           "weight": 15
         },
         {
-          "detail": "European defence stocks +6.1% vs market over 5 days",
+          "detail": "European defence stocks +6.0% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
@@ -591,7 +585,7 @@
           "weight": 15
         },
         {
-          "detail": "China vessel LIAN YANG HU ~270 min",
+          "detail": "China vessel LIAN YANG HU ~318 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Foreign vessel loitering over Australian cable corridors",
@@ -602,7 +596,7 @@
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
       "score": 35,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Communications",
@@ -774,7 +768,7 @@
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
       "score": 30,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Global threat level",
