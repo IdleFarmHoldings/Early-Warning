@@ -90,7 +90,7 @@ def test_old_two_part_record_does_not_crash_or_resend():
     state = {"cooldown": {"inc-microsoft": "2026-11-16T13:34:00Z|Warning"}}
     warn = feed("Microsoft outage hits Adelaide hospitals - Adelaide Now", "Microsoft 365 down across Australia - ABC")
     assert I.incident_alerts(I.triage(warn, NOW, state), state, NOW, first_run=False) == []
-    assert state["cooldown"]["inc-microsoft"].count("|") == 2, "record upgraded to the three-part form"
+    assert state["cooldown"]["inc-microsoft"].count("|") == 3, "record upgraded to the four-part form"
     # ...but it still re-alerts if the same incident gets worse
     sc = I.triage(warn, NOW + timedelta(minutes=15), state)
     sc[0]["severity"] = "Critical"
@@ -260,3 +260,59 @@ def test_apple_news_needs_three_outlets_for_the_confirmed_only_channel():
               "Microsoft says it is investigating a global Teams outage - Reuters")
     am = I.incident_alerts([by_target(I.triage(ms, NOW, {}))["Microsoft"]], {}, NOW, first_run=False)
     assert am and am[0]["channels"] == ["proactive"]
+
+
+def test_rate_and_share_market_news_is_not_a_bank_outage():
+    news = feed("Business conditions slump as bank tips next rate move will be down - Australian Broker",
+                "ASX slides lower; Woolworths shares slump after breach; Northern Star tumbles - SMH.com.au",
+                key="bank_outage")
+    assert I.triage(news, NOW, {}) == []
+
+
+def test_new_bank_hit_after_an_earlier_bank_alert_is_still_told():
+    # 9 Dec 2026: an earlier "Banking & payments" alert (about Westpac here) held back the NAB cyber attack for
+    # two days, because both fell under the same target at the same severity.
+    state = {}
+    first = feed("Westpac outage leaves customers unable to log in - ABC News",
+                 "Westpac app down across Australia - 9News", key="bank_outage")
+    a1 = I.incident_alerts(I.triage(first, NOW, state), state, NOW, first_run=False)
+    assert len(a1) == 1
+    later = NOW + timedelta(hours=3)
+    nab = {"bank_outage": {"items": [
+        {"title": t, "date": format_datetime(later - timedelta(minutes=10 * i + 5)), "link": "https://x/" + str(i)}
+        for i, t in enumerate(["NAB hit by cyber attack - Broker Daily",
+                               "NAB internet banking knocked offline by cyberattack - The Age",
+                               "NAB customers report online bank and app outage - Forbes Australia",
+                               "NAB experiences nationwide outage - Nine.com.au",
+                               "NAB online banking outage leaves thousands unable to access accounts - 7NEWS"])]}}
+    a2 = I.incident_alerts(I.triage(nab, later, state), state, later, first_run=False)
+    assert len(a2) == 1 and "NAB" in a2[0]["message"]
+    # Two of five headlines say cyber attack: told as an attack, so it also reaches the Confirmed-only channel.
+    assert "cyber attack" in a2[0]["title"] and set(a2[0]["channels"]) == {"proactive", "reactive"}
+    assert a2[0]["priority"] == 4
+    # ...and only once
+    again = later + timedelta(minutes=15)
+    assert I.incident_alerts(I.triage(nab, again, state), state, again, first_run=False) == []
+
+
+def test_three_part_record_with_a_live_incident_does_not_resend_on_upgrade():
+    state = {"cooldown": {"inc-banking-payments": f"{(NOW - timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ')}|Warning|"
+                                                   f"{(NOW - timedelta(minutes=15)).strftime('%Y-%m-%dT%H:%M:%SZ')}"}}
+    nab = feed("NAB hit by cyber attack - Broker Daily", "NAB internet banking knocked offline by cyberattack - The Age",
+               key="bank_outage")
+    assert I.incident_alerts(I.triage(nab, NOW, state), state, NOW, first_run=False) == []
+    assert state["cooldown"]["inc-banking-payments"].endswith("|nab")
+
+
+def test_passing_mention_of_another_bank_does_not_re_alert():
+    state = {}
+    nab = feed("NAB online banking outage leaves thousands locked out - ABC News",
+               "NAB app down across Australia - 9News", key="bank_outage")
+    assert len(I.incident_alerts(I.triage(nab, NOW, state), state, NOW, first_run=False)) == 1
+    later = NOW + timedelta(minutes=30)
+    more = {"bank_outage": {"items": [
+        {"title": t, "date": format_datetime(later - timedelta(minutes=5 * i + 5)), "link": "https://x/m" + str(i)}
+        for i, t in enumerate(["NAB online banking outage leaves thousands locked out - ABC News",
+                               "NAB app down across Australia - 9News",
+                               "NAB outage drags on while CBA and ANZ apps working normally - SMH"])]}}
+    assert I.incident_alerts(I.triage(more, later, state), state, later, first_run=False) == []

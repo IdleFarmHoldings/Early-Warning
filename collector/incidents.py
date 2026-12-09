@@ -41,7 +41,11 @@ NOT_LIVE = re.compile(
     # Talk about risk or politics, not a live outage (23 Nov 2026: "Report shows ageing coal plants boost
     # blackout risk" and "SA Health denies using blackout as smokescreen" went out as "Power grid: outage in SA").
     r"(blackout|outage|grid|cyber) risks?|risks? of (a )?(blackouts?|outages?)|reports? (shows?|finds?|warns?)|"
-    r"study (shows?|finds?)|not reliable|denies|denied|smokescreen|backflip|plans? for)\b", re.I)
+    r"study (shows?|finds?)|not reliable|denies|denied|smokescreen|backflip|plans? for|"
+    # Economy and share-market news (9 Dec 2026: "Business conditions slump as bank tips next rate move will be
+    # down" went out as "Banking & payments: outage", and that false alert then held back the real NAB attack).
+    r"rate (move|cut|rise|hike)s?|interest rates?|business conditions|consumer confidence|"
+    r"ASX (slides|falls|drops|rises|climbs|closes|ends|lower|higher)|shares? (slump|slide|fall|drop|tumble)s?)\b", re.I)
 
 # Aftermath coverage: the incident is over or being picked over. These never start or repeat an alert.
 AFTERMATH = re.compile(
@@ -93,6 +97,29 @@ SA_PUBS = re.compile(r"(Adelaide Now|InDaily|Glam Adelaide|Advertiser)", re.I)
 AU_BRANDS = re.compile(r"\b(Commonwealth Bank|CommBank|Westpac|Bendigo Bank|Macquarie Bank|(?-i:CBA|NAB|ANZ)|EFTPOS|"
                        r"Osko|PayID|Tyro|Telstra|Optus|TPG|NBN|triple zero|Aussie Broadband|Medibank|Qantas|"
                        r"Virgin Australia|Jetstar|Australia Post)\b", re.I)
+# Named organisations, so a NEW company hit under an already-alerted target ("Banking & payments") is told as a new
+# incident instead of being held back as "the same incident" (9 Dec 2026: the NAB attack never reached phones).
+ORGS = re.compile(AU_BRANDS.pattern[:-3] + r"|Coles|Woolworths|Woolies|Aldi|IGA|Foodland|Ampol|Viva Energy|"
+                  r"Medicare|myGov|Centrelink)\b", re.I)
+ORG_ALIASES = {"commbank": "cba", "commonwealth bank": "cba", "woolies": "woolworths"}
+
+
+def _orgs(text):
+    out = set()
+    for m in ORGS.finditer(text):
+        name = m.group(0).lower()
+        out.add(ORG_ALIASES.get(name, name))
+    return out
+
+
+def _named(reps):
+    """Companies this incident is about: named in 2+ live reports, or in a report of an attack. A passing mention
+    ("NAB down; CBA and ANZ working normally") is not enough to count as a new company hit."""
+    counts = {}
+    for r in reps:
+        for o in _orgs(r["title"]):
+            counts[o] = counts.get(o, 0) + (2 if r.get("attack") else 1)
+    return sorted(o for o, n in counts.items() if n >= 2)
 # Signs an incident is spreading across society, not staying inside one product.
 SPREAD = re.compile(r"\b(hospitals?|health|government|agenc(y|ies)|spy agency|ASIO|banks?|airports?|airlines?|flights?|"
                     r"emergency services|police|schools?|universit(y|ies)|retailers?|supermarkets?|thousands|millions|"
@@ -246,6 +273,7 @@ def score(c, prev=None, now=None):
     # the provider's own status page. Headlines alone set off two false emergencies in five days (19 Nov: an
     # overseas card hack; 23 Nov: a report on blackout risk), each sent three times to both channels at priority 5.
     measured = any(r["pub"] == "telemetry" or r.get("status_page") for r in reps)
+    n_attack = sum(1 for r in reps if r.get("attack"))
 
     if prox >= 2 and vel >= 3 and crit >= 3 and confirmed and au_proof:
         sev = "Critical"
@@ -275,7 +303,10 @@ def score(c, prev=None, now=None):
             "proximity": prox, "velocity": vel, "criticality": crit, "confirmed": confirmed,
             "reports": len(reps), "outlets": n_pubs, "sectors": sectors, "first_seen": iso(c["first"]), "au_proof": au_proof,
             "winding_down": winding_down, "news_only_critical": news_only_critical, "measured": measured,
-            "attack": sum(1 for r in reps if r.get("attack")) * 2 >= len(reps),
+            # Half the live reports, or 2+ of them, say it is an attack. Outage reports pile up faster than the
+            # cause does (9 Dec 2026: "NAB hit by cyber attack" was outnumbered by "NAB outage" stories).
+            "attack": n_attack >= 2 or n_attack * 2 >= len(reps),
+            "orgs": _named(reps),
             "rationale": why, "headlines": [{"title": r["title"], "pub": r["pub"], "at": r["at"], "link": r["link"]}
                                             for r in sorted(reps, key=lambda r: (not r.get("after"), r["at"]), reverse=True)[:4]]}
 
@@ -314,12 +345,17 @@ def incident_alerts(scored, state, now, first_run):
         if s["severity"] == "Info":
             continue
         key = f"inc-{s['key']}"
-        last = cd.get(key)  # "<iso>|<severity>|<last live report seen>"
+        orgs = set(s.get("orgs") or [])
+        new_orgs = set()
+        last = cd.get(key)  # "<iso>|<severity>|<last live report seen>|<organisations already told, comma-separated>"
         if last:
             parts = last.split("|")
             at = parts[0]
             sev = parts[1] if len(parts) > 1 and parts[1] else "Info"
             live = parts[2] if len(parts) > 2 else ""
+            # Older records have no organisations field: take what is named now as already told, so upgrading
+            # never re-sends a live incident.
+            told = set(filter(None, parts[3].split(","))) if len(parts) > 3 else set(orgs)
             if not live:
                 # Saved before the "last live report" field existed. That alert already went out, so carry on
                 # as the same incident (re-alert only if it gets worse) rather than re-sending it now.
@@ -330,10 +366,14 @@ def incident_alerts(scored, state, now, first_run):
                 except ValueError:
                     same = True  # an unreadable record must never stop the other incidents being checked
             if same:
-                cd[key] = f"{at}|{sev}|{iso(now)}"
-                if RANK[s["severity"]] <= RANK.get(sev, 0):
+                # A company not named in what was already told (a different bank under "Banking & payments") is a
+                # new incident, unless the coverage is only aftermath.
+                new_orgs = orgs - told if not s.get("winding_down") else set()
+                cd[key] = f"{at}|{sev}|{iso(now)}|{','.join(sorted(told | orgs))}"
+                if RANK[s["severity"]] <= RANK.get(sev, 0) and not new_orgs:
                     continue
-        cd[key] = f"{iso(now)}|{s['severity']}|{iso(now)}"
+                orgs |= told
+        cd[key] = f"{iso(now)}|{s['severity']}|{iso(now)}|{','.join(sorted(orgs))}"
         if first_run:
             continue
         crit = s["severity"] == "Critical"
@@ -353,6 +393,9 @@ def incident_alerts(scored, state, now, first_run):
                        and (s.get("measured") or s["outlets"] >= 3))
         channels = ["proactive", "reactive"] if (crit or au_hack or platform_ok) else ["proactive"]
         top = s["headlines"][0]["title"] if s["headlines"] else ""
+        if new_orgs:
+            # Lead with the newly hit company, not the one the family already heard about.
+            top = next((h["title"] for h in s["headlines"] if _orgs(h["title"]) & new_orgs), top)
         where = {3: "in SA", 2: "in Australia", 1: "worldwide"}.get(s["proximity"], "")
         unclear = s["proximity"] == 2 and not s.get("au_proof", True)
         if unclear:
