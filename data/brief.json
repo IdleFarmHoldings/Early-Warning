@@ -184,8 +184,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -292,15 +292,17 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-09T17:07:00Z",
+  "generated_at": "2026-12-09T17:23:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 16,
-    "Black Sea": null,
-    "Israel & Eastern Mediterranean": 4,
+    "Baltic / Kaliningrad": 17,
+    "Black Sea": 27,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 0,
-    "Persian Gulf": 30,
+    "Persian Gulf": 22,
     "South Australia": 0,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -406,16 +408,6 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "America's telecom giants are holding off AI hackers — for now"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "America's"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "Hackers poison websites with a pixel that sends AI agents haywire"
       ],
       "needs_confirming": false,
@@ -437,12 +429,22 @@
       "confirmed": true,
       "headlines": [
         "Fake Cloudflare outage goes viral, sends shares lower",
-        "Cloudflare AI hack rumors fuel crypto market panic",
-        "Cloudflare Outage Disrupts Apple Services Worldwide"
+        "Cloudflare Outage Disrupts Apple Services Worldwide",
+        "Cloudflare outage status: network now operating normally as Apple services fail"
       ],
       "needs_confirming": false,
       "severity": "Warning",
       "target": "Internet core (DNS / CDN)"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Microsoft outage drags on for hours, disrupting Outlook, Teams for thousands"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Microsoft"
     },
     {
       "attack_reported": false,
@@ -458,16 +460,16 @@
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.0,
-    "Israel": 0.2,
+    "Israel": 0.1,
     "Russia": 0.0,
-    "South Korea": 0.1,
-    "Taiwan": 0.5
+    "South Korea": 0.2,
+    "Taiwan": 0.8
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-10T03:00:00",
-      "avg_handover_min": 56,
-      "cleared_3h": 32,
+      "avg_handover_min": 57,
+      "cleared_3h": 34,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -498,7 +500,7 @@
     },
     "grid_demand_fall_pct": 2.0,
     "grid_demand_mw": 1258,
-    "grid_demand_usual_mw": 1331,
+    "grid_demand_usual_mw": 1327,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -554,18 +556,18 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -3.14,
-      "price": 87.9
+      "change_pct": -3.12,
+      "price": 87.92
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.43,
-      "price": 3813.4
+      "change_pct": 0.27,
+      "price": 3807.3
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -1.65,
-      "price": 21.47
+      "change_pct": -0.73,
+      "price": 21.67
     }
   },
   "national_shocks": {
@@ -583,17 +585,17 @@
     "ai_hack": [
       "FBI Warns Just How Fast AI-Powered Hackers Now Move - Newser",
       "AI-Powered Penetration Testing Tool Becomes Cyber Attack Threat - Campus Technology",
-      "UK security minister says Iran 'highly likely' behind a cyberattack in July - Al-Monitor"
+      "Wealthy households are being targeted by AI-driven cyberattacks. Many lack basic protections - CNBC"
     ],
     "airspace": [
       "Iran war airspace closures added 73.3 million km and 68,605 flight hours for airlines, IATA study finds - i24NEWS",
       "US-Iran war: Airspace closures added 73.3 million extra kilometres to flights in 2026 - Khaleej Times",
-      "Moldova briefly closes northern airspace as two aerial objects enter - Moldova 1"
+      "Houthis target Riyadh’s Kingdom Tower, Saudi Arabia issues alert - Crypto Briefing"
     ],
     "avian_au": [
       "New Grants To Help WA Vets Prepare For Bird Flu - Mirage News",
       "The AusSMC's Top 10 science stories 2026 - Scimex",
-      "Bird flu detections rise in Europe after slow start - The Poultry Site"
+      "State Government of Western Australia - New Grants to Help WA Vets Prepare for Bird Flu - www.foodmarket.com"
     ],
     "aviation_halt": [
       "Lawmakers propose $12.5 billion in new funding for FAA air traffic control - Reuters",
@@ -602,8 +604,8 @@
     ],
     "bank_outage": [
       "Cyber attack behind NAB online banking outage as two other major banks fend off attacks - ABC News & Headlines – Australian Broadcasting Corporation",
-      "NAB outage: Bank says no evidence of data breach amid cyberattack - Forbes Australia",
-      "NAB internet and web services restored after cyber attack, bank says - SBS"
+      "NAB internet banking knocked offline by cyberattack - Nine.com.au",
+      "NAB outage: Bank says no evidence of data breach amid cyberattack - Forbes Australia"
     ],
     "blood": [
       "“A Better Delivery Map Can Make the Last Mile Faster and Fairer” - USC Viterbi School of Engineering",
@@ -627,8 +629,8 @@
     ],
     "cloud": [
       "Is Cloudflare down right now? Its status page shows no major outage, and here is what comes next - Nacionale",
-      "Cloudflare Denies Major Disruption Even As Apple Flags Outage - NET Stock Dips - Yahoo Finance",
-      "Cloudflare Denies Widespread Outage as Apple Services Briefly Falter, NET Stock Slides 4% - BigGo Finance"
+      "Cloudflare Denies Widespread Outage as Apple Services Briefly Falter, NET Stock Slides 4% - BigGo Finance",
+      "Cloudflare outage status: network now operating normally as Apple services fail - Beinsure"
     ],
     "cyber_attrib": [
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
@@ -636,8 +638,8 @@
       "FBI Warns AI Is Letting Hackers Strike in Under Three Hours - Dawan Africa"
     ],
     "cyber_au": [
-      "'No timeline' for return of online shopping at Australia's largest supermarket after cyber-attack - BBC",
       "National Australia Bank says cyberattack disrupts banking services - Reuters",
+      "'No timeline' for return of online shopping at Australia's largest supermarket after cyber-attack - BBC",
       "Hacked in 31 minutes: why cyber-attacks are Australia’s new ‘norm’ – and what to do now to protect yourself - The Guardian"
     ],
     "cyber_ot": [
@@ -675,16 +677,16 @@
       "Woolworths staff turn to manual systems as cyber outage spreads - The Greek Herald"
     ],
     "fuel_au": [
-      "Cyberattack forces shutdown of Woolworths online operations - nationwideradiojm.com",
       "Better hybrid system coming to 2027 MG3 and MG ZS to challenge Toyota Yaris, Chery Tiggo 4 and more - Chasing Cars",
+      "Cyberattack forces shutdown of Woolworths online operations - nationwideradiojm.com",
       "Iran shuts government offices and businesses to save fuel as war strains energy supplies - BreakingNews.ie"
     ],
     "gulf_strikes": [
       "Houthi drones repeatedly target Saudi skyscrapers in Riyadh - ABC News & Headlines – Australian Broadcasting Corporation",
       "Houthi missile attack on Riyadh’s Kingdom Tower in Saudi Arabia injures 13 - Al Jazeera",
       "Houthis claim 5 attacks in Saudi Arabia, targeting Riyadh’s Kingdom Tower, Jeddah port - Anadolu Ajansı",
-      "Houthis strike landmark skyscraper in Riyadh, wounding 13 - The Australian",
-      "Saudi Kingdom Tower damaged and 13 injured in latest Houthi attack on a Riyadh landmark - The Japan Times"
+      "Saudi Kingdom Tower damaged and 13 injured in latest Houthi attack on a Riyadh landmark - The Japan Times",
+      "Houthis strike tower in Riyadh; 13 people hurt - Taipei Times"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -698,8 +700,8 @@
     ],
     "medexport": [
       "Friendship Well project wins Asian philanthropy award - Herald.co.zw",
-      "At least 300 magistrates still required- Chief Magistrate - Herald.co.zw",
-      "New AI technology to strengthen flood preparedness in Limpopo Basin - Herald.co.zw"
+      "Zimbabwe stands firm on January 2027 lithium concentrate export ban - Herald.co.zw",
+      "At least 300 magistrates still required- Chief Magistrate - Herald.co.zw"
     ],
     "medicine_shortage": [
       "Study finds overseas interns key to addressing workforce shortage - PharmacyToday.co.nz",
@@ -707,7 +709,7 @@
       "Supermarket favourite pushed up to $4 as shortage hits Coles, Woolworths - Yahoo Lifestyle Australia"
     ],
     "mobilisation": [
-      "Russia ‘ramping up’ foreign recruitment to avoid mass mobilization, Ukraine intel says - TVP World",
+      "Zelenskyy: Russia may launch mass mobilization after elections - TVP World",
       "Russia's War Deployment Equals Nearly One and a Half Major Cities - Caspian Post",
       "Russia moves to widen its pool of recruits. Its lower house passes a bill letting women serve until 50, and those discharged for age would return to the reserve - Euromaidan Press"
     ],
@@ -731,12 +733,13 @@
       "Korea to train troops on martial law, unlawful orders - The Korea Herald"
     ],
     "ru_signals": [
+      "220228b-ctpt-beer 2_1 - btlonline.org",
       "Putin’s ‘doomsday radio’ sparks into life with codewords for first time in months after ‘sniffer’ jet scrambled from UK - The Sun"
     ],
     "sahealth": [
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
+      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia",
+      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "sapn": [
       "NAB online banking hit by outage - Adelaide Now",
@@ -759,10 +762,10 @@
     ],
     "shipping_attacks": [
       "US Destroys 2 Iranian Mine Drones In 5 Days Before Any Mine Hits The Water - https://houseofsaud.com/",
-      "Middle East latest: At least 13 injured as Houthis claim responsibility for Riyadh tower attack - The National",
       "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ",
-      "Attack on Qatari Gas Tanker Raises Fresh Alarms Over Risks in Gulf - The New York Times",
-      "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence"
+      "Middle East latest: At least 13 injured as Houthis claim responsibility for Riyadh tower attack - The National",
+      "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence",
+      "Oil tanker catches fire after striking sea mine near Strait of Hormuz - AzerNews"
     ],
     "strikes": [
       "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
@@ -779,7 +782,7 @@
       "yes": 3.8
     },
     {
-      "d24h": 0.2,
+      "d24h": 0.0,
       "q": "Will China invade Taiwan by end of 2026?",
       "yes": 1.1
     },
@@ -789,9 +792,9 @@
       "yes": 1.6
     },
     {
-      "d24h": -2.5,
+      "d24h": -3.0,
       "q": "NATO x Russia military clash by December 31, 2026?",
-      "yes": 6.0
+      "yes": 5.5
     },
     {
       "d24h": 0.0,
@@ -804,9 +807,9 @@
       "yes": 1.6
     },
     {
-      "d24h": -0.3,
+      "d24h": -1.4,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
-      "yes": 3.5
+      "yes": 2.5
     },
     {
       "d24h": -0.2,
@@ -819,9 +822,9 @@
       "yes": 4.6
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.3,
       "q": "Will Russia invade a NATO country by December 31, 2026?",
-      "yes": 1.4
+      "yes": 1.3
     },
     {
       "d24h": 0.0,
@@ -869,7 +872,7 @@
       "yes": 17.0
     },
     {
-      "d24h": -0.5,
+      "d24h": 1.0,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
       "yes": 12.0
     },
@@ -1136,7 +1139,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Russia ‘ramping up’ foreign recruitment to avoid mass mobilization, Ukraine intel says",
+          "detail": "Zelenskyy: Russia may launch mass mobilization after elections",
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
@@ -1160,7 +1163,7 @@
       "key": "nuclear",
       "lit": [
         {
-          "detail": "Russia ‘ramping up’ foreign recruitment to avoid mass mobilization, Ukraine intel says",
+          "detail": "Zelenskyy: Russia may launch mass mobilization after elections",
           "name": "Mobilisation reports (any major power)"
         }
       ],
@@ -1168,25 +1171,20 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
         {
           "detail": "Report Cyber - cyber.gov",
           "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "China vessel LIAN YANG HU ~550 min",
-          "name": "Foreign vessel loitering over Australian cable corridors"
         }
       ],
-      "score": 35,
-      "trend": "up"
+      "score": 15,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1275,7 +1273,7 @@
     "defence_au": -1.72,
     "defence_eu": 6.83,
     "defence_us": 3.02,
-    "pandemic": -2.27
+    "pandemic": -2.04
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1284,7 +1282,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-09 17:10:00"
+    "stamp": "2026-12-09 17:23:00"
   },
   "status_pages": [
     {
@@ -1298,9 +1296,9 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.6,
-    "Optus": 2.1,
-    "TPG": 0.3,
+    "Aussie Broadband": 0.0,
+    "Optus": 5.3,
+    "TPG": 0.2,
     "Telstra": 0.0,
     "Vodafone": 5.6
   },
