@@ -184,8 +184,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -292,17 +292,19 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-09T11:17:00Z",
+  "generated_at": "2026-12-09T11:32:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 14,
-    "Black Sea": 15,
-    "Israel & Eastern Mediterranean": 0,
+    "Baltic / Kaliningrad": 16,
+    "Black Sea": 33,
+    "Israel & Eastern Mediterranean": 8,
     "Korea": 0,
-    "Persian Gulf": 15,
+    "Persian Gulf": 8,
     "South Australia": 0,
-    "Sydney / NSW": 2,
+    "Sydney / NSW": 3,
     "Taiwan Strait": 0
   },
   "incidents": [
@@ -317,16 +319,6 @@
       "needs_confirming": true,
       "severity": "Warning",
       "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "People caught in AusPost cyber attack report suspicious credit card activity"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "People"
     },
     {
       "attack_reported": true,
@@ -362,6 +354,16 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "People caught in AusPost cyber attack report suspicious credit card activity"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "People"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "Why corporate Australia can’t keep pace with AI hackers"
       ],
       "needs_confirming": false,
@@ -390,17 +392,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Hackers poison websites with a pixel that sends AI agents haywire",
-        "Hackers compromise five servers at Australia's Megaport cloud unit amid AI-fuelled wave of corporate breaches"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Hackers"
-    },
-    {
-      "attack_reported": true,
       "confirmed": false,
       "headlines": [
         "Australia flags AI-driven cyberattack surge after breaches hit major companies"
@@ -408,6 +399,28 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Australia"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "UK security minister says Iran 'highly likely' behind global cyberattack in July",
+        "UK minister says Iran likely behind global cyberattack",
+        "UK security minister says Iran 'highly likely' behind a cyberattack in July"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Other services"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Aust Post boss ‘sorry’ after hack hits millions"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Aust Post"
     },
     {
       "attack_reported": true,
@@ -422,16 +435,6 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "UK minister says Iran likely behind global cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Other services"
-    },
-    {
-      "attack_reported": true,
       "confirmed": false,
       "headlines": [
         "AI-Powered Penetration Testing Tool Becomes Cyber Attack Threat"
@@ -439,6 +442,26 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "AI-Powered Penetration Testing"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Hackers poison websites with a pixel that sends AI agents haywire"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Hackers"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "From JPMorgan to Nestle: Tracking Cyberattacks and Outages"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "From JPMorgan"
     },
     {
       "attack_reported": false,
@@ -456,9 +479,9 @@
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
+        "NAB outage: Bank says no evidence of data breach amid cyberattack",
         "NAB internet banking knocked offline by cyberattack",
-        "NAB hit by cyber attack",
-        "Was NAB hacked? The bank has given no cause, and no report links the outage to a cyber attack"
+        "NAB hit by cyber attack"
       ],
       "needs_confirming": true,
       "severity": "Warning",
@@ -476,8 +499,8 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.0,
-    "Iran": 0.8,
+    "China": 0.1,
+    "Iran": 0.7,
     "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
@@ -487,7 +510,7 @@
     "ambulance": {
       "as_of": "2026-12-09T21:00:00",
       "avg_handover_min": 67,
-      "cleared_3h": 60,
+      "cleared_3h": 63,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -511,16 +534,16 @@
       "Mount Lofty Ranges": "High / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 26,
+    "fires_active": 25,
     "fuel": {
-      "brent_aud": 135.9,
-      "change_pct": -2.5,
-      "pump_cents": -2,
+      "brent_aud": 134.8,
+      "change_pct": -3.3,
+      "pump_cents": -3,
       "week_ago_aud": 139.4
     },
-    "grid_demand_fall_pct": 5.1,
-    "grid_demand_mw": 1456,
-    "grid_demand_usual_mw": 1526,
+    "grid_demand_fall_pct": 6.9,
+    "grid_demand_mw": 1429,
+    "grid_demand_usual_mw": 1508,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -588,18 +611,18 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.94,
-      "price": 88.08
+      "change_pct": -2.71,
+      "price": 88.29
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.14,
-      "price": 3802.5
+      "change_pct": 0.13,
+      "price": 3802.1
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 3.89,
-      "price": 22.68
+      "change_pct": 3.66,
+      "price": 22.63
     }
   },
   "national_shocks": {
@@ -621,13 +644,13 @@
     ],
     "airspace": [
       "Air traffic resumes at Riyadh airport after temporary suspension - Roya News",
-      "US-Iran war: Airspace closures added 73.3 million extra kilometres to flights in 2026 - Khaleej Times",
-      "Houthis target Riyadh’s Kingdom Tower, Saudi Arabia issues alert - Crypto Briefing"
+      "Houthis target Riyadh’s Kingdom Tower, Saudi Arabia issues alert - Crypto Briefing",
+      "US-Iran war: Airspace closures added 73.3 million extra kilometres to flights in 2026 - Khaleej Times"
     ],
     "avian_au": [
       "New Grants To Help WA Vets Prepare For Bird Flu - Mirage News",
       "The AusSMC's Top 10 science stories 2026 - Scimex",
-      "Unreleased CSIRO report proposed a hybrid livestock gene bank model - Beef Central"
+      "Fourth outbreak of bird flu in Driffield area - BBC"
     ],
     "aviation_halt": [
       "Lawmakers propose $12.5 billion in new funding for FAA air traffic control - Reuters",
@@ -636,8 +659,8 @@
     ],
     "bank_outage": [
       "Cyber attack behind NAB online banking outage, with services restored - ABC News & Headlines – Australian Broadcasting Corporation",
-      "NAB internet banking knocked offline by cyberattack - Nine.com.au",
-      "NAB outage affects thousands of customers after internet banking goes down - SMH.com.au"
+      "NAB internet and web services restored after cyber attack, bank says - SBS",
+      "NAB internet banking knocked offline by cyberattack - Nine.com.au"
     ],
     "blood": [
       "Everybody Can Be Great, Because Anybody Can Serve - U.S. Medicine",
@@ -649,10 +672,15 @@
       "'No timeline' for return of online shopping at Australia's largest supermarket after cyber-attack - BBC",
       "Australia's Woolworths says online services remain offline after cyberattack - Reuters"
     ],
+    "cables": [
+      "Can the Gulf achieve digital sovereignty without digital resilience? - Al Jazeera",
+      "Mauritius signs deal for new Google-linked subsea cable - ITWeb Africa",
+      "Internet outage among some providers not thought to be related to subsea cable - Shetland News"
+    ],
     "chem": [
       "Quantum-Enhanced Technologies to Identify and Monitor Biological and Chemical Weapons - orfonline.org",
-      "A true test of sapper supremacy - news.defence.gov.au",
-      "France charges Assad general over 2013 chemical attacks after extradition from Lebanon - Tamil Guardian"
+      "France charges Assad general over 2013 chemical attacks after extradition from Lebanon - Tamil Guardian",
+      "Sudan war: A chemical-weapons probe is needed, but a truce must come first - Middle East Eye"
     ],
     "cloud": [
       "Is Cloudflare down right now? Its status page shows no major outage, and here is what comes next - Nacionale",
@@ -670,7 +698,7 @@
     "cyber_au": [
       "'No timeline' for return of online shopping at Australia's largest supermarket after cyber-attack - BBC",
       "Australia's Woolworths says online services remain offline after cyberattack - Reuters",
-      "People caught in AusPost cyber attack report suspicious credit card activity - ABC News & Headlines – Australian Broadcasting Corporation"
+      "Cyber attack behind NAB online banking outage, with services restored - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "cyber_ot": [
       "'Of extreme gravity': Hacked freezers in Europe expose a blind spot in America's food, blood, and medicine supply - Fortune",
@@ -680,7 +708,7 @@
     "cyber_state": [
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
-      "Sandworm Blamed for Wiper Attack on Polish Power Grid - Dark Reading"
+      "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
     ],
     "cyber_supply": [
       "Microsoft warns of critical zero-day vulnerability in business email service allowing account hijacking and surveillance - Escudo Digital",
@@ -689,8 +717,8 @@
     ],
     "deepfake": [
       "Over 14,000 deepfake posts removed following MCMC requests since 2024 - The Malaysian Reserve",
-      "Australian government meets supermarkets after cyberattack - The Straits Times",
-      "Hundreds of parliamentary speeches likely written with AI, analysis finds - CBC"
+      "Hundreds of parliamentary speeches likely written with AI, analysis finds - CBC",
+      "Australian government meets supermarkets after cyberattack - The Straits Times"
     ],
     "dieoff": [
       "Salmon farms get antibiotic tick despite concerns - Inner East Review",
@@ -700,7 +728,7 @@
     "flash": [
       "Why Are Megaport (ASX:MP1) Shares Up 10% After the Trading Halt? - Kalkine",
       "Battery Age Minerals Enters Trading Halt Pending Announcement on Media Speculation - Kalkine",
-      "BSEC tightens block-trade rules, halves circuit breaker range - The Financial Express"
+      "Hackers Target Solana Validator Infrastructure Provider - ForkLog"
     ],
     "food_recall": [
       "‘STOP USING’: WA shoppers warned as retailer’s recalls grow - PerthNow",
@@ -716,8 +744,8 @@
       "Houthi missile attack on Riyadh’s Kingdom Tower in Saudi Arabia injures 13 - Al Jazeera",
       "Houthis strike landmark skyscraper in Riyadh, wounding 13 - The Australian",
       "Smoke seen rising near Riyadh’s Kingdom Center Tower after suspected Houthi attack - CNN",
-      "Houthi strike on Riyadh tower injures 13 as U.S. doubles down on Iran oil sanctions - CNBC",
-      "Houthis strike Riyadh’s Al Faisaliah Tower and power plant on Saudi resort island | Saudi Arabia - The Guardian"
+      "Houthis strike Riyadh’s Al Faisaliah Tower and power plant on Saudi resort island | Saudi Arabia - The Guardian",
+      "Houthi strike on Riyadh tower injures 13 as U.S. doubles down on Iran oil sanctions - CNBC"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -736,8 +764,8 @@
     ],
     "mobilisation": [
       "Musiyenko says mobilization in Russia is key to forecasting the war after spring 2027 - Mezha.net",
-      "“Volunteers aren’t enough.” Ukraine is seeking mobilisation reserves - Defence24.com",
-      "The Territorial Center of Recruitment Mobilized the Inhulets Coach Directly from the Team Meeting — He Announced the Cancellation of His Exemption - Судово-юридична газета"
+      "The Territorial Center of Recruitment Mobilized the Inhulets Coach Directly from the Team Meeting — He Announced the Cancellation of His Exemption - Судово-юридична газета",
+      "Google named the main search trends among Ukrainians in 2026 - Українські Національні Новини (УНН)"
     ],
     "murray": [
       "Betrayed: SA govt rejects ‘rollback’ of Murray-Darling Basin Plan - InDaily South Australia",
@@ -749,14 +777,14 @@
       "'We're talking about sporting corruption here' - SMH.com.au"
     ],
     "outage_au": [
-      "National Australia Bank online services down as customers report they cannot access accounts - The West Australian",
+      "Cyber attack behind NAB online banking outage, with services restored - ABC News & Headlines – Australian Broadcasting Corporation",
       "NAB customers report online bank and app outage - Forbes Australia",
-      "Cyber attack behind NAB online banking outage, with services restored - ABC News & Headlines – Australian Broadcasting Corporation"
+      "NAB internet banking partially restored after customers locked out of online accounts - The Guardian"
     ],
     "reservists": [
       "Korea to train troops on martial law, unlawful orders - The Korea Herald",
       "Taiwan reservist receives jail term for cosmetic surgery trip to China - Taiwan News",
-      "South Korea to train military personnel on martial law rules — Korea Herald - UA.NEWS"
+      "Vote on Reserve Strengthening Act postponed - Table.Briefings"
     ],
     "sahealth": [
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
@@ -765,8 +793,8 @@
     ],
     "sapn": [
       "NAB online banking hit by outage - Adelaide Now",
-      "NAB online banking hit by outage - News.com.au",
-      "Power Surge Damages Appliances for Thousands of Hills Properties - 5MU"
+      "Power Surge Damages Appliances for Thousands of Hills Properties - 5MU",
+      "NAB online banking outage leaves thousands unable to access accounts - 7NEWS"
     ],
     "sawater": [
       "Government steps up interventions to improve water supply - South African Government News Agency",
@@ -786,8 +814,8 @@
       "Iran Claims 7 Tankers Hit Strait Of Hormuz Mines, US Denies - https://houseofsaud.com/",
       "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ",
       "Middle East latest: At least 13 injured as Saudi Arabia's Kingdom Tower damaged in latest Houthi attack - The National",
-      "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence",
-      "Oil tanker catches fire after striking sea mine near Strait of Hormuz - AzerNews"
+      "Attack on Qatari Gas Tanker Raises Fresh Alarms Over Risks in Gulf - The New York Times",
+      "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence"
     ],
     "strikes": [
       "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
@@ -829,7 +857,7 @@
       "yes": 1.6
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.2,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
       "yes": 3.6
     },
@@ -1155,12 +1183,11 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (markets, mobilisation and undersea cables). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic ",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuc",
       "domains": [
         "Markets",
-        "Mobilisation",
-        "Undersea cables"
+        "Mobilisation"
       ],
       "key": "russia",
       "lit": [
@@ -1169,16 +1196,12 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
-          "detail": "European defence stocks +6.2% vs market over 5 days",
+          "detail": "European defence stocks +6.3% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
-        },
-        {
-          "detail": "Russia vessel TSIRKON ~184 min",
-          "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
-      "score": 30,
-      "trend": "up"
+      "score": 20,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1197,25 +1220,20 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
         {
           "detail": "Report Cyber - cyber.gov",
           "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "Hong Kong vessel FOREVER CORDIALITY ~63 min",
-          "name": "Foreign vessel loitering over Australian cable corridors"
         }
       ],
-      "score": 35,
-      "trend": "up"
+      "score": 15,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1292,7 +1310,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": -1.72,
-    "defence_eu": 6.21,
+    "defence_eu": 6.29,
     "defence_us": 4.35,
     "pandemic": 0.05
   },
@@ -1303,7 +1321,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-09 11:20:00"
+    "stamp": "2026-12-09 11:32:00"
   },
   "status_pages": [
     {
@@ -1318,8 +1336,8 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.7,
-    "Optus": 4.1,
-    "TPG": 0.4,
+    "Optus": 5.2,
+    "TPG": 0.2,
     "Telstra": 0.3,
     "Vodafone": 0.0
   },
