@@ -238,3 +238,25 @@ def test_confirmed_hack_of_big_australian_company_also_goes_to_confirmed_only():
     state = {}
     for a in I.incident_alerts(I.triage(us, NOW, state), state, NOW, first_run=False):
         assert a["channels"] == ["proactive"], a
+
+
+def test_apple_news_needs_three_outlets_for_the_confirmed_only_channel():
+    two = feed("Apple Pay down for thousands of users worldwide - The Verge",
+               "Apple Pay outage: iPhone users unable to pay in stores worldwide - 9to5Mac",
+               "Apple Pay not working for millions, Apple says it is investigating - The Verge")
+    s = by_target(I.triage(two, NOW, {}))["Apple"]
+    assert s["severity"] == "Warning" and s["outlets"] == 2
+    a = I.incident_alerts([s], {}, NOW, first_run=False)
+    assert a[0]["channels"] == ["proactive"], "two outlets: Early warning only"
+    assert "physical bank card" in a[0]["message"]
+    three = feed("Apple Pay down for thousands of users worldwide - The Verge",
+                 "Apple Pay outage: iPhone users unable to pay in stores worldwide - 9to5Mac",
+                 "Apple Pay not working for millions, Apple says it is investigating - Reuters")
+    s3 = by_target(I.triage(three, NOW, {}))["Apple"]
+    a3 = I.incident_alerts([s3], {}, NOW, first_run=False)
+    assert a3[0]["channels"] == ["proactive", "reactive"] and a3[0]["priority"] == 4
+    # Other platforms keep the old rule
+    ms = feed("Microsoft 365 down for thousands worldwide - The Verge", "Microsoft Outlook outage worldwide - 9to5Mac",
+              "Microsoft says it is investigating a global Teams outage - Reuters")
+    am = I.incident_alerts([by_target(I.triage(ms, NOW, {}))["Microsoft"]], {}, NOW, first_run=False)
+    assert am and am[0]["channels"] == ["proactive"]

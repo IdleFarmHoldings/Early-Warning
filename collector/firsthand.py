@@ -3,7 +3,7 @@
 These report an outage or a ship attack before the news does (often 30-60 minutes for an outage, hours for
 an attack at sea), and they are the people who actually know.
 
-Status pages: Cloudflare (and any other Atlassian Statuspage in config), Google Cloud, AWS and Azure. Active
+Status pages: Cloudflare (and any other Atlassian Statuspage in config), Google Cloud, AWS, Azure and Apple (Australia). Active
 incidents are listed for the analysis, and a BIG one (the provider's own top severity) joins incident triage
 as an official report, so it can push the usual one-off "outage worldwide" Warning without waiting for three
 news outlets. Small incidents (one product, one region, degraded performance) stay on the board.
@@ -11,6 +11,7 @@ news outlets. Small incidents (one product, one region, degraded performance) st
 UKMTO: its site format has not been seen from here yet, so for now this only probes the pages and keeps a
 short sample in data/probe/ for writing a proper parser. It never alerts.
 """
+import json
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -25,6 +26,12 @@ GCP = "https://status.cloud.google.com/incidents.json"
 AWS = "https://status.aws.amazon.com/rss/all.rss"
 AZURE = "https://azure.status.microsoft/en-us/status/feed/"
 STATUSPAGES = CFG.get("statuspages", [{"name": "Cloudflare", "url": "https://www.cloudflarestatus.com"}])
+# Apple's own system status for Australia (checked from GitHub's servers 9 Dec 2026: plain JSON, ~6 KB).
+APPLE = CFG.get("apple_status", "https://www.apple.com/support/systemstatus/data/system_status_en_AU.js")
+APPLE_PAGE = "https://www.apple.com/au/support/systemstatus/"
+# Apple services the family leans on: an outage of any of these is BIG (Apple Pay = paying with the phone or watch).
+APPLE_KEY = re.compile(r"Apple Pay|Wallet|Apple Account|Apple ID|iCloud|iMessage|FaceTime|App Store|Find My|Apple Card|"
+                       r"Apple Cash|Sign In", re.I)
 AU_REGIONS = re.compile(r"\b(ap-southeast-[24]|australia\w*|sydney|melbourne)\b", re.I)
 
 
@@ -127,6 +134,43 @@ def parse_azure(raw, now, hours=6):
     return out
 
 
+def parse_apple(raw):
+    """Apple system status (one region). Events are listed under every service they touch and share a messageId.
+    Active = eventStatus 'ongoing'. BIG = an 'Outage' touching a key service (Apple Pay, Apple Account, iCloud,
+    iMessage, App Store...) or 3+ services. Issues, slow performance and maintenance stay small. The page is the
+    Australian one, so every incident counts as reaching Australia."""
+    txt = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    txt = txt.replace("\u00a0", " ")
+    start, end = txt.find("{"), txt.rfind("}")  # older pages wrapped the JSON in jsonCallback(...)
+    data = json.loads(txt[start:end + 1]) if start >= 0 else None
+    if not isinstance(data, dict) or not isinstance(data.get("services"), list):
+        raise ValueError("Apple status data has no services list")  # a format change must show up as an error
+    events = {}
+    for svc in data["services"]:
+        for ev in svc.get("events") or []:
+            if str(ev.get("eventStatus", "")).lower() != "ongoing":
+                continue
+            e = events.setdefault(ev.get("messageId") or ev.get("message") or svc.get("serviceName"),
+                                  {"type": ev.get("statusType") or "", "message": ev.get("message") or "",
+                                   "start": ev.get("epochStartDate"), "services": []})
+            names = [svc.get("serviceName") or ""] + list(ev.get("affectedServices") or [])
+            names = [" ".join(str(n).replace("\u00a0", " ").split()) for n in names if n]
+            e["services"] += [n for n in names if n and n not in e["services"]]
+    out = []
+    for e in events.values():
+        svcs = list(dict.fromkeys(e["services"]))
+        outage = e["type"].lower() == "outage"
+        big = outage and (any(APPLE_KEY.search(n) for n in svcs) or len(svcs) >= 3)
+        names = ", ".join(svcs[:3]) + (f" and {len(svcs) - 3} more" if len(svcs) > 3 else "")
+        try:
+            started = datetime.fromtimestamp(int(e["start"]) / 1000, tz=timezone.utc)
+        except (TypeError, ValueError, OverflowError, OSError):
+            started = None
+        kind = "outage" if outage else (e["type"] or "issue").lower()
+        out.append(_inc("Apple", f"Apple {kind}: {names}. {e['message']}", big, started, APPLE_PAGE, names, True))
+    return out
+
+
 def fetch_status():
     """Active incidents on the providers' own status pages. Each page fails on its own."""
     now = now_utc()
@@ -134,6 +178,7 @@ def fetch_status():
         "Google Cloud": lambda: parse_gcp(get_json(GCP, timeout=30), now),
         "AWS": lambda: parse_aws(http_get(AWS, timeout=30), now),
         "Azure": lambda: parse_azure(http_get(AZURE, timeout=30), now),
+        "Apple": lambda: parse_apple(http_get(APPLE, timeout=30)),
         **{p["name"]: (lambda p=p: parse_statuspage(get_json(p["url"].rstrip("/") + "/api/v2/incidents/unresolved.json",
                                                               timeout=20), p["name"], p["url"]))
            for p in STATUSPAGES},

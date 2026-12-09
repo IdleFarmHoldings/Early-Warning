@@ -1230,6 +1230,8 @@
   },
   "incidents": {
     "_comment": "Incident triage (collector/incidents.py): proximity x velocity x criticality. Info = board only; Warning = Early warning channel; Critical = both channels.",
+    "reactive_platforms": ["Apple"],
+    "_reactive_platforms": "Platforms the family relies on every day: their outages (Warning, confirmed by the provider's status page or 3+ outlets) also go to the Confirmed-only channel at priority 4, no emergency alarm. Apple added 9 Dec 2026 (Apple Pay).",
     "feeds": [
       "cloud",
       "cyber_au",
@@ -1471,7 +1473,8 @@
     ]
   },
   "firsthand": {
-    "_comment": "First-hand sources (collector/firsthand.py). Status pages: Google Cloud, AWS, Azure and these Atlassian Statuspages. A BIG incident (the provider's top severity) joins incident triage as an official report and can push the one-off outage Warning. ukmto_probe: pages fetched and sampled into data/probe/ until a UKMTO parser is written; never alerts.",
+    "_comment": "First-hand sources (collector/firsthand.py). Status pages: Google Cloud, AWS, Azure, Apple (Australia, apple_status) and these Atlassian Statuspages. A BIG incident (the provider's top severity) joins incident triage as an official report and can push the one-off outage Warning. ukmto_probe: pages fetched and sampled into data/probe/ until a UKMTO parser is written; never alerts.",
+    "apple_status": "https://www.apple.com/support/systemstatus/data/system_status_en_AU.js",
     "statuspages": [
       {"name": "Cloudflare", "url": "https://www.cloudflarestatus.com"}
     ],

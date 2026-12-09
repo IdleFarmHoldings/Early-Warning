@@ -101,3 +101,74 @@ def test_status_page_never_makes_critical_without_news():
     status = [F._inc("AWS", "AWS: Connectivity issues", True, NOW, "", where="ec2-ap-southeast-2", au=True)]
     s = I.triage({}, NOW, {}, status=status)[0]
     assert s["target"] == "Amazon Web Services" and s["severity"] == "Warning"
+
+
+# Apple's Australian status data as seen from GitHub's servers on 9 Dec 2026 (trimmed; non-breaking spaces as served).
+APPLE_TODAY = ('{"drMessage":null,"services":[{"serviceName":"App Store","redirectUrl":null,"events":[{"messageId":"2000005842",'
+               '"statusType":"Outage","message":"Users experienced a problem with all services.","epochStartDate":1796776620000,'
+               '"epochEndDate":1796795700000,"usersAffected":"Some users were affected","affectedServices":["App Store","App Store",'
+               '"Apple Music","Apple Music","Apple TV","Apple TV","Podcasts","Podcasts","iTunes Store","iTunes Store"],'
+               '"eventStatus":"resolved"}]},{"serviceName":"Apple Pay","redirectUrl":null,"events":[]},'
+               '{"serviceName":"Apple Music","redirectUrl":null,"events":[{"messageId":"2000005842","statusType":"Outage",'
+               '"message":"Users may have experienced intermittent issues with this service.","epochStartDate":1796776620000,'
+               '"affectedServices":["App Store","Apple Music"],"eventStatus":"resolved"}]}]}').encode("utf-8")
+
+
+def _apple(events):
+    import json
+    return json.dumps({"drMessage": None, "services": events}).encode("utf-8")
+
+
+def test_apple_resolved_outage_is_not_active():
+    assert F.parse_apple(APPLE_TODAY) == []
+    assert F.parse_apple(b"jsonCallback(" + APPLE_TODAY + b");") == []  # older wrapped format still reads
+
+
+def test_apple_ongoing_outage_of_a_key_service_is_big_and_australian():
+    ongoing = APPLE_TODAY.replace(b'"resolved"', b'"ongoing"')
+    inc = F.parse_apple(ongoing)
+    assert len(inc) == 1, "one event listed under several services is one incident"
+    i = inc[0]
+    assert i["big"] and i["au"] and i["provider"] == "Apple"
+    assert i["title"].startswith("Apple outage: App Store, Apple Music, Apple TV and 2 more.")
+    assert i["started"] == "2026-12-09T00:37:00Z"
+
+
+def test_apple_pay_outage_is_big_but_one_minor_service_or_an_issue_is_not():
+    pay = F.parse_apple(_apple([{"serviceName": "Apple Pay & Wallet", "events": [
+        {"messageId": "1", "statusType": "Outage", "message": "Some users are unable to make payments.", "eventStatus": "ongoing"}]}]))
+    assert pay[0]["big"] and "Apple Pay & Wallet" in pay[0]["title"]
+    music = F.parse_apple(_apple([{"serviceName": "Apple Music radio", "events": [
+        {"messageId": "2", "statusType": "Outage", "message": "x", "eventStatus": "ongoing"}]}]))
+    assert music and not music[0]["big"]
+    issue = F.parse_apple(_apple([{"serviceName": "iCloud Mail", "events": [
+        {"messageId": "3", "statusType": "Issue", "message": "slow", "eventStatus": "ongoing"}]}]))
+    assert issue and not issue[0]["big"]
+    maint = F.parse_apple(_apple([{"serviceName": "Apple Pay", "events": [
+        {"messageId": "4", "statusType": "Maintenance", "message": "x", "eventStatus": "upcoming"}]}]))
+    assert maint == []
+
+
+def test_apple_format_change_is_an_error_not_silence():
+    import pytest
+    for bad in (b"<html>not json</html>", b'{"drMessage":null}'):
+        with pytest.raises(ValueError):
+            F.parse_apple(bad)
+
+
+def test_apple_status_outage_reaches_both_channels_without_the_alarm():
+    """User's choice, 9 Dec 2026: the family uses a lot of Apple devices, and Apple Pay going down matters."""
+    status = F.parse_apple(_apple([{"serviceName": "Apple Pay & Wallet", "events": [
+        {"messageId": "1", "statusType": "Outage", "message": "Some users are unable to make payments.", "eventStatus": "ongoing"}]}]))
+    state = {}
+    scored = I.triage({}, NOW, state, status=status)
+    s = {x["target"]: x for x in scored}["Apple"]
+    assert s["severity"] == "Warning" and s["measured"]
+    a = I.incident_alerts(scored, state, NOW, first_run=False)
+    assert len(a) == 1 and a[0]["channels"] == ["proactive", "reactive"] and a[0]["priority"] == 4
+    assert "Apple Pay may not work" in a[0]["message"] and "Apple Pay & Wallet" in a[0]["message"] and ".." not in a[0]["message"]
+    assert len(a[0]["message"]) <= 390
+    # a small Apple hiccup stays off phones entirely
+    small = F.parse_apple(_apple([{"serviceName": "Apple Books", "events": [
+        {"messageId": "2", "statusType": "Outage", "message": "x", "eventStatus": "ongoing"}]}]))
+    assert I.incident_alerts(I.triage({}, NOW, {}, status=small), {}, NOW, first_run=False) == []

@@ -49,6 +49,8 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   not enough. A Microsoft-type platform outage is a Warning. A confirmed hack of a big Australian company that many
   people use (supermarket, bank, telco, fuel, health, government; tier 3+) also goes to the Confirmed-only channel,
   at priority 4 with no emergency alarm (user's choice, 4 Dec 2026).
+  Apple outages also go to the Confirmed-only channel at priority 4, no alarm (`incidents.reactive_platforms`, user's
+  choice 9 Dec 2026: many Apple devices, Apple Pay), but only when Apple's own status page agrees or 3+ outlets report it.
 - News alone never sets off the emergency alarm (priority 5, both channels, repeats). Critical also needs something
   measured or first-hand to agree: our own telemetry (carrier drop, SA grid demand collapse) or a provider's status
   page. A news-only incident that would be Critical goes out once as a Warning saying so, and is marked
@@ -82,9 +84,10 @@ file format or alert rule they depend on, update the prompts too (or tell the us
 
 ## First-hand sources
 
-- `collector/firsthand.py`: providers' own status pages (Google Cloud, AWS, Azure, Cloudflare). Only a BIG
+- `collector/firsthand.py`: providers' own status pages (Google Cloud, AWS, Azure, Cloudflare, Apple Australia). Only a BIG
   incident (the provider's top severity) joins incident triage, as one official report: it can push the usual
-  one-off Warning, never Critical on its own. Small ones are listed in `brief.json` `status_pages`.
+  one-off Warning, never Critical on its own. Small ones are listed in `brief.json` `status_pages`. Apple: BIG = an ongoing "Outage" touching
+  Apple Pay / Apple Account / iCloud / iMessage / App Store and similar, or 3+ services.
 - UKMTO: probe only (`latest.json` `ukmto`, samples in `data/probe/` on live-data) until a parser is written.
 - Downdetector is not used: no public API, and its terms forbid scraping.
 

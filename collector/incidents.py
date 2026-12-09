@@ -70,7 +70,7 @@ TARGETS = [
     (2, "Microsoft", r"\b(Microsoft( 365)?|Office 365|Outlook|Teams|Azure|Windows|Entra)\b"),
     (2, "Amazon Web Services", r"\b(AWS|Amazon Web Services)\b"),
     (2, "Google", r"\b(Google Cloud|Gmail|Google Workspace|Android)\b"),
-    (2, "Apple", r"\b(iCloud|Apple Pay|iOS|Apple)\b"),
+    (2, "Apple", r"\b(iCloud|Apple Pay|Apple Wallet|Apple ID|Apple Account|iMessage|FaceTime|iOS|Apple)\b"),
     (2, "CrowdStrike", r"\bCrowdStrike\b"),
     (2, "Meta", r"\b(Meta|Facebook|WhatsApp|Instagram)\b"),
     (2, "AI platforms", r"\b(OpenAI|ChatGPT|Anthropic|Claude)\b"),
@@ -281,6 +281,12 @@ def score(c, prev=None, now=None):
 
 
 RANK = {"Info": 0, "Warning": 1, "Critical": 2}
+# What to do when a platform the family relies on goes down (see reactive_platforms in config).
+PLATFORM_ADVICE = {
+    "Apple": {"outage": "Apple Pay, iCloud or the App Store may not work for a while: carry a physical bank card or some cash.",
+              "attack": "Ignore emails or texts asking for your Apple Account password or codes, and carry a physical "
+                        "bank card in case Apple Pay stops working."},
+}
 
 
 def triage(news, now, state, telecom=None, local=None, status=None):
@@ -338,20 +344,40 @@ def incident_alerts(scored, state, now, first_run):
         # emergency alarm off does not keep it off this channel; the alarm itself stays off (priority 4).
         au_hack = (not crit and s.get("attack") and s["confirmed"] and s["criticality"] >= 3
                    and s["proximity"] >= 2 and s.get("au_proof", False))
-        channels = ["proactive", "reactive"] if (crit or au_hack) else ["proactive"]
+        # Platforms the family leans on every day (config incidents.reactive_platforms; Apple, user's choice 9 Dec 2026:
+        # many Apple devices, and Apple Pay going down means no card on the phone) also go to the Confirmed-only
+        # channel at priority 4, no emergency alarm. That channel must stay trustworthy, so it needs Apple's own
+        # status page to agree, or 3+ outlets reporting it live; one-off commentary stays on Early warning.
+        platform = s["target"] in CFG.get("reactive_platforms", [])
+        platform_ok = (platform and not crit and s["confirmed"] and not s.get("winding_down")
+                       and (s.get("measured") or s["outlets"] >= 3))
+        channels = ["proactive", "reactive"] if (crit or au_hack or platform_ok) else ["proactive"]
         top = s["headlines"][0]["title"] if s["headlines"] else ""
         where = {3: "in SA", 2: "in Australia", 1: "worldwide"}.get(s["proximity"], "")
         unclear = s["proximity"] == 2 and not s.get("au_proof", True)
         if unclear:
             where = ""  # only an Australian outlet carrying it: don't claim it is happening here
         what = "cyber attack" if s.get("attack") else "outage"
-        advice = ("Be wary of emails or texts about it, and keep some cash handy in case payments are affected."
+        advice = (PLATFORM_ADVICE.get(s["target"], {}).get("attack" if s.get("attack") else "outage")
+                  if platform else None) or ("Be wary of emails or texts about it, and keep some cash handy in case payments are affected."
                   if s.get("attack") else "Use cash and phone calls as backup." if s["criticality"] >= 3
                   else "Use phone or SMS for anything urgent.")
         firsthand = [h for h in s["headlines"] if h["pub"].endswith("status page")]
         if firsthand and s["reports"] == len(firsthand):
             # Only the provider's own status page so far: say so plainly instead of "1 reports from 1 outlets".
             h = firsthand[0]
+            if platform and not s.get("attack"):
+                # e.g. "Apple outage: App Store, Apple Music and 3 more. Users are experiencing a problem. Confirmed on
+                # Apple's own status page. ..." Apple Pay advice only when Apple Pay is on the list.
+                core = h["title"].split(": ", 1)[-1].rstrip(" .")
+                pay = re.search(r"Apple Pay|Wallet", core, re.I)
+                tip = ("Apple Pay may not work: carry a physical bank card or some cash." if pay else
+                       "Apple Pay is not on the list, but a physical bank card is a good backup today.")
+                out.append({"key": key, "channels": channels, "category": "cyber",
+                            "title": f"{s['target']}: {what} {where}".strip()[:90],
+                            "message": f"{core}. Confirmed on {s['target']}'s own status page. {tip} Check the board."[:390],
+                            "priority": 5 if crit else 4, "confirmed": True, "tags": ["warning"]})
+                continue
             out.append({"key": key, "channels": channels, "category": "cyber",
                         "title": f"{s['target']}: {what} {where}".strip()[:90],
                         "message": (f"{h['title']}. The company has declared a major incident on its own status page, "
