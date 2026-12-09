@@ -1,11 +1,22 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [],
+  "acsc": [
+    "Information security manual (December 2026) - cyber.gov",
+    "Acting now on post-quantum cryptography | cyber.gov.au - cyber.gov",
+    "Recent experiences of AI-enabled offensive security tools - cyber.gov",
+    "Report Cyber - cyber.gov",
+    "Guidelines for cyber security incidents | cyber.gov.au - cyber.gov"
+  ],
   "aircraft_flags": {
     "gps_gulf": {
-      "median": 7,
+      "median": 7.0,
       "status": "ANOMALY",
-      "value": 33
+      "value": 34
+    },
+    "raaf": {
+      "median": 0.0,
+      "status": "ANOMALY",
+      "value": 4
     }
   },
   "analyst": {
@@ -292,20 +303,17 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {
-    "acsc": "HTTPError: HTTP Error 429: Too Many Requests",
-    "maritime": "TimeoutError: "
-  },
+  "failed_sources": {},
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-09T12:21:00Z",
+  "generated_at": "2026-12-09T12:24:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 13,
-    "Black Sea": 33,
-    "Israel & Eastern Mediterranean": 1,
+    "Baltic / Kaliningrad": 16,
+    "Black Sea": 18,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 1,
-    "Persian Gulf": 33,
+    "Persian Gulf": 34,
     "South Australia": 0,
-    "Sydney / NSW": 0,
+    "Sydney / NSW": 4,
     "Taiwan Strait": 0
   },
   "incidents": [
@@ -393,6 +401,17 @@
     },
     {
       "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "Hackers poison websites with a pixel that sends AI agents haywire",
+        "Hackers compromise five servers at Australia's Megaport cloud unit amid AI-fuelled wave of corporate breaches"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Hackers"
+    },
+    {
+      "attack_reported": true,
       "confirmed": false,
       "headlines": [
         "Australia flags AI-driven cyberattack surge after breaches hit major companies"
@@ -425,9 +444,8 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "Iran 'highly likely' behind a cyberattack in July: UK minister",
         "Iran 'highly likely' behind global cyberattack that disrupted UK industrial firm"
       ],
       "needs_confirming": false,
@@ -443,26 +461,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "AI-Powered Penetration Testing"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Hackers poison websites with a pixel that sends AI agents haywire"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Hackers"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Dan Jarvis Says Iranian State Actors “Highly Likely” Behind July Cyberattack: 8 outlets compared"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Dan Jarvis"
     },
     {
       "attack_reported": false,
@@ -535,16 +533,16 @@
       "Mount Lofty Ranges": "High / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 25,
+    "fires_active": 24,
     "fuel": {
-      "brent_aud": 134.5,
-      "change_pct": -3.5,
+      "brent_aud": 134.4,
+      "change_pct": -3.6,
       "pump_cents": -3,
       "week_ago_aud": 139.4
     },
-    "grid_demand_fall_pct": 4.4,
-    "grid_demand_mw": 1374,
-    "grid_demand_usual_mw": 1426,
+    "grid_demand_fall_pct": 4.2,
+    "grid_demand_mw": 1377,
+    "grid_demand_usual_mw": 1412,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -605,23 +603,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.08,
-      "price": 0.6585
+      "change_pct": 0.09,
+      "price": 0.6586
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.72,
-      "price": 88.28
+      "change_pct": -2.64,
+      "price": 88.35
     },
     "Gold": {
       "big_move": false,
       "change_pct": -0.03,
-      "price": 3795.9
+      "price": 3795.8
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 4.03,
-      "price": 22.71
+      "change_pct": 3.89,
+      "price": 22.68
     }
   },
   "national_shocks": {
@@ -639,7 +637,7 @@
     "ai_hack": [
       "AI-Powered Penetration Testing Tool Becomes Cyber Attack Threat - Campus Technology",
       "Australia's cyberattack wave: Are AI agents giving hackers a new weapon against major companies? - شبكة تواصل الإخبارية",
-      "Iran 'highly likely' behind a cyberattack in July: UK minister - TRT World"
+      "Australia Joins Global Wave Of AI-Driven Cyberattacks - BusinessToday Malaysia"
     ],
     "airspace": [
       "Air traffic resumes at Riyadh airport after temporary suspension - Roya News",
@@ -649,7 +647,7 @@
     "avian_au": [
       "New Grants To Help WA Vets Prepare For Bird Flu - Mirage News",
       "The AusSMC's Top 10 science stories 2026 - Scimex",
-      "Fourth outbreak of bird flu in Driffield area - BBC"
+      "State Government of Western Australia - New Grants to Help WA Vets Prepare for Bird Flu - www.foodmarket.com"
     ],
     "aviation_halt": [
       "Lawmakers propose $12.5 billion in new funding for FAA air traffic control - Reuters",
@@ -698,13 +696,13 @@
     ],
     "cyber_ot": [
       "'Of extreme gravity': Hacked freezers in Europe expose a blind spot in America's food, blood, and medicine supply - Fortune",
-      "Shop freezers in seven European countries hit by cyber-attack - BBC",
-      "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian"
+      "UK operation wards off risk of cyber-attack on supermarket fridges and freezers - The Guardian",
+      "Tens of thousands of UK fridges secured from hackers in secret nationwide operation - BBC"
     ],
     "cyber_state": [
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
-      "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
+      "Sandworm Blamed for Wiper Attack on Polish Power Grid - Dark Reading"
     ],
     "cyber_supply": [
       "Microsoft warns of critical zero-day vulnerability in business email service allowing account hijacking and surveillance - Escudo Digital",
@@ -738,10 +736,10 @@
     ],
     "gulf_strikes": [
       "Houthis strike landmark skyscraper in Riyadh, wounding 13 - The Australian",
-      "Houthi projectile hits Riyadh’s Kingdom Tower, wounding 13 - Israel Hayom",
       "Smoke seen rising near Riyadh’s Kingdom Center Tower after suspected Houthi attack - CNN",
       "Houthi strike on Riyadh tower injures 13 as U.S. doubles down on Iran oil sanctions - CNBC",
-      "Houthis strike Riyadh’s Al Faisaliah Tower and power plant on Saudi resort island | Saudi Arabia - The Guardian"
+      "Houthis strike Riyadh’s Al Faisaliah Tower and power plant on Saudi resort island | Saudi Arabia - The Guardian",
+      "Houthi projectile hits Riyadh’s Kingdom Tower, wounding 13 - Israel Hayom"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -755,8 +753,8 @@
     ],
     "medicine_shortage": [
       "Study finds overseas interns key to addressing workforce shortage - PharmacyToday.co.nz",
-      "Supermarket favourite pushed up to $4 as shortage hits Coles, Woolworths - Yahoo Lifestyle Australia",
-      "Two common medications used by millions face shortage - Daily Express"
+      "Worker makes $2,700 a shift after quitting Aussie city for remote job - Yahoo News Australia",
+      "Supermarket favourite pushed up to $4 as shortage hits Coles, Woolworths - Yahoo Lifestyle Australia"
     ],
     "mobilisation": [
       "Russia ups overseas recruitment to avoid mobilization, says Ukraine - TVP World",
@@ -819,9 +817,9 @@
     "strikes": [
       "US forces strike Iranian sea drone laying mines in Hormuz - Arab News",
       "U.S. Forces Kill 2 in Strike on Alleged Drug Boat in the Caribbean - USNI News",
-      "Ethiopia first known foreign user of Wing Loong III drone, IISS says - DNE Africa",
       "US forces destroy 2nd Iranian mine-laying sea drone in Strait of Hormuz, says CENTCOM - Anadolu Ajansı",
-      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle"
+      "US military reportedly repelled drones at UK air base - Eastern Riverina Chronicle",
+      "Ethiopia first known foreign user of Wing Loong III drone, IISS says - DNE Africa"
     ]
   },
   "prediction_markets": [
@@ -1148,7 +1146,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 33 vs usual 7",
+          "detail": "gps_gulf 34 vs usual 7.0",
           "name": "GPS jamming spike (Gulf / Israel)"
         },
         {
@@ -1161,8 +1159,9 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
+      "convergence": "Two different kinds of sign are showing together (military air and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and ",
       "domains": [
+        "Military air",
         "Mobilisation"
       ],
       "key": "taiwan",
@@ -1170,10 +1169,14 @@
         {
           "detail": "Taiwan reservist receives jail term for cosmetic surgery trip to China",
           "name": "Mobilisation / reservist reports (China or Taiwan)"
+        },
+        {
+          "detail": "raaf 4 vs usual 0.0",
+          "name": "Military airlift or RAAF surge"
         }
       ],
-      "score": 15,
-      "trend": "steady"
+      "score": 25,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1195,12 +1198,12 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
-          "detail": "European defence stocks +6.2% vs market over 5 days",
+          "detail": "European defence stocks +6.1% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
         }
       ],
       "score": 20,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1219,10 +1222,25 @@
       "trend": "steady"
     },
     {
-      "band": "Low",
+      "band": "Elevated",
+      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia",
+      "domains": [
+        "Cyber",
+        "Undersea cables"
+      ],
       "key": "ausinfra",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "Report Cyber - cyber.gov",
+          "name": "New Australian cyber alert (ACSC)"
+        },
+        {
+          "detail": "China vessel LIAN YANG HU ~270 min",
+          "name": "Foreign vessel loitering over Australian cable corridors"
+        }
+      ],
+      "score": 35,
+      "trend": "up"
     },
     {
       "band": "Elevated",
@@ -1245,10 +1263,11 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (australian incidents and ransomware). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat le",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (australian incidents, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewall",
       "domains": [
         "Australian incidents",
+        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -1258,12 +1277,16 @@
           "name": "Australian ransomware victims above normal"
         },
         {
+          "detail": "Report Cyber - cyber.gov",
+          "name": "New Australian cyber alert (ACSC)"
+        },
+        {
           "detail": "Australia's Woolworths says online services remain offline after cyberattack",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 20,
-      "trend": "down"
+      "score": 30,
+      "trend": "up"
     },
     {
       "band": "Elevated",
@@ -1294,7 +1317,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": -1.72,
-    "defence_eu": 6.16,
+    "defence_eu": 6.14,
     "defence_us": 4.35,
     "pandemic": 0.05
   },
@@ -1305,7 +1328,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-09 12:22:00"
+    "stamp": "2026-12-09 12:28:00"
   },
   "status_pages": [
     {
@@ -1320,10 +1343,10 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
-    "Optus": 0.0,
+    "Optus": 2.1,
     "TPG": 0.4,
-    "Telstra": 0.4,
-    "Vodafone": 0.0
+    "Telstra": 0.5,
+    "Vodafone": 5.6
   },
   "us_departure_orders": [
     "Belarus"
@@ -1358,7 +1381,24 @@
     "Vietnam": 1,
     "Yemen": 4
   },
-  "watching": [],
+  "watching": [
+    {
+      "active": true,
+      "first_seen": "2026-12-09T12:24:00Z",
+      "last_seen": "2026-12-09T12:24:00Z",
+      "region": "the Middle East",
+      "text": "GPS jamming over Persian Gulf: 34% of 65 aircraft affected for 45+ min (usual ~7.0%)",
+      "what": "GPS jamming"
+    },
+    {
+      "active": true,
+      "first_seen": "2026-12-09T12:24:00Z",
+      "last_seen": "2026-12-09T12:24:00Z",
+      "region": "Australia and PNG",
+      "text": "4 RAAF aircraft broadcasting (usual ~0.0)",
+      "what": "unusual military flights"
+    }
+  ],
   "who": [
     "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
     "Arboviral diseases (chikungunya, dengue, Zika) - Global",
