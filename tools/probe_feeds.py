@@ -31,6 +31,10 @@ OBI = "https://www.sahealth.sa.gov.au/wps/themes/html/Portal/js/OBI_DATA/"
 AMB_PAGE = ("https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/about+us/our+performance/"
             "our+hospital+dashboards/about+the+ambulance+service+dashboard/ambulance+service+dashboard")
 CANDIDATES = [("amb", OBI + f"json/MHS{n:03d}.json") for n in range(1, 7)]
+# Apple (Dec 2026): Apple's own system status data, Australian page first, to confirm Apple Pay / iCloud outages.
+CANDIDATES = [("apple", "https://www.apple.com/support/systemstatus/data/system_status_en_AU.js"),
+              ("apple", "https://www.apple.com/au/support/systemstatus/data/system_status_en_AU.js"),
+              ("apple", "https://www.apple.com/support/systemstatus/data/system_status_en_US.js")]
 
 for group, url in CANDIDATES:
     for ua_name, ua in (("collector", COLLECTOR_UA),):
@@ -38,8 +42,10 @@ for group, url in CANDIDATES:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=40) as r:
-                body = r.read(400 if group != "amb" else 3_000_000)
+                body = r.read(400 if group not in ("amb", "apple") else 3_000_000)
                 res = f"{r.status} {r.headers.get('Content-Type')} | {body[:300]!r}"
+                if group == "apple":
+                    res = f"{r.status} {r.headers.get('Content-Type')} {len(body)} bytes | {body[:2500]!r}"
                 if group == "amb":
                     import re
                     txt = body.decode("utf-8", "replace")
