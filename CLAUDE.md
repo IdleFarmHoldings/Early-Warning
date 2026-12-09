@@ -51,6 +51,9 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   at priority 4 with no emergency alarm (user's choice, 4 Dec 2026).
   Apple outages also go to the Confirmed-only channel at priority 4, no alarm (`incidents.reactive_platforms`, user's
   choice 9 Dec 2026: many Apple devices, Apple Pay), but only when Apple's own status page agrees or 3+ outlets report it.
+  Incidents are grouped by target ("Banking & payments"), but each remembers the companies already told (4th field of
+  `cooldown["inc-…"]`): a new company named in 2+ live reports (or in an attack report) re-alerts as a new incident.
+  The analysis also runs a "missed incident check" against `recent_alerts` (9 Dec 2026: the NAB attack never pushed).
 - News alone never sets off the emergency alarm (priority 5, both channels, repeats). Critical also needs something
   measured or first-hand to agree: our own telemetry (carrier drop, SA grid demand collapse) or a provider's status
   page. A news-only incident that would be Critical goes out once as a Warning saying so, and is marked
