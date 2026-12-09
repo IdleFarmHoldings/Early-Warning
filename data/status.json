@@ -1,6 +1,10 @@
 {
   "actions": [
     {
+      "action": "Ignore any text, email or call about NAB, your account being locked or a refund; use only the NAB app or type nab.com.au yourself, and keep a little cash on hand this week.",
+      "reason": "Scammers follow bank outages fast, and a second attack could knock online banking out again."
+    },
+    {
       "action": "Check your bank and card statements this week, and treat any text or email about a parcel, Woolworths order or rewards points as fake unless you open the app or website yourself.",
       "reason": "Some Australia Post hack victims are reporting suspicious card activity, and scammers have names, addresses and emails from both the Australia Post and Woolworths hacks."
     },
@@ -45,23 +49,23 @@
       "confidence": "high",
       "key": "cyber",
       "name": "Cyber & infrastructure",
-      "score": 3.6,
+      "score": 3.8,
       "sources": [
+        {
+          "title": "ABC: Cyber attack behind NAB online banking outage",
+          "url": "https://www.abc.net.au/news/2026-12-09/nab-online-banking-down-with-company-racing-to-restore-services/107481196"
+        },
+        {
+          "title": "SBS: NAB services restored after cyber attack",
+          "url": "https://www.sbs.com.au/news/article/nab-customers-experiencing-outage/35hhtyot2"
+        },
         {
           "title": "Woolworths Group cyber incident updates",
           "url": "https://woolworthsgroup.com.au/au/en/cyber-incident.html"
-        },
-        {
-          "title": "Globe and Mail: Apple services restored after brief outages",
-          "url": "https://theglobeandmail.com/world/article-apple-services-restored-after-brief-outages-globally/"
-        },
-        {
-          "title": "BleepingComputer: Australia Post discloses data breach affecting 5 million customers",
-          "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/"
         }
       ],
-      "summary": "Woolworths online shopping, its app and Everyday Rewards remain shut after its second hack; stores are open. Some Australia Post hack victims report suspicious card activity. That is a run of big Australian break-ins in a week (Monash IVF, Dan Murphy's, Woolworths, Australia Post), with the attackers not known. Overseas, Apple's App Store, Music and TV went down briefly today; Cloudflare denies a big outage, and nothing points to a hack. Phones, banks and payments here are normal. The suspected Iran and China campaigns are hypotheses: nothing officially links the Australian hacks to either, and many items the collector filed under them are general AI-security news, not attacks.",
-      "trend": "steady"
+      "summary": "NAB says a cyber attack knocked its internet banking and app offline on Wednesday evening; services are restored and it says there is no evidence of a data breach. Reports say the cause was a flood of traffic meant to overload its systems (a DDoS attack) and that two other major banks fended off attacks; who did it is not known. Woolworths online shopping, its app and Everyday Rewards remain shut after its second hack; stores are open. Some Australia Post hack victims report suspicious card activity. That is a run of big Australian break-ins in a week (Monash IVF, Dan Murphy's, Woolworths, Australia Post), with the attackers not known. Overseas, Apple's App Store, Music and TV went down briefly today; Cloudflare denies a big outage, and nothing points to a hack. Phones, banks and payments here are normal. The suspected Iran and China campaigns are hypotheses: nothing officially links the Australian hacks to either, and many items the collector filed under them are general AI-security news, not attacks.",
+      "trend": "up"
     },
     {
       "confidence": "high",
@@ -175,11 +179,12 @@
         }
       ],
       "drivers": [
+        "NAB online banking was knocked offline by a cyber attack on Wednesday evening (now restored, no data taken, attacker unknown), and reports say two other big banks fended off attacks.",
         "Woolworths online shopping is still off after its second hack, and some Australia Post hack victims report suspicious card activity. Who is behind either is not known.",
         "That is four big Australian break-ins in a week. A suspected Iran campaign and a suspected China campaign (China's is blamed by governments, aiming at footholds in power, water and phone networks) are hypotheses; nothing officially ties these Australian hacks to either so far."
       ],
       "key": "cyber",
-      "likelihood": 32,
+      "likelihood": 35,
       "prev_likelihood": 32,
       "scenarios": [
         {
@@ -199,7 +204,7 @@
         }
       ],
       "title": "Cyber attacks on Australian services",
-      "trend": "steady"
+      "trend": "up"
     },
     {
       "actions": [
@@ -807,13 +812,20 @@
       "scenario": "cyber",
       "date": "2026-12-09",
       "so_what": "No effect on us so far."
+    },
+    {
+      "eventKey": "nab-ddos-outage-2026-12-09",
+      "title": "A cyber attack knocked NAB internet banking and its app offline for some hours; NAB says services are restored and no customer data was taken (a hack; attacker not known)",
+      "scenario": "cyber",
+      "date": "2026-12-09",
+      "so_what": "If you bank with NAB, keep a little cash handy and ignore messages about the outage; use only the NAB app."
     }
   ],
-  "headline": "Woolworths online shopping is still off after its second hack, and scam messages using Australia Post and Woolworths customer details are likely; nothing new threatens us at home.",
+  "headline": "A cyber attack knocked NAB online banking and its app offline this evening; NAB says it is back and no customer data was taken, but expect scam messages about it.",
   "level": 3,
   "levelName": "Elevated",
   "nextCheck": "2026-12-10T04:39:00+10:30",
-  "summary": "Woolworths online shopping, its app and Everyday Rewards are still switched off; stores are open. Some Australia Post hack victims report suspicious card activity, so watch your statements. In the Gulf, a Houthi missile damaged Riyadh's Kingdom Tower and hurt 13 people, but no oil export site or US base was hit and oil is slightly cheaper. Apple's App Store, Music and TV went down briefly overseas today (a fault, not a hack). At home: fire danger eases to Moderate tomorrow, Friday reaches about 32 C, and power, phones and fuel are normal.",
+  "summary": "NAB internet banking and its app went down on Wednesday evening; NAB says a cyber attack was behind it, services are restored and there is no sign customer data was taken. Reports say two other big banks fended off attacks. Woolworths online shopping is still off after its second hack, and some Australia Post hack victims report suspicious card activity. At home, fire danger eases to Moderate tomorrow and power, phones and fuel are normal.",
   "trend": "steady",
-  "updatedAt": "2026-12-09T16:45:00+10:30"
+  "updatedAt": "2026-12-09T23:05:00+10:30"
 }
