@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T12:06:00Z",
+  "generated_at": "2026-12-09T12:21:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -31,7 +31,7 @@
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
       "score": 25,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -112,7 +112,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 31 vs usual 7",
+          "detail": "gps_gulf 33 vs usual 7",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
@@ -131,7 +131,7 @@
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
       "score": 20,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Military air",
@@ -392,17 +392,16 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (markets, mobilisation and undersea cables). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
       "domains": [
         "Markets",
-        "Mobilisation",
-        "Undersea cables"
+        "Mobilisation"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "Musiyenko says mobilization in Russia is key to forecasting the war after spring 2027",
+          "detail": "Russia ups overseas recruitment to avoid mobilization, says Ukraine",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation / reservist reports (Russia / NATO)",
@@ -410,26 +409,18 @@
           "weight": 15
         },
         {
-          "detail": "European defence stocks +6.1% vs market over 5 days",
+          "detail": "European defence stocks +6.2% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
           "short": "European defence stocks outperforming",
           "weight": 5
-        },
-        {
-          "detail": "Russia vessel TSIRKON ~231 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Russian / Chinese vessels loitering over Baltic cables",
-          "short": "Russian / Chinese vessels loitering…",
-          "weight": 10
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 30,
-      "trend": "steady",
+      "score": 20,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -493,6 +484,12 @@
         },
         {
           "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Russian / Chinese vessels loitering over Baltic cables",
+          "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
           "id": "cablenews",
           "name": "Baltic undersea cable damage reported",
           "weight": 10
@@ -515,7 +512,7 @@
       "key": "nuclear",
       "lit": [
         {
-          "detail": "Musiyenko says mobilization in Russia is key to forecasting the war after spring 2027",
+          "detail": "Russia ups overseas recruitment to avoid mobilization, says Ukraine",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation reports (any major power)",
@@ -574,35 +571,15 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber",
-        "Undersea cables"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "domains": [],
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Report Cyber - cyber.gov",
-          "domain": "Cyber",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "short": "New Australian cyber alert",
-          "weight": 15
-        },
-        {
-          "detail": "China vessel LIAN YANG HU ~270 min; Hong Kong vessel FOREVER CORDIALITY ~118 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "short": "Foreign vessel loitering over…",
-          "weight": 20
-        }
-      ],
+      "lit": [],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 35,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Communications",
@@ -623,6 +600,12 @@
           "weight": 25
         },
         {
+          "domain": "Cyber",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "weight": 15
+        },
+        {
           "domain": "Mobilisation",
           "id": "adf",
           "name": "ADF reserves called out",
@@ -633,6 +616,12 @@
           "id": "masscas",
           "name": "Mass casualty / Code Brown declared in Australia",
           "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "weight": 20
         },
         {
           "domain": "Undersea cables",
@@ -737,11 +726,10 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (australian incidents, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (australian incidents and ransomware). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
         "Australian incidents",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -755,14 +743,6 @@
           "weight": 10
         },
         {
-          "detail": "Report Cyber - cyber.gov",
-          "domain": "Official alerts",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "short": "New Australian cyber alert",
-          "weight": 10
-        },
-        {
           "detail": "Australia's Woolworths says online services remain offline after cyberattack",
           "domain": "Australian incidents",
           "id": "au",
@@ -773,8 +753,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 30,
-      "trend": "steady",
+      "score": 20,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -799,6 +779,12 @@
           "id": "ics",
           "name": "Spike in scanning of industrial-control systems",
           "weight": 15
+        },
+        {
+          "domain": "Official alerts",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "weight": 10
         },
         {
           "domain": "State actors",
