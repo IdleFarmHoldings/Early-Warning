@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:16:00Z",
+  "generated_at": "2026-12-09T13:32:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -389,24 +389,15 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Markets",
-        "Mobilisation"
+        "Markets"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "Russia ups overseas recruitment to avoid mobilization, says Ukraine",
-          "domain": "Mobilisation",
-          "id": "mob",
-          "name": "Mobilisation / reservist reports (Russia / NATO)",
-          "short": "Mobilisation / reservist reports",
-          "weight": 15
-        },
-        {
-          "detail": "European defence stocks +5.9% vs market over 5 days",
+          "detail": "European defence stocks +6.0% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
@@ -416,8 +407,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 20,
-      "trend": "steady",
+      "score": 5,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -429,6 +420,12 @@
           "domain": "Military air",
           "id": "air",
           "name": "Unusual military air activity (Eastern Europe)",
+          "weight": 15
+        },
+        {
+          "domain": "Mobilisation",
+          "id": "mob",
+          "name": "Mobilisation / reservist reports (Russia / NATO)",
           "weight": 15
         },
         {
@@ -501,26 +498,15 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and forecast markets jump on nuclear use.",
-      "domains": [
-        "Mobilisation"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
+      "domains": [],
       "key": "nuclear",
-      "lit": [
-        {
-          "detail": "Russia ups overseas recruitment to avoid mobilization, says Ukraine",
-          "domain": "Mobilisation",
-          "id": "mob",
-          "name": "Mobilisation reports (any major power)",
-          "short": "Mobilisation reports",
-          "weight": 15
-        }
-      ],
+      "lit": [],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 15,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -559,6 +545,12 @@
           "weight": 10
         },
         {
+          "domain": "Mobilisation",
+          "id": "mob",
+          "name": "Mobilisation reports (any major power)",
+          "weight": 15
+        },
+        {
           "domain": "Prediction markets",
           "id": "pm",
           "name": "Forecast markets jump on nuclear use",
@@ -568,11 +560,10 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
@@ -583,20 +574,12 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 15
-        },
-        {
-          "detail": "China vessel LIAN YANG HU ~318 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "short": "Foreign vessel loitering over…",
-          "weight": 20
         }
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 35,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Communications",
@@ -630,6 +613,12 @@
         },
         {
           "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "weight": 20
+        },
+        {
+          "domain": "Undersea cables",
           "id": "cablenews",
           "name": "Undersea cable damage reported (Australia / Pacific)",
           "weight": 10
@@ -657,9 +646,10 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: countries restricting medical supply exports, pandemic-response stocks outperforming (5 days) and chemical / nerve-agent attack or mass poisoning reported.",
+      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: pandemic-response stocks outperforming (5 days), chemical / nerve-agent attack or mass poisoning reported and australian medicine or ppe shortage reports.",
       "domains": [
-        "Health"
+        "Health",
+        "Trade"
       ],
       "key": "bio",
       "lit": [
@@ -678,19 +668,21 @@
           "name": "Unknown illness / pneumonia cluster reported",
           "short": "Illness cluster",
           "weight": 20
+        },
+        {
+          "detail": "Zimbabwe stands firm on January 2027 lithium concentrate export ban",
+          "domain": "Trade",
+          "id": "exports",
+          "name": "Countries restricting medical supply exports",
+          "short": "Medical export curbs",
+          "weight": 20
         }
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 35,
-      "trend": "steady",
+      "score": 55,
+      "trend": "up",
       "unlit": [
-        {
-          "domain": "Trade",
-          "id": "exports",
-          "name": "Countries restricting medical supply exports",
-          "weight": 20
-        },
         {
           "domain": "Markets",
           "id": "pharma",
@@ -757,7 +749,7 @@
           "weight": 10
         },
         {
-          "detail": "Australia's Woolworths says online services remain offline after cyberattack",
+          "detail": "National Australia Bank says cyberattack disrupts banking services",
           "domain": "Australian incidents",
           "id": "au",
           "name": "Major Australian cyber incident reported",
