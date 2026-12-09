@@ -7,13 +7,7 @@
     "Report Cyber - cyber.gov",
     "Guidelines for cyber security incidents | cyber.gov.au - cyber.gov"
   ],
-  "aircraft_flags": {
-    "gps_gulf": {
-      "median": 7,
-      "status": "ANOMALY",
-      "value": 43
-    }
-  },
+  "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
       "Defence readiness depends on civilian infrastructure",
@@ -116,7 +110,7 @@
       "online": 1,
       "total": 5
     },
-    "infocon": "green",
+    "infocon": "yellow",
     "kev": {
       "all": {
         "last_7d": 5,
@@ -190,8 +184,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "AI-driven hacking",
         "overloading websites (DDoS)",
+        "AI-driven hacking",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -298,15 +292,17 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-09T15:27:00Z",
+  "generated_at": "2026-12-09T15:42:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 27,
-    "Black Sea": 31,
-    "Israel & Eastern Mediterranean": 0,
+    "Baltic / Kaliningrad": 19,
+    "Black Sea": 8,
+    "Israel & Eastern Mediterranean": 2,
     "Korea": 0,
-    "Persian Gulf": 43,
+    "Persian Gulf": 21,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -316,8 +312,8 @@
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
-        "National Australia Bank says cyberattack disrupts banking services",
         "NAB internet banking knocked offline by cyberattack",
+        "National Australia Bank says cyberattack disrupts banking services",
         "NAB online banking outage leaves thousands unable to access accounts"
       ],
       "needs_confirming": true,
@@ -391,6 +387,16 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "Australia Post discloses data breach affecting millions"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Australia Post"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "Australia's cyberattack wave: Are AI agents giving hackers a new weapon against major companies?"
       ],
       "needs_confirming": false,
@@ -427,16 +433,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Hackers"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "America's telecom giants are holding off AI hackers — for now"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "America's"
     },
     {
       "attack_reported": true,
@@ -502,7 +498,7 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.6,
+    "China": 0.8,
     "Iran": 0.0,
     "Israel": 0.0,
     "Russia": 0.0,
@@ -511,9 +507,9 @@
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-10T01:00:00",
-      "avg_handover_min": 56,
-      "cleared_3h": 42,
+      "as_of": "2026-12-10T02:00:00",
+      "avg_handover_min": 55,
+      "cleared_3h": 40,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -535,16 +531,16 @@
       "Mount Lofty Ranges": "Moderate / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 23,
+    "fires_active": 24,
     "fuel": {
       "brent_aud": 134.2,
       "change_pct": -3.7,
       "pump_cents": -3,
       "week_ago_aud": 139.4
     },
-    "grid_demand_fall_pct": 2.7,
-    "grid_demand_mw": 1359,
-    "grid_demand_usual_mw": 1391,
+    "grid_demand_fall_pct": 3.7,
+    "grid_demand_mw": 1346,
+    "grid_demand_usual_mw": 1371,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -595,23 +591,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.43,
-      "price": 0.6608
+      "change_pct": 0.41,
+      "price": 0.6607
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.1,
-      "price": 88.84
+      "change_pct": -2.33,
+      "price": 88.64
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 1.03,
-      "price": 3836.4
+      "change_pct": 0.59,
+      "price": 3819.4
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -4.81,
-      "price": 20.78
+      "change_pct": -2.24,
+      "price": 21.34
     }
   },
   "national_shocks": {
@@ -632,9 +628,9 @@
       "Iran 'highly likely' behind a cyberattack in July: UK minister - TRT World"
     ],
     "airspace": [
-      "Air traffic resumes at Riyadh airport after temporary suspension - Roya News",
       "Iran war airspace closures added 73.3 million km and 68,605 flight hours for airlines, IATA study finds - i24NEWS",
-      "US-Iran war: Airspace closures added 73.3 million extra kilometres to flights in 2026 - Khaleej Times"
+      "US-Iran war: Airspace closures added 73.3 million extra kilometres to flights in 2026 - Khaleej Times",
+      "Two aerial objects enter northern Moldova; one vanishes from radar - Radio Moldova"
     ],
     "avian_au": [
       "New Grants To Help WA Vets Prepare For Bird Flu - Mirage News",
@@ -658,8 +654,8 @@
     ],
     "breach_au": [
       "Hacked in 31 minutes: why cyber-attacks are Australia’s new ‘norm’ – and what to do now to protect yourself - The Guardian",
-      "'No timeline' for return of online shopping at Australia's largest supermarket after cyber-attack - BBC",
-      "National Australia Bank says cyberattack disrupts banking services - Reuters"
+      "National Australia Bank says cyberattack disrupts banking services - Reuters",
+      "'No timeline' for return of online shopping at Australia's largest supermarket after cyber-attack - BBC"
     ],
     "cables": [
       "Can the Gulf achieve digital sovereignty without digital resilience? - Al Jazeera",
@@ -676,9 +672,14 @@
       "Cloudflare Denies Major Disruption Even As Apple Flags Outage - NET Stock Dips - Yahoo Finance",
       "Cloudflare Denies Widespread Outage as Apple Services Briefly Falter, NET Stock Slides 4% - BigGo Finance"
     ],
+    "cyber_attrib": [
+      "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
+      "FBI Warns AI Is Letting Hackers Strike in Under Three Hours - Dawan Africa",
+      "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure - The Hacker News"
+    ],
     "cyber_au": [
       "'No timeline' for return of online shopping at Australia's largest supermarket after cyber-attack - BBC",
-      "National Australia Bank says cyberattack disrupts banking services - Reuters",
+      "Australia's Woolworths says online services remain offline after cyberattack - Reuters",
       "Hacked in 31 minutes: why cyber-attacks are Australia’s new ‘norm’ – and what to do now to protect yourself - The Guardian"
     ],
     "cyber_ot": [
@@ -690,6 +691,11 @@
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
       "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
+    ],
+    "cyber_supply": [
+      "Microsoft warns of critical zero-day vulnerability in business email service allowing account hijacking and surveillance - Escudo Digital",
+      "Microsoft Stomps 1,329 Bugs While An Exchange Zero-Day Survives The Security Onslaught - HotHardware",
+      "The December 2026 Security Update Review - thezdi.com"
     ],
     "deepfake": [
       "43 Deepfake Fraud Statistics for 2027: Fake Faces, Real Fraud, Real Losses - Huntress",
@@ -720,7 +726,7 @@
       "Saudi Kingdom Tower damaged and 13 injured in latest Houthi attack on a Riyadh landmark - The Japan Times",
       "Smoke seen rising near Riyadh’s Kingdom Center Tower after suspected Houthi attack - CNN",
       "Houthis strike landmark skyscraper in Riyadh, wounding 13 - The Australian",
-      "Houthi Attack on Kingdom Tower in Saudi Arabia Injures 13, Officials Say - The New York Times"
+      "Houthis claim 5 attacks in Saudi Arabia, targeting Riyadh’s Kingdom Tower, Jeddah port - Anadolu Ajansı"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -733,9 +739,9 @@
       "Minor seriously injured in 5-vehicle crash involving Appleton North basketball team bus - NBC26"
     ],
     "medexport": [
-      "Friendship Well project wins Asian philanthropy award - Herald.co.zw",
-      "At least 300 magistrates still required- Chief Magistrate - Herald.co.zw",
-      "Zimbabwe stands firm on January 2027 lithium concentrate export ban - Herald.co.zw"
+      "Zimbabwe stands firm on January 2027 lithium concentrate export ban - Herald.co.zw",
+      "New AI technology to strengthen flood preparedness in Limpopo Basin - Herald.co.zw",
+      "Friendship Well project wins Asian philanthropy award - Herald.co.zw"
     ],
     "medicine_shortage": [
       "Study finds overseas interns key to addressing workforce shortage - PharmacyToday.co.nz",
@@ -744,8 +750,8 @@
     ],
     "mobilisation": [
       "Russia ‘ramping up’ foreign recruitment to avoid mass mobilization, Ukraine intel says - TVP World",
-      "Russia moves to widen its pool of recruits. Its lower house passes a bill letting women serve until 50, and those discharged for age would return to the reserve - Euromaidan Press",
-      "Russia's War Deployment Equals Nearly One and a Half Major Cities - Caspian Post"
+      "Russia's War Deployment Equals Nearly One and a Half Major Cities - Caspian Post",
+      "Musiyenko says mobilization in Russia is key to forecasting the war after spring 2027 - Mezha.net"
     ],
     "murray": [
       "Betrayed: SA govt rejects ‘rollback’ of Murray-Darling Basin Plan - InDaily South Australia",
@@ -759,7 +765,7 @@
     "outage_au": [
       "Cyber attack behind NAB online banking outage as two other major banks fend off attacks - ABC News & Headlines – Australian Broadcasting Corporation",
       "NAB internet banking access being restored after customers locked out of online accounts - The Guardian",
-      "NAB says cyberattack behind outage that affected thousands of customers - SMH.com.au"
+      "NAB customers report online bank and app outage - Forbes Australia"
     ],
     "reservists": [
       "Knesset panel again extends emergency reservist call-up order until December 31 - The Times of Israel",
@@ -782,8 +788,8 @@
     ],
     "scams": [
       "The Hashgraph Group Unveils Deepfake-Proof Caller Verification as AI Voice Cloning Pushes Telecom Fraud to Crisis Point - Yahoo Finance Australia",
-      "‘I can’t believe you fell for that’: how to protect a vulnerable loved one from scams - The Guardian",
-      "‘Tsunami’ of AI voice scams coming after Woolies, AusPost hacks - The Courier Mail"
+      "‘Tsunami’ of AI voice scams coming after Woolies, AusPost hacks - The Courier Mail",
+      "Over 14,000 deepfake posts removed following MCMC requests since 2024 - The Malaysian Reserve"
     ],
     "scams_au": [
       "Australia Post Breach Affects About 5 Million Customers: What to Check - eSecurity Planet",
@@ -793,8 +799,8 @@
     "shipping_attacks": [
       "Iran Claims 7 Tankers Hit Strait Of Hormuz Mines, US Denies - https://houseofsaud.com/",
       "Middle East latest: At least 13 injured as Houthis claim responsibility for Riyadh tower attack - The National",
-      "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ",
       "Attack on Qatari Gas Tanker Raises Fresh Alarms Over Risks in Gulf - The New York Times",
+      "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ",
       "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence"
     ],
     "strikes": [
@@ -807,7 +813,7 @@
   },
   "prediction_markets": [
     {
-      "d24h": -0.3,
+      "d24h": -0.1,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 3.4
     },
@@ -902,7 +908,7 @@
       "yes": 17.0
     },
     {
-      "d24h": 0.5,
+      "d24h": -0.5,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
       "yes": 12.0
     },
@@ -1121,25 +1127,20 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (aviation and electronic warfare). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet bl",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (aviation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
       "domains": [
-        "Aviation",
-        "Electronic warfare"
+        "Aviation"
       ],
       "key": "mideast",
       "lit": [
-        {
-          "detail": "gps_gulf 43 vs usual 7",
-          "name": "GPS jamming spike (Gulf / Israel)"
-        },
         {
           "detail": "Iran war airspace closures added 73.3 million km and 68,605 flight hours for airlines, IATA study finds",
           "name": "Airspace closures reported (Iran / Israel / Gulf)"
         }
       ],
-      "score": 20,
-      "trend": "up"
+      "score": 10,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1177,7 +1178,7 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
-          "detail": "European defence stocks +6.2% vs market over 5 days",
+          "detail": "European defence stocks +6.6% vs market over 5 days",
           "name": "European defence stocks outperforming (5 days)"
         }
       ],
@@ -1201,25 +1202,20 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
         {
           "detail": "Report Cyber - cyber.gov",
           "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "China vessel LIAN YANG HU ~470 min",
-          "name": "Foreign vessel loitering over Australian cable corridors"
         }
       ],
-      "score": 35,
-      "trend": "up"
+      "score": 15,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1248,14 +1244,19 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (australian incidents, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewall",
+      "convergence": "Signs are converging across 4 separate areas (australian incidents, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws",
       "domains": [
         "Australian incidents",
+        "Global threat level",
         "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
       "lit": [
+        {
+          "detail": "infocon: yellow",
+          "name": "Global cyber threat level raised (SANS Infocon not green)"
+        },
         {
           "detail": "ransom au ratio = 5.33",
           "name": "Australian ransomware victims above normal"
@@ -1265,11 +1266,11 @@
           "name": "New Australian cyber alert (ACSC)"
         },
         {
-          "detail": "National Australia Bank says cyberattack disrupts banking services",
+          "detail": "Australia's Woolworths says online services remain offline after cyberattack",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 30,
+      "score": 50,
       "trend": "up"
     },
     {
@@ -1301,9 +1302,9 @@
   ],
   "sectors_relative_5d": {
     "defence_au": -1.72,
-    "defence_eu": 6.18,
-    "defence_us": 3.32,
-    "pandemic": -1.81
+    "defence_eu": 6.58,
+    "defence_us": 3.04,
+    "pandemic": -1.96
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1312,7 +1313,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-09 15:30:00"
+    "stamp": "2026-12-09 15:44:00"
   },
   "status_pages": [
     {
@@ -1327,9 +1328,9 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.7,
-    "Optus": 0.0,
-    "TPG": 0.4,
-    "Telstra": 0.3,
+    "Optus": 6.2,
+    "TPG": 0.6,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
