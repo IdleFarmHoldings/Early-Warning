@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T21:33:00Z",
+  "generated_at": "2026-12-10T21:47:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -208,9 +208,8 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (military air and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
+      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
       "domains": [
-        "Military air",
         "Mobilisation"
       ],
       "key": "taiwan",
@@ -222,20 +221,12 @@
           "name": "Mobilisation / reservist reports (China or Taiwan)",
           "short": "Mobilisation / reservist reports",
           "weight": 15
-        },
-        {
-          "detail": "raaf 8 vs usual 1.0",
-          "domain": "Military air",
-          "id": "lift",
-          "name": "Military airlift or RAAF surge",
-          "short": "Military airlift or RAAF surge",
-          "weight": 10
         }
       ],
       "name": "Taiwan Strait / South China Sea crisis",
       "sa_impact": "Trade and fuel: most of Australia's refined fuel and many goods pass the South China Sea. A blockade would disrupt fuel, medicines and electronics within weeks; Australian forces could be drawn in.",
-      "score": 25,
-      "trend": "up",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Maritime",
@@ -259,6 +250,12 @@
           "domain": "Military air",
           "id": "air",
           "name": "Unusual military air activity near Taiwan",
+          "weight": 10
+        },
+        {
+          "domain": "Military air",
+          "id": "lift",
+          "name": "Military airlift or RAAF surge",
           "weight": 10
         },
         {
@@ -581,7 +578,7 @@
           "weight": 15
         },
         {
-          "detail": "Hong Kong vessel SILVER HEBA ~378 min",
+          "detail": "Hong Kong vessel SILVER HEBA ~393 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Foreign vessel loitering over Australian cable corridors",
