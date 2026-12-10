@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T06:01:00Z",
+  "generated_at": "2026-12-10T06:17:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -104,25 +104,25 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (aviation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
       "domains": [
-        "Aviation"
+        "Electronic warfare"
       ],
       "key": "mideast",
       "lit": [
         {
-          "detail": "US-Iran war: Airspace closures added 73.3 million extra kilometres to flights in 2026",
-          "domain": "Aviation",
-          "id": "airspace",
-          "name": "Airspace closures reported (Iran / Israel / Gulf)",
-          "short": "Airspace closures reported",
+          "detail": "gps_israel 73 vs usual 4",
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Gulf / Israel)",
+          "short": "GPS jamming spike",
           "weight": 10
         }
       ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
       "score": 10,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Military air",
@@ -137,12 +137,6 @@
           "weight": 15
         },
         {
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Gulf / Israel)",
-          "weight": 10
-        },
-        {
           "domain": "Communications",
           "id": "net",
           "name": "Internet blackout in Iran or Israel",
@@ -153,6 +147,12 @@
           "id": "dep",
           "name": "New US embassy departure order in the region",
           "weight": 15
+        },
+        {
+          "domain": "Aviation",
+          "id": "airspace",
+          "name": "Airspace closures reported (Iran / Israel / Gulf)",
+          "weight": 10
         },
         {
           "domain": "Maritime",
@@ -220,7 +220,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Taiwan reservist receives jail term for cosmetic surgery trip to China",
+          "detail": "Taiwan to publish 2027 reservist training details next week",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation / reservist reports (China or Taiwan)",
@@ -599,7 +599,7 @@
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
       "score": 35,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Communications",
@@ -849,7 +849,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "Video AI-powered hacking tools: What to know - ABC News",
+          "detail": "AI-powered hacking tools: What to know",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
