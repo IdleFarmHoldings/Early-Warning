@@ -41,6 +41,8 @@ def test_company_names_from_headlines():
     assert auhacks.company("Australia Post cyber attack reveals shocking government dysfunction") == "Australia Post"
     assert auhacks.company("Hacked personal data of 10m Woolworths customers offered for sale") is None
     assert auhacks.company("Watch 9News Latest Stories - Australian companies hit by cyber attack") is None
+    # 11 Dec 2026, first live check: a market column and NAB under its full name went to phones
+    assert auhacks.company("Closing Bell: ASX down, down, prices are down as cyber attack tests patience of shoppers") is None
 
 
 def test_asx_disclosure_is_not_a_banking_incident():
@@ -61,6 +63,15 @@ def test_confirmed_australian_hack_alerts_once():
     names = {b["name"] for b in board}
     assert "Bunnings" in names and "Maryland" not in names and "Woolworths" in names  # Woolworths listed, not pushed
     assert auhacks.assess({}, BUNNINGS, state, NOW + timedelta(hours=1), False)[0] == []  # once per company
+
+
+def test_first_live_check_false_alerts():
+    n = news(breach_au=[
+        item("Closing Bell: ASX down, down, prices are down as cyber attack tests patience of shoppers - The Market Online"),
+        item("Why National Australia Bank (ASX:NAB) meets shareholders straight after a cyber attack knocked out online banking - Simply Wall St"),
+        item("NAB hit by cyberattack as Australian banks face heightened cyber threats - Cyber Daily")])
+    out, board = auhacks.assess({}, n, {}, NOW, False)
+    assert out == [] and "Closing Bell" not in {b["name"] for b in board}
 
 
 def test_not_told_twice_when_the_analysis_already_sent_it():

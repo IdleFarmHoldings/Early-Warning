@@ -97,6 +97,11 @@ def company(head):
         name = " ".join(words)
         if incidents.AU.fullmatch(name) or name.isdigit():
             continue
+        # The hack must be about this name: a column label ("Closing Bell: ASX down ... as cyber attack tests
+        # shoppers", 11 Dec 2026) or a name far from the hack words is not a business that was hacked.
+        rest = head[head.find(name) + len(name):]
+        if m.re is LEAD and (re.match(r"\s*[:|]", rest) or not family.HACK.search(rest[:70])):
+            continue
         return name[:40]
     return None
 
@@ -128,6 +133,14 @@ def parse_items(raw, limit=30):
     return out
 
 
+class _Skip(Exception):
+    pass
+
+
+def now_minute():
+    return datetime.now(timezone.utc).minute
+
+
 def fetch():
     """Fetch the extra sources. Each one is optional: a failure is reported in errors, never raised."""
     out, errors = {"news": [], "ransomware": [], "hibp": None}, []
@@ -139,10 +152,14 @@ def fetch():
         except Exception as e:  # noqa: BLE001
             errors.append(f"{pub}: {type(e).__name__}: {e}"[:160])
     try:
+        if now_minute() >= 15:
+            raise _Skip
         rows = json.loads(http_get(RANSOMWARE, timeout=25))
         out["ransomware"] = [{"victim": r.get("victim") or r.get("post_title") or r.get("domain"), "domain": r.get("domain"),
                               "group": r.get("group") or r.get("group_name"), "discovered": r.get("discovered"),
                               "sector": r.get("activity")} for r in (rows or [])[:60] if isinstance(r, dict)]
+    except _Skip:
+        out["ransomware"] = None  # not this check: polled once an hour (it rate-limits; 429 on 11 Dec 2026)
     except Exception as e:  # noqa: BLE001
         errors.append(f"ransomware.live: {type(e).__name__}: {e}"[:160])
     try:
@@ -191,6 +208,7 @@ def news_hacks(news, now):
         g["au"] |= _is_au(r["head"]) or _is_au(r["desc"])
         g["foreign"] |= bool(FOREIGN.search(r["head"]))
         g["speaks"] |= bool(SPEAKS.search(r["head"]))
+        g["live"] = g.get("live", False) or not incidents.AFTERMATH.search(r["head"])
         g["at"] = max(g["at"], r["at"])
     for g in groups.values():
         g["confirmed"] = len(g["pubs"]) >= 2 or g["speaks"]
@@ -219,6 +237,8 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
     pushed_inc = " ".join(" ".join(h["title"] for h in s.get("headlines", [])) + " " + s.get("target", "")
                           for s in (scored or []) if s.get("severity") != "Info").lower()
     cutoff = iso(now - timedelta(days=3))
+    _recent_orgs = incidents._orgs(" ".join(f"{r.get('title', '')} {r.get('message', '')}" for r in (recent or [])
+                                            if (r.get("sent_at") or r.get("at") or "") >= cutoff))
     pushed_inc += " " + " ".join(f"{r.get('title', '')} {r.get('message', '')}" for r in (recent or [])
                                  if (r.get("sent_at") or r.get("at") or "") >= cutoff).lower()
 
@@ -244,7 +264,7 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
         if not g["au"] or g["foreign"]:
             continue
         note(g["name"], "news", top["head"], top["link"], g["confirmed"])
-        if (not g["confirmed"] or incidents._orgs(g["name"])
+        if (not g["confirmed"] or not g.get("live", True) or incidents._orgs(g["name"]) or incidents._orgs(top["head"]) & _recent_orgs
                 or re.search(r"(?<!\w)" + re.escape(g["name"].lower()) + r"(?!\w)", pushed_inc)
                 or _family_match(g["name"], None, services)):
             continue  # unconfirmed, a big brand the triage tracks, already pushed, or the family's own list

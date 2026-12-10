@@ -94,14 +94,14 @@ AU_PUBS = re.compile(r"(ABC|Adelaide Now|InDaily|Nine|news\.com\.au|SMH|Sydney M
                      r"Glam Adelaide|The Nightly|Daily Telegraph|Herald Sun|Courier-Mail|Canberra Times|AAP)", re.I)
 SA_PUBS = re.compile(r"(Adelaide Now|InDaily|Glam Adelaide|Advertiser)", re.I)
 # Australian companies: a headline naming one is about Australian customers, wherever it is published.
-AU_BRANDS = re.compile(r"\b(Commonwealth Bank|CommBank|Westpac|Bendigo Bank|Macquarie Bank|(?-i:CBA|NAB|ANZ)|EFTPOS|"
+AU_BRANDS = re.compile(r"\b(National Australia Bank|Commonwealth Bank|CommBank|Westpac|Bendigo Bank|Macquarie Bank|(?-i:CBA|NAB|ANZ)|EFTPOS|"
                        r"Osko|PayID|Tyro|Telstra|Optus|TPG|NBN|triple zero|Aussie Broadband|Medibank|Qantas|"
                        r"Virgin Australia|Jetstar|Australia Post)\b", re.I)
 # Named organisations, so a NEW company hit under an already-alerted target ("Banking & payments") is told as a new
 # incident instead of being held back as "the same incident" (9 Dec 2026: the NAB attack never reached phones).
 ORGS = re.compile(AU_BRANDS.pattern[:-3] + r"|Coles|Woolworths|Woolies|Aldi|IGA|Foodland|Ampol|Viva Energy|"
                   r"Medicare|myGov|Centrelink)\b", re.I)
-ORG_ALIASES = {"commbank": "cba", "commonwealth bank": "cba", "woolies": "woolworths"}
+ORG_ALIASES = {"commbank": "cba", "commonwealth bank": "cba", "woolies": "woolworths", "national australia bank": "nab"}
 
 
 def _orgs(text):
