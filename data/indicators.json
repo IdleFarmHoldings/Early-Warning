@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T13:50:00Z",
+  "generated_at": "2026-12-10T14:05:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -111,7 +111,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_israel 43 vs usual 2",
+          "detail": "gps_israel 43 vs usual 3.0",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
@@ -390,18 +390,18 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "State signalling"
+        "Markets"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "What was feared happened! The \"Doomsday radio\" broke its silence",
-          "domain": "State signalling",
-          "id": "signals",
-          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "short": "Russian signalling",
+          "detail": "European defence stocks +5.0% vs market over 5 days",
+          "domain": "Markets",
+          "id": "def",
+          "name": "European defence stocks outperforming (5 days)",
+          "short": "European defence stocks outperforming",
           "weight": 5
         }
       ],
@@ -465,9 +465,9 @@
           "weight": 10
         },
         {
-          "domain": "Markets",
-          "id": "def",
-          "name": "European defence stocks outperforming (5 days)",
+          "domain": "State signalling",
+          "id": "signals",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
           "weight": 5
         },
         {
@@ -560,26 +560,15 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "domains": [],
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Critical vulnerability in Microsoft .NET Framework - cyber.gov",
-          "domain": "Cyber",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "short": "New Australian cyber alert",
-          "weight": 15
-        }
-      ],
+      "lit": [],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 15,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Communications",
@@ -598,6 +587,12 @@
           "id": "gps",
           "name": "GPS degradation over SA or NSW",
           "weight": 25
+        },
+        {
+          "domain": "Cyber",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "weight": 15
         },
         {
           "domain": "Mobilisation",
@@ -725,13 +720,12 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), spike in scanning of industrial-control systems and reports of state hackers / pre-positioning / wipers.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 4 separate areas (australian incidents, edge-device exploitation, global threat level and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), spike in scanning of industrial-control systems and reports of state hackers / pre-positioning / wipers.",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
         "Global threat level",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -761,14 +755,6 @@
           "weight": 10
         },
         {
-          "detail": "Critical vulnerability in Microsoft .NET Framework - cyber.gov",
-          "domain": "Official alerts",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "short": "New Australian cyber alert",
-          "weight": 10
-        },
-        {
           "detail": "NAB hit by cyberattack as Australian banks face heightened cyber threats",
           "domain": "Australian incidents",
           "id": "au",
@@ -779,8 +765,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 65,
-      "trend": "steady",
+      "score": 55,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Exploited vulnerabilities",
@@ -793,6 +779,12 @@
           "id": "ics",
           "name": "Spike in scanning of industrial-control systems",
           "weight": 15
+        },
+        {
+          "domain": "Official alerts",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "weight": 10
         },
         {
           "domain": "State actors",
