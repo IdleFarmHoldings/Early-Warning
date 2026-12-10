@@ -184,8 +184,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -229,7 +229,7 @@
         "2026-12-04 Australia: Woolworths hit by cyberattack on massive customer database (same pattern)",
         "2026-12-03 ?: CVE-2026-127148: Critical vulnerability in CODESYS puts PLCs at risk – what to check (same pattern)"
       ],
-      "incidents_7d": 5,
+      "incidents_7d": 4,
       "official_warning": true,
       "score": 85,
       "sectors": [
@@ -331,21 +331,23 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-10T19:37:00Z",
+  "generated_at": "2026-12-10T19:53:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 20,
-    "Black Sea": 30,
+    "Baltic / Kaliningrad": 21,
+    "Black Sea": null,
     "Israel & Eastern Mediterranean": 6,
     "Korea": 0,
-    "Persian Gulf": 29,
+    "Persian Gulf": 30,
     "South Australia": 0,
-    "Sydney / NSW": 2,
-    "Taiwan Strait": 4
+    "Sydney / NSW": 3,
+    "Taiwan Strait": 2
   },
   "incidents": [
     {
@@ -363,9 +365,9 @@
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
+        "Bunnings, Queensland government department latest hit by cyber attacks",
         "Bunnings latest Australia company to face data breach",
-        "Bunnings hit by cyberattack in latest online blow to Aussie business",
-        "Bunnings hit by cyber attack, with 70,000 customer and supplier details accessed"
+        "Bunnings hit by cyberattack in latest online blow to Aussie business"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -435,6 +437,16 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "South Carolina Among States Hit by AI-Driven Cyber Attack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "South Carolina Among"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "How do I protect myself from AI hackers? Nine cybersecurity steps that work against AI threats"
       ],
       "needs_confirming": false,
@@ -450,16 +462,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "How Britain"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "South Carolina Among States Hit by AI-Driven Cyber Attack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "South Carolina Among"
     },
     {
       "attack_reported": true,
@@ -509,15 +511,15 @@
     "China": 0.0,
     "Iran": 0.1,
     "Israel": 0.1,
-    "Russia": 0.2,
+    "Russia": 0.0,
     "South Korea": 0.2,
-    "Taiwan": 1.1
+    "Taiwan": 0.9
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-11T06:00:00",
-      "avg_handover_min": 55,
-      "cleared_3h": 29,
+      "avg_handover_min": 54,
+      "cleared_3h": 30,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -533,7 +535,9 @@
     ],
     "cfs_feed_ok": true,
     "cfs_warnings": [],
-    "ed_very_busy": [],
+    "ed_very_busy": [
+      "Noarlunga"
+    ],
     "fire_ban_districts": [],
     "fire_danger": {
       "Adelaide Metropolitan": "Moderate / Moderate",
@@ -542,14 +546,14 @@
     "fire_danger_ok": true,
     "fires_active": 19,
     "fuel": {
-      "brent_aud": 137.2,
+      "brent_aud": 137.3,
       "change_pct": -0.3,
       "pump_cents": 0,
       "week_ago_aud": 137.6
     },
-    "grid_demand_fall_pct": 1.3,
-    "grid_demand_mw": 1378,
-    "grid_demand_usual_mw": 1310,
+    "grid_demand_fall_pct": -1.3,
+    "grid_demand_mw": 1415,
+    "grid_demand_usual_mw": 1313,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -600,23 +604,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.99,
-      "price": 0.6512
+      "change_pct": -1.02,
+      "price": 0.651
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": 0.56,
-      "price": 90.2
+      "change_pct": 0.2,
+      "price": 89.88
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.83,
-      "price": 3732.3
+      "change_pct": -2.12,
+      "price": 3721.2
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 24.41,
-      "price": 25.79
+      "change_pct": 21.85,
+      "price": 25.26
     }
   },
   "national_shocks": {
@@ -639,7 +643,7 @@
     "avian_au": [
       "Australia confirms first H5N1 bird flu case in local mammal - DD News",
       "Macau bans imports of poultry meat and eggs from Trancoso due to bird flu - Portugal Resident",
-      "Bird flu outbreak confirmed at farm in Co. Cavan - www.irishpost.com"
+      "Bird flu ‘detected’ at Chattogram farm, 1,029 chickens culled - bdnews24.com"
     ],
     "aviation_halt": [
       "Experts question FAA ground stop narrative as more details emerge - TechTarget",
@@ -654,7 +658,7 @@
     "blood": [
       "A blood banker's journey of service - Army.mil",
       "Interior Minister Nominee Han Jun-ho Admits Bone Marrow Donation Claim Was False - 조선일보",
-      "Han Jun-ho on Bone Marrow Donation Controversy: \"Confirmed as Component Blood Donation... I Apologize\" - news.sbs.co.kr"
+      "NCC cadets hold blood donation camp with RCC - The Hindu"
     ],
     "breach_au": [
       "Bunnings data breach impacts 70,000 customers and suppliers - iTnews",
@@ -668,8 +672,8 @@
     ],
     "chem": [
       "Satellite Images Reveal Sudanese Army's Chemical Weapons Factory - Yemen Online",
-      "Russian embassy denies Zelensky’s claim Putin hates Britain with bizarre post about Shakespeare - The Independent",
-      "LIVE | ‘Israel’ parliament opens session expected to approve Eisenkot as PM - Roya News"
+      "LIVE | ‘Israel’ parliament opens session expected to approve Eisenkot as PM - Roya News",
+      "Russian embassy denies Zelensky’s claim Putin hates Britain with bizarre post about Shakespeare - The Independent"
     ],
     "cloud": [
       "Elon Musk Warns of AI Debt Crisis as Nscale Pauses $45bn Anthropic Compute Work - Disruption Banking",
@@ -697,14 +701,14 @@
       "Sandworm Blamed for Wiper Attack on Polish Power Grid - Dark Reading"
     ],
     "cyber_supply": [
-      "Warning: Actively Exploited Critical Code Injection Vulnerability in Cisco Secure Email Gateway, Patch Immediately! - CCB Belgium",
       "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts - The Hacker News",
+      "Warning: Actively Exploited Critical Code Injection Vulnerability in Cisco Secure Email Gateway, Patch Immediately! - CCB Belgium",
       "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited - Unit 42"
     ],
     "deepfake": [
       "Deepfake Awareness Training | Managed SAT Episode Generator for Employees - Huntress",
       "AI-generated image passed off as ICC warrant for Philippine senator - AFP Fact Check",
-      "Quebec forms committee to study malicious deepfakes, experts say ‘step in right direction’ - CityNews Montreal"
+      "Govt asks social media platforms to label, take down AI-generated deepfake content in 3 hours - DD News"
     ],
     "dieoff": [
       "El Niño could lead to mass wildlife die-offs along CA coast: Officials - ABC7 Bay Area",
@@ -731,7 +735,7 @@
       "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say - BBC",
       "Houthi missile attack on Riyadh’s Kingdom Tower in Saudi Arabia injures 13 - Al Jazeera",
       "Houthis strike central Riyadh with direct hit on Saudi landmark - PBS",
-      "Yemen's Houthis report 16 killed, 95 wounded in Saudi strikes - chinadailyhk"
+      "Houthis claim 5 attacks in Saudi Arabia, targeting Riyadh’s Kingdom Tower, Jeddah port - Anadolu Ajansı"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -763,8 +767,8 @@
     ],
     "national_outage": [
       "When Disasters Strike Weather Services - World Meteorological Organization WMO",
-      "Nationwide outage disrupts pay for Arizona state workers - AZ Family",
-      "Nationwide outage disrupts paychecks for nearly 40,000 Arizona state employees - FOX 10 Phoenix"
+      "Nationwide outage disrupts paychecks for nearly 40,000 Arizona state employees - FOX 10 Phoenix",
+      "Nationwide outage disrupts pay for Arizona state workers - AZ Family"
     ],
     "outage_au": [
       "NAB outage: Bank says no evidence of data breach amid cyberattack - Forbes Australia",
@@ -786,8 +790,8 @@
     ],
     "sapn": [
       "Learner driver allegedly leads police on chase through busy Adelaide street | 9 News Australia - 9Now",
-      "Extraordinary meeting after NAB attack - Adelaide Now",
-      "‘Naive’: Why you need to stockpile now - News.com.au"
+      "‘Naive’: Why you need to stockpile now - News.com.au",
+      "NAB says it wasn’t a hack… So what happened? - 5MU"
     ],
     "sawater": [
       "Sinkhole swallows car after water main bursts in Adelaide’s south - 7NEWS",
@@ -795,8 +799,8 @@
       "Human Rights Commission links water tanker provision to corruption - EWN"
     ],
     "scams": [
-      "Data breaches and accountability - The Spectator Australia",
       "‘Human emotions get exploited’: how to protect a vulnerable loved one from scams - The Guardian",
+      "Data breaches and accountability - The Spectator Australia",
       "Instarem Users Begin Receiving PayNow Refunds Amid Ongoing Outage - Fintech Singapore"
     ],
     "scams_au": [
@@ -836,9 +840,9 @@
       "yes": 1.0
     },
     {
-      "d24h": 0.4,
+      "d24h": 0.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
-      "yes": 4.9
+      "yes": 5.0
     },
     {
       "d24h": -1.0,
@@ -1196,25 +1200,20 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
         {
           "detail": "Critical vulnerability in Microsoft .NET Framework - Cyber.gov.au",
           "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "Hong Kong vessel SILVER HEBA ~264 min",
-          "name": "Foreign vessel loitering over Australian cable corridors"
         }
       ],
-      "score": 35,
-      "trend": "up"
+      "score": 15,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1307,8 +1306,8 @@
   "sectors_relative_5d": {
     "defence_au": -3.83,
     "defence_eu": 7.7,
-    "defence_us": 4.19,
-    "pandemic": 1.35
+    "defence_us": 4.39,
+    "pandemic": 1.37
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1317,7 +1316,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-10 19:41:00"
+    "stamp": "2026-12-10 19:53:00"
   },
   "status_pages": [
     {
