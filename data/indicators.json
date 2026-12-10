@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:42:00Z",
+  "generated_at": "2026-12-10T05:57:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -112,7 +112,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_israel 36 vs usual 3.0",
+          "detail": "gps_israel 40 vs usual 4.0",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
@@ -234,7 +234,7 @@
       "name": "Taiwan Strait / South China Sea crisis",
       "sa_impact": "Trade and fuel: most of Australia's refined fuel and many goods pass the South China Sea. A blockade would disrupt fuel, medicines and electronics within weeks; Australian forces could be drawn in.",
       "score": 15,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Maritime",
@@ -574,35 +574,26 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
         {
-          "detail": "Report Cyber - Cyber.gov.au",
+          "detail": "Critical vulnerability in Microsoft .NET Framework - Cyber.gov.au",
           "domain": "Cyber",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 15
-        },
-        {
-          "detail": "Hong Kong vessel FOREVER CORDIALITY ~1174 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "short": "Foreign vessel loitering over…",
-          "weight": 20
         }
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 35,
-      "trend": "up",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Communications",
@@ -636,6 +627,12 @@
         },
         {
           "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "weight": 20
+        },
+        {
+          "domain": "Undersea cables",
           "id": "cablenews",
           "name": "Undersea cable damage reported (Australia / Pacific)",
           "weight": 10
@@ -663,7 +660,7 @@
     },
     {
       "band": "High",
-      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: pandemic-response stocks outperforming (5 days), chemical / nerve-agent attack or mass poisoning reported and unexplained mass deaths or animal die-offs.",
+      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: pandemic-response stocks outperforming (5 days), chemical / nerve-agent attack or mass poisoning reported and three or more adelaide emergency departments 'very busy'.",
       "domains": [
         "Health",
         "Trade"
@@ -701,12 +698,20 @@
           "name": "Australian medicine or PPE shortage reports",
           "short": "Medicine or PPE shortage",
           "weight": 10
+        },
+        {
+          "detail": "El Niño could lead to mass wildlife die-offs along CA coast: Officials",
+          "domain": "Health",
+          "id": "dieoff",
+          "name": "Unexplained mass deaths or animal die-offs",
+          "short": "Mass deaths or die-off",
+          "weight": 10
         }
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 65,
-      "trend": "down",
+      "score": 75,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Markets",
@@ -725,12 +730,6 @@
           "id": "chem",
           "name": "Chemical / nerve-agent attack or mass poisoning reported",
           "weight": 15
-        },
-        {
-          "domain": "Health",
-          "id": "dieoff",
-          "name": "Unexplained mass deaths or animal die-offs",
-          "weight": 10
         },
         {
           "domain": "Hospitals",
@@ -778,7 +777,7 @@
           "weight": 10
         },
         {
-          "detail": "Report Cyber - Cyber.gov.au",
+          "detail": "Critical vulnerability in Microsoft .NET Framework - Cyber.gov.au",
           "domain": "Official alerts",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
