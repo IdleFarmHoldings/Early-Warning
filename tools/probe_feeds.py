@@ -36,14 +36,30 @@ CANDIDATES = [("apple", "https://www.apple.com/support/systemstatus/data/system_
               ("apple", "https://www.apple.com/au/support/systemstatus/data/system_status_en_AU.js"),
               ("apple", "https://www.apple.com/support/systemstatus/data/system_status_en_US.js")]
 
+# Australian hacks (Dec 2026): sources that report small breaches the main news misses.
+CANDIDATES = [("cyberdaily", "https://www.cyberdaily.au/rss"),
+              ("cyberdaily", "https://www.cyberdaily.au/feed"),
+              ("cyberdaily", "https://www.cyberdaily.au/security?format=feed&type=rss"),
+              ("itnews", "https://www.itnews.com.au/RSS/rss.ashx?type=Category&ID=31"),
+              ("itnews", "https://www.itnews.com.au/rss/rss.ashx"),
+              ("ransomware", "https://api.ransomware.live/v2/countryvictims/AU"),
+              ("ransomware", "https://api.ransomware.live/v2/recentvictims"),
+              ("ransomware", "https://www.ransomware.live/rss.xml"),
+              ("asx", "https://www.asx.com.au/asx/1/company/WES/announcements?count=5&market_sensitive=false"),
+              ("asx", "https://asx.api.markitdigital.com/asx-research/1.0/markets/announcements?itemsPerPage=5"),
+              ("asx", "https://www.asx.com.au/markets/trade-our-cash-market/todays-announcements"),
+              ("hibp", "https://haveibeenpwned.com/api/v3/latestbreach"),
+              ("gnews", "https://news.google.com/rss/search?q=%22cyber+incident%22+ASX+announcement+when:7d&hl=en-AU&gl=AU&ceid=AU:en"),
+              ("gnews", "https://news.google.com/rss/search?q=site:cyberdaily.au+when:3d&hl=en-AU&gl=AU&ceid=AU:en")]
+
 for group, url in CANDIDATES:
     for ua_name, ua in (("collector", COLLECTOR_UA),):
         t0 = time.time()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=40) as r:
-                body = r.read(400 if group not in ("amb", "apple") else 3_000_000)
-                res = f"{r.status} {r.headers.get('Content-Type')} | {body[:300]!r}"
+                body = r.read(1200 if group not in ("amb", "apple") else 3_000_000)
+                res = f"{r.status} {r.headers.get('Content-Type')} | {body[:1200]!r}"
                 if group == "apple":
                     res = f"{r.status} {r.headers.get('Content-Type')} {len(body)} bytes | {body[:2500]!r}"
                 if group == "amb":
