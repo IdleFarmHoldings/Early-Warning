@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T10:13:00Z",
+  "generated_at": "2026-12-10T10:29:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -111,7 +111,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_israel 33 vs usual 6",
+          "detail": "gps_israel 45 vs usual 5.0",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
@@ -122,7 +122,7 @@
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
       "score": 10,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Military air",
@@ -398,7 +398,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Russia ups overseas recruitment to avoid mobilization, says Ukraine",
+          "detail": "Zelenskyy: Russia may launch mass mobilization after elections",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation / reservist reports (Russia / NATO)",
@@ -509,7 +509,7 @@
       "key": "nuclear",
       "lit": [
         {
-          "detail": "Russia ups overseas recruitment to avoid mobilization, says Ukraine",
+          "detail": "Zelenskyy: Russia may launch mass mobilization after elections",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation reports (any major power)",
@@ -568,10 +568,11 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Elevated",
+      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber"
+        "Cyber",
+        "Undersea cables"
       ],
       "key": "ausinfra",
       "lit": [
@@ -582,12 +583,20 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 15
+        },
+        {
+          "detail": "Hong Kong vessel FOREVER CORDIALITY ~1492 min; Hong Kong vessel SILVER HEBA ~252 min",
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "short": "Foreign vessel loitering over…",
+          "weight": 20
         }
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 15,
-      "trend": "down",
+      "score": 35,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Communications",
@@ -621,12 +630,6 @@
         },
         {
           "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "weight": 20
-        },
-        {
-          "domain": "Undersea cables",
           "id": "cablenews",
           "name": "Undersea cable damage reported (Australia / Pacific)",
           "weight": 10
@@ -653,8 +656,8 @@
       "why": "The 2023 Optus outage cut mobile, NBN, EFTPOS and some 000 calls nationwide for 12 hours. Hostile states pre-position in critical infrastructure; GPS jamming over Australia would be a new and serious sign."
     },
     {
-      "band": "High",
-      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: pandemic-response stocks outperforming (5 days), chemical / nerve-agent attack or mass poisoning reported and three or more adelaide emergency departments 'very busy'.",
+      "band": "Elevated",
+      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: countries restricting medical supply exports, pandemic-response stocks outperforming (5 days) and chemical / nerve-agent attack or mass poisoning reported.",
       "domains": [
         "Health",
         "Trade"
@@ -678,14 +681,6 @@
           "weight": 20
         },
         {
-          "detail": "Zimbabwe stands firm on January 2027 lithium concentrate export ban",
-          "domain": "Trade",
-          "id": "exports",
-          "name": "Countries restricting medical supply exports",
-          "short": "Medical export curbs",
-          "weight": 20
-        },
-        {
           "detail": "Algorae Pharma launches GapWatch to help forecast medicine shortages in Australia, NZ",
           "domain": "Trade",
           "id": "shortage",
@@ -704,9 +699,15 @@
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 75,
-      "trend": "steady",
+      "score": 55,
+      "trend": "down",
       "unlit": [
+        {
+          "domain": "Trade",
+          "id": "exports",
+          "name": "Countries restricting medical supply exports",
+          "weight": 20
+        },
         {
           "domain": "Markets",
           "id": "pharma",
@@ -842,7 +843,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "Unemployment Insurance Websites Down in 8 US States, Suspected Cyberattack; Surge in AI-Driven Intrusions Behind It",
+          "detail": "AI-powered hacking tools: What to know",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
