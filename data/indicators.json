@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T02:41:00Z",
+  "generated_at": "2026-12-10T02:57:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -399,7 +399,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Russia ups overseas recruitment to avoid mobilization, says Ukraine",
+          "detail": "Zelenskyy: Russia may launch mass mobilization after elections",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation / reservist reports (Russia / NATO)",
@@ -512,7 +512,7 @@
       "key": "nuclear",
       "lit": [
         {
-          "detail": "Russia ups overseas recruitment to avoid mobilization, says Ukraine",
+          "detail": "Zelenskyy: Russia may launch mass mobilization after elections",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation reports (any major power)",
@@ -571,11 +571,10 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
@@ -586,20 +585,12 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 15
-        },
-        {
-          "detail": "Hong Kong vessel FOREVER CORDIALITY ~988 min; China vessel LIAN YANG HU ~151 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "short": "Foreign vessel loitering over…",
-          "weight": 20
         }
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 35,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Communications",
@@ -630,6 +621,12 @@
           "id": "masscas",
           "name": "Mass casualty / Code Brown declared in Australia",
           "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "weight": 20
         },
         {
           "domain": "Undersea cables",
@@ -837,21 +834,30 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (ai-enabled hacking, edge-device exploitation and fraud waves). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
+      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, cloud services, edge-device exploitation and fraud waves). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
       "domains": [
         "AI-enabled hacking",
+        "Cloud services",
         "Edge-device exploitation",
         "Fraud waves"
       ],
       "key": "ai",
       "lit": [
         {
-          "detail": "Video AI-powered hacking tools: What to know - ABC News",
+          "detail": "AI-powered hacking tools: What to know",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
           "short": "Reports of AI-driven hacking campaigns",
           "weight": 15
+        },
+        {
+          "detail": "Is Cloudflare down right now? Its status page shows no major outage, and here is what comes next",
+          "domain": "Cloud services",
+          "id": "cloud",
+          "name": "Major cloud or AI service outage",
+          "short": "Major cloud or AI service outage",
+          "weight": 10
         },
         {
           "detail": "The Hashgraph Group Unveils Deepfake-Proof Caller Verification as AI Voice Cloning Pushes Telecom Fraud to Crisis Point",
@@ -872,8 +878,8 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 30,
-      "trend": "down",
+      "score": 40,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Mass exploitation",
@@ -897,12 +903,6 @@
           "domain": "Markets",
           "id": "vix",
           "name": "Market fear index jumps 25%+ in a day",
-          "weight": 10
-        },
-        {
-          "domain": "Cloud services",
-          "id": "cloud",
-          "name": "Major cloud or AI service outage",
           "weight": 10
         },
         {
