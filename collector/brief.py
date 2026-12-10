@@ -70,6 +70,10 @@ def build(latest, indicators, campaigns=None):
                        "needs_confirming": bool(i.get("news_only_critical")),
                        "headlines": _titles(i.get("headlines"), 3)}
                       for i in sorted(L.get("incidents") or [], key=lambda i: not i.get("attack"))],
+        # Hacks at Australian businesses big and small (auhacks.py). kind: news (confirmed when 2+ outlets or the
+        # company itself speaks), "ransomware claim" (the criminals' own claim, unconfirmed) or "breach list" (HIBP).
+        "au_hacks": [{k: h.get(k) for k in ("name", "kind", "title", "confirmed", "first_seen", "last_seen")}
+                     for h in (L.get("au_hacks") or [])[:15]],
         "cyber_campaigns": [{**{k: c.get(k) for k in ("title", "actor", "score", "band", "trend", "countries", "sectors",
                                                      "techniques", "incidents_7d", "touches_australia", "official_warning",
                                                      "attributed_officially")},

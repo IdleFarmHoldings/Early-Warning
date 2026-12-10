@@ -54,6 +54,13 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   Incidents are grouped by target ("Banking & payments"), but each remembers the companies already told (4th field of
   `cooldown["inc-…"]`): a new company named in 2+ live reports (or in an attack report) re-alerts as a new incident.
   The analysis also runs a "missed incident check" against `recent_alerts` (9 Dec 2026: the NAB attack never pushed).
+  Hacks at smaller Australian businesses (`collector/auhacks.py`, `small_hacks` in config; user's choice 11 Dec 2026, after
+  Bunnings never pushed): a confirmed hack (2+ outlets, or the company itself speaks / tells the ASX) of any named
+  Australian business gets one Early warning note at priority 3, at most 3 a day, until 31 Jan 2027; after that, board
+  only (`brief.json` `au_hacks`). Sources: Cyber Daily and iTnews feeds, an ASX-disclosure news search (`breach_asx`),
+  ransomware.live (Australian victims; criminals' claims, never pushed unless the family uses that business) and
+  Have I Been Pwned's latest breach. Big brands in `incidents.ORGS`, family-list companies and anything in recent alerts
+  are left alone. "Told the ASX" no longer files a hack under "Banking & payments" (`incidents.ASX_DISCLOSURE`).
 - News alone never sets off the emergency alarm (priority 5, both channels, repeats). Critical also needs something
   measured or first-hand to agree: our own telemetry (carrier drop, SA grid demand collapse) or a provider's status
   page. A news-only incident that would be Critical goes out once as a Warning saying so, and is marked

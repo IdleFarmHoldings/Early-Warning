@@ -30,6 +30,7 @@ import foresight  # noqa: E402
 import campaigns  # noqa: E402
 import satellites  # noqa: E402
 import incidents  # noqa: E402
+import auhacks  # noqa: E402
 import shocks  # noqa: E402
 import chan  # noqa: E402
 
@@ -709,6 +710,11 @@ def main():
         alerts += home.quarterly_drill(state, now, first_run)
     except Exception as e:  # noqa: BLE001 - home extras must never stop the rest of the check
         health["home"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+    # Small Australian hacks: the specialist feeds join the news so the family's own-company check sees them too
+    nw_all = (results.get("news_watch") or {}).get("watch")
+    if isinstance(nw_all, dict) and results.get("au_hacks"):
+        nw_all["au_hack_feeds"] = {"name": "Australian security news (Cyber Daily, iTnews)",
+                                   "items": results["au_hacks"].get("news") or []}
     family_out = {}
     try:  # the family's own risks: hacks at companies they use, heat, school closures, SA Health, medicines, trips...
         fa, family_out = family.run((results.get("news_watch") or {}).get("watch"), loc, outlook,
@@ -776,6 +782,17 @@ def main():
     except Exception as e:  # noqa: BLE001 - triage must never stop the rest of the check
         health["incidents"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
 
+    # Hacks at Australian businesses big and small (lower threshold until config small_hacks.until)
+    au_hacks = []
+    try:
+        ah, au_hacks = auhacks.assess(results.get("au_hacks"), (results.get("news_watch") or {}).get("watch"), state, now,
+                                      first_run, (family.PRIVATE or {}).get("services"), inc,
+                                      load_json("data/latest.json", {}).get("recent_alerts"))
+        alerts += ah
+        health["au_hacks_check"] = {"ok": True}
+    except Exception as e:  # noqa: BLE001 - must never stop the rest of the check
+        health["au_hacks_check"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+
     # Cyber campaign tracker: link small cyber incidents into suspected campaigns (board and analysis only, no push)
     try:
         ledger = load_json("data/cyber_ledger.json", [])
@@ -833,6 +850,7 @@ def main():
     summary["chokepoints"] = {k: {kk: vv for kk, vv in v.items() if kk != "daily"} for k, v in chk.items()}
     summary["prediction_markets"] = (pm or {}).get("markets")
     summary["incidents"] = inc
+    summary["au_hacks"] = au_hacks
     summary["national_shocks"] = shock_out
     summary["watching"] = watch_list(state, now)
     summary["status_pages"] = results.get("status_pages")

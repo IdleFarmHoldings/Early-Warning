@@ -753,6 +753,12 @@
       "q": "(Australia OR Australian OR customers) (\"data breach\" OR \"cyber attack\" OR cyberattack OR hacked OR \"cyber incident\" OR \"cyber security incident\" OR ransomware)"
     },
     {
+      "key": "breach_asx",
+      "name": "Hacks told to the stock exchange (ASX)",
+      "limit": 15,
+      "q": "(ASX OR \"told the ASX\" OR \"ASX announcement\" OR \"ASX-listed\") (\"cyber incident\" OR \"cyber security incident\" OR \"cyber attack\" OR cyberattack OR \"data breach\" OR ransomware OR \"unauthorised access\")"
+    },
+    {
       "key": "scams_au",
       "name": "Scam warnings (Scamwatch)",
       "q": "(Scamwatch OR ACCC OR \"scam alert\" OR \"scam warning\") (Australians OR Australia) scam"
@@ -789,7 +795,9 @@
     "breach_topics": [
       "breach_au",
       "cyber_au",
-      "outage_au"
+      "outage_au",
+      "breach_asx",
+      "au_hack_feeds"
     ],
     "heatwave_day_c": 35,
     "hot_night_c": 25,
@@ -1479,5 +1487,12 @@
       {"name": "Cloudflare", "url": "https://www.cloudflarestatus.com"}
     ],
     "ukmto_probe": ["https://www.ukmto.org/recent-incidents", "https://www.ukmto.org/"]
+  },
+  "small_hacks": {
+    "_comment": "Hacks at Australian businesses big and small (collector/auhacks.py). Lower threshold during the wave of Australian hacks (user's choice, 11 Dec 2026): one Early warning note per confirmed hack, at most per_day a day, until the date below. After it, they are listed for the board only.",
+    "enabled": true,
+    "until": "2027-01-31",
+    "per_day": 3,
+    "priority": 3
   }
 }

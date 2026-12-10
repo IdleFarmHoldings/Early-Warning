@@ -8,6 +8,7 @@ from common import CONFIG, DATA_ROOT, get_json, http_get
 from cyber import fetch_cyber
 from chan import fetch_chan
 from firsthand import fetch_status, fetch_ukmto
+from auhacks import fetch as fetch_au_hacks
 
 NS = {
     "gdacs": "http://www.gdacs.org",
@@ -517,6 +518,7 @@ def fetch_all():
         "chan": fetch_chan,
         "status_pages": fetch_status,
         "ukmto": fetch_ukmto,
+        "au_hacks": fetch_au_hacks,  # small Australian hacks: Cyber Daily, iTnews, ransomware.live, HIBP
     }
     for name, fn in plan.items():
         t0 = time.time()

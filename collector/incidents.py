@@ -151,10 +151,17 @@ def _subject(head):
     return name[:40] if len(name) >= 3 else "Other services"
 
 
+ASX_DISCLOSURE = re.compile(r"\b(?:to|told|tells|with|informs?) (?:the )?ASX\b|\bASX[- ](?:listed|announcement|filing|"
+                            r"disclosure|statement)s?\b|\(ASX: ?[A-Z0-9]{2,5}\)|\bASX: ?[A-Z0-9]{2,5}\b")
+
+
 def classify(head):
     """(tier, label) for the target a headline is about, or (1, None).
     A target named right before the outage word ("Microsoft outage blocks visa applications") wins; otherwise the
     most critical target named anywhere (TARGETS is ordered by tier)."""
+    # "Bunnings reveals cyber attack to ASX": telling the stock exchange does not make it a banking incident
+    # (10 Dec 2026: Bunnings was filed under "Banking & payments" and never reached phones).
+    head = ASX_DISCLOSURE.sub(" ", head)
     for tier, label, rx in TARGETS:
         if re.search(rx + SUBJECT, head, re.I):
             return tier, label
