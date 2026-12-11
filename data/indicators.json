@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T04:34:00Z",
+  "generated_at": "2026-12-11T04:49:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -111,7 +111,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "mil_mideast 17 vs usual 3.0",
+          "detail": "mil_mideast 16 vs usual 3",
           "domain": "Military air",
           "id": "air",
           "name": "Unusual military air activity over the region",
@@ -583,7 +583,7 @@
           "weight": 15
         },
         {
-          "detail": "China vessel LIAN YANG HU ~306 min",
+          "detail": "China vessel LIAN YANG HU ~306 min; Hong Kong vessel FOREVER CORDIALITY ~290 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Foreign vessel loitering over Australian cable corridors",
@@ -654,11 +654,10 @@
       "why": "The 2023 Optus outage cut mobile, NBN, EFTPOS and some 000 calls nationwide for 12 hours. Hostile states pre-position in critical infrastructure; GPS jamming over Australia would be a new and serious sign."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
       "domains": [
-        "Health",
-        "Trade"
+        "Health"
       ],
       "key": "bio",
       "lit": [
@@ -671,14 +670,6 @@
           "weight": 15
         },
         {
-          "detail": "Algorae Pharma launches GapWatch to help forecast medicine shortages in Australia, NZ",
-          "domain": "Trade",
-          "id": "shortage",
-          "name": "Australian medicine or PPE shortage reports",
-          "short": "Medicine or PPE shortage",
-          "weight": 10
-        },
-        {
           "detail": "Why California's marine animals could face mass deaths",
           "domain": "Health",
           "id": "dieoff",
@@ -689,8 +680,8 @@
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 35,
-      "trend": "steady",
+      "score": 25,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Health",
@@ -709,6 +700,12 @@
           "id": "pharma",
           "name": "Pandemic-response stocks outperforming (5 days)",
           "weight": 20
+        },
+        {
+          "domain": "Trade",
+          "id": "shortage",
+          "name": "Australian medicine or PPE shortage reports",
+          "weight": 10
         },
         {
           "domain": "Health",
@@ -732,9 +729,10 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (edge-device exploitation, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), spike in scanning of industrial-control systems and reports of state hackers / pre-positioning / wipers.",
+      "band": "High",
+      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), spike in scanning of industrial-control systems and reports of state hackers / pre-positioning / wipers.",
       "domains": [
+        "Australian incidents",
         "Edge-device exploitation",
         "Global threat level",
         "Official alerts",
@@ -773,12 +771,20 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 10
+        },
+        {
+          "detail": "Australia PM to meet AI CEOs as cyberattack surge threatens economy",
+          "domain": "Australian incidents",
+          "id": "au",
+          "name": "Major Australian cyber incident reported",
+          "short": "Major Australian cyber incident reported",
+          "weight": 10
         }
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 55,
-      "trend": "down",
+      "score": 65,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Exploited vulnerabilities",
@@ -797,12 +803,6 @@
           "id": "state",
           "name": "Reports of state hackers / pre-positioning / wipers",
           "weight": 15
-        },
-        {
-          "domain": "Australian incidents",
-          "id": "au",
-          "name": "Major Australian cyber incident reported",
-          "weight": 10
         },
         {
           "domain": "Communications",

@@ -9,9 +9,9 @@
   ],
   "aircraft_flags": {
     "mil_mideast": {
-      "median": 3.0,
+      "median": 3,
       "status": "ANOMALY",
-      "value": 17
+      "value": 16
     }
   },
   "analyst": {
@@ -36,10 +36,18 @@
   },
   "au_hacks": [
     {
+      "confirmed": false,
+      "first_seen": "2026-12-11T03:55:00Z",
+      "kind": "news",
+      "last_seen": "2026-12-11T04:49:00Z",
+      "name": "Australia PM",
+      "title": "Australia PM to meet AI CEOs as cyberattack surge threatens economy"
+    },
+    {
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T04:34:00Z",
+      "last_seen": "2026-12-11T04:49:00Z",
       "name": "Australia Post",
       "title": "Australia Post discloses cyber attack, employee and customer data compromised"
     },
@@ -47,15 +55,23 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T04:34:00Z",
+      "last_seen": "2026-12-11T04:49:00Z",
       "name": "Bunnings",
       "title": "ASX Preview: Australian Shares to Fall as Fed Rate Hike Bets Rise; Wesfarmers Probes Bunnings Data Breach Affecting 70,000 Records"
+    },
+    {
+      "confirmed": false,
+      "first_seen": "2026-12-11T04:34:00Z",
+      "kind": "news",
+      "last_seen": "2026-12-11T04:49:00Z",
+      "name": "Every Major Australian",
+      "title": "Every Major Australian Cyber Attack in 2026 (And How to Check Your Data)"
     },
     {
       "confirmed": true,
       "first_seen": "2026-12-11T00:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T04:34:00Z",
+      "last_seen": "2026-12-11T04:49:00Z",
       "name": "Mind Australia",
       "title": "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
     },
@@ -63,7 +79,7 @@
       "confirmed": false,
       "first_seen": "2026-12-11T01:19:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T04:34:00Z",
+      "last_seen": "2026-12-11T04:49:00Z",
       "name": "One",
       "title": "One week, 18 businesses, millions of records: Australia’s cyber breach crisis deepens"
     },
@@ -71,25 +87,9 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T04:34:00Z",
+      "last_seen": "2026-12-11T04:49:00Z",
       "name": "Woolworths",
       "title": "Woolworths Group (ASX:WOW) Cyber Incident Triggers Emergency Supermarket Briefing"
-    },
-    {
-      "confirmed": false,
-      "first_seen": "2026-12-11T04:34:00Z",
-      "kind": "news",
-      "last_seen": "2026-12-11T04:34:00Z",
-      "name": "Every Major Australian",
-      "title": "Every Major Australian Cyber Attack in 2026 (And How to Check Your Data)"
-    },
-    {
-      "confirmed": false,
-      "first_seen": "2026-12-11T03:55:00Z",
-      "kind": "news",
-      "last_seen": "2026-12-11T04:19:00Z",
-      "name": "Australia PM",
-      "title": "Australia PM to meet AI CEOs as cyberattack surge threatens economy"
     },
     {
       "confirmed": true,
@@ -272,8 +272,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -425,16 +425,16 @@
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-11T04:34:00Z",
+  "generated_at": "2026-12-11T04:49:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 60,
-    "Black Sea": 67,
-    "Israel & Eastern Mediterranean": 3,
+    "Baltic / Kaliningrad": 59,
+    "Black Sea": null,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 3,
-    "Persian Gulf": 25,
+    "Persian Gulf": 10,
     "South Australia": 0,
-    "Sydney / NSW": 3,
-    "Taiwan Strait": 1
+    "Sydney / NSW": 5,
+    "Taiwan Strait": 0
   },
   "incidents": [
     {
@@ -442,10 +442,11 @@
       "confirmed": true,
       "headlines": [
         "Full scale Woolworths scramble as cyber hack worse than reported",
+        "Revealed: Woolworths cyber-attack far greater than reported, hitting CCTV and hot food systems",
         "Australian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacks"
       ],
       "needs_confirming": false,
-      "severity": "Info",
+      "severity": "Warning",
       "target": "Supermarkets & food"
     },
     {
@@ -460,13 +461,114 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
-        "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all"
+        "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
+        "Switches from Microsoft 365 to Google hit nearly 2.5 times a typical weekday on the final day of the Exchange Online outage"
       ],
       "needs_confirming": false,
       "severity": "Info",
       "target": "Microsoft"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "As Australia is hit by a wave of cyber-attacks, how are they doing it? And why now?"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "As Australia"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Australia PM to meet AI CEOs as cyberattack surge threatens economy"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Australia PM"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Mind Australia"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "One week, 18 businesses, millions of records: Australia’s cyber breach crisis deepens"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "One"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "PM reassures Australians as cyber-attack targets government and retail giant stays offline"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Other services"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Australia's cyber attacks explained: Who was hit, what was taken and what happens next"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Australia's"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "'Malicious actor' targets Qld justice department in cyber attack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Malicious"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Anthony Albanese reveals next move after spate of cyber attacks"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Anthony Albanese"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Attorney-General’s Department hacked in latest cyberattack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Attorney-General"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Your personal information has been stolen in a cyber-attack. Can you sue?"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Your"
     },
     {
       "attack_reported": true,
@@ -501,17 +603,17 @@
   ],
   "internet_drop_pct": {
     "China": 1.0,
-    "Iran": 0.0,
-    "Israel": 0.4,
+    "Iran": 0.1,
+    "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-11T14:00:00",
-      "avg_handover_min": 54,
-      "cleared_3h": 60,
+      "as_of": "2026-12-11T15:00:00",
+      "avg_handover_min": 53,
+      "cleared_3h": 65,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -535,24 +637,24 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 24,
+    "fires_active": 23,
     "fuel": {
       "brent_aud": 137.7,
       "change_pct": 0.0,
       "pump_cents": 0,
       "week_ago_aud": 137.6
     },
-    "grid_demand_fall_pct": 1.1,
-    "grid_demand_mw": 548,
-    "grid_demand_usual_mw": 250,
+    "grid_demand_fall_pct": -8.5,
+    "grid_demand_mw": 601,
+    "grid_demand_usual_mw": 289,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
-        "area": "JEFFCOTT RD NORTH ADELAIDE",
+        "area": "",
         "dist": "25-60 km",
         "event": "Grass Fire",
-        "headline": "NORTH ADELAIDE : GRASS FIRE",
-        "id": "F-261211-0096 NORTH ADELAIDE, JEFFCOTT RD (GRASS FIRE)",
+        "headline": "SOUTHEAST CNR OF WETLANDS, NEAR FULLARTON RD/GREENHILL RD: EST FULLARTON RD, ADELAIDE : GRASS FIRE",
+        "id": "F-261211-0100 SOUTHEAST CNR OF WETLANDS, NEAR FULLARTON RD/G",
         "level": null,
         "notify": false
       }
@@ -610,13 +712,13 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.21,
-      "price": 88.19
+      "change_pct": -2.31,
+      "price": 88.1
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -2.11,
-      "price": 3666.6
+      "change_pct": -1.93,
+      "price": 3673.4
     },
     "VIX": {
       "big_move": false,
@@ -641,9 +743,6 @@
       "Banks, super funds given three weeks to come up with AI hack plans - AFR",
       "AI-powered cyberattack disrupts unemployment system in 17 states - NewsNation"
     ],
-    "airspace": [
-      "West Indies, Zimbabwe unable to return from India due to Middle East airspace closures - DD News"
-    ],
     "au_hack_feeds": [
       "Hacked! Qld’s Department of Justice becomes latest cyber attack victim - Cyber Daily",
       "Federal A-G’s Department hit by cyber attack - Cyber Daily",
@@ -652,17 +751,17 @@
     "avian_au": [
       "Excess lead levels found in Bendigo’s dead birds - Gold Central Victoria",
       "Will wild birds starve if you stop feeding them? We asked an expert - Better Homes & Gardens Australia",
-      "Australia confirms first H5N1 bird flu case in local mammal - DD News"
+      "Macau bans imports of poultry meat and eggs from Trancoso due to bird flu - Portugal Resident"
     ],
     "aviation_halt": [
       "American Airlines flights resume after brief IT outage led to nationwide ground stop - ABC News - Breaking News, Latest News and Videos",
-      "US Senate approves landmark aviation safety legislation - Reuters",
-      "Mid-air scare: The FAA’s nationwide ground stop from the view of Kent State pilots and students - KentStater"
+      "Mid-air scare: The FAA’s nationwide ground stop from the view of Kent State pilots and students - KentStater",
+      "US Senate approves landmark aviation safety legislation - Reuters"
     ],
     "bank_outage": [
       "Australian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacks - The Guardian",
       "Extraordinary meeting after NAB attack - Herald Sun",
-      "ASX tumbles after Wall Street plunge; $A slumps - SMH.com.au"
+      "NAB banking services down amid Woolworths hack fallout - 7NEWS"
     ],
     "blood": [
       "A blood banker's journey of service - Army.mil",
@@ -681,18 +780,27 @@
     ],
     "cables": [
       "UAE expert warns how solar storm, damaged undersea cable could cause 'digital pandemic' - Khaleej Times",
-      "Russia Buys Chinese Deep-Sea Robots With Potential Military Uses, Report Says - The SOFX Report",
       "Diesel Price Cut by Rs 2 Per Litre, Petrol Rate Remains Unchanged - Aaj English TV"
+    ],
+    "chem": [
+      "The 'change' the government of change will bring is not what people expect - Israel Hayom",
+      "Lebanon Appoints Judicial Investigator in Dahr al-Baydar Explosives Case - Yemen Online",
+      "“People in my country need peace”: exhibition and film in Sunderland - Bylines Network"
     ],
     "cloud": [
       "Microsoft services back online after global outage - Ynetnews",
       "Elon Musk Warns of AI Debt Crisis as Nscale Pauses $45bn Anthropic Compute Work - Disruption Banking",
       "‘This sort of event is an eye-opener’: Cost of Microsoft 365 outage laid bare as UK firms report lost revenue, productivity dips, and reputational damage - IT Pro"
     ],
-    "cyber_attrib": [
-      "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times",
-      "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
-      "CISA Warns Hackers Are Exploiting Six Security Flaws Across Microsoft, Cisco, F5, Whatsapp and Linux - CyberSecurityNews"
+    "cyber_au": [
+      "As Australia is hit by a wave of cyber-attacks, how are they doing it? And why now? - The Guardian",
+      "Australia PM to meet AI CEOs as cyberattack surge threatens economy - Reuters",
+      "Mind Australia confirms cyber investigation underway in wake of ransomware claims - Cyber Daily"
+    ],
+    "cyber_ot": [
+      "Hackers behind summer water utility intrusions used automated, low-sophistication malware, cybersecurity firm says - Reuters",
+      "'Of extreme gravity': Hacked freezers in Europe expose a blind spot in America's food, blood, and medicine supply - Fortune",
+      "Tens of thousands of UK fridges secured from hackers in secret nationwide operation - BBC"
     ],
     "cyber_state": [
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
@@ -706,8 +814,8 @@
     ],
     "deepfake": [
       "Gadi Eisenkot elected Prime Minister of Israel by Parliament - EFE - Agencia de noticias",
-      "The Gambia After Barrow’s Third Term: What Will Bind Him Now? – Analysis - Eurasia Review",
-      "Govt asks social media platforms to label, take down AI-generated deepfake content in 3 hours - DD News"
+      "Who is Gadi Eisenkot, Israel's new prime minister? - All Israel News",
+      "The Gambia After Barrow’s Third Term: What Will Bind Him Now? – Analysis - Eurasia Review"
     ],
     "dieoff": [
       "Why California's marine animals could face mass deaths - NBC Los Angeles",
@@ -724,6 +832,11 @@
       "Cereal sold nationwide at Kroger, Walmart, Aldi recalled: Return ASAP - Cleveland.com",
       "Cereal sold nationwide at Kroger, Walmart, Aldi recalled: return ASAP - NJ.com"
     ],
+    "fuel_au": [
+      "Philippines declares national energy emergency as Asia risks energy crisis amid Iran war - ABC News - Breaking News, Latest News and Videos",
+      "Putin says Russia faces a small fuel shortage after Ukrainian drone attacks on refineries, but that it will not be critical - marketscreener.com",
+      "Iran closes offices, schools due to flu outbreak, fuel shortage - India's News.Net"
+    ],
     "gulf_strikes": [
       "Houthi drones repeatedly target Saudi skyscrapers in Riyadh - ABC News & Headlines – Australian Broadcasting Corporation",
       "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say - BBC",
@@ -734,7 +847,7 @@
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
       "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know - Patch",
-      "Zayn Malik hospitalised with mystery illness - News.com.au"
+      "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
     ],
     "masscas": [
       "Psychological Safety in Mass-Casualty Response: Integrating Team Communication, Trauma-Informed Leadership, and Responder Wellbeing Into Emergency Preparedness - Cureus",
@@ -742,12 +855,9 @@
       "The dangers of AI: What role did ChatGPT play in Canada's Tumbler Ridge school shooting? - DW.com"
     ],
     "medicine_shortage": [
-      "Algorae Pharma launches GapWatch to help forecast medicine shortages in Australia, NZ - BioSpectrum Asia",
+      "Dr Anu Ganugapati who nearly quit medicine finds lucrative career in regional Australia earning $2,700 a shift - The Australia Today",
       "Aged care-related bed block forces patients into hospital corridors: doctors - The Australian",
-      "Menopause medication shortage leaves Manitobans scrambling for alternatives - Yahoo News Canada"
-    ],
-    "medshort": [
-      "Algorae Pharma launches GapWatch to help forecast medicine shortages in Australia, NZ - BioSpectrum Asia"
+      "Aged care subsidies kick in to help bed shortages - The Maitland Mercury"
     ],
     "mobilisation": [
       "Medical Forces identify common chronic conditions among those cleared by military medical commissions for mobilization into Ukraine’s Armed Forces - Цензор.НЕТ",
@@ -765,17 +875,17 @@
       "Cyber attack behind NAB online banking outage as two other major banks fend off attacks - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "reservists": [
+      "Reservists to undergo four consecutive years of 14-day training - Taipei Times",
       "Estonia calls up 245 reservists for snap air defense exercise — UK Defence Journal - UA.NEWS",
-      "Royal Mail six-day letter rule could be rewritten, Ofcom chairman signals - Around Prague",
-      "Elyasaf Peretz voted against government: \"My conscience will not allow me\" - Israel National News"
+      "Estonia calls up reservists in snap air defence drill - UK Defence Journal"
     ],
     "ru_signals": [
       "What was feared happened! The \"Doomsday radio\" broke its silence - Haberler.com"
     ],
     "sahealth": [
-      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation"
+      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
       "Full scale Woolworths scramble as cyber hack worse than reported - Adelaide Now",
@@ -795,8 +905,8 @@
       "WhatsApp will now alert you of scams - Mashable"
     ],
     "shipping_attacks": [
-      "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime",
       "US Destroys 2 Iranian Mine Drones In 5 Days Before Any Mine Hits The Water - https://houseofsaud.com/",
+      "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime",
       "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ",
       "Six Tankers Attacked in Four Days as U.S. Disables Blockade Runner and Loses F-16 Near Hormuz - gCaptain",
       "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence"
@@ -811,12 +921,12 @@
   },
   "prediction_markets": [
     {
-      "d24h": -0.2,
+      "d24h": 0.0,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 2.6
+      "yes": 2.8
     },
     {
-      "d24h": -0.1,
+      "d24h": 0.0,
       "q": "Will China invade Taiwan by end of 2026?",
       "yes": 0.5
     },
@@ -839,6 +949,11 @@
       "d24h": -0.7,
       "q": "China x Taiwan military clash before 2027?",
       "yes": 0.9
+    },
+    {
+      "d24h": -0.2,
+      "q": "US-Iran Hormuz Agreement by December 31, 2026?",
+      "yes": 1.9
     },
     {
       "d24h": -0.3,
@@ -871,9 +986,9 @@
       "yes": 5.7
     },
     {
-      "d24h": -0.2,
+      "d24h": 0.0,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 1.6
+      "yes": 1.7
     },
     {
       "d24h": -0.4,
@@ -899,6 +1014,11 @@
       "d24h": 0.0,
       "q": "Ukraine agrees not to join NATO by December 31, 2027?",
       "yes": 17.0
+    },
+    {
+      "d24h": -1.5,
+      "q": "US-Iran Hormuz Agreement by January 31, 2027?",
+      "yes": 10.5
     },
     {
       "d24h": null,
@@ -1128,7 +1248,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "mil_mideast 17 vs usual 3.0",
+          "detail": "mil_mideast 16 vs usual 3",
           "name": "Unusual military air activity over the region"
         }
       ],
@@ -1203,7 +1323,7 @@
           "name": "New Australian cyber alert (ACSC)"
         },
         {
-          "detail": "China vessel LIAN YANG HU ~306 min",
+          "detail": "China vessel LIAN YANG HU ~306 min; Hong Kong vessel FOREVER CORDIALITY ~290 min",
           "name": "Foreign vessel loitering over Australian cable corridors"
         }
       ],
@@ -1211,11 +1331,10 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-r",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
       "domains": [
-        "Health",
-        "Trade"
+        "Health"
       ],
       "key": "bio",
       "lit": [
@@ -1224,21 +1343,18 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)"
         },
         {
-          "detail": "Algorae Pharma launches GapWatch to help forecast medicine shortages in Australia, NZ",
-          "name": "Australian medicine or PPE shortage reports"
-        },
-        {
           "detail": "Why California's marine animals could face mass deaths",
           "name": "Unexplained mass deaths or animal die-offs"
         }
       ],
-      "score": 35,
-      "trend": "steady"
+      "score": 25,
+      "trend": "down"
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (edge-device exploitation, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited f",
+      "band": "High",
+      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surg",
       "domains": [
+        "Australian incidents",
         "Edge-device exploitation",
         "Global threat level",
         "Official alerts",
@@ -1261,10 +1377,14 @@
         {
           "detail": "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
           "name": "New Australian cyber alert (ACSC)"
+        },
+        {
+          "detail": "Australia PM to meet AI CEOs as cyberattack surge threatens economy",
+          "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 55,
-      "trend": "down"
+      "score": 65,
+      "trend": "up"
     },
     {
       "band": "High",
@@ -1308,7 +1428,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": -5.66,
+    "defence_au": -6.01,
     "defence_eu": 8.18,
     "defence_us": 4.46,
     "pandemic": 1.88
@@ -1320,7 +1440,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-11 04:38:00"
+    "stamp": "2026-12-11 04:52:00"
   },
   "status_pages": [
     {
@@ -1337,7 +1457,7 @@
     "Aussie Broadband": 0.0,
     "Optus": 0.0,
     "TPG": 0.0,
-    "Telstra": 0.0,
+    "Telstra": 0.3,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
@@ -1377,9 +1497,9 @@
     {
       "active": true,
       "first_seen": "2026-12-10T04:17:00Z",
-      "last_seen": "2026-12-11T04:34:00Z",
+      "last_seen": "2026-12-11T04:49:00Z",
       "region": "the Middle East",
-      "text": "17 military aircraft visible over Middle East & Gulf (usual ~3.0)",
+      "text": "16 military aircraft visible over Middle East & Gulf (usual ~3)",
       "what": "unusual military flights"
     },
     {
