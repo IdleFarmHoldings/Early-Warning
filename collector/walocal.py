@@ -103,9 +103,11 @@ def map_point(item):
 
 
 def _names_home(item):
-    """Does a warning name one of the family's places or council areas (from the secret)?"""
-    names = {s.upper() for s in (item.get("suburbs") or []) + (item.get("lga") or []) if isinstance(s, str)}
-    mine = {s.upper() for s in [WC.get("town") or ""] + (WC.get("places") or []) + (WC.get("lgas") or []) if s}
+    """Does a warning name the family's town or one of their places (from the secret) among its suburbs?
+    Council areas are NOT used: outback councils are huge (a fire 400 km away can be in the family's council area,
+    which sent a wrong "near home" note on 11 Dec 2026). Council areas only match total fire bans."""
+    names = {s.upper() for s in (item.get("suburbs") or []) if isinstance(s, str)}
+    mine = {s.upper() for s in [WC.get("town") or ""] + (WC.get("places") or []) if s}
     return bool(names & mine)
 
 
@@ -147,7 +149,7 @@ def summarise_incidents(raw, h):
         out.append({"id": str(i.get("id") or i.get("cad-id") or ""), "type": i.get("incident-type") or i.get("name") or "",
                     "status": i.get("incident-status") or "", "where": sub or (loc.get("value") or "").title(),
                     "km": None if km is None else round(km, 1), "map": map_point(i),
-                    "magnitude": float(mag) if isinstance(mag, (int, float, str)) and re.match(r"^\d+(\.\d+)?$", str(mag)) else None,
+                    "magnitude": round(float(mag), 1) if isinstance(mag, (int, float, str)) and re.match(r"^\d+(\.\d+)?$", str(mag)) else None,
                     "updated": i.get("updatedAt") or i.get("updated-date-time") or ""})
     return out
 
@@ -213,14 +215,24 @@ def parse_fuel(raw):
 
 
 def news_terms():
-    """Search terms for local news: the family's town (from the secret) plus nearby places."""
-    terms = [t for t in [WC.get("town")] + (WC.get("places") or [])[:2] if t]
-    return " OR ".join(f'"{t}"' for t in terms)
+    """Search term for local news: the family's town only. Nearby place names can be common words or towns elsewhere
+    ("Boulder" brought in Colorado crime stories on 11 Dec 2026)."""
+    t = WC.get("town")
+    return f'"{t}"' if t else ""
+
+
+def local_story(title):
+    """Keep a news item only if its headline or outlet names the family's town or region."""
+    t = WC.get("town")
+    words = [re.escape(w) for w in ([t] if t else []) + WC.get("news_region", [])]
+    return bool(words) and bool(re.search(r"\b(" + "|".join(words) + r")\b", title or "", re.I))
 
 
 def fresh_news(items, now, hours):
     out = []
     for it in items or []:
+        if not local_story(it.get("title")):
+            continue
         try:
             if now - parsedate_to_datetime(it.get("date") or "") > timedelta(hours=hours):
                 continue

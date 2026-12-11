@@ -114,6 +114,9 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   "System check" note if DFES warnings are unreadable for an hour. Settings in `config.json` `wa`.
 - `data/wa.json` (live-data) feeds `wa.html`: distance bands only, never exact km or the town; `recent_alerts` = alerts
   sent to the `wa` channel. Tapping a WA notification opens `wa.html`. Preview: `wa.html?demo=wa` (`data/demo-wa.json`).
+- "Near home" for DFES warnings means distance, or a warning naming the town / places among its suburbs. Council areas
+  (`lgas`) only match fire bans: outback councils are huge (11 Dec 2026: a fire ~400 km away was called near home).
+  Local news must name the town or "Goldfields" in the headline (`news_region`); "Boulder" brought in Colorado stories.
 - DFES's total fire ban layout is undocumented (it was empty when built): `parse_fire_bans` matches districts / council
   areas anywhere in each ban. Check it against a real ban when one is declared.
 

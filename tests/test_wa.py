@@ -225,3 +225,26 @@ def test_save_analysis_accepts_wa():
     assert ok[0][1]["channel"] == "wa" and ok[1][1]["wa"] is True and ok[2][1]["sa_only"] is True
     with pytest.raises(Invalid):
         check_alerts([{"slug": "a", "channel": "proactive", "title": "t", "message": "m", "priority": 3, "wa": "yes"}])
+
+
+def test_council_area_alone_is_not_near_home(wa, monkeypatch):
+    """11 Dec 2026: a bushfire about 400 km away was called 'near home' because it lay in the family's (huge, outback)
+    council area. Council areas match fire bans only."""
+    monkeypatch.setitem(wa.WC, "lgas", ["SHIRE OF TESTVALE"])
+    far = warning("far", "Bushfire Advice", -29.5, 125.2, "DISTANT LAKES")
+    far["lga"] = ["SHIRE OF TESTVALE"]
+    raw = {"warnings": {"warnings": [far]}}
+    sm = wa.summarise(raw, {}, now_utc())
+    assert sm["warnings_near"] == [] and wa.alerts(sm, {}, now_utc(), False) == []
+    named = warning("town", "Bushfire Advice", -29.5, 125.2, "TESTVALE", suburbs=["TESTVALE"])
+    sm = wa.summarise({"warnings": {"warnings": [named]}}, {}, now_utc())
+    assert [w["id"] for w in sm["warnings_near"]] == ["town"], "a warning naming the town itself still counts"
+
+
+def test_local_news_must_name_the_town(wa):
+    items = [{"title": "JonBenet case: Boulder police speak - People.com", "date": ""},
+             {"title": "Engineers blow up 300-tonne boulder - BBC", "date": ""},
+             {"title": "Testvale hospital emergency department busy - Local Paper", "date": ""},
+             {"title": "Goldfields roads closed after storm - ABC", "date": ""}]
+    assert [n["title"][:8] for n in wa.fresh_news(items, now_utc(), 48)] == ["Testvale", "Goldfiel"]
+    assert wa.news_terms() == '"Testvale"'
