@@ -2,13 +2,16 @@
   "bom": [
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {},
+  "errors": {
+    "news_power": "HTTPError: HTTP Error 429: Too Many Requests",
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +31,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-11T13:16:00Z",
+  "generated_at": "2026-12-11T13:31:00Z",
   "incidents_near": [
     {
       "dist": "25-60 km",
@@ -73,33 +76,10 @@
       }
     ],
     "hospital": [],
-    "power": [],
     "roads": [],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2026-12-11",
-      "gust": 32,
-      "rain": 0,
-      "tmax": 34,
-      "tmin": 21
-    },
-    {
-      "date": "2026-12-12",
-      "gust": 38,
-      "rain": 0,
-      "tmax": 37,
-      "tmin": 20
-    },
-    {
-      "date": "2026-12-13",
-      "gust": 34,
-      "rain": 0,
-      "tmax": 37,
-      "tmin": 21
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
     {
       "id": "20261211T1032Z-wa-test-digest",
