@@ -248,3 +248,14 @@ def test_local_news_must_name_the_town(wa):
              {"title": "Goldfields roads closed after storm - ABC", "date": ""}]
     assert [n["title"][:8] for n in wa.fresh_news(items, now_utc(), 48)] == ["Testvale", "Goldfiel"]
     assert wa.news_terms() == '"Testvale"'
+
+
+def test_news_refused_keeps_last_headlines(wa, monkeypatch, tmp_path):
+    import common
+    monkeypatch.setattr(common, "DATA_ROOT", tmp_path)
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "wa.json").write_text(json.dumps({"news": {"power": [{"title": "Testvale power cut - Paper", "date": ""}]}}))
+    monkeypatch.setattr(wa, "fetch", lambda now: ({"warnings": {"warnings": []}, "news": {"power": []}},
+                                                  {"news_power": "HTTPError: HTTP Error 429"}))
+    _, sm = wa.run({}, now_utc(), False, {})
+    assert [n["title"] for n in sm["news"]["power"]] == ["Testvale power cut - Paper"]

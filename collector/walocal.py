@@ -19,7 +19,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
-from common import CONFIG, get_json, http_get, iso
+from common import CONFIG, get_json, http_get, iso, load_json
 from localsa import distance_band, km_between, parse_bom_cap, worst
 
 WC = CONFIG["wa"]
@@ -435,6 +435,11 @@ def run(state, now, first_run, health):
         return [], None
     raw, errors = fetch(now)
     sm = summarise(raw, errors, now)
+    # Google News sometimes refuses a search (HTTP 429): keep that topic's last good headlines rather than show "nothing"
+    prev = load_json("data/wa.json", {}).get("news") or {}
+    for topic in WC.get("news") or {}:
+        if f"news_{topic}" in errors and prev.get(topic):
+            sm["news"][topic] = fresh_news(prev[topic], now, WC.get("news_hours", 48))
     health["wa_local"] = {"ok": "warnings" in raw, **({"partial_errors": list(errors.items())[:5]} if errors else {})}
     out = alerts(sm, state, now, first_run) + feed_notes(sm, state, now, first_run)
     return out, {k: v for k, v in sm.items() if not k.startswith("_")}
