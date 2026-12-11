@@ -1,16 +1,25 @@
 {
-  "generated_at": "2026-12-11T07:07:00Z",
+  "generated_at": "2026-12-11T07:22:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (roads and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (bushfire, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
+        "Bushfire",
         "Roads",
         "Weather"
       ],
       "key": "local",
       "lit": [
+        {
+          "detail": "Watch and Act:Bushfire ALMA - Prepare to Leave",
+          "domain": "Bushfire",
+          "id": "wa",
+          "name": "CFS Watch and Act in SA",
+          "short": "CFS Watch and Act in SA",
+          "weight": 10
+        },
         {
           "detail": "Severe heatwave warning for South Australia; Cancellation of heatwave warning for South Australia",
           "domain": "Weather",
@@ -30,20 +39,14 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 25,
-      "trend": "steady",
+      "score": 35,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Bushfire",
           "id": "ew",
           "name": "CFS Emergency Warning in SA",
           "weight": 25
-        },
-        {
-          "domain": "Bushfire",
-          "id": "wa",
-          "name": "CFS Watch and Act in SA",
-          "weight": 10
         },
         {
           "domain": "Fire weather",
@@ -111,7 +114,7 @@
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
       "score": 0,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Military air",
@@ -561,11 +564,10 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
@@ -576,20 +578,12 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 15
-        },
-        {
-          "detail": "China vessel LIAN YANG HU ~441 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "short": "Foreign vessel loitering over…",
-          "weight": 20
         }
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 35,
-      "trend": "up",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Communications",
@@ -620,6 +614,12 @@
           "id": "masscas",
           "name": "Mass casualty / Code Brown declared in Australia",
           "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "weight": 20
         },
         {
           "domain": "Undersea cables",
@@ -821,8 +821,8 @@
       "why": "Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 5 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, fraud waves and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
+      "band": "High",
+      "convergence": "Signs are converging across 5 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, fraud waves and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and phone / internet carrier outage.",
       "domains": [
         "AI-enabled hacking",
         "Cloud services",
@@ -839,6 +839,14 @@
           "name": "Reports of AI-driven hacking campaigns",
           "short": "Reports of AI-driven hacking campaigns",
           "weight": 15
+        },
+        {
+          "detail": "Sell-side circuit breaker triggered within 7 minutes of market open… KOSPI plunges to the 5,100 level amid ‘AI funding crunch shock’",
+          "domain": "Markets",
+          "id": "flash",
+          "name": "Flash crash or exchange trading halt",
+          "short": "Flash crash or exchange trading halt",
+          "weight": 10
         },
         {
           "detail": "VIX +26.5%",
@@ -875,8 +883,8 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 50,
-      "trend": "down",
+      "score": 60,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Mass exploitation",
@@ -889,12 +897,6 @@
           "id": "deepfake",
           "name": "Deepfakes of leaders or fake official alerts",
           "weight": 15
-        },
-        {
-          "domain": "Markets",
-          "id": "flash",
-          "name": "Flash crash or exchange trading halt",
-          "weight": 10
         },
         {
           "domain": "Communications",
