@@ -11,7 +11,7 @@
     "gps_israel": {
       "median": 4.0,
       "status": "ANOMALY",
-      "value": 43
+      "value": 42
     }
   },
   "analyst": {
@@ -39,7 +39,7 @@
       "confirmed": false,
       "first_seen": "2026-12-11T03:55:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T18:02:00Z",
+      "last_seen": "2026-12-11T18:08:00Z",
       "name": "Australia PM",
       "title": "Australia PM to meet AI CEOs as cyberattack surge threatens economy"
     },
@@ -47,7 +47,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T18:02:00Z",
+      "last_seen": "2026-12-11T18:08:00Z",
       "name": "Australia Post",
       "title": "Australia Post discloses cyber attack, employee and customer data compromised"
     },
@@ -55,7 +55,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T18:02:00Z",
+      "last_seen": "2026-12-11T18:08:00Z",
       "name": "Bunnings",
       "title": "ASX Preview: Australian Shares to Fall as Fed Rate Hike Bets Rise; Wesfarmers Probes Bunnings Data Breach Affecting 70,000 Records"
     },
@@ -63,7 +63,7 @@
       "confirmed": true,
       "first_seen": "2026-12-11T00:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T18:02:00Z",
+      "last_seen": "2026-12-11T18:08:00Z",
       "name": "Mind Australia",
       "title": "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
     },
@@ -71,7 +71,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T18:02:00Z",
+      "last_seen": "2026-12-11T18:08:00Z",
       "name": "Woolworths",
       "title": "Woolworths Group (ASX:WOW) Cyber Incident Triggers Emergency Supermarket Briefing"
     },
@@ -281,8 +281,8 @@
         "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -429,21 +429,23 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-11T18:02:00Z",
+  "generated_at": "2026-12-11T18:08:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 18,
-    "Black Sea": 14,
-    "Israel & Eastern Mediterranean": 43,
+    "Baltic / Kaliningrad": 16,
+    "Black Sea": 24,
+    "Israel & Eastern Mediterranean": 42,
     "Korea": 0,
-    "Persian Gulf": 5,
+    "Persian Gulf": 21,
     "South Australia": 0,
     "Sydney / NSW": null,
-    "Taiwan Strait": 4
+    "Taiwan Strait": 6
   },
   "incidents": [
     {
@@ -493,11 +495,11 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "CI-ISAC warns of escalating cyberattacks on Australian critical infrastructure as AI tools boost breaches, ransomware threats"
+        "David Jones the latest to fall victim to cyberattack"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "CI-ISAC"
+      "target": "David Jones"
     },
     {
       "attack_reported": true,
@@ -521,9 +523,10 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
-        "Bill Gates: Get Ready for Weekly AI-Powered Cyberattacks"
+        "Bill Gates: Get Ready for Weekly AI-Powered Cyberattacks",
+        "Bill Gates warns of cyberattacks 'every week’ in the next year as AI capabilities expand"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -538,16 +541,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Changi Airport"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Bill Gates Warns AI-Powered Cyberattacks Could Become a Weekly Occurrence in 2027"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Bill Gates Warns"
     },
     {
       "attack_reported": true,
@@ -574,11 +567,10 @@
       "confirmed": true,
       "headlines": [
         "Massive Microsoft Outage Disrupts Business Communications, Raises Concerns For Credit Unions and Banks",
-        "Microsoft Rushes Out an Emergency IIS Fix for a Flaw Hackers Already Use",
         "Why is Xbox being boycotted? What Microsoft does for Israel's military, and what it cut off"
       ],
       "needs_confirming": false,
-      "severity": "Warning",
+      "severity": "Info",
       "target": "Microsoft"
     },
     {
@@ -598,7 +590,7 @@
     "Israel": 0.1,
     "Russia": 0.1,
     "South Korea": 0.2,
-    "Taiwan": 0.9
+    "Taiwan": 0.8
   },
   "local_sa": {
     "ambulance": {
@@ -633,13 +625,13 @@
     "fires_active": 30,
     "fuel": {
       "brent_aud": 128.1,
-      "change_pct": -7.7,
+      "change_pct": -7.8,
       "pump_cents": -7,
       "week_ago_aud": 138.8
     },
-    "grid_demand_fall_pct": 1.8,
-    "grid_demand_mw": 1383,
-    "grid_demand_usual_mw": 1295,
+    "grid_demand_fall_pct": 2.0,
+    "grid_demand_mw": 1369,
+    "grid_demand_usual_mw": 1296,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -718,23 +710,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -1.15,
-      "price": 0.6525
+      "change_pct": -1.13,
+      "price": 0.6526
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -7.47,
-      "price": 83.44
+      "change_pct": -7.51,
+      "price": 83.41
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.18,
-      "price": 3739.2
+      "change_pct": -0.12,
+      "price": 3741.3
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -11.44,
-      "price": 23.23
+      "change_pct": -11.97,
+      "price": 23.09
     }
   },
   "national_shocks": {
@@ -779,8 +771,8 @@
     ],
     "blood": [
       "Spear Corps troops donate blood across Northeast - Brighter Kashmir",
-      "NCC cadets hold blood donation camp with RCC - The Hindu",
-      "'Bone Marrow Donation' Controversy Leads to \"It Was Blood Donation, I Apologize\"… Resignation Demands Even from Broader Ruling Camp - SBS 뉴스"
+      "'Bone Marrow Donation' Controversy Leads to \"It Was Blood Donation, I Apologize\"… Resignation Demands Even from Broader Ruling Camp - SBS 뉴스",
+      "Wisconsin Wins 2026 Abbott and Big Ten We Give Blood Competition With 21,811 Donations - Wisevoter"
     ],
     "breach_asx": [
       "Bunnings reveals cyber attack to ASX in latest Aussie company targeted: 'Remain alert' - Yahoo Finance Australia",
@@ -789,8 +781,8 @@
     ],
     "breach_au": [
       "Australian cyber-attacks: everything we know so far as Woolworths, Bunnings, NAB and attorney general hacked - The Guardian",
-      "Hackers reach property as AFG shuts mortgage broker websites - The West Australian",
-      "Listed: Every Aussie company targeted by hacks - The Nightly"
+      "What to know about the hacks on Australian businesses - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Hackers reach property as AFG shuts mortgage broker websites - The West Australian"
     ],
     "cables": [
       "French Guiana gets direct connection to EU via Lum@link subsea cable - Developing Telecoms",
@@ -810,7 +802,7 @@
     "cyber_attrib": [
       "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times",
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
-      "FBI Warns Just How Fast AI-Powered Hackers Now Move - Newser"
+      "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure - The Hacker News"
     ],
     "cyber_au": [
       "Australian cyber-attacks: everything we know so far as Woolworths, Bunnings, NAB and attorney general hacked - The Guardian",
@@ -845,7 +837,7 @@
     "flash": [
       "AdNeo Limited Enters Trading Halt Pending Capital Raising Placement Announcement - Kalkine",
       "XTB - Trade your way - XTB.com",
-      "South Korea's KOSPI Plunges 4% Early, Triggers 5-Minute Sell-Side Circuit Breaker - BigGo Finance"
+      "SpiceJet Warns Trading Halt Could Jeopardise Rs 5,500-Crore Fundraise - NDTV Profit"
     ],
     "food_recall": [
       "Vale Steve Manoussakis, he built a cleaning empire ‘bean by bean’ - The Greek Herald",
@@ -854,14 +846,14 @@
     ],
     "fuel_au": [
       "Why Australia’s house prices are falling so sharply - The Business Times",
-      "\"We want to share expertise\": Philip Green highlights deeper sports cooperation with India ahead of 2030 CWG, 2036 Olympics - India's News.Net",
-      "\"Australia-India ties have never been stronger\": Tim Ayres highlights sports collaboration at Mumbai summit - India's News.Net"
+      "\"Get more kids on court\": Todd Woodbridge stresses grassroots development to boost Indian tennis - India's News.Net",
+      "\"We want to share expertise\": Philip Green highlights deeper sports cooperation with India ahead of 2030 CWG, 2036 Olympics - India's News.Net"
     ],
     "gulf_strikes": [
       "Yemen’s Houthis issue evacuation warnings for Jeddah port, Riyadh financial district - Anadolu Ajansı",
       "Yemen's Houthis threaten Saudi capital's towers, Jeddah port - Middle East Online",
-      "Saudi-led coalition, Yemeni government attack Houthis after Riyadh strike - Al Jazeera",
       "Houthis threaten Jeddah port, urge evacuation - Egyptian Gazette",
+      "Saudi-led coalition, Yemeni government attack Houthis after Riyadh strike - Al Jazeera",
       "Saudi Arabia: Riyadh skyscraper hit by Houthi projectile - BBC"
     ],
     "illness": [
@@ -871,16 +863,16 @@
     ],
     "masscas": [
       "U.S. Sailors with MAG-39 conduct simulated mass casualty during Steel Knight 26 [Image 2 of 7] - DVIDS",
-      "Toronto city council reviews costs and revenue from hosting FIFA games - Buffalo Toronto Public Media",
-      "Store Owner Faces Public Backlash for Adding Real-Life Train Crashes to Nativity Scene - globemagazine.com"
+      "The dangers of AI: What role did ChatGPT play in Canada's Tumbler Ridge school shooting? - DW.com",
+      "Toronto city council reviews costs and revenue from hosting FIFA games - Buffalo Toronto Public Media"
     ],
     "medexport": [
       "EU adopts Critical Medicines Act to tackle shortages and reduce import dependence - CEO Magazyn"
     ],
     "medicine_shortage": [
       "Remember the empty shelves in pharmacies? Europe wants this never to happen again - Yahoo News Australia",
-      "'Supply disruptions' to some HRT products - Yahoo",
-      "Menopause medication shortage leaves Manitobans scrambling for alternatives - Yahoo News Canada"
+      "Dr Anu Ganugapati who nearly quit medicine finds lucrative career in regional Australia earning $2,700 a shift - The Australia Today",
+      "'Supply disruptions' to some HRT products - Yahoo"
     ],
     "mobilisation": [
       "More than 23,000 natives of Central Asia have been killed fighting on Russia’s side in Ukraine, with losses spiking after 2024 - https://theins.press/en",
@@ -905,6 +897,9 @@
       "Taiwan to require 4 consecutive years of training for called-up reservists - Focus Taiwan",
       "Taiwan to Train Reservists Four Years in a Row Starting 2027 - The Defense Post"
     ],
+    "ru_signals": [
+      "Russia's 'Doomsday Radio' broadcasts 23 mysterious messages with a weapon of war buried in the code - Daily Mail"
+    ],
     "sahealth": [
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
       "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -924,11 +919,11 @@
       "WhatsApp rolling out Scam Alert to warn users about suspicious messages | The Straits Times - newspaper - Magzter"
     ],
     "shipping_attacks": [
+      "Tanker hit by drone in Strait of Hormuz, British navy monitor says - Rudaw",
+      "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime",
       "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ",
       "US Destroys 2 Iranian Mine Drones In 5 Days Before Any Mine Hits The Water - https://houseofsaud.com/",
-      "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime",
-      "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence",
-      "Attack on Qatari Gas Tanker Raises Fresh Alarms Over Risks in Gulf - The New York Times"
+      "Iran Says ‘Rogue’ Tankers Struck Mines As It Claims US Drone Victory - Outlook India"
     ],
     "strikes": [
       "Firestorm Pursues Drone Microfactory Sales To U.S. Forces In Asia - Aviation Week",
@@ -955,9 +950,9 @@
       "yes": 1.0
     },
     {
-      "d24h": 1.5,
+      "d24h": 1.4,
       "q": "NATO x Russia military clash by December 31, 2026?",
-      "yes": 6.0
+      "yes": 5.9
     },
     {
       "d24h": 0.0,
@@ -980,7 +975,7 @@
       "yes": 4.2
     },
     {
-      "d24h": 0.0,
+      "d24h": 0.1,
       "q": "Will Russia invade a NATO country by December 31, 2026?",
       "yes": 1.1
     },
@@ -1000,7 +995,7 @@
       "yes": 3.7
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.1,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
       "yes": 1.7
     },
@@ -1042,6 +1037,15 @@
   ],
   "quakes_m6_24h": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-11T18:11:00Z",
+      "channels": [
+        "proactive"
+      ],
+      "confirmed": null,
+      "message": "Two fires reached Watch and Act near us yesterday (Sandy Creek, Alma) and have eased. David Jones is the lates",
+      "title": "Daily digest: Level 3 Elevated"
+    },
     {
       "at": "2026-12-11T11:10:00Z",
       "channels": [
@@ -1214,15 +1218,6 @@
       "confirmed": null,
       "message": "Bunnings was hacked: about 70,000 customer and supplier records accessed; stores and payments work. No confirm",
       "title": "Daily digest: Level 3 Elevated"
-    },
-    {
-      "at": "2026-12-10T17:07:00Z",
-      "channels": [
-        "proactive"
-      ],
-      "confirmed": true,
-      "message": "Severe heatwave warning for South Australia. Check bom.gov.au/sa/warnings for the detail and timing, and secur",
-      "title": "Bureau warning for our area"
     }
   ],
   "scenarios": [
@@ -1257,7 +1252,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_israel 43 vs usual 4.0",
+          "detail": "gps_israel 42 vs usual 4.0",
           "name": "GPS jamming spike (Gulf / Israel)"
         },
         {
@@ -1266,7 +1261,7 @@
         }
       ],
       "score": 20,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1292,19 +1287,24 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "convergence": "Two different kinds of sign are showing together (mobilisation and state signalling). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) a",
       "domains": [
-        "Mobilisation"
+        "Mobilisation",
+        "State signalling"
       ],
       "key": "russia",
       "lit": [
         {
           "detail": "Estonia calls up 245 reservists for snap air defense exercise — UK Defence Journal",
           "name": "Mobilisation / reservist reports (Russia / NATO)"
+        },
+        {
+          "detail": "Russia's 'Doomsday Radio' broadcasts 23 mysterious messages with a weapon of war buried in the code",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)"
         }
       ],
-      "score": 15,
-      "trend": "steady"
+      "score": 20,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1419,8 +1419,8 @@
   "sectors_relative_5d": {
     "defence_au": -8.9,
     "defence_eu": 4.42,
-    "defence_us": 0.84,
-    "pandemic": -1.38
+    "defence_us": 0.85,
+    "pandemic": -1.44
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1429,7 +1429,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-11 18:07:00"
+    "stamp": "2026-12-11 18:10:00"
   },
   "status_pages": [
     {
