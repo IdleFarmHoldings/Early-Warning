@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T05:45:00Z",
+  "generated_at": "2026-12-11T06:01:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -384,11 +384,12 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (markets and mobilisation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (markets, mobilisation and state signalling). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
       "domains": [
         "Markets",
-        "Mobilisation"
+        "Mobilisation",
+        "State signalling"
       ],
       "key": "russia",
       "lit": [
@@ -401,6 +402,14 @@
           "weight": 15
         },
         {
+          "detail": "What was feared happened! The \"Doomsday radio\" broke its silence",
+          "domain": "State signalling",
+          "id": "signals",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
+          "short": "Russian signalling",
+          "weight": 5
+        },
+        {
           "detail": "European defence stocks +8.2% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
@@ -411,8 +420,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 20,
-      "trend": "down",
+      "score": 25,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -461,12 +470,6 @@
           "id": "blood",
           "name": "Military blood supplies / field hospitals (Russia)",
           "weight": 10
-        },
-        {
-          "domain": "State signalling",
-          "id": "signals",
-          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "weight": 5
         },
         {
           "domain": "Cyber",
@@ -559,25 +562,25 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber"
+        "Undersea cables"
       ],
       "key": "ausinfra",
       "lit": [
         {
-          "detail": "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
-          "domain": "Cyber",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "short": "New Australian cyber alert",
-          "weight": 15
+          "detail": "China vessel LIAN YANG HU ~404 min",
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "short": "Foreign vessel loitering over…",
+          "weight": 20
         }
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 15,
-      "trend": "down",
+      "score": 20,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Communications",
@@ -598,6 +601,12 @@
           "weight": 25
         },
         {
+          "domain": "Cyber",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "weight": 15
+        },
+        {
           "domain": "Mobilisation",
           "id": "adf",
           "name": "ADF reserves called out",
@@ -608,12 +617,6 @@
           "id": "masscas",
           "name": "Mass casualty / Code Brown declared in Australia",
           "weight": 10
-        },
-        {
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "weight": 20
         },
         {
           "domain": "Undersea cables",
@@ -718,13 +721,12 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), spike in scanning of industrial-control systems and reports of state hackers / pre-positioning / wipers.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 4 separate areas (australian incidents, edge-device exploitation, global threat level and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), spike in scanning of industrial-control systems and reports of state hackers / pre-positioning / wipers.",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
         "Global threat level",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -754,14 +756,6 @@
           "weight": 10
         },
         {
-          "detail": "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
-          "domain": "Official alerts",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "short": "New Australian cyber alert",
-          "weight": 10
-        },
-        {
           "detail": "Australia PM to meet AI CEOs as cyberattack surge threatens economy",
           "domain": "Australian incidents",
           "id": "au",
@@ -772,8 +766,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 65,
-      "trend": "steady",
+      "score": 55,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Exploited vulnerabilities",
@@ -786,6 +780,12 @@
           "id": "ics",
           "name": "Spike in scanning of industrial-control systems",
           "weight": 15
+        },
+        {
+          "domain": "Official alerts",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "weight": 10
         },
         {
           "domain": "State actors",
@@ -816,11 +816,11 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, edge-device exploitation, fraud waves and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and major cloud or ai service outage.",
+      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, cloud services, edge-device exploitation and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and phone / internet carrier outage.",
       "domains": [
         "AI-enabled hacking",
+        "Cloud services",
         "Edge-device exploitation",
-        "Fraud waves",
         "Markets"
       ],
       "key": "ai",
@@ -850,12 +850,12 @@
           "weight": 10
         },
         {
-          "detail": "Huntress launches deepfake training for staff scams",
-          "domain": "Fraud waves",
-          "id": "scams",
-          "name": "Surge in AI voice-clone / deepfake scams in Australia",
-          "short": "Surge in AI voice-clone / deepfake…",
-          "weight": 5
+          "detail": "Microsoft services back online after global outage",
+          "domain": "Cloud services",
+          "id": "cloud",
+          "name": "Major cloud or AI service outage",
+          "short": "Major cloud or AI service outage",
+          "weight": 10
         },
         {
           "detail": "kev edge 7d = 5",
@@ -868,8 +868,8 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 50,
-      "trend": "down",
+      "score": 55,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Mass exploitation",
@@ -884,16 +884,16 @@
           "weight": 15
         },
         {
-          "domain": "Cloud services",
-          "id": "cloud",
-          "name": "Major cloud or AI service outage",
-          "weight": 10
-        },
-        {
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
           "weight": 10
+        },
+        {
+          "domain": "Fraud waves",
+          "id": "scams",
+          "name": "Surge in AI voice-clone / deepfake scams in Australia",
+          "weight": 5
         },
         {
           "domain": "Allied infrastructure",
