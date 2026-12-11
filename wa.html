@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<title>Early Warning WA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* The WA family's page: their own phone channel's alerts, emergencies near their home, fire danger, weather, fuel and
+   local news. Home is never in this public page: distances come pre-rounded from the collector, and "How far am I?"
+   uses the phone's own location. */
+:root{
+  --bg:#e9ecee; --surface:#ffffff; --sunk:#f3f5f6; --ink:#162028; --muted:#56636d; --line:#d2d8dc;
+  --accent:#1d3a4f;
+  --l1:#6f8f7c; --l2:#3f9a5a; --l3:#e3b81c; --l4:#e5791f; --l5:#c8312b;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f151a; --surface:#172028; --sunk:#121a20; --ink:#e4eaee; --muted:#93a1ab; --line:#2a3640;
+  --accent:#9cc3de; --l1:#7fa08c; --l2:#4fb06b; --l3:#e8c33a; --l4:#ef8a35; --l5:#e2514a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151a; --surface:#172028; --sunk:#121a20; --ink:#e4eaee; --muted:#93a1ab; --line:#2a3640;
+  --accent:#9cc3de; --l1:#7fa08c; --l2:#4fb06b; --l3:#e8c33a; --l4:#ef8a35; --l5:#e2514a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.wrap>*{min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:.01em;margin:0;line-height:1.1}
+h1{font-size:2.1rem;text-transform:uppercase}
+h2{font-size:1.25rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+a{color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+header .meta{font-size:.82rem;display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0}
+.now{border-left:8px solid var(--tone,var(--l2))}
+.now .state{font-family:var(--display);font-size:2.2rem;font-weight:700;text-transform:uppercase;line-height:1}
+.now p{margin:8px 0 0;max-width:68ch}
+.now ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.list{display:grid;margin-top:8px}
+.item{padding:10px 0;border-top:1px solid var(--line);display:grid;gap:2px;min-width:0}
+.item:first-child{border-top:0}
+.item .t{font-weight:600}
+.item .w{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.item p{margin:0;font-size:.88rem;overflow-wrap:anywhere}
+.empty{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.chip{display:inline-block;font-family:var(--mono);font-size:.74rem;font-weight:500;padding:1px 7px;border-radius:3px;color:#fff;white-space:nowrap;vertical-align:middle;margin-right:6px}
+.fd{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:6px 10px;margin-top:10px;align-items:center;font-size:.9rem}
+.fd b{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.days div{background:var(--sunk);border-radius:6px;padding:10px;text-align:center}
+.days .d{font-family:var(--display);text-transform:uppercase;color:var(--muted)}
+.days .tx{font-family:var(--display);font-size:1.8rem;font-weight:700;line-height:1.1}
+.days .sm{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.fuel{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono)}
+.fuel b{font-family:var(--display);font-size:1.8rem}
+.news h3{font-size:1rem;text-transform:uppercase;letter-spacing:.05em;margin-top:14px}
+.news h3:first-of-type{margin-top:6px}
+.events{display:grid;gap:8px;margin-top:8px}
+.ev{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;min-width:0;overflow-wrap:anywhere}
+.ev>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px}
+.ev>summary::-webkit-details-marker{display:none}
+.ev>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ev .t{font-family:var(--display);font-size:1.1rem;font-weight:600;text-transform:uppercase;line-height:1.15}
+.ev .when{grid-column:1/-1;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.ev .chev{color:var(--muted);transition:transform .2s}
+.ev[open] .chev{transform:rotate(90deg)}
+.ev .body{padding:10px 14px 14px;display:grid;gap:8px;border-top:1px dashed var(--line)}
+.ev .body p{margin:0;font-size:.92rem}
+.ev.focus{box-shadow:0 0 0 3px var(--accent)}
+.new{font-family:var(--mono);font-size:.68rem;background:var(--accent);color:var(--surface);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.fold{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.fold>summary{cursor:pointer;padding:12px 16px;font-family:var(--display);font-size:1.15rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fold>div{padding:0 16px 16px}
+.firemap-wrap{display:grid;gap:6px}
+.firemap{height:260px;border:1px solid var(--line);border-radius:8px;background:var(--sunk)}
+.firemap-wrap .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+.firemap-wrap button{font:inherit;font-size:.85rem;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.firemap-wrap .note{font-size:.85rem;color:var(--muted);margin:0}
+.firemap-wrap .dist{font-weight:600;margin:0}
+.links{display:grid;gap:6px;margin:10px 0 0;padding-left:1.1em;font-size:.92rem}
+.sim{background:var(--l3);color:#3a2e00;padding:8px 12px;border-radius:6px;font-weight:600}
+.stale{background:var(--l4);color:#fff;padding:8px 12px;border-radius:6px;font-weight:600}
+footer{font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="sim" class="sim" hidden></div>
+  <header>
+    <div><h1>Early Warning · WA</h1><div class="muted" style="font-size:.9rem">Emergencies near home, and anything that affects Australia</div></div>
+    <div class="meta"><span>Updated <span id="upd" class="mono">—</span></span><span>Times in WA time</span></div>
+  </header>
+  <div id="stale" class="stale" hidden></div>
+
+  <section class="panel now" id="nowBox">
+    <h2>Right now near home</h2>
+    <div class="state" id="state" style="margin-top:6px">Loading…</div>
+    <p id="nowText"></p>
+    <ul id="nowList"></ul>
+  </section>
+
+  <section class="panel" id="alerts-sec">
+    <h2>Phone alerts</h2>
+    <p class="muted" style="margin:4px 0 0;font-size:.88rem">The alerts sent to this channel. Tap one for the detail and, for fires, a map.</p>
+    <div id="alertList" class="events"><p class="empty">Loading…</p></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Warnings near home</h2>
+      <p class="muted" style="margin:4px 0 0;font-size:.85rem">From DFES (Emergency WA), out to about 150 km.</p>
+      <div id="warnList" class="list"></div>
+    </section>
+    <section class="panel">
+      <h2>Fires and incidents near home</h2>
+      <p class="muted" style="margin:4px 0 0;font-size:.85rem">DFES incidents out to about 60 km. Burn-offs and road crashes are left out.</p>
+      <div id="incList" class="list"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Fire danger</h2>
+      <div id="fdBox"></div>
+      <div id="tfbBox"></div>
+    </section>
+    <section class="panel">
+      <h2>Weather</h2>
+      <div id="wxBox"></div>
+      <div id="bomBox"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel news">
+      <h2>Local news</h2>
+      <p class="muted" style="margin:4px 0 0;font-size:.85rem">Headlines from the last two days. News only, not checked: confirm with the official source before acting.</p>
+      <div id="newsBox"></div>
+    </section>
+    <section class="panel">
+      <h2>Fuel</h2>
+      <div id="fuelBox"></div>
+      <h2 style="margin-top:18px">Official sources</h2>
+      <ul class="links">
+        <li><a href="https://www.emergency.wa.gov.au/" target="_blank" rel="noopener">Emergency WA</a>: fires, warnings and fire bans (also as the Emergency WA app)</li>
+        <li><a href="https://www.bom.gov.au/wa/warnings/" target="_blank" rel="noopener">Bureau of Meteorology WA warnings</a></li>
+        <li><a href="https://www.westernpower.com.au/outages/" target="_blank" rel="noopener">Western Power outages</a></li>
+        <li><a href="https://www.watercorporation.com.au/" target="_blank" rel="noopener">Water Corporation</a>: supply interruptions</li>
+        <li><a href="https://www.healthywa.wa.gov.au/" target="_blank" rel="noopener">HealthyWA</a>: health alerts. In an emergency call 000; for advice call healthdirect on 1800 022 222.</li>
+        <li><a href="https://www.fuelwatch.wa.gov.au/" target="_blank" rel="noopener">FuelWatch</a>: tomorrow's prices</li>
+        <li><a href="./">The main Early Warning board</a>: the national and world picture</li>
+      </ul>
+    </section>
+  </div>
+
+  <details class="fold" id="sysBox">
+    <summary>Is the system working?</summary>
+    <div id="sysList"></div>
+  </details>
+
+  <footer>This page adds to the official warnings; it does not replace them. Always follow DFES and police advice. In an emergency call 000.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : null;
+const TZ = "Australia/Perth";
+const fmt = iso => { if(!iso) return "—"; const d = new Date(iso); if(isNaN(d)) return esc(iso);
+  return d.toLocaleString("en-AU",{timeZone:TZ,weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}); };
+const dayName = s => { const d = new Date(s + "T12:00:00+08:00"); return isNaN(d) ? s : d.toLocaleDateString("en-AU",{timeZone:TZ,weekday:"short",day:"numeric"}); };
+const LEVEL_COLOR = {"Emergency Warning":"var(--l5)","Watch and Act":"var(--l4)","Advice":"var(--l3)"};
+const FDR_COLOR = {"Catastrophic":"var(--l5)","Extreme":"var(--l5)","High":"var(--l4)","Moderate":"var(--l2)","No Rating":"var(--l1)"};
+const chip = (txt, col) => `<span class="chip" style="background:${col||"var(--l1)"}">${esc(txt)}</span>`;
+const prColor = p => p>=5?"var(--l5)":p>=4?"var(--l4)":p>=3?"var(--l3)":"var(--line)";
+const titleCase = s => String(s||"").toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+
+const QS = new URLSearchParams(location.search);
+const LINKED = QS.get("alert") ? {id:QS.get("alert"), title:QS.get("t")||"Alert", message:QS.get("m")||"", priority:Number(QS.get("p"))||3,
+  ...(QS.get("lat") && QS.get("lon") ? {map:{lat:Number(QS.get("lat")), lon:Number(QS.get("lon"))}} : {})} : null;
+
+// ---------- Fire map: the fire, rings at 5 and 10 km, and (only if you ask) where you are ----------
+const mapPt = a => { const m = a && a.map; const lat = Number(m && m.lat), lon = Number(m && m.lon);
+  return m && isFinite(lat) && isFinite(lon) && Math.abs(lat)<=90 && Math.abs(lon)<=180 ? {lat, lon} : null; };
+const gmaps = p => `https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(5)}%2C${p.lon.toFixed(5)}`;
+const HOME_KEY = "ew-wa-home-on-this-phone";
+function savedHome(){ try{ const h = JSON.parse(localStorage.getItem(HOME_KEY)||"null"); return h && isFinite(h.lat) && isFinite(h.lon) ? h : null; }catch(e){ return null; } }
+function kmBetween(a, b){ const r = x=>x*Math.PI/180, dLat = r(b.lat-a.lat), dLon = r(b.lon-a.lon);
+  const h = Math.sin(dLat/2)**2 + Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLon/2)**2; return 12742*Math.asin(Math.sqrt(h)); }
+function compass(a, b){ const r = x=>x*Math.PI/180, y = Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat));
+  const x = Math.cos(r(a.lat))*Math.sin(r(b.lat)) - Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon));
+  return ["north","north-east","east","south-east","south","south-west","west","north-west"][Math.round(((Math.atan2(y, x)*180/Math.PI + 360) % 360)/45) % 8]; }
+const kmText = k => k < 1 ? "under 1 km" : `about ${k < 10 ? k.toFixed(1) : Math.round(k)} km`;
+let leafletReady = null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  if(leafletReady) return leafletReady;
+  leafletReady = new Promise((ok, fail) => {
+    const css = document.createElement("link"); css.rel = "stylesheet";
+    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+    js.onload = ok; js.onerror = () => { leafletReady = null; fail(); }; document.head.appendChild(js);
+  });
+  return leafletReady;
+}
+function mapBlock(a){ const p = mapPt(a); if(!p) return "";
+  return `<div class="firemap-wrap" data-lat="${p.lat}" data-lon="${p.lon}">
+    <div class="firemap" role="img" aria-label="Map of where it is"></div>
+    <p class="dist" hidden></p>
+    <div class="btns"><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Open in Google Maps</a>
+      <button type="button" data-act="me">How far am I?</button><button type="button" data-act="home" hidden>Remember this spot as home</button></div>
+    <p class="note">Red dot: where it is. Dashed rings: 5 and 10 km from it. Your location is used only on this phone, and only if you tap the button.</p></div>`; }
+function drawFireMap(wrap){
+  if(wrap._map){ setTimeout(()=>wrap._map.invalidateSize(), 50); return; }
+  const fire = {lat:Number(wrap.dataset.lat), lon:Number(wrap.dataset.lon)}, el = wrap.querySelector(".firemap");
+  loadLeaflet().then(() => {
+    if(wrap._map) return;
+    const m = wrap._map = L.map(el, {scrollWheelZoom:false}).setView([fire.lat, fire.lon], 11);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+    L.control.scale({imperial:false}).addTo(m);
+    [5, 10].forEach(k => {
+      L.circle([fire.lat, fire.lon], {radius:k*1000, color:"#c8312b", weight:1.5, dashArray:"6 6", fill:false, interactive:false}).addTo(m);
+      L.tooltip({permanent:true, direction:"center"}).setLatLng([fire.lat + k/111.2, fire.lon]).setContent(`${k} km`).addTo(m); });
+    L.circleMarker([fire.lat, fire.lon], {radius:9, color:"#fff", weight:2, fillColor:"#c8312b", fillOpacity:1}).addTo(m);
+    const home = savedHome(); if(home) showPoint(wrap, home, "Home");
+  }).catch(() => { el.outerHTML = `<p class="note">The map could not load. Use "Open in Google Maps" instead.</p>`; });
+}
+function showPoint(wrap, p, label){
+  const fire = {lat:Number(wrap.dataset.lat), lon:Number(wrap.dataset.lon)}, m = wrap._map, k = kmBetween(p, fire), out = wrap.querySelector(".dist");
+  wrap._lines = {...(wrap._lines||{}), [label]: `It is ${kmText(k)} ${compass(p, fire)} of ${label === "Home" ? "home" : "you"} in a straight line.`};
+  out.textContent = ["Home", "You"].map(x => wrap._lines[x]).filter(Boolean).join(" "); out.hidden = false;
+  if(!m) return;
+  (wrap["_mk"+label] || []).forEach(x => x.remove());
+  const col = label === "Home" ? "#1d3a4f" : "#2a7de1";
+  wrap["_mk"+label] = [L.circleMarker([p.lat, p.lon], {radius:7, color:"#fff", weight:2, fillColor:col, fillOpacity:1}).bindTooltip(label, {permanent:true, direction:"right"}).addTo(m),
+    L.polyline([[p.lat, p.lon], [fire.lat, fire.lon]], {color:col, weight:2, dashArray:"2 6"}).addTo(m)];
+  m.fitBounds([[p.lat, p.lon], [fire.lat, fire.lon]], {padding:[30, 30], maxZoom:13});
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".firemap-wrap button"); if(!b) return;
+  const wrap = b.closest(".firemap-wrap");
+  if(b.dataset.act === "me"){
+    if(!navigator.geolocation){ wrap.querySelector(".note").textContent = "This phone's browser cannot share its location. Use Open in Google Maps."; return; }
+    b.disabled = true; b.textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(pos => {
+      wrap._me = {lat:pos.coords.latitude, lon:pos.coords.longitude};
+      showPoint(wrap, wrap._me, "You"); b.disabled = false; b.textContent = "Update my location";
+      wrap.querySelector('[data-act="home"]').hidden = false;
+    }, () => { b.disabled = false; b.textContent = "How far am I?";
+      wrap.querySelector(".note").textContent = "Location was not shared. You can allow it in the browser settings, or use Open in Google Maps."; },
+    {enableHighAccuracy:false, timeout:15000, maximumAge:60000});
+  } else if(b.dataset.act === "home" && wrap._me){
+    try{ localStorage.setItem(HOME_KEY, JSON.stringify({lat:+wrap._me.lat.toFixed(4), lon:+wrap._me.lon.toFixed(4)})); b.textContent = "Saved as home on this phone"; b.disabled = true; }
+    catch(err){ b.textContent = "Could not save on this phone"; }
+  }
+});
+document.addEventListener("toggle", e => { const d = e.target;
+  if(d.matches && d.matches("details.ev[open]")) d.querySelectorAll(".firemap-wrap").forEach(drawFireMap); }, true);
+
+// ---------- Sections ----------
+function renderNow(w){
+  const warns = w.warnings_near || [], inc = w.incidents_near || [], fd = w.fire_danger || {}, bans = w.fire_bans || [];
+  const top = warns[0], lines = [];
+  let state = "All clear near home", tone = "var(--l2)", text = "No DFES warnings or fires near home right now.";
+  const homeArea = warns.filter(x => x.dist === "home area" || x.named);
+  if(top && top.level === "Emergency Warning"){ state = "Emergency Warning"; tone = "var(--l5)"; text = `${top.hazard} Emergency Warning: ${titleCase(top.headline)} (${top.dist||"near home"}). ${top.action||"Act now"}. Follow DFES advice.`; }
+  else if(top && top.level === "Watch and Act"){ state = "Watch and Act"; tone = "var(--l4)"; text = `${top.hazard} Watch and Act: ${titleCase(top.headline)} (${top.dist||"near home"}). ${top.action||"Prepare to act"}.`; }
+  else if(homeArea.length || inc.some(i => /under 5|5-10/.test(i.dist||""))){ state = "Stay informed"; tone = "var(--l3)";
+    text = homeArea.length ? `${homeArea[0].type} for your area. ${homeArea[0].action||""}` : "A fire or incident is being handled near home. No warning has been issued."; }
+  Object.entries(fd).forEach(([d, v]) => {
+    if(/Extreme|Catastrophic/.test(v.today)) { lines.push(`${v.today} fire danger today in ${d}.`); if(tone === "var(--l2)"){ tone = "var(--l4)"; state = `${v.today} fire danger`; } }
+    if(/Extreme|Catastrophic/.test(v.tomorrow)) lines.push(`${v.tomorrow} fire danger tomorrow in ${d}: prepare tonight.`);
+  });
+  bans.forEach(b => lines.push(b.title));
+  (w.bom || []).slice(0, 2).forEach(t => lines.push(t));
+  const hot = (w.outlook || []).find(d => (d.tmax||0) >= 40);
+  if(hot) lines.push(`${dayName(hot.date)}: ${hot.tmax} °C forecast. Drink water, stay cool and check on older relatives.`);
+  $("state").textContent = state; $("nowBox").style.setProperty("--tone", tone); $("nowText").textContent = text;
+  $("nowList").innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join("");
+}
+function renderWarnings(list){
+  $("warnList").innerHTML = list.length ? list.map(x => { const p = mapPt(x);
+    return `<div class="item"><div class="t">${chip(x.level === "Other" ? x.type : x.level, LEVEL_COLOR[x.level])}${esc(x.hazard)}: ${esc(titleCase(x.headline))}</div>
+      <div class="w">${esc(x.dist || "near home")}${x.action ? " · " + esc(x.action) : ""}${x.updated ? " · " + fmt(x.updated) : ""}</div>
+      ${p ? `<p><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Map</a></p>` : ""}</div>`; }).join("")
+    : `<p class="empty">No DFES warnings near home.</p>`;
+}
+function renderIncidents(list){
+  $("incList").innerHTML = list.length ? list.map(x => { const p = mapPt(x);
+    return `<div class="item"><div class="t">${esc(x.type)}${x.magnitude ? ` (magnitude ${esc(x.magnitude)})` : ""} at ${esc(x.where || "a place near home")}</div>
+      <div class="w">${esc(x.dist || "near home")}${x.status ? " · " + esc(x.status) : ""}${x.updated ? " · " + fmt(x.updated) : ""}</div>
+      ${p ? `<p><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Map</a></p>` : ""}</div>`; }).join("")
+    : `<p class="empty">No fires or incidents near home.</p>`;
+}
+function renderFire(w){
+  const fd = w.fire_danger || {};
+  $("fdBox").innerHTML = Object.keys(fd).length
+    ? `<div class="fd"><b>District</b><b>Today</b><b>Tomorrow</b>${Object.entries(fd).map(([d, v]) =>
+        `<span>${esc(d)}</span><span>${chip(v.today, FDR_COLOR[v.today])}</span><span>${chip(v.tomorrow, FDR_COLOR[v.tomorrow])}</span>`).join("")}</div>`
+    : `<p class="empty">${w.feeds_ok && w.feeds_ok.fire_danger === false ? "Fire danger ratings could not be read. Check emergency.wa.gov.au." : "No fire danger ratings yet."}</p>`;
+  const bans = w.fire_bans || [];
+  $("tfbBox").innerHTML = bans.length ? `<div class="list" style="margin-top:12px">${bans.map(b => `<div class="item"><div class="t">${chip("Total fire ban", "var(--l5)")}${esc(b.title)}</div><div class="w">${esc(b.date)}</div></div>`).join("")}</div>`
+    : `<p class="empty">No total fire ban for your area.</p>`;
+}
+function renderWeather(w){
+  const days = w.outlook || [];
+  $("wxBox").innerHTML = days.length ? `<div class="days">${days.map(d => `<div><div class="d">${esc(dayName(d.date))}</div><div class="tx">${d.tmax ?? "—"}°</div>
+      <div class="sm">low ${d.tmin ?? "—"}° · gusts ${d.gust ?? "—"} km/h${d.rain ? ` · rain ${d.rain} mm` : ""}</div></div>`).join("")}</div>
+      <p class="muted" style="font-size:.8rem;margin:6px 0 0">A forecast model, not the Bureau's own forecast.</p>`
+    : `<p class="empty">No forecast right now.</p>`;
+  const bom = w.bom || [];
+  $("bomBox").innerHTML = `<h3 style="font-size:1rem;text-transform:uppercase;letter-spacing:.05em;margin-top:14px">Bureau warnings</h3>` +
+    (bom.length ? `<div class="list">${bom.map(t => `<div class="item"><div class="t">${esc(t)}</div></div>`).join("")}</div>` : `<p class="empty">No Bureau warnings for your area.</p>`);
+}
+const NEWS_NAMES = {hospital:"Hospital and ambulance", emergency:"Emergency services", power:"Power", water:"Water", roads:"Roads"};
+function renderNews(news){
+  const keys = Object.keys(NEWS_NAMES).filter(k => news && k in news);
+  $("newsBox").innerHTML = keys.length ? keys.map(k => `<h3>${esc(NEWS_NAMES[k])}</h3>` + ((news[k] || []).length
+      ? `<div class="list">${news[k].map(n => { const u = safeUrl(n.link); const t = String(n.title||""); const i = t.lastIndexOf(" - ");
+          const head = i > 0 ? t.slice(0, i) : t, pub = i > 0 ? t.slice(i + 3) : "";
+          return `<div class="item"><div class="t">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(head)}</a>` : esc(head)}</div><div class="w">${esc(pub)}${n.date ? " · " + fmt(n.date) : ""}</div></div>`; }).join("")}</div>`
+      : `<p class="empty">Nothing in the last two days.</p>`)).join("")
+    : `<p class="empty">Local news is not set up yet.</p>`;
+}
+function renderFuel(f){
+  $("fuelBox").innerHTML = f ? `<div class="fuel"><div>Cheapest unleaded<br><b>${esc(f.cheapest)}</b> c/L<br><span class="muted" style="font-size:.8rem">${esc(f.where)}</span></div>
+      <div>Average<br><b>${esc(f.average)}</b> c/L<br><span class="muted" style="font-size:.8rem">${esc(f.stations)} stations</span></div></div>
+      <p class="muted" style="font-size:.8rem;margin:6px 0 0">From FuelWatch: prices are fixed for 24 hours from 6 am.</p>`
+    : `<p class="empty">No fuel prices right now.</p>`;
+}
+let focusDone = false;
+function renderAlerts(list){
+  const box = $("alertList");
+  const open = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.id));
+  let al = (list || []).slice(0, 25).map(a => ({...a, id:a.id || `${a.sent_at||a.at||""}-${a.title}`}));
+  if(LINKED && !al.some(a => a.id === LINKED.id)) al.unshift({...LINKED, pending:true});
+  if(!al.length){ box.innerHTML = `<p class="empty">No alerts yet. When something needs your attention, it arrives on your phone and shows here.</p>`; return; }
+  const row = a => { const isLinked = LINKED && a.id === LINKED.id;
+    return `<details class="ev${isLinked?" focus":""}" data-id="${esc(a.id)}" style="border-left-color:${prColor(a.priority)}"${(isLinked&&!focusDone)||open.has(a.id)?" open":""}>
+      <summary><span class="t">${esc(a.title)}${isLinked?`<span class="new">you tapped this</span>`:""}</span><span class="chev" aria-hidden="true">›</span><span class="when">${a.pending ? "just now" : fmt(a.sent_at||a.at)}</span></summary>
+      <div class="body"><p style="white-space:pre-line">${esc(a.message||"")}</p>${mapBlock(a)}${a.pending?`<p class="muted" style="font-size:.82rem">The page is still catching up with this alert; it will appear in the list within a few minutes.</p>`:""}</div></details>`; };
+  const topIdx = LINKED ? Math.max(0, al.findIndex(a => a.id === LINKED.id)) : 0;
+  const top = al[topIdx], older = al.filter((_, i) => i !== topIdx);
+  box.innerHTML = row(top) + (older.length ? `<details class="fold" data-id="__older"${open.has("__older")?" open":""}><summary>Previous alerts (${older.length})</summary><div class="events">${older.map(row).join("")}</div></details>` : "");
+  box.querySelectorAll("details.ev[open]").forEach(d => d.querySelectorAll(".firemap-wrap").forEach(drawFireMap));
+  if(LINKED && !focusDone){ const el = box.querySelector("details.focus"); if(el){ focusDone = true; setTimeout(() => el.scrollIntoView({behavior:"smooth", block:"center"}), 150); } }
+}
+const FEED_NAMES = {warnings:"DFES warnings", incidents:"DFES incidents", fire_danger:"fire danger ratings", fire_bans:"total fire bans", bom:"Bureau warnings", outlook:"weather forecast"};
+function renderSystem(w){
+  const ok = w.feeds_ok || {};
+  $("sysList").innerHTML = `<div class="list">${Object.entries(FEED_NAMES).map(([k, n]) => `<div class="item"><div class="t">${chip(ok[k] ? "working" : "not read", ok[k] ? "var(--l2)" : "var(--l4)")}${esc(n)}</div></div>`).join("")}</div>
+    <p class="muted" style="font-size:.85rem">Checked every 15 minutes. If DFES warnings stop working for an hour, your phone gets a note saying so. Every Sunday morning a "System OK" note confirms the alerts still work.</p>`;
+}
+
+// ---------- Load ----------
+const LIVE = "https://raw.githubusercontent.com/IdleFarmHoldings/Early-Warning/live-data/";
+const demo = QS.get("demo");
+const DEMO = /^[a-z0-9-]{2,24}$/.test(demo||"");
+if(DEMO){ $("sim").hidden = false; $("sim").innerHTML = `Simulation only, not real. <a href="wa.html">See the real page</a>`; document.title = "SIMULATION - Early Warning WA"; }
+async function get(p){ const r = await fetch(p + (p.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"}); if(!r.ok) throw new Error(r.status); return r.json(); }
+async function load(){
+  let w;
+  try{ w = await get(DEMO ? `data/demo-${demo}.json` : LIVE + "data/wa.json"); }
+  catch(e){ $("state").textContent = "Not set up yet"; $("nowText").textContent = "This page has no data yet. Once the WA checks start, it updates every 15 minutes.";
+    renderAlerts([]); renderWarnings([]); renderIncidents([]); renderFire({}); renderWeather({}); renderNews(null); renderFuel(null); return; }
+  $("upd").textContent = fmt(w.generated_at);
+  const age = (Date.now() - new Date(w.generated_at)) / 36e5;
+  $("stale").hidden = DEMO || !(age > 2);
+  if(!$("stale").hidden) $("stale").textContent = `This page has not updated for ${Math.round(age)} hours, so it may be out of date. Check emergency.wa.gov.au for current warnings.`;
+  if(w.feeds_ok && w.feeds_ok.warnings === false){ $("stale").hidden = false; $("stale").textContent = "DFES warnings could not be read on the last check. Check emergency.wa.gov.au or the Emergency WA app for current warnings."; }
+  renderNow(w); renderAlerts(w.recent_alerts); renderWarnings(w.warnings_near || []); renderIncidents(w.incidents_near || []);
+  renderFire(w); renderWeather(w); renderNews(w.news); renderFuel(w.fuel); renderSystem(w);
+}
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>

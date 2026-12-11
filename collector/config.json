@@ -1163,6 +1163,33 @@
       "Kangarilla", "Strathalbyn", "Mount Compass", "Myponga", "Harrogate", "Tungkillo", "Palmer", "Mannum", "Murray Bridge",
       "Belair", "Upper Sturt", "Mount Lofty", "Castambul", "Montacute", "Verdun", "Ironbank", "Lenswood", "Forreston", "Mount Torrens", "Charleston", "Harrogate", "Kanmantoo", "Hindmarsh Valley", "Yankalilla", "Sandy Creek", "Cockatoo Valley", "Humbug Scrub"]
   },
+  "wa": {
+    "_comment": "The WA family's channel (NTFY_WA) and page (wa.html). Home comes from the EW_WA_HOME secret (JSON: lat, lon, town, fuel_suburb, places, lgas), never from this public file. Without it the WA local checks are off; national alerts still go to the WA channel once NTFY_WA is set.",
+    "board_url": "https://idlefarmholdings.github.io/Early-Warning/wa.html",
+    "home": null,
+    "town": "",
+    "places": [],
+    "lgas": [],
+    "fuel_suburb": "",
+    "fire_districts": ["North Goldfields", "South Goldfields"],
+    "fdr_alert": ["Catastrophic", "Extreme"],
+    "bom_districts": ["Goldfields"],
+    "notify_radius_km": 10,
+    "nearby_radius_km": 60,
+    "watch_act_radius_km": 150,
+    "advice_radius_km": 25,
+    "heat_radius_km": 150,
+    "quake_min_mag": 3.5,
+    "quake_radius_km": 100,
+    "news_hours": 48,
+    "news": {
+      "hospital": "({terms}) (hospital OR \"health campus\" OR \"emergency department\" OR ambulance OR \"St John\" OR \"code yellow\")",
+      "power": "({terms}) (\"power outage\" OR blackout OR \"Western Power\" OR \"power cut\")",
+      "water": "({terms}) (\"Water Corporation\" OR \"water supply\" OR pipeline OR \"boil water\")",
+      "roads": "({terms}) (\"road closed\" OR \"Great Eastern Highway\" OR crash OR flooding)",
+      "emergency": "({terms}) (DFES OR fire OR police OR evacuate OR earthquake OR lockdown)"
+    }
+  },
   "chokepoints": [
     "Strait of Hormuz",
     "Malacca Strait",

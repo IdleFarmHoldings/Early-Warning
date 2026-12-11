@@ -52,6 +52,14 @@ CANDIDATES = [("cyberdaily", "https://www.cyberdaily.au/rss"),
               ("gnews", "https://news.google.com/rss/search?q=%22cyber+incident%22+ASX+announcement+when:7d&hl=en-AU&gl=AU&ceid=AU:en"),
               ("gnews", "https://news.google.com/rss/search?q=site:cyberdaily.au+when:3d&hl=en-AU&gl=AU&ceid=AU:en")]
 
+# WA family (Dec 2026): Emergency WA (DFES) feeds, FuelWatch and the Bureau's WA warnings, as GitHub sees them.
+CANDIDATES = [("dfes", "https://api.emergency.wa.gov.au/v1/warnings"),
+              ("dfes", "https://api.emergency.wa.gov.au/v1/incidents"),
+              ("dfes", "https://api.emergency.wa.gov.au/v1/fire-danger-ratings"),
+              ("dfes", "https://api.emergency.wa.gov.au/v1/total-fire-bans"),
+              ("fuelwatch", "https://www.fuelwatch.wa.gov.au/fuelwatch/fuelWatchRSS?Product=1&Suburb=Northbridge"),
+              ("bom", "ftp://ftp.bom.gov.au/anon/gen/fwo/IDZ00067.warnings_wa.xml")]
+
 for group, url in CANDIDATES:
     for ua_name, ua in (("collector", COLLECTOR_UA),):
         t0 = time.time()

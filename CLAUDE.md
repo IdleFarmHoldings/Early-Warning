@@ -14,7 +14,8 @@ This repo is public: never put the family's town, suburb, home coordinates or nt
 | Save analysis | `tools/save_analysis.py`, `analysis-save.yml` (manual dispatch) | The analysis can't write to GitHub itself: it dispatches this workflow with `status` and `alerts` (gzip + base64) and a `run_id`; it checks them, writes `data/status.json` and `alerts/outbox/*.json` on live-data, and starts the collector if there are alerts. |
 | Scorecard | Scheduled Claude task "Early warning monthly scorecard" | Judges last month's alerts into `data/scorecard.json`. |
 | Family page | `index.html` (+ `analytics.html`, `plan.html`) on GitHub Pages | Reads live data from the `live-data` branch via raw.githubusercontent.com. |
-| Phone alerts | ntfy.sh, topics in secrets `NTFY_PROACTIVE` / `NTFY_REACTIVE` | Proactive = "Early warning" channel; reactive = "Confirmed only". |
+| Phone alerts | ntfy.sh, topics in secrets `NTFY_PROACTIVE` / `NTFY_REACTIVE` / `NTFY_WA` | Proactive = "Early warning" channel; reactive = "Confirmed only"; wa = the WA family's channel. |
+| WA family | `collector/walocal.py`, `wa.html`, `data/wa.json` | Second family in WA (user's choice, 11 Dec 2026): own channel and page. Home in the `EW_WA_HOME` secret. |
 
 The scheduled task prompts live in the user's Claude account, not in this repo. If you change a data path,
 file format or alert rule they depend on, update the prompts too (or tell the user they need updating).
@@ -93,6 +94,28 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   family page under Near home and in `brief.json` `local_sa.ambulance`. They never push a phone alert.
 - News signs ignore stories older than 72 h; keyword matches are noisy, so test new keywords against real
   headlines (see `tests/test_signs.py`) before relying on them.
+
+## WA family channel
+
+- A second family lives in WA. Their channel (`wa`, secret `NTFY_WA`) gets everything national (cyber incidents, Australian
+  hacks incl. small ones, nationwide outages and shocks, cables, fuel shortages, space weather, WHO / GDACS, the Sunday
+  "System OK" and the drill) plus their own local checks. It never gets SA-only alerts (marked `sa_only`: CFS, SA grid,
+  SA Bureau and Hills forecast, Adelaide fuel prices, SA Health, school closures, bird flu / fruit fly, `esc-local`) or the
+  SA family's `private` alerts. Routing: `run.wa_wanted` (collector) and `run.with_wa` (analysis outbox: alerts sent to
+  `reactive` / `both` are mirrored; `"wa": true` adds, `"wa": false` or `"sa_only": true` blocks; `channel: "wa"` is WA only).
+  Nothing goes to `wa` until `NTFY_WA` is set.
+- Local checks (`collector/walocal.py`, only when `EW_WA_HOME` is set: JSON with lat, lon, town, places, lgas, fuel_suburb):
+  Emergency WA (DFES) JSON feeds at api.emergency.wa.gov.au/v1 (warnings, incidents, fire-danger-ratings, total-fire-bans),
+  the Bureau's WA CAP warnings (IDW*.cap.xml), Open-Meteo, FuelWatch and Google News (hospital, power, water, roads,
+  emergency: page only, never pushed). Alerts: DFES Emergency Warning out to 150 km (priority 5, repeats); Watch and Act out
+  to 150 km (5 within 60 km, 4 farther or for heat); bushfire Advice under 25 km and heatwave Advice out to 150 km (3);
+  fires and house fires / hazmat under 10 km (3 / 4); earthquakes M3.5+ under 100 km (4); Extreme / Catastrophic fire danger
+  today or tomorrow in North / South Goldfields (4); total fire bans (3); severe Bureau warnings for the Goldfields (4); a
+  "System check" note if DFES warnings are unreadable for an hour. Settings in `config.json` `wa`.
+- `data/wa.json` (live-data) feeds `wa.html`: distance bands only, never exact km or the town; `recent_alerts` = alerts
+  sent to the `wa` channel. Tapping a WA notification opens `wa.html`. Preview: `wa.html?demo=wa` (`data/demo-wa.json`).
+- DFES's total fire ban layout is undocumented (it was empty when built): `parse_fire_bans` matches districts / council
+  areas anywhere in each ban. Check it against a real ban when one is declared.
 
 ## First-hand sources
 

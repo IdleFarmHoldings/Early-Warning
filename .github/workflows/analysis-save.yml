@@ -52,6 +52,7 @@ jobs:
           ALERTS_GZ: ${{ inputs.alerts }}
           NTFY_PROACTIVE: ${{ secrets.NTFY_PROACTIVE }}
           NTFY_REACTIVE: ${{ secrets.NTFY_REACTIVE }}
+          NTFY_WA: ${{ secrets.NTFY_WA }}
         run: python tools/save_analysis.py
       - name: Commit to live-data
         env:

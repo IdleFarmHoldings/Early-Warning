@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from statistics import median
 from zoneinfo import ZoneInfo
 
-from common import CONFIG, get_json, iso
+from common import CONFIG, channel_value, get_json, iso
 
 HC = CONFIG["home"]
 ADL = ZoneInfo("Australia/Adelaide")
@@ -235,7 +235,7 @@ def nag_files(alerts, now):
         for n, mins in enumerate(HC["repeat_minutes"], start=2):
             stem = re.sub(r"[^a-z0-9]+", "-", al["key"].lower()).strip("-")[:40]
             out.append((f"{now:%Y%m%dT%H%MZ}-{stem}-repeat{n}.json", {
-                "channel": "both" if len(ch) == 2 else ch[0], "title": f"REPEAT {n}: {al['title']}"[:90],
+                "channel": channel_value(ch), "title": f"REPEAT {n}: {al['title']}"[:90],
                 "message": al["message"], "priority": 5, "tags": al.get("tags") or ["rotating_light"],
                 "source": "collector", "not_before": iso(now + timedelta(minutes=mins)),
                 **({"map": al["map"]} if al.get("map") else {})}))

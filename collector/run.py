@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import CONFIG, DATA_ROOT, acsc_items, ROOT, append_jsonl, iso, load_json, now_utc, push, save_json  # noqa: E402
+from common import CONFIG, DATA_ROOT, acsc_items, ROOT, channel_list, channel_ready, channel_value, append_jsonl, iso, load_json, now_utc, push, save_json  # noqa: E402
 from rules import baseline, extra_metrics, evaluate, watch_list  # noqa: E402
 from sources import fetch_all  # noqa: E402
 import precursors  # noqa: E402
@@ -33,6 +33,7 @@ import incidents  # noqa: E402
 import auhacks  # noqa: E402
 import shocks  # noqa: E402
 import chan  # noqa: E402
+import walocal  # noqa: E402
 
 SERIES_DIR = DATA_ROOT / "data" / "series"
 
@@ -73,10 +74,11 @@ def map_url(pt):
     return f"https://www.google.com/maps/search/?api=1&query={pt[0]:.5f}%2C{pt[1]:.5f}"
 
 
-def click_url(alert):
+def click_url(alert, channel=None):
     """Tapping a notification opens the family page at that alert. The title and message ride along in the link
-    so the page can show it at once, even before GitHub Pages has published the latest data."""
-    base = CONFIG["board_url"]
+    so the page can show it at once, even before GitHub Pages has published the latest data. The WA channel opens
+    the WA family's own page."""
+    base = CONFIG["wa"]["board_url"] if channel == "wa" else CONFIG["board_url"]
     c = alert.get("click")
     if isinstance(c, str) and c.startswith(base):
         return c
@@ -95,9 +97,41 @@ def send(alert, dry_run):
     pt = map_point(alert)
     for ch in alert["channels"]:
         sent[ch] = push(ch, alert["title"], alert["message"], priority=alert.get("priority", 3),
-                        tags=alert.get("tags"), click=click_url(alert),
+                        tags=alert.get("tags"), click=click_url(alert, ch),
                         actions=[("Map", map_url(pt))] if pt else None, dry_run=dry_run)
     return sent
+
+
+WA_SYSTEM_NOTES = ("weekly-ok", "drill")  # the WA family also gets the Sunday "System OK" note and the drill
+
+
+def wa_wanted(alert):
+    """Should a collector alert also go to the WA family's channel? Yes for anything national (cyber, outages,
+    Australian hacks, shocks, cables, health and disaster alerts); no for SA-only alerts (CFS, SA grid, SA Health,
+    the Hills forecast), the SA family's private alerts and system notes about feeds."""
+    if not channel_ready("wa") or alert.get("private") or alert.get("sa_only"):
+        return False
+    if alert.get("category") == "system" and alert.get("key") not in WA_SYSTEM_NOTES:
+        return False
+    return True
+
+
+def with_wa(channels, alert):
+    """Analysis alerts: the WA family gets the confirmed ones (Confirmed-only channel, or 'both') and any the analysis
+    sends to 'wa' itself, unless the alert is marked sa_only or "wa": false."""
+    chs = list(channels)
+    if "wa" in chs or not channel_ready("wa") or alert.get("sa_only") or alert.get("wa") is False:
+        return chs
+    if alert.get("wa") is True or "reactive" in chs:
+        chs.append("wa")
+    return chs
+
+
+def sa_only(alerts):
+    """Mark alerts that are about SA alone, so they never reach the WA channel."""
+    for a in alerts:
+        a["sa_only"] = True
+    return alerts
 
 
 _RELAY_LOCK = threading.Lock()  # the outbox watcher and the end-of-check relay never deliver at the same time
@@ -154,8 +188,10 @@ def _relay_one(p, sent_dir, now, dry_run):
             return None  # a timed repeat of an emergency alert: not due yet
     except (TypeError, ValueError):
         pass
-    ch = str(a.get("channel") or "proactive").strip().lower()
-    wanted = ["proactive", "reactive"] if ch == "both" else [ch if ch in ("proactive", "reactive") else "proactive"]
+    wanted = channel_list(a.get("channel") or "proactive")
+    if a.get("source", "analysis") == "analysis":
+        wanted = with_wa(wanted, a)  # confirmed national alerts from the analysis reach the WA family too
+    a["channel"] = channel_value(wanted)
     done = [c for c in a.get("delivered") or [] if c in wanted]  # channels that got through on an earlier try
     try:
         a["priority"] = min(5, max(1, int(a.get("priority", 3))))
@@ -200,7 +236,7 @@ def queue_retry(alert, now):
     outbox.mkdir(parents=True, exist_ok=True)
     p = outbox / f"{alert['id']}-retry.json"
     p.write_text(json.dumps({
-        "channel": "both" if len(failed) == 2 else failed[0], "title": alert["title"], "message": alert["message"],
+        "channel": channel_value(failed), "title": alert["title"], "message": alert["message"],
         "priority": alert.get("priority", 3), "tags": alert.get("tags") or ["memo"], "source": "collector",
         "first_failed_at": iso(now)}, indent=2) + "\n")
     return p
@@ -599,6 +635,22 @@ def analytics_series(rows, now, days=14):
     return {"generated_at": iso(now), "rows": [by_hour[h] for h in sorted(by_hour)]}
 
 
+WA_ALERT_FIELDS = ("id", "title", "message", "priority", "at", "sent_at", "map", "tags", "confirmed", "region")
+
+
+def save_wa(log, summary=None):
+    """data/wa.json for the WA family's page: their local summary (when given) and the alerts sent to their channel."""
+    wa = load_json("data/wa.json", {})
+    if summary is not None:
+        wa = {**summary, "recent_alerts": wa.get("recent_alerts", [])}
+    mine = [{k: a[k] for k in WA_ALERT_FIELDS if k in a} for a in log
+            if "wa" in channel_list(a.get("channels") or a.get("channel")) and not a.get("private")]
+    if summary is None and not mine:
+        return
+    wa["recent_alerts"] = (mine + wa.get("recent_alerts", []))[:25]
+    save_json("data/wa.json", wa)
+
+
 def save_brief():
     """Short version of latest.json + indicators.json for the analysis run (see brief.py)."""
     try:
@@ -619,6 +671,7 @@ def relay_only(now, dry_run):
     latest = load_json("data/latest.json", {})
     latest["recent_alerts"] = (log + latest.get("recent_alerts", []))[:25]
     save_json("data/latest.json", latest)
+    save_wa(log)
     save_brief()
     print(f"{iso(now)}: relayed {len(log)} alert(s) from the outbox")
 
@@ -695,7 +748,7 @@ def main():
         loc["summary"]["murray_news"] = pick("murray", r"River Murray")
     if loc.get("samples"):
         save_json("data/debug_samples.json", loc.pop("samples"))
-    alerts += local_alerts(loc, state, now, first_run)
+    alerts += sa_only(local_alerts(loc, state, now, first_run))
     outlook, fuel = {}, None
     try:
         t0 = time.time()
@@ -704,10 +757,10 @@ def main():
     except Exception as e:  # noqa: BLE001
         health["outlook"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
     try:
-        alerts += home.outlook_alerts(outlook, state, now, first_run)
-        alerts += home.bom_alerts(loc, state, now, first_run)
+        alerts += sa_only(home.outlook_alerts(outlook, state, now, first_run))
+        alerts += sa_only(home.bom_alerts(loc, state, now, first_run))
         fa, fuel = home.fuel_alerts(series + [row], (results.get("news_watch") or {}).get("watch"), state, now, first_run)
-        alerts += fa
+        alerts += [dict(a, sa_only=True) if a.get("key") == "fuel-price" else a for a in fa]  # Adelaide pump prices
         week = iso(now - timedelta(days=7))
         sent_7d = sum(1 for a in load_jsonl("alerts/log.jsonl") if (a.get("sent_at") or a.get("at") or "") >= week
                       and not str(a.get("title", "")).startswith(("TEST", "System OK", "DRILL")))
@@ -724,9 +777,16 @@ def main():
     try:  # the family's own risks: hacks at companies they use, heat, school closures, SA Health, medicines, trips...
         fa, family_out = family.run((results.get("news_watch") or {}).get("watch"), loc, outlook,
                                     results.get("us_advisories"), state, now, first_run, health)
-        alerts += fa
+        alerts += [a if str(a.get("key", "")).startswith("space-") else dict(a, sa_only=True) for a in fa]  # space weather is national
     except Exception as e:  # noqa: BLE001 - must never stop the rest of the check
         health["family"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+    wa_out = None
+    try:  # the WA family's local emergencies, fire danger, weather, fuel and news (their own channel and page)
+        wa_alerts, wa_out = walocal.run(state, now, first_run, health)
+        if channel_ready("wa"):  # without the NTFY_WA topic the page still updates, but nothing is pushed
+            alerts += wa_alerts
+    except Exception as e:  # noqa: BLE001 - must never stop the rest of the check
+        health["wa_local"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
     if loc.get("summary") is not None:
         loc["summary"]["outlook"] = {"days": (outlook.get("days") or [])[:3], "air": outlook.get("air"),
                                      "air_word": home.air_word((outlook.get("air") or {}).get("pm25"))}
@@ -774,7 +834,8 @@ def main():
     append_jsonl(f"data/series/{now.strftime('%Y-%m')}.jsonl", row)
     save_json("data/indicators.json", {"generated_at": iso(now), "scenarios": scenarios,
                                        "note": "Scores count known warning signs showing now (0-100). They are not probabilities."})
-    alerts += precursor_alerts(scenarios, prev_ind, state, now, first_run)
+    alerts += [dict(a, sa_only=True) if a.get("key") == "esc-local" else a
+               for a in precursor_alerts(scenarios, prev_ind, state, now, first_run)]  # local signs are SA ones
 
     # Incident triage: proximity x velocity x criticality for outages and cyber incidents
     inc = []
@@ -818,11 +879,14 @@ def main():
     save_json("data/analytics.json", analytics_series(series + [row], now))
 
     watched = stop_outbox_watch(watch)  # alerts the watcher delivered during this check
+    log = list(watched)
+    for a in alerts:
+        if wa_wanted(a) and "wa" not in a["channels"]:
+            a["channels"] = a["channels"] + ["wa"]
     if not args.dry_run and not first_run:
         for name, payload in home.nag_files(alerts, now):  # emergencies repeat so they are not slept through
             (DATA_ROOT / "alerts" / "outbox").mkdir(parents=True, exist_ok=True)
             (DATA_ROOT / "alerts" / "outbox" / name).write_text(json.dumps(payload, indent=2) + "\n")
-    log = list(watched)
     for a in alerts:
         a["sent"] = send(a, args.dry_run)
         a["at"] = a["sent_at"] = iso(now)
@@ -838,16 +902,18 @@ def main():
     except Exception as e:  # noqa: BLE001 - never lose this check's data or its "already alerted" record
         print(f"outbox relay failed: {type(e).__name__}: {e}")
     welcomed = set(state.get("welcomed", []))
-    for ch in ("proactive", "reactive"):
+    names = {"proactive": "Early warning", "reactive": "Confirmed only", "wa": "WA family"}
+    for ch in [c for c in names if c != "wa" or channel_ready("wa")]:
         if ch not in welcomed and push(ch, "Early Warning connected",
-                                       f"You're subscribed to the {'Early warning' if ch == 'proactive' else 'Confirmed only'} "
-                                       "channel. Alerts will arrive here.", priority=2, tags=["white_check_mark"],
-                                       dry_run=args.dry_run):
+                                       f"You're subscribed to the {names[ch]} channel. Alerts will arrive here.",
+                                       priority=2, tags=["white_check_mark"],
+                                       click=CONFIG["wa"]["board_url"] if ch == "wa" else None, dry_run=args.dry_run):
             welcomed.add(ch)
     state["welcomed"] = sorted(welcomed)
     for a in log:
         append_jsonl("alerts/log.jsonl", a)
 
+    save_wa(log, wa_out)
     recent = load_json("data/latest.json", {}).get("recent_alerts", [])
     summary = summarise(results, health, anomalies, now)
     summary["recent_alerts"] = (log + recent)[:25]

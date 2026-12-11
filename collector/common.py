@@ -24,6 +24,20 @@ try:
         CONFIG["local"]["structure_places"] = [str(x) for x in _home["structure_places"]]
 except (ValueError, TypeError, AttributeError):
     print("EW_HOME secret is not valid JSON; using the default home location")
+# The WA family's home is private too: EW_WA_HOME secret, JSON like {"lat": -30.7, "lon": 121.5, "town": "...",
+# "places": ["nearby towns"], "lgas": ["City of ..."], "fuel_suburb": "..."}. Without lat and lon the WA local checks are off.
+try:
+    _wa = json.loads(os.environ.get("EW_WA_HOME") or "{}")
+    if _wa.get("lat") is not None and _wa.get("lon") is not None:
+        CONFIG["wa"]["home"] = {"lat": float(_wa["lat"]), "lon": float(_wa["lon"])}
+    for _k in ("town", "fuel_suburb"):
+        if isinstance(_wa.get(_k), str):
+            CONFIG["wa"][_k] = _wa[_k].strip()
+    for _k in ("places", "lgas"):
+        if isinstance(_wa.get(_k), list):
+            CONFIG["wa"][_k] = [str(x) for x in _wa[_k]]
+except (ValueError, TypeError, AttributeError):
+    print("EW_WA_HOME secret is not valid JSON; the WA local checks are off")
 # The family's own lists (companies they use, medicines, trips, animals) are private too: EW_FAMILY secret, JSON like
 # {"services": ["Telstra"], "medicines": ["salbutamol"], "trips": [{"who": "Sam", "where": "Japan", "from": "2027-01-05",
 #   "to": "2027-01-20"}], "animals": true, "fruit_trees": true, "school": true}. Used only in memory (collector/family.py).
@@ -107,10 +121,41 @@ def _ascii(s):
     return s.encode("ascii", "ignore").decode()
 
 
+# The phone channels and the secret holding each one's ntfy topic. "wa" is the WA family's own channel (user's choice,
+# 11 Dec 2026): national alerts plus their local emergencies, never the SA-only ones.
+CHANNEL_SECRETS = {"proactive": "NTFY_PROACTIVE", "reactive": "NTFY_REACTIVE", "wa": "NTFY_WA"}
+
+
+def channel_ready(channel):
+    """True when the channel's ntfy topic is set. The WA channel only exists once its NTFY_WA secret is added."""
+    return bool(os.environ.get(CHANNEL_SECRETS.get(channel, ""), "").strip())
+
+
+def channel_list(ch):
+    """An outbox 'channel' value -> list of channels. Accepts 'proactive', 'reactive', 'wa', 'both' (proactive +
+    reactive) or a list of those. Anything unknown falls back to proactive."""
+    items = ch if isinstance(ch, list) else [ch]
+    out = []
+    for c in items:
+        c = str(c or "").strip().lower()
+        for x in (["proactive", "reactive"] if c == "both" else [c]):
+            if x in CHANNEL_SECRETS and x not in out:
+                out.append(x)
+    return out or ["proactive"]
+
+
+def channel_value(channels):
+    """List of channels -> the outbox 'channel' value (kept as 'both' / a single word where it can be)."""
+    chs = [c for c in CHANNEL_SECRETS if c in channels]
+    if chs == ["proactive", "reactive"]:
+        return "both"
+    return chs[0] if len(chs) == 1 else chs
+
+
 def push(channel, title, message, priority=3, tags=None, click=None, actions=None, dry_run=False):
-    """Send to ntfy. channel is 'proactive' or 'reactive'. actions: [(label, url)] shown as buttons under the
+    """Send to ntfy. channel is 'proactive', 'reactive' or 'wa'. actions: [(label, url)] shown as buttons under the
     notification (ntfy "view" actions; URLs must not contain commas). Returns True if sent."""
-    topic = os.environ.get("NTFY_PROACTIVE" if channel == "proactive" else "NTFY_REACTIVE", "").strip()
+    topic = os.environ.get(CHANNEL_SECRETS.get(channel, "NTFY_PROACTIVE"), "").strip()
     if dry_run or not topic:
         print(f"[push skipped: {'dry run' if dry_run else 'no topic'}] {channel}: {title} | {message}")
         return False

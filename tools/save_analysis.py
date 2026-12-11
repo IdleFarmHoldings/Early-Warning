@@ -4,7 +4,8 @@ The scheduled analysis cannot write files to GitHub directly, so it starts the "
 (.github/workflows/analysis-save.yml) and hands it:
   STATUS_GZ  the board's status object (data/status.json), gzipped then base64-encoded (may be empty)
   ALERTS_GZ  a JSON list of phone alerts, gzipped then base64-encoded (may be empty); each one is
-             {"slug", "channel", "title", "message", "priority", "tags"}
+             {"slug", "channel", "title", "message", "priority", "tags"}, optionally "wa" (true: also send to the
+             WA family's channel; false: never) and "sa_only" (true: about SA alone, never to the WA channel)
   RUN_ID     the run's UTC id, like 20261203T0615Z (alert files are named alerts/outbox/<RUN_ID>-<slug>.json)
 
 Everything is checked before anything is written, so a bad payload writes nothing and fails the workflow
@@ -20,7 +21,7 @@ from pathlib import Path
 
 RUN_ID = re.compile(r"^\d{8}T\d{4}Z$")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
-CHANNELS = ("proactive", "reactive", "both")
+CHANNELS = ("proactive", "reactive", "both", "wa")
 MAX_ALERTS = 10
 STATUS_KEYS = ("updatedAt", "level", "levelName", "headline", "summary", "categories")
 
@@ -77,15 +78,21 @@ def check_alerts(alerts):
         tags = a.get("tags") or ["memo"]
         if not isinstance(tags, list):
             raise Invalid(f"alert {i}: tags must be a list")
+        extra = {}
+        for k in ("wa", "sa_only"):
+            if k in a:
+                if not isinstance(a[k], bool):
+                    raise Invalid(f"alert {i}: {k} must be true or false")
+                extra[k] = a[k]
         out.append((slug, {"channel": a["channel"], "title": title, "message": message, "priority": p,
-                           "tags": [str(t) for t in tags][:5]}))
+                           "tags": [str(t) for t in tags][:5], **extra}))
     return out
 
 
 def private_words():
     """The ntfy topic names (from the workflow's secrets): these must never reach the public repo."""
     words = []
-    for var in ("NTFY_PROACTIVE", "NTFY_REACTIVE"):
+    for var in ("NTFY_PROACTIVE", "NTFY_REACTIVE", "NTFY_WA"):
         v = (os.environ.get(var) or "").strip().rstrip("/")
         if v:
             words.append(v.rsplit("/", 1)[-1])
