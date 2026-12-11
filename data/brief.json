@@ -5,7 +5,7 @@
     "Critical vulnerability in Microsoft .NET Framework - Cyber.gov.au",
     "- Cyber.gov.au",
     "Report Cyber - Cyber.gov.au",
-    "Guidelines for evaluated products - cyber.gov"
+    "Guidelines for information technology equipment - cyber.gov"
   ],
   "aircraft_flags": {},
   "analyst": {
@@ -33,7 +33,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T01:26:00Z",
+      "last_seen": "2026-12-11T01:41:00Z",
       "name": "Australia Post",
       "title": "Australia Post discloses cyber attack, employee and customer data compromised"
     },
@@ -41,7 +41,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T01:26:00Z",
+      "last_seen": "2026-12-11T01:41:00Z",
       "name": "Bunnings",
       "title": "Bunnings reveals cyber attack to ASX in latest Aussie company targeted: 'Remain alert'"
     },
@@ -49,7 +49,7 @@
       "confirmed": true,
       "first_seen": "2026-12-11T00:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T01:26:00Z",
+      "last_seen": "2026-12-11T01:41:00Z",
       "name": "Mind Australia",
       "title": "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
     },
@@ -57,9 +57,17 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T01:26:00Z",
+      "last_seen": "2026-12-11T01:41:00Z",
       "name": "National Australia Bank",
       "title": "Why National Australia Bank (ASX:NAB) meets shareholders straight after a cyber attack knocked out online banking"
+    },
+    {
+      "confirmed": true,
+      "first_seen": "2026-12-10T21:33:00Z",
+      "kind": "news",
+      "last_seen": "2026-12-11T01:41:00Z",
+      "name": "Woolworths",
+      "title": "Woolworths Group (ASX:WOW) Cyber Incident Triggers Emergency Supermarket Briefing"
     },
     {
       "confirmed": false,
@@ -68,14 +76,6 @@
       "last_seen": "2026-12-11T01:26:00Z",
       "name": "One",
       "title": "One week, 18 businesses, millions of records: Australia’s cyber breach crisis deepens"
-    },
-    {
-      "confirmed": true,
-      "first_seen": "2026-12-10T21:33:00Z",
-      "kind": "news",
-      "last_seen": "2026-12-11T01:26:00Z",
-      "name": "Woolworths",
-      "title": "Woolworths Group (ASX:WOW) Cyber Incident Triggers Emergency Supermarket Briefing"
     },
     {
       "confirmed": false,
@@ -250,8 +250,8 @@
       "techniques": [
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -399,30 +399,21 @@
     }
   ],
   "failed_sources": {
-    "maritime": "TimeoutError: "
+    "aircraft": "RuntimeError: adsb.fi unreachable: New York (Teterboro): HTTP Error 521: <none>; Washington DC: HTTP Error 521: <none>",
+    "gps": "RuntimeError: Baltic / Kaliningrad: HTTPError: HTTP Error 521: <none>; Black Sea: HTTPError: HTTP Error 521: <none>"
   },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-11T01:26:00Z",
-  "gps_bad_pct": {
-    "Baltic / Kaliningrad": null,
-    "Black Sea": null,
-    "Israel & Eastern Mediterranean": 12,
-    "Korea": 1,
-    "Persian Gulf": 21,
-    "South Australia": 6,
-    "Sydney / NSW": 5,
-    "Taiwan Strait": 1
-  },
+  "generated_at": "2026-12-11T01:41:00Z",
+  "gps_bad_pct": {},
   "incidents": [
     {
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Australian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacks",
-        "Australian attorney general’s department hit by cyber-attack as Woolworths remains offline"
+        "Australian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacks"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -430,83 +421,13 @@
     },
     {
       "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Mind Australia"
-    },
-    {
-      "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Attorney-general's department hit by cyber attack, prompting warning over personal details"
+        "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Attorney-general's"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Bunnings latest big-name victim in Australia’s growing cyberattack crisis"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Bunnings"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Australia’s Cyberattack Crisis Spirals As Queensland Govt & Bunnings Join The Hit List"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Australia"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Major Australian grocery chain takes down online platforms following cyber incident"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Major Australian"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "One week, 18 businesses, millions of records: Australia’s cyber breach crisis deepens"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "One"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "'Malicious actor' targets Qld justice department in cyber attack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Malicious"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Your personal information has been stolen in a cyber-attack. Can you sue?"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Your"
+      "target": "Microsoft"
     },
     {
       "attack_reported": true,
@@ -540,28 +461,6 @@
     },
     {
       "attack_reported": false,
-      "confirmed": true,
-      "headlines": [
-        "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
-        "Switches from Microsoft 365 to Google hit nearly 2.5 times a typical weekday on the final day of the Exchange Online outage",
-        "Why does GitHub keep going down? 12 incidents in December so far, during its move to Azure"
-      ],
-      "needs_confirming": false,
-      "severity": "Warning",
-      "target": "Microsoft"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": true,
-      "headlines": [
-        "ChatGPT and Codex Web Outage: OpenAI Confirms Issues"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "AI platforms"
-    },
-    {
-      "attack_reported": false,
       "confirmed": false,
       "headlines": [
         "LCBO website and app down after 'security incident'"
@@ -572,8 +471,8 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.0,
-    "Iran": 0.8,
+    "China": 0.3,
+    "Iran": 0.7,
     "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
@@ -581,9 +480,9 @@
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-11T11:00:00",
-      "avg_handover_min": 52,
-      "cleared_3h": 58,
+      "as_of": "2026-12-11T12:00:00",
+      "avg_handover_min": 50,
+      "cleared_3h": 57,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -609,13 +508,13 @@
     "fires_active": 23,
     "fuel": {
       "brent_aud": 137.7,
-      "change_pct": 0.1,
+      "change_pct": 0.0,
       "pump_cents": 0,
       "week_ago_aud": 137.6
     },
-    "grid_demand_fall_pct": 19.1,
-    "grid_demand_mw": 299,
-    "grid_demand_usual_mw": 269,
+    "grid_demand_fall_pct": 38.0,
+    "grid_demand_mw": 230,
+    "grid_demand_usual_mw": 226,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -623,7 +522,7 @@
         "dist": "10-25 km",
         "event": "Grass Fire",
         "headline": "BIRDWOOD : GRASS FIRE",
-        "id": "F-261211-0049 BIRDWOOD, MCLEAN RD (GRASS FIRE)",
+        "id": "F-261211-0049 Birdwood, Mclean Rd (Grass Fire)",
         "level": null,
         "notify": false
       }
@@ -669,25 +568,25 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 1861,
+    "rooftop_pv_mw": 1946,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -1.62,
-      "price": 0.6494
+      "change_pct": -1.53,
+      "price": 0.65
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -0.69,
-      "price": 89.08
+      "change_pct": -0.45,
+      "price": 89.3
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -3.03,
-      "price": 3686.6
+      "change_pct": -2.82,
+      "price": 3694.7
     },
     "VIX": {
       "big_move": false,
@@ -705,7 +604,7 @@
     "tracking_glitch": false,
     "traffic_not_normal": {}
   },
-  "nc3": "normal",
+  "nc3": "no data",
   "news_watch": {
     "ai_hack": [
       "Banks, super funds given three weeks to come up with AI hack plans - AFR",
@@ -739,7 +638,7 @@
     ],
     "breach_asx": [
       "Bunnings reveals cyber attack to ASX in latest Aussie company targeted: 'Remain alert' - Yahoo Finance Australia",
-      "Woolworths Group (ASX:WOW) Cyber Incident Triggers Emergency Supermarket Briefing - Kalkine",
+      "How Is Peninsula Energy (ASX:PEN) Restarting Lance After Its Cyber Incident? - Kalkine",
       "Closing Bell: ASX down, down, prices are down as cyber attack tests patience of shoppers - Stockhead"
     ],
     "breach_au": [
@@ -753,24 +652,14 @@
       "Diesel Price Cut by Rs 2 Per Litre, Petrol Rate Remains Unchanged - Aaj News - Aaj English TV"
     ],
     "chem": [
-      "Satellite Images Reveal Sudanese Army's Chemical Weapons Factory - Yemen Online",
       "The 'change' the government of change will bring is not what people expect - Israel Hayom",
+      "Somalia: Baidoa Fighting Deepens Rift Between Mogadishu and Regional States - Yemen Online",
       "Eisenkot wins Knesset confidence vote 58-50, becomes Israel's Prime Minister - scanx.trade"
-    ],
-    "cloud": [
-      "Microsoft services back online after global outage - Ynetnews",
-      "Elon Musk Warns of AI Debt Crisis as Nscale Pauses $45bn Anthropic Compute Work - Disruption Banking",
-      "‘This sort of event is an eye-opener’: Cost of Microsoft 365 outage laid bare as UK firms report lost revenue, productivity dips, and reputational damage - IT Pro"
     ],
     "cyber_attrib": [
       "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times",
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
       "FBI Warns Just How Fast AI-Powered Hackers Now Move - Newser"
-    ],
-    "cyber_au": [
-      "Australian attorney general’s department hit by cyber-attack as Woolworths remains offline - The Guardian",
-      "Mind Australia confirms cyber investigation underway in wake of ransomware claims - Cyber Daily",
-      "Attorney-general's department hit by cyber attack, prompting warning over personal details - SBS"
     ],
     "cyber_ot": [
       "Hackers behind summer water utility intrusions used automated, low-sophistication malware, cybersecurity firm says - Reuters",
@@ -797,9 +686,9 @@
       "‘Train’ movie review: Vijay Sethupathi’s powerful performance drives this ambitious thriller - The Hans India"
     ],
     "flash": [
-      "Asara Resources Requests Immediate Trading Halt Pending Capital Raising Announcement - Kalkine",
+      "AdNeo Limited Enters Trading Halt Pending Capital Raising Placement Announcement - Kalkine",
       "South Korea's KOSPI Plunges 4%, Triggers Sell-Side Circuit Breaker as AI Funding Squeeze Hits Samsung Electronics, SK Hynix - BigGo Finance",
-      "American Uranium Enters Trading Halt Pending Lo Herma Scoping Study Results - Kalkine"
+      "Asara Resources Requests Immediate Trading Halt Pending Capital Raising Announcement - Kalkine"
     ],
     "food_recall": [
       "Cereal sold nationwide at Kroger, Walmart, Aldi recalled: Return ASAP - Cleveland.com",
@@ -831,7 +720,7 @@
     "medicine_shortage": [
       "Algorae Pharma launches GapWatch to help forecast medicine shortages in Australia, NZ - BioSpectrum Asia",
       "Aged care-related bed block forces patients into hospital corridors: doctors - The Australian",
-      "Dr Anu Ganugapati who nearly quit medicine finds lucrative career in regional Australia earning $2,700 a shift - The Australia Today"
+      "Menopause medication shortage leaves Manitobans scrambling for alternatives - Yahoo News Canada"
     ],
     "medshort": [
       "Algorae Pharma launches GapWatch to help forecast medicine shortages in Australia, NZ - BioSpectrum Asia"
@@ -847,7 +736,7 @@
     "national_outage": [
       "When Disasters Strike Weather Services - World Meteorological Organization WMO",
       "From the archive: Paris is plunged into darkness - The Times",
-      "Nationwide outage disrupts pay for Arizona state workers - AZ Family"
+      "J’accuse: it is 2026, and inept politicians are still leaving us in the dark - Philenews"
     ],
     "outage_au": [
       "Australian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacks - The Guardian",
@@ -862,18 +751,12 @@
     "ru_signals": [
       "What was feared happened! The \"Doomsday radio\" broke its silence - Haberler.com"
     ],
-    "sahealth": [
-      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
-    ],
     "sapn": [
       "Learner driver allegedly leads police on chase through busy Adelaide street | 9 News Australia - 9Now",
       "‘Naive’: Why you need to stockpile now - News.com.au"
     ],
     "sawater": [
-      "Sinkhole swallows car after water main bursts in Adelaide’s south - 7NEWS",
-      "School drop-off chaos as massive sinkhole opens up, swallows car - Adelaide Now"
+      "Sinkhole swallows car after water main bursts in Adelaide’s south - 7NEWS"
     ],
     "scams": [
       "Huntress launches deepfake training for staff scams - SecurityBrief Australia",
@@ -887,8 +770,8 @@
     ],
     "shipping_attacks": [
       "US Destroys 2 Iranian Mine Drones In 5 Days Before Any Mine Hits The Water - https://houseofsaud.com/",
-      "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime",
       "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ",
+      "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime",
       "Six Tankers Attacked in Four Days as U.S. Disables Blockade Runner and Loses F-16 Near Hormuz - gCaptain",
       "Oil tanker hits naval mine in Strait of Hormuz, IRGC claims - Quantum Commodity Intelligence"
     ],
@@ -902,9 +785,9 @@
   },
   "prediction_markets": [
     {
-      "d24h": -0.3,
+      "d24h": -0.1,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 2.6
+      "yes": 2.8
     },
     {
       "d24h": -0.2,
@@ -917,9 +800,9 @@
       "yes": 0.9
     },
     {
-      "d24h": -1.3,
+      "d24h": -1.4,
       "q": "NATO x Russia military clash by December 31, 2026?",
-      "yes": 4.2
+      "yes": 4.0
     },
     {
       "d24h": -1.0,
@@ -930,6 +813,11 @@
       "d24h": -0.6,
       "q": "China x Taiwan military clash before 2027?",
       "yes": 0.9
+    },
+    {
+      "d24h": -0.2,
+      "q": "US-Iran Hormuz Agreement by December 31, 2026?",
+      "yes": 1.9
     },
     {
       "d24h": -0.3,
@@ -962,9 +850,9 @@
       "yes": 5.1
     },
     {
-      "d24h": 0.0,
+      "d24h": 0.2,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 1.7
+      "yes": 1.8
     },
     {
       "d24h": -0.4,
@@ -990,6 +878,11 @@
       "d24h": 0.0,
       "q": "Ukraine agrees not to join NATO by December 31, 2027?",
       "yes": 17.0
+    },
+    {
+      "d24h": -1.5,
+      "q": "US-Iran Hormuz Agreement by January 31, 2027?",
+      "yes": 10.5
     },
     {
       "d24h": null,
@@ -1272,20 +1165,25 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Elevated",
+      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia",
       "domains": [
-        "Cyber"
+        "Cyber",
+        "Undersea cables"
       ],
       "key": "ausinfra",
       "lit": [
         {
           "detail": "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
           "name": "New Australian cyber alert (ACSC)"
+        },
+        {
+          "detail": "China vessel LIAN YANG HU ~122 min",
+          "name": "Foreign vessel loitering over Australian cable corridors"
         }
       ],
-      "score": 15,
-      "trend": "down"
+      "score": 35,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1309,10 +1207,9 @@
       "trend": "steady"
     },
     {
-      "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surg",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 4 separate areas (edge-device exploitation, global threat level, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited f",
       "domains": [
-        "Australian incidents",
         "Edge-device exploitation",
         "Global threat level",
         "Official alerts",
@@ -1335,21 +1232,16 @@
         {
           "detail": "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
           "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "Mind Australia confirms cyber investigation underway in wake of ransomware claims",
-          "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 65,
-      "trend": "steady"
+      "score": 55,
+      "trend": "down"
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 5 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, fraud waves and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated ",
+      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, edge-device exploitation, fraud waves and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage ",
       "domains": [
         "AI-enabled hacking",
-        "Cloud services",
         "Edge-device exploitation",
         "Fraud waves",
         "Markets"
@@ -1365,10 +1257,6 @@
           "name": "Market fear index jumps 25%+ in a day"
         },
         {
-          "detail": "Microsoft services back online after global outage",
-          "name": "Major cloud or AI service outage"
-        },
-        {
           "detail": "Huntress launches deepfake training for staff scams",
           "name": "Surge in AI voice-clone / deepfake scams in Australia"
         },
@@ -1377,12 +1265,12 @@
           "name": "Several VPN / firewall flaws exploited this week"
         }
       ],
-      "score": 50,
-      "trend": "steady"
+      "score": 40,
+      "trend": "down"
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": -6.54,
+    "defence_au": -6.95,
     "defence_eu": 6.83,
     "defence_us": 3.06,
     "pandemic": -1.05
@@ -1394,7 +1282,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-11 01:27:00"
+    "stamp": "2026-12-11 01:45:00"
   },
   "status_pages": [
     {
@@ -1406,12 +1294,12 @@
       "where": "Workers, Queues"
     }
   ],
-  "tankers": "normal",
+  "tankers": "no data",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
     "Optus": 0.0,
     "TPG": 0.0,
-    "Telstra": 0.9,
+    "Telstra": 0.8,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
