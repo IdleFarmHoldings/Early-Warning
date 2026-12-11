@@ -457,27 +457,32 @@ def local_alerts(loc, state, now, first_run):
             if k:
                 where.setdefault(k, pt)
 
-    def add(key, hours, title, message, priority, tag, place=None):
+    # Fires close to home also go to the Confirmed-only channel (user's choice, 11 Dec 2026): CFS fires and house
+    # fires under notify_radius_km, and Watch and Act / Emergency Warnings among the nearby incidents.
+    def add(key, hours, title, message, priority, tag, place=None, reactive=False):
         last = cd.get(key)
         if last and now - datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) < timedelta(hours=hours):
             return
         cd[key] = iso(now)
         if not first_run:
-            out.append({"key": key, "channels": ["proactive"], "category": "nature", "title": title[:90],
+            out.append({"key": key, "channels": ["proactive", "reactive"] if reactive else ["proactive"],
+                        "category": "nature", "title": title[:90],
                         "message": message[:390], "priority": priority, "confirmed": True, "tags": [tag],
                         **({"map": place} if place else {})})
 
+    near_heads = {n.get("headline") for n in sm.get("nearby_incidents", [])}
     for w in sm.get("emergency_warnings", [])[:3]:
         add("cfs-ew-" + "".join(ch for ch in w.lower() if ch.isalnum())[:40], 12, "CFS Emergency Warning",
-            f"{w}. Check alert.sa.gov.au and ABC Radio Adelaide 891 AM and follow CFS advice now.", 5, "fire", where.get(w))
+            f"{w}. Check alert.sa.gov.au and ABC Radio Adelaide 891 AM and follow CFS advice now.", 5, "fire", where.get(w),
+            reactive=w in near_heads)
     for w in sm.get("watch_and_act_near", [])[:3]:
         if w in sm.get("emergency_warnings", []):
             continue
-        close = any(n.get("headline") == w for n in sm.get("nearby_incidents", []))
+        close = w in near_heads
         add("cfs-wa-" + "".join(ch for ch in w.lower() if ch.isalnum())[:40], 12,
             "CFS Watch and Act near home" if close else "CFS Watch and Act",
             f"{w}. Conditions are changing: check alert.sa.gov.au and ABC Radio Adelaide 891 AM, and be ready to act on your bushfire plan.",
-            5 if close else 4, "fire", where.get(w))
+            5 if close else 4, "fire", where.get(w), reactive=close)
     for i in [i for i in sm.get("nearby_incidents", []) if i.get("notify") is not False][:3]:
         if i.get("level") in ("Watch and Act", "Emergency Warning"):
             continue  # already alerted above
@@ -490,7 +495,7 @@ def local_alerts(loc, state, now, first_run):
             f"CFS is responding to a {(i.get('event') or 'fire').lower()} at {place}{dist}. No warning has been issued. "
             "If you're nearby, check the Alert SA app and watch for smoke.",
             3 if re.search(localsa.VEGETATION, (i.get("event") or "") + " " + (i.get("headline") or ""), re.I) else 4,
-            "fire_engine", where.get(i.get("id")) or where.get(i.get("headline")))
+            "fire_engine", where.get(i.get("id")) or where.get(i.get("headline")), reactive=True)
     for d, r in (sm.get("worst_fire_danger") or {}).items():
         if r in CONFIG["local"]["fdr_alert"]:
             add(f"fdr-{d}-{day}-{r}", 20, f"{r} fire danger: {d}",

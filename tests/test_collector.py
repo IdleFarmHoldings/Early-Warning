@@ -918,6 +918,8 @@ def test_cfs_nearby_incidents_alert():
     titles = [a["title"] for a in out]
     assert titles == ["CFS Watch and Act near home", "CFS: Structure Fire at Mount Pleasant"], titles
     assert " km from home" in out[1]["message"] and out[1]["priority"] == 4 and out[0]["priority"] == 5
+    # fires close to home reach the Confirmed-only channel too (user's choice, 11 Dec 2026)
+    assert all(a["channels"] == ["proactive", "reactive"] for a in out), out
     assert "illiamstown" not in json.dumps(out)
     assert run.local_alerts({"summary": sm}, state, now + timedelta(minutes=15), False) == []  # once per incident
     # The family chose 0-10 km for phone notes: anything 10 km or more away shows on the page only,
@@ -936,6 +938,7 @@ def test_cfs_nearby_incidents_alert():
     out = run.local_alerts({"summary": {"nearby_incidents": far, "emergency_warnings": [], "watch_and_act_near": []}},
                            {}, now, False)
     assert [a["title"] for a in out] == ["CFS: Grass Fire at Near"], out
+    assert out[0]["channels"] == ["proactive", "reactive"]
 
 
 def test_home_comes_from_secret():
@@ -988,6 +991,9 @@ def test_cfs_alerts_carry_a_map():
           "emergency_warnings": ["Emergency Warning - Bushfire at Cudlee Creek"], "watch_and_act_near": []}
     out = {a["title"]: a for a in run.local_alerts({"summary": sm, "warnings": warn}, {}, now, False)}
     assert out["CFS Emergency Warning"]["map"] == {"lat": -34.83, "lon": 138.82}
+    # an Emergency Warning that is not among the nearby incidents (far from home) stays on the Early warning channel
+    assert out["CFS Emergency Warning"]["channels"] == ["proactive"]
+    assert out["CFS: Grass Fire at Kersbrook"]["channels"] == ["proactive", "reactive"]
     near = out["CFS: Grass Fire at Kersbrook"]
     assert near["map"] == {"lat": -34.68123, "lon": 138.85123}
     assert "map" not in out["CFS: Grass Fire at Nowhere"], "no location in the feed: no map, alert still sent"
