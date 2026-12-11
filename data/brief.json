@@ -1,12 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Further critical vulnerabilities in Microsoft web applications - Cyber.gov.au",
-    "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
-    "Critical vulnerability in Microsoft .NET Framework - Cyber.gov.au",
-    "Updated joint guidance on careful adoption of agentic AI services - Cyber.gov.au",
-    "- Cyber.gov.au"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -33,7 +27,7 @@
       "confirmed": false,
       "first_seen": "2026-12-11T03:55:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T23:15:00Z",
+      "last_seen": "2026-12-11T23:30:00Z",
       "name": "Australia PM",
       "title": "Australia PM to meet AI CEOs as cyberattack surge threatens economy"
     },
@@ -41,7 +35,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T23:15:00Z",
+      "last_seen": "2026-12-11T23:30:00Z",
       "name": "Bunnings",
       "title": "ASX Preview: Australian Shares to Fall as Fed Rate Hike Bets Rise; Wesfarmers Probes Bunnings Data Breach Affecting 70,000 Records"
     },
@@ -49,7 +43,7 @@
       "confirmed": true,
       "first_seen": "2026-12-11T00:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T23:15:00Z",
+      "last_seen": "2026-12-11T23:30:00Z",
       "name": "Mind Australia",
       "title": "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
     },
@@ -57,7 +51,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-11T23:15:00Z",
+      "last_seen": "2026-12-11T23:30:00Z",
       "name": "Woolworths",
       "title": "Woolworths Group (ASX:WOW) Cyber Incident Triggers Emergency Supermarket Briefing"
     },
@@ -275,8 +269,8 @@
         "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -422,18 +416,20 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "acsc": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-11T23:15:00Z",
+  "generated_at": "2026-12-11T23:30:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 72,
+    "Baltic / Kaliningrad": 64,
     "Black Sea": null,
-    "Israel & Eastern Mediterranean": 4,
-    "Korea": 2,
-    "Persian Gulf": 21,
+    "Israel & Eastern Mediterranean": 9,
+    "Korea": 0,
+    "Persian Gulf": 11,
     "South Australia": 0,
     "Sydney / NSW": 5,
     "Taiwan Strait": 0
@@ -441,14 +437,13 @@
   "incidents": [
     {
       "attack_reported": true,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
         "Supermarkets, banks, government departments: Australia reels from a week of relentless cyber-attacks",
-        "The New York Times. . A wave of recent cyberattacks in Australia targeted everything from banks and hardware stores to government departments. Officials said th",
         "Australian cyber-attacks: everything we know so far as Woolworths, Bunnings, NAB and attorney general hacked"
       ],
       "needs_confirming": false,
-      "severity": "Warning",
+      "severity": "Info",
       "target": "Banking & payments"
     },
     {
@@ -487,16 +482,6 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Czech government shuts down IT systems to contain cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Czech"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "Maryland declares state of emergency over AI-driven cyberattack"
       ],
       "needs_confirming": false,
@@ -507,7 +492,18 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Bill Gates: AI-Powered Cyberattacks Will Be the Norm"
+        "Czech government shuts down IT systems to contain cyberattack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Czech"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "Bill Gates: AI-Powered Cyberattacks Will Be the Norm",
+        "Bill Gates warns of cyberattacks 'every week’ in the next year as AI capabilities expand"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -532,21 +528,31 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Bill Gates Warns"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Logitech Harmony’s two-day outage has no fix ETA, The Verge reports"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Logitech Harmony"
     }
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.1,
+    "Iran": 0.0,
     "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.1,
-    "Taiwan": 0.5
+    "Taiwan": 0.4
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-12T09:00:00",
-      "avg_handover_min": 38,
-      "cleared_3h": 40,
+      "avg_handover_min": 43,
+      "cleared_3h": 42,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -576,9 +582,9 @@
       "pump_cents": -7,
       "week_ago_aud": 138.8
     },
-    "grid_demand_fall_pct": 3.2,
-    "grid_demand_mw": 918,
-    "grid_demand_usual_mw": 646,
+    "grid_demand_fall_pct": 1.8,
+    "grid_demand_mw": 924,
+    "grid_demand_usual_mw": 571,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -586,7 +592,7 @@
         "dist": "5-10 km",
         "event": "Grass Fire",
         "headline": "SANDY CREEK : GRASS FIRE",
-        "id": "F-261211-0112 SANDY CREEK, DOCKING RD / BALMORAL RD  (GRASS ",
+        "id": "F-261211-0112 Sandy Creek, Docking Rd / Balmoral Rd  (Grass ",
         "level": null,
         "notify": true
       },
@@ -641,7 +647,7 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 1330,
+    "rooftop_pv_mw": 984,
     "sawater_news": [],
     "watch_and_act": []
   },
@@ -686,9 +692,9 @@
   "nc3": "normal",
   "news_watch": {
     "ai_hack": [
-      "Australia reeling as millions are impacted by a surge of AI-powered hacking incidents - ET CISO",
       "Australia PM to Meet AI CEOs as Cyberattack Surge Threatens Economy - Insurance Journal",
-      "Czech government shuts down IT systems to contain cyberattack - BleepingComputer"
+      "Australia reeling as millions are impacted by a surge of AI-powered hacking incidents - ET CISO",
+      "Maryland declares state of emergency over AI-driven cyberattack - WUSA9"
     ],
     "airspace": [
       "Iran expands attacks, Kuwait closes airspace - Bota Sot"
@@ -706,7 +712,7 @@
     "aviation_halt": [
       "Your AI Pilot Never Saw a Ground Stop - Unite.AI",
       "US Senate approves landmark aviation safety legislation - Reuters",
-      "Mid-air scare: The FAA’s nationwide ground stop from the view of Kent State pilots and students - KentStater"
+      "Sky Harbor planes held briefly after man fleeing ICE ran onto airfield - Fresno Bee"
     ],
     "bank_outage": [
       "Australian cyber-attacks: everything we know so far as Woolworths, Bunnings, NAB and attorney general hacked - The Guardian",
@@ -714,8 +720,7 @@
       "NAB banking services down amid Woolworths hack fallout - 7NEWS"
     ],
     "blood": [
-      "Spear Corps troops donate blood across Northeast - Brighter Kashmir",
-      "'Bone Marrow Donation' Controversy Leads to \"It Was Blood Donation, I Apologize\"… Resignation Demands Even from Broader Ruling Camp - SBS 뉴스"
+      "Spear Corps troops donate blood across Northeast - Brighter Kashmir"
     ],
     "breach_asx": [
       "Bunnings reveals cyber attack to ASX in latest Aussie company targeted: 'Remain alert' - Yahoo Finance Australia",
@@ -739,8 +744,8 @@
     ],
     "cloud": [
       "Microsoft services back online after global outage - Ynetnews",
-      "The New York Times. . A wave of recent cyberattacks in Australia targeted everything from banks and hardware stores to government departments. Officials said the attacks were occurring every six minutes. https://nytimes.visitlink.me/_Hk7vQ - Facebook",
-      "AI promised Utopia but gave us criminals and a crisis we can’t fix - AFR"
+      "Key facts: Microsoft Risks; The New York Times Sues Microsoft, OpenAI - TradingView",
+      "Massive Microsoft Outage Disrupts Business Communications, Raises Concerns For Credit Unions and Banks - CU Today"
     ],
     "cyber_attrib": [
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
@@ -768,9 +773,9 @@
       "CVE-2026-147577: Critical Fortinet FortiManager and FortiAnalyzer Vulnerability Actively Exploited in the Wild - SOC Prime"
     ],
     "deepfake": [
-      "Governor Newsom issues executive order advancing an emergency shutoff, caps on RSI, and stronger encryption to inform pending legislation - California State Portal | CA.gov",
-      "Exclusive: Trump’s AI-made Lincoln promenade images have sent architectural firms fleeing - CNN",
-      "Why the BBC won't play this AI song taking aim at the 'Netflix tax' - The National Scot"
+      "Eisenkot govt seeks to distance itself from Netanyahu on first day in power - EFE - Agencia de noticias",
+      "Beyond Netanyahu: Changing The Government, Preserving The Regime – OpEd - Eurasia Review",
+      "FAKE: This TIME Magazine cover featuring Ethiopia’s Prime Minister Abiy Ahmed is fabricated - PesaCheck"
     ],
     "dieoff": [
       "Excess lead levels found in Bendigo’s dead birds - Gold Central Victoria",
@@ -784,8 +789,8 @@
     ],
     "food_recall": [
       "Millions of biscuits recalled at select Waffle Houses, Wendy's, more - USA Today",
-      "Vale Steve Manoussakis, he built a cleaning empire ‘bean by bean’ - The Greek Herald",
-      "Millions of biscuits sold at popular fast food chains urgently recalled over deadly bug - AOL.co.uk"
+      "Millions of biscuits sold at popular fast food chains urgently recalled over deadly bug - AOL.co.uk",
+      "Vale Steve Manoussakis, he built a cleaning empire ‘bean by bean’ - The Greek Herald"
     ],
     "fuel_au": [
       "Why Australia’s house prices are falling so sharply - The Business Times",
@@ -805,9 +810,9 @@
       "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
     ],
     "masscas": [
-      "U.S. Sailors with MAG-39 conduct simulated mass casualty during Steel Knight 26 [Image 2 of 7] - DVIDS",
+      "Toronto city council reviews costs and revenue from hosting FIFA games - Buffalo Toronto Public Media",
       "Driver that hit Edmonton apartment building, starting fatal fire issued appearance notice - CityNews Edmonton",
-      "Toronto city council reviews costs and revenue from hosting FIFA games - Buffalo Toronto Public Media"
+      "U.S. Sailors with MAG-39 conduct simulated mass casualty during Steel Knight 26 [Image 2 of 7] - DVIDS"
     ],
     "medexport": [
       "EU adopts Critical Medicines Act to tackle shortages and reduce import dependence - CEO Magazyn"
@@ -836,8 +841,8 @@
     ],
     "reservists": [
       "Reservists to train yearly for four years - Taipei Times",
-      "Eritreans flee to the mountains as military call-up intensifies - BBC",
-      "Taiwan to require 4 consecutive years of training for called-up reservists - Focus Taiwan"
+      "Taiwan to require 4 consecutive years of training for called-up reservists - Focus Taiwan",
+      "Eritreans flee to the mountains as military call-up intensifies - BBC"
     ],
     "ru_signals": [
       "Elon Musk squares off with baby mama Ashley St. Clair in NYC court...and she's 'happy' with result - NewsBreak: Local News & Alerts",
@@ -894,7 +899,7 @@
       "yes": 1.0
     },
     {
-      "d24h": 0.7,
+      "d24h": 0.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 5.8
     },
@@ -939,9 +944,9 @@
       "yes": 0.7
     },
     {
-      "d24h": -3.1,
+      "d24h": -2.8,
       "q": "Iran charges Hormuz fees by December 31?",
-      "yes": 2.9
+      "yes": 2.8
     },
     {
       "d24h": 0.4,
@@ -969,9 +974,9 @@
       "yes": 1.4
     },
     {
-      "d24h": 0.5,
+      "d24h": 2.0,
       "q": "Ukraine agrees not to join NATO by December 31, 2027?",
-      "yes": 17.5
+      "yes": 19.0
     },
     {
       "d24h": 0.5,
@@ -1262,20 +1267,10 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Further critical vulnerabilities in Microsoft web applications - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1299,11 +1294,10 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (australian incidents, edge-device exploitation, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited ",
+      "convergence": "Signs are converging across 3 separate areas (australian incidents, edge-device exploitation and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -1317,36 +1311,27 @@
           "name": "Australian ransomware victims above normal"
         },
         {
-          "detail": "Further critical vulnerabilities in Microsoft web applications - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        },
-        {
           "detail": "Australia PM to meet AI CEOs as cyberattack surge threatens economy",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 45,
-      "trend": "steady"
+      "score": 35,
+      "trend": "down"
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 5 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, fraud waves and markets). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated ",
+      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, cloud services, edge-device exploitation and fraud waves). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-esp",
       "domains": [
         "AI-enabled hacking",
         "Cloud services",
         "Edge-device exploitation",
-        "Fraud waves",
-        "Markets"
+        "Fraud waves"
       ],
       "key": "ai",
       "lit": [
         {
           "detail": "Australia reeling as millions are impacted by a surge of AI-powered hacking incidents",
           "name": "Reports of AI-driven hacking campaigns"
-        },
-        {
-          "detail": "Sell-side circuit breaker triggered within 7 minutes of market open… KOSPI plunges to the 5,100 level amid ‘AI funding crunch shock’",
-          "name": "Flash crash or exchange trading halt"
         },
         {
           "detail": "Microsoft services back online after global outage",
@@ -1361,8 +1346,8 @@
           "name": "Several VPN / firewall flaws exploited this week"
         }
       ],
-      "score": 50,
-      "trend": "up"
+      "score": 40,
+      "trend": "down"
     }
   ],
   "sectors_relative_5d": {
@@ -1378,7 +1363,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-11 23:19:00"
+    "stamp": "2026-12-11 23:35:00"
   },
   "status_pages": [
     {
@@ -1392,7 +1377,7 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.1,
+    "Aussie Broadband": 0.0,
     "Optus": 0.0,
     "TPG": 0.1,
     "Telstra": 0.0,
