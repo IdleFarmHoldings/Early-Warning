@@ -3,14 +3,18 @@
     "Severe heatwave warning for Western Australia"
   ],
   "errors": {
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    "news_emergency": "HTTPError: HTTP Error 503: Service Unavailable",
+    "news_hospital": "HTTPError: HTTP Error 503: Service Unavailable",
+    "news_power": "HTTPError: HTTP Error 503: Service Unavailable",
+    "news_roads": "HTTPError: HTTP Error 503: Service Unavailable",
+    "news_water": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -30,7 +34,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-12T05:15:00Z",
+  "generated_at": "2026-12-12T05:21:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -49,13 +53,31 @@
         "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQekg3dlJLUVVKRTBSay1lYllGWUdpNUk1WDYteWRSUkZBNTJvWUMzLVBfamFWNDJ4NFRGVjB4WS1CekFIb1BVdGZlMUp6YTR5b3NVcFllcGsxU2RYMDUwVDRYcUN5YTZUNTA3bzZOVXE0LUowZXJPNEplUEExbklsaXJFZGhIcEhnS0x3VU1TLXhzcElnNzBLVERjdnBMb3hzTGlKT0tBdlZ4QUNia0QwSkFJOE55ZTFl?oc=5",
         "title": "Man stole jewellery box and ashes from Esperance home - Kalgoorlie Miner"
       }
-    ],
-    "hospital": [],
-    "power": [],
-    "roads": [],
-    "water": []
+    ]
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2026-12-12",
+      "gust": 37,
+      "rain": 0,
+      "tmax": 37,
+      "tmin": 21
+    },
+    {
+      "date": "2026-12-13",
+      "gust": 35,
+      "rain": 0,
+      "tmax": 37,
+      "tmin": 21
+    },
+    {
+      "date": "2026-12-14",
+      "gust": 47,
+      "rain": 0,
+      "tmax": 41,
+      "tmin": 23
+    }
+  ],
   "recent_alerts": [
     {
       "at": "2026-12-12T04:29:00Z",
