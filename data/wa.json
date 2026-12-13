@@ -1,16 +1,15 @@
 {
   "bom": [
-    "Severe heatwave warning for Western Australia"
+    "Severe heatwave warning for Western Australia",
+    "Extreme Fire Weather Warning for Burrup fire district for 14 December"
   ],
-  "errors": {
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-  },
+  "errors": {},
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -30,7 +29,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-13T06:43:00Z",
+  "generated_at": "2026-12-13T06:51:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -45,8 +44,43 @@
     "roads": [],
     "water": []
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2026-12-13",
+      "gust": 32,
+      "rain": 0,
+      "tmax": 38,
+      "tmin": 22
+    },
+    {
+      "date": "2026-12-14",
+      "gust": 44,
+      "rain": 0,
+      "tmax": 40,
+      "tmin": 23
+    },
+    {
+      "date": "2026-12-15",
+      "gust": 52,
+      "rain": 1,
+      "tmax": 43,
+      "tmin": 22
+    }
+  ],
   "recent_alerts": [
+    {
+      "at": "2026-12-13T06:51:00Z",
+      "confirmed": true,
+      "id": "20261213T0657-wa-bom-extremefireweatherwarningforburrupfiredistr",
+      "message": "Extreme Fire Weather Warning for Burrup fire district for 14 December. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
+      "priority": 4,
+      "region": "wa",
+      "sent_at": "2026-12-13T06:51:00Z",
+      "tags": [
+        "cloud_with_lightning"
+      ],
+      "title": "Bureau warning for your area"
+    },
     {
       "at": "2026-12-12T22:30:00Z",
       "confirmed": true,
