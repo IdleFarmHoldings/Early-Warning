@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T11:58:00Z",
+  "generated_at": "2026-12-13T12:14:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -380,25 +380,14 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
-      "domains": [
-        "State signalling"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [],
       "key": "russia",
-      "lit": [
-        {
-          "detail": "Global alarm: Russia's Doomsday Radio UVB-76 broadcasts barrage of coded weapons messages",
-          "domain": "State signalling",
-          "id": "signals",
-          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "short": "Russian signalling",
-          "weight": 5
-        }
-      ],
+      "lit": [],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 5,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -453,6 +442,12 @@
           "id": "blood",
           "name": "Military blood supplies / field hospitals (Russia)",
           "weight": 10
+        },
+        {
+          "domain": "State signalling",
+          "id": "signals",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
+          "weight": 5
         },
         {
           "domain": "Markets",
@@ -558,7 +553,7 @@
       "key": "ausinfra",
       "lit": [
         {
-          "detail": "Further critical vulnerabilities in Microsoft web applications - Cyber.gov.au",
+          "detail": "Report Cyber - Cyber.gov.au",
           "domain": "Cyber",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
@@ -735,7 +730,7 @@
           "weight": 10
         },
         {
-          "detail": "Further critical vulnerabilities in Microsoft web applications - Cyber.gov.au",
+          "detail": "Report Cyber - Cyber.gov.au",
           "domain": "Official alerts",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
