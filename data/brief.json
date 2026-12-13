@@ -33,7 +33,7 @@
       "confirmed": true,
       "first_seen": "2026-12-11T00:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T11:28:00Z",
+      "last_seen": "2026-12-13T11:43:00Z",
       "name": "Mind Australia",
       "title": "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
     },
@@ -41,7 +41,7 @@
       "confirmed": true,
       "first_seen": "2026-12-13T02:29:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T11:28:00Z",
+      "last_seen": "2026-12-13T11:43:00Z",
       "name": "Woolies",
       "title": "Woolies’ crisis deepens as cyber attack paralyses key systems"
     },
@@ -49,7 +49,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T11:28:00Z",
+      "last_seen": "2026-12-13T11:43:00Z",
       "name": "Woolworths",
       "title": "Woolworths hack hits abattoir staff and pork supply"
     },
@@ -156,19 +156,7 @@
       "k",
       "news"
     ],
-    "bursts": [
-      {
-        "new_threads": 3,
-        "threads": [
-          "/pol/ >Israel is still killing Palestinians >Bibis supporters are already rioting What do they want (17 replies in 1.5 h) https://boards.4chan.org/pol/thread/547701088",
-          "/pol/ ITS FUCKING HAPPENING (18 replies in 2.3 h) https://boards.4chan.org/pol/thread/547699704",
-          "/k/ DPRK would unironically wreck iran in a war. It can actually defeat most third world countries easil (15 replies in 2.0 h) https://boards.4chan.org/k/thread/65720783"
-        ],
-        "topic": "Middle East",
-        "usual": 0,
-        "why": "well above usual for this hour"
-      }
-    ]
+    "bursts": []
   },
   "chokepoints": {
     "Bab el-Mandeb Strait": {
@@ -297,13 +285,13 @@
         "other_explanations": "A government has publicly linked some of these attacks to China, but not every incident here is confirmed as part of it."
       },
       "incidents": [
+        "2026-12-13 ?: China-linked hackers gave AI agents the night shift, CrowdStrike says (named attacker)",
         "2026-12-13 ?: Autonomous AI Attack Traps, Cryptographic Signing Flaws, and Cloud Infrastructure Breaches Rock Security Operations + Video (same pattern)",
         "2026-12-12 ?: China-linked hackers breach PH telcos in AI-driven espionage campaign (named attacker)",
         "2026-12-11 United States: AI cyberattacks, military drones and Nvidia chips: Why China’s growing technology push is raising US secur (named attacker)",
-        "2026-12-11 ?: AI Agents Prove Their Own Code: How Autonomous Execution Reshapes Software Delivery and Cyber Defense + Video (same pattern)",
-        "2026-12-10 Australia/United States: Banks, super funds given three weeks to come up with AI hack plans (same pattern)"
+        "2026-12-11 ?: AI Agents Prove Their Own Code: How Autonomous Execution Reshapes Software Delivery and Cyber Defense + Video (same pattern)"
       ],
-      "incidents_7d": 29,
+      "incidents_7d": 30,
       "official_warning": true,
       "score": 100,
       "sectors": [
@@ -466,21 +454,23 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "telecom": "RuntimeError: Telstra ping-slash24: TimeoutError: The read operation timed out; Telstra bgp: TimeoutError: The read oper"
+  },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-13T11:28:00Z",
+  "generated_at": "2026-12-13T11:43:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 22,
-    "Black Sea": 16,
-    "Israel & Eastern Mediterranean": 4,
-    "Korea": 1,
+    "Baltic / Kaliningrad": 18,
+    "Black Sea": 19,
+    "Israel & Eastern Mediterranean": 0,
+    "Korea": 0,
     "Persian Gulf": 4,
     "South Australia": 0,
     "Sydney / NSW": 0,
-    "Taiwan Strait": 0
+    "Taiwan Strait": 1
   },
   "incidents": [
     {
@@ -505,6 +495,16 @@
       "needs_confirming": false,
       "severity": "Warning",
       "target": "Banking & payments"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "China-linked hackers gave AI agents the night shift, CrowdStrike says"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "CrowdStrike"
     },
     {
       "attack_reported": true,
@@ -620,21 +620,21 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "₹26 Crore AI Cyberattack on Fintech Firm: CBI Raids 9 State…"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Other services"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "If Small Suppliers Are Hacked, Big Companies Are at Risk Too... SMEs’ Security Investment ‘Blind Spot’ [AI-Powered Hacking Has Manufacturing on Edge]"
       ],
       "needs_confirming": false,
       "severity": "Info",
       "target": "If Small Suppliers"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "A Cloudflare outage took Shibarium websites off..."
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Internet core (DNS / CDN)"
     },
     {
       "attack_reported": false,
@@ -669,15 +669,15 @@
   ],
   "internet_drop_pct": {
     "China": null,
-    "Iran": null,
-    "Israel": 1.1,
-    "Russia": null,
-    "South Korea": null,
-    "Taiwan": null
+    "Iran": 3.1,
+    "Israel": null,
+    "Russia": 0.0,
+    "South Korea": 0.0,
+    "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-13T21:00:00",
+      "as_of": "2026-12-13T22:00:00",
       "avg_handover_min": 51,
       "cleared_3h": 63,
       "p1_on_time_pct": 71.4,
@@ -706,9 +706,9 @@
       "pump_cents": -7,
       "week_ago_aud": 139.1
     },
-    "grid_demand_fall_pct": 7.4,
-    "grid_demand_mw": 1668,
-    "grid_demand_usual_mw": 1531,
+    "grid_demand_fall_pct": 6.8,
+    "grid_demand_mw": 1645,
+    "grid_demand_usual_mw": 1509,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -793,7 +793,7 @@
     "ai_hack": [
       "PM demands AI companies help solve hacking wave ahead of G20 - ABC News & Headlines – Australian Broadcasting Corporation",
       "Can video games stop AI hackers? In tests, a NetHack trap slowed AI agents but did not stop them - Nacionale",
-      "UK Atomic Energy Authority hit by cyber incident - Katherine Times"
+      "Autonomous AI Attack Traps, Cryptographic Signing Flaws, and Cloud Infrastructure Breaches Rock Security Operations + Video - Howl.Link"
     ],
     "airspace": [
       "Polymarket Odds Today: Iran Airspace, OpenAI IPO, Army-Navy - RG.org",
@@ -831,18 +831,17 @@
     ],
     "breach_au": [
       "Team Australia must mobilise quickly against malicious cyber threats - AFR",
-      "Woolies’ crisis deepens as cyber attack paralyses key systems - The Australian",
-      "What happened when a cyber attack took major UK retailer offline for weeks? - ABC News & Headlines – Australian Broadcasting Corporation"
+      "What happened when a cyber attack took major UK retailer offline for weeks? - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Woolies’ crisis deepens as cyber attack paralyses key systems - The Australian"
     ],
     "chem": [
       "Preston Isn’t Really Dead?! Trinity Left a Door Open - www.mcgoo.com.au",
-      "Iran’s Nuclear Clock Can Be Measured. What About Its Chemical Clock? - The Times of Israel",
-      "Eisenkot ally says no immediate strike on Iran - New Age BD"
+      "Iran’s Nuclear Clock Can Be Measured. What About Its Chemical Clock? - The Times of Israel"
     ],
     "cloud": [
       "Microsoft 365's weekend outage is resolved now - Mashable",
       "Microsoft 365 outage hits desktop clients, company says - TradingView",
-      "Can't Sign In To Outlook Or Word? Microsoft Confirms It's Investigating 365 Sign-In Errors - NDTV Profit"
+      "A Cloudflare outage took Shibarium websites off... - Pluang"
     ],
     "cn_signals": [
       "Even the U.S. Navy Secretary Concedes Ground: Inside China’s Shipbuilding Resurgence - 巴士的報"
@@ -929,15 +928,15 @@
     "reservists": [
       "Avraham (Avi) Yossef Goldberg - Ynetnews",
       "‘Grandad’s army’: MoD asks MPs in their 70s to prepare for call-up - The Telegraph",
-      "WW3 fears as veterans in their 70s told ‘prepare for war' by MoD - AOL.co.uk"
+      "Britain’s war warning: Burnham refuses to rule out military conscription as ‘our nation is going to need you’ - London Business News"
     ],
     "ru_signals": [
       "Global alarm: Russia's Doomsday Radio UVB-76 broadcasts barrage of coded weapons messages - Bankingnews"
     ],
     "sahealth": [
-      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
-      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation"
+      "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
       "When the Apps Go Dark: Your Household Backup Plan After the Woolworths and NAB Cyber Attacks - The Original PC Doctor",
@@ -1028,7 +1027,7 @@
       "yes": 0.7
     },
     {
-      "d24h": 0.0,
+      "d24h": 0.5,
       "q": "Iran charges Hormuz fees by December 31?",
       "yes": 3.5
     },
@@ -1073,9 +1072,9 @@
       "yes": 10.5
     },
     {
-      "d24h": 0.0,
+      "d24h": 5.0,
       "q": "Will China blockade Taiwan by December 31, 2027?",
-      "yes": 9.5
+      "yes": 14.5
     },
     {
       "d24h": null,
@@ -1431,7 +1430,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-13 11:37:00"
+    "stamp": "2026-12-13 11:51:00"
   },
   "status_pages": [
     {
@@ -1444,13 +1443,7 @@
     }
   ],
   "tankers": "normal",
-  "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": null,
-    "TPG": null,
-    "Telstra": null,
-    "Vodafone": null
-  },
+  "telecom_drop_pct": {},
   "us_departure_orders": [
     "Belarus"
   ],
