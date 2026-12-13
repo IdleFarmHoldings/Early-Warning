@@ -33,7 +33,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T16:37:00Z",
+      "last_seen": "2026-12-13T16:53:00Z",
       "name": "Australia Post",
       "title": "Data breach at Australia Post exposes millions of records and prompts government investigation"
     },
@@ -41,7 +41,7 @@
       "confirmed": true,
       "first_seen": "2026-12-11T00:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T16:37:00Z",
+      "last_seen": "2026-12-13T16:53:00Z",
       "name": "Mind Australia",
       "title": "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
     },
@@ -49,7 +49,7 @@
       "confirmed": true,
       "first_seen": "2026-12-13T02:29:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T16:37:00Z",
+      "last_seen": "2026-12-13T16:53:00Z",
       "name": "Woolies",
       "title": "Woolies’ plan to fix food shortages after cyber attack"
     },
@@ -57,7 +57,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T16:37:00Z",
+      "last_seen": "2026-12-13T16:53:00Z",
       "name": "Woolworths",
       "title": "Woolworths hack hits abattoir staff and pork supply"
     },
@@ -232,7 +232,7 @@
       "online": 1,
       "total": 5
     },
-    "infocon": "green",
+    "infocon": null,
     "kev": {
       "all": {
         "last_7d": 12,
@@ -307,8 +307,8 @@
         "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -454,18 +454,21 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "internet": "RuntimeError: Iran ping-slash24: TimeoutError: The read operation timed out; Iran bgp: TimeoutError: The read operation ",
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-13T16:37:00Z",
+  "generated_at": "2026-12-13T16:53:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": 18,
-    "Black Sea": 40,
+    "Black Sea": 27,
     "Israel & Eastern Mediterranean": 7,
-    "Korea": 0,
-    "Persian Gulf": 13,
+    "Korea": null,
+    "Persian Gulf": 11,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -476,10 +479,10 @@
       "confirmed": true,
       "headlines": [
         "Woolworths hack hits abattoir staff and pork supply",
-        "Woolies’ plan to fix food shortages after cyber attack",
-        "States activate special supermarket delivery rules after Woolworths cyber attack"
+        "Governments dust off Covid-era rules to restock shelves amid Woolworths cyber attack",
+        "Woolies’ plan to fix food shortages after cyber attack"
       ],
-      "needs_confirming": false,
+      "needs_confirming": true,
       "severity": "Warning",
       "target": "Supermarkets & food"
     },
@@ -512,16 +515,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Shelves"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Watch 9News Latest Stories - Season 2026 - Albanese lands in Miami for G20 summit amid Australian cyberattack crisis"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Watch"
     },
     {
       "attack_reported": true,
@@ -594,16 +587,6 @@
       "target": "AI Hackers Took"
     },
     {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "AI is compressing cyberattack timelines, forcing enterprises to rethink recovery"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Other services"
-    },
-    {
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
@@ -612,16 +595,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Internet core (DNS / CDN)"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "Microsoft 365's weekend outage is resolved now"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Microsoft"
     },
     {
       "attack_reported": false,
@@ -664,18 +637,11 @@
       "target": "PERM Processing Times"
     }
   ],
-  "internet_drop_pct": {
-    "China": 0.0,
-    "Iran": null,
-    "Israel": 0.0,
-    "Russia": 0.0,
-    "South Korea": null,
-    "Taiwan": 0.9
-  },
+  "internet_drop_pct": {},
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-14T02:00:00",
-      "avg_handover_min": 75,
+      "as_of": "2026-12-14T03:00:00",
+      "avg_handover_min": 79,
       "cleared_3h": 40,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
@@ -702,16 +668,16 @@
       "pump_cents": -7,
       "week_ago_aud": 139.1
     },
-    "grid_demand_fall_pct": 0.8,
-    "grid_demand_mw": 1472,
-    "grid_demand_usual_mw": 1384,
+    "grid_demand_fall_pct": -0.4,
+    "grid_demand_mw": 1487,
+    "grid_demand_usual_mw": 1387,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
       "air": {
         "aqi": 31,
         "peak_pm25_48h": 10,
-        "pm25": 6
+        "pm25": 5
       },
       "air_word": "Good",
       "days": [
@@ -825,14 +791,14 @@
       "Closing Bell: ASX down, down, prices are down as cyber attack tests patience of shoppers - Stockhead"
     ],
     "breach_au": [
-      "Woolies’ crisis deepens as cyber attack paralyses key systems - The Australian",
+      "Governments dust off Covid-era rules to restock shelves amid Woolworths cyber attack - The Australian",
       "Team Australia must mobilise quickly against malicious cyber threats - AFR",
       "Data breach at Australia Post exposes millions of records and prompts government investigation - Digital Watch Observatory"
     ],
     "chem": [
       "What happened to Iraqi Kurds during the Anfal campaign and the chemical attack on Halabjah? - Britannica",
-      "Preston Isn’t Really Dead?! Trinity Left a Door Open - www.mcgoo.com.au",
-      "Iran’s Nuclear Clock Can Be Measured. What About Its Chemical Clock? - The Times of Israel"
+      "Kerry seeks Arab support for Syria action - Islam web - English - إسلام ويب",
+      "Preston Isn’t Really Dead?! Trinity Left a Door Open - www.mcgoo.com.au"
     ],
     "cloud": [
       "Microsoft 365's weekend outage is resolved now - Mashable",
@@ -843,8 +809,8 @@
       "Even the U.S. Navy Secretary Concedes Ground: Inside China’s Shipbuilding Resurgence - 巴士的報"
     ],
     "cyber_attrib": [
-      "Spy agency warns AI hackers can steal data in minutes, as enemy nations target Australians - The Australian",
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
+      "Spy agency warns AI hackers can steal data in minutes, as enemy nations target Australians - The Australian",
       "FBI Warns Just How Fast AI-Powered Hackers Now Move - Newser"
     ],
     "cyber_au": [
@@ -860,7 +826,7 @@
     "cyber_state": [
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
-      "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
+      "Sandworm Blamed for Wiper Attack on Polish Power Grid - Dark Reading"
     ],
     "cyber_supply": [
       "Exchange OWA Vulnerability: No Fix, Cloud From $4 - shattered.io",
@@ -901,6 +867,7 @@
       "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
     ],
     "masscas": [
+      "Polish citizen among two killed in northern Germany FlixBus crash - TVP World",
       "Victorville, CA – Young Boy and Two Drivers Hospitalized After Three-Vehicle Collision at Air Expressway and Village DriveThe wreck happened at 3:03 p.m. on December 11, 2026, at Air Expressway and Village Drive.\n\nVictorville, CA – Three people, including a young boy, were injured in a three-vehicle collision involving a school bus at a Victorville intersection Friday afternoon, according to the California Highway Patrol. (https://www.chp.ca.gov/)\n\nThe wreck happened at 3:03 p.m. on December 11, 2026, at Air Expressway and Village Drive.\n\nThe vehicles involved were a yellow school bus serving the Oro Grande School District, a red Chevrolet Impala, and a gray Hyundai IONIQ 5. The bus, marked with the First Student name, sustained damage to its front driver’s side panel and tire. The Impala suffered significant front-end damage and came to rest against the driver’s side of the bus.\n\nThe Hyundai sustained extensive rear-end damage, leaving its rear bumper nearly detached.\n\nThe male driver - Facebook",
       "Armed bystander stops deadly attack outside Milwaukee mosque, killing gunman - Jang"
     ],
@@ -916,8 +883,8 @@
     ],
     "national_outage": [
       "The city that will be plunged into darkness for six minutes in 2027 - Ink.com",
-      "2 Counties Face Power Disruptions After Collapse of 4 Transmission Towers - Kenyans.co.ke",
-      "Why did Dhaka suddenly plunge into darkness in the middle of the day? - Prothom Alo English"
+      "Why did Dhaka suddenly plunge into darkness in the middle of the day? - Prothom Alo English",
+      "Three days to freedom: A city still in the dark - The Business Standard"
     ],
     "outage_au": [
       "NAB outage: Bank says no evidence of data breach amid cyberattack - Forbes Australia",
@@ -947,8 +914,8 @@
     ],
     "shipping_attacks": [
       "Tanker Hit in Hormuz Had 19 Indian Sailors Aboard, Ministry Says - Bloomberg",
-      "Iran Claims 2 Oil Tankers Exploded Near Strait Of Hormuz - https://houseofsaud.com/",
       "Iran Escalates Hormuz Threat to Include Ships Calling at Israeli Ports - The Maritime Executive",
+      "Iran Claims 2 Oil Tankers Exploded Near Strait Of Hormuz - https://houseofsaud.com/",
       "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime",
       "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ"
     ],
@@ -972,9 +939,9 @@
       "yes": 0.4
     },
     {
-      "d24h": 0.5,
+      "d24h": 0.4,
       "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
-      "yes": 1.0
+      "yes": 0.9
     },
     {
       "d24h": -0.5,
@@ -1027,7 +994,7 @@
       "yes": 1.0
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.1,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
       "yes": 1.5
     },
@@ -1411,7 +1378,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-13 16:46:00"
+    "stamp": "2026-12-13 17:00:00"
   },
   "status_pages": [
     {
@@ -1426,8 +1393,8 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": null,
-    "Optus": null,
-    "TPG": 0.0,
+    "Optus": 0.0,
+    "TPG": null,
     "Telstra": null,
     "Vodafone": null
   },
