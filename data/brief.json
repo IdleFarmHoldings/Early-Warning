@@ -1,12 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Further critical vulnerabilities in Microsoft web applications - Cyber.gov.au",
-    "Updated joint guidance on careful adoption of agentic AI services - Cyber.gov.au",
-    "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
-    "Critical vulnerability in Microsoft .NET Framework - Cyber.gov.au",
-    "- Cyber.gov.au"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -33,7 +27,7 @@
       "confirmed": true,
       "first_seen": "2026-12-11T00:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T12:25:00Z",
+      "last_seen": "2026-12-13T12:41:00Z",
       "name": "Mind Australia",
       "title": "Mind Australia confirms cyber investigation underway in wake of ransomware claims"
     },
@@ -41,7 +35,7 @@
       "confirmed": true,
       "first_seen": "2026-12-13T02:29:00Z",
       "kind": "news",
-      "last_seen": "2026-12-13T12:25:00Z",
+      "last_seen": "2026-12-13T12:41:00Z",
       "name": "Woolies",
       "title": "Woolies’ plan to fix food shortages after cyber attack"
     },
@@ -455,47 +449,24 @@
     }
   ],
   "failed_sources": {
-    "telecom": "RuntimeError: Telstra ping-slash24: TimeoutError: The read operation timed out; Telstra bgp: TimeoutError: The read oper"
+    "acsc": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-13T12:25:00Z",
+  "generated_at": "2026-12-13T12:41:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 20,
-    "Black Sea": 16,
-    "Israel & Eastern Mediterranean": 3,
-    "Korea": 1,
-    "Persian Gulf": 3,
+    "Baltic / Kaliningrad": 14,
+    "Black Sea": 30,
+    "Israel & Eastern Mediterranean": 4,
+    "Korea": 0,
+    "Persian Gulf": 5,
     "South Australia": null,
-    "Sydney / NSW": 0,
-    "Taiwan Strait": 0
+    "Sydney / NSW": null,
+    "Taiwan Strait": 1
   },
   "incidents": [
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Woolies’ plan to fix food shortages after cyber attack",
-        "Woolworths hack hits abattoir staff and pork supply",
-        "Woolies’ crisis deepens as cyber attack paralyses key systems"
-      ],
-      "needs_confirming": true,
-      "severity": "Warning",
-      "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Japan Cracks Down on Fake Visa Papers Used by Wealthy Chinese",
-        "Australia's cyberattack wave widens to major bank, federal justice agency and state government"
-      ],
-      "needs_confirming": false,
-      "severity": "Warning",
-      "target": "Banking & payments"
-    },
     {
       "attack_reported": true,
       "confirmed": true,
@@ -505,46 +476,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "CrowdStrike"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "What happened when a cyber attack took major UK retailer offline for weeks?"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "What"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Australia faces worst ever cyber attack wave, how can we protect ourselves?"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Australia"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Shelves empty after cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Shelves"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Watch 9News Latest Stories - Season 2026 - Albanese lands in Miami for G20 summit amid Australian cyberattack crisis"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Watch"
     },
     {
       "attack_reported": true,
@@ -565,16 +496,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Cybersecurity"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Cyber attack could cost small firms weeks of Christmas trade"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Cyber"
     },
     {
       "attack_reported": true,
@@ -620,16 +541,6 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "₹26 Crore AI Cyberattack on Fintech Firm: CBI Raids 9 State…"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Other services"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "If Small Suppliers Are Hacked, Big Companies Are at Risk Too... SMEs’ Security Investment ‘Blind Spot’ [AI-Powered Hacking Has Manufacturing on Edge]"
       ],
       "needs_confirming": false,
@@ -640,21 +551,31 @@
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
-        "Microsoft 365's weekend outage is resolved now"
+        "A Cloudflare outage took Shibarium websites off..."
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Microsoft"
+      "target": "Internet core (DNS / CDN)"
     },
     {
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
-        "Shiba Inu Developer Addresses Shibarium Website Outage: Is Network Safe?"
+        "Japan Cracks Down on Fake Visa Papers Used by Wealthy Chinese"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Shiba Inu Developer"
+      "target": "Banking & payments"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Microsoft 365 Outage Leaves Users Stuck in Desktop Sign-In Loops"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Microsoft"
     },
     {
       "attack_reported": false,
@@ -668,22 +589,22 @@
     }
   ],
   "internet_drop_pct": {
-    "China": null,
-    "Iran": 2.2,
-    "Israel": null,
-    "Russia": 0.1,
+    "China": 0.0,
+    "Iran": 2.0,
+    "Israel": 0.0,
+    "Russia": null,
     "South Korea": null,
     "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
-      "as_of": null,
-      "avg_handover_min": null,
-      "cleared_3h": null,
-      "p1_on_time_pct": null,
-      "p2_month": null,
-      "p2_on_time_pct": null,
-      "status": null
+      "as_of": "2026-12-13T23:00:00",
+      "avg_handover_min": 55,
+      "cleared_3h": 63,
+      "p1_on_time_pct": 71.4,
+      "p2_month": "Nov-26",
+      "p2_on_time_pct": 53.8,
+      "status": "Slow"
     },
     "bom": [
       "Extreme Fire Weather Warning for Riverland fire district for 13 December",
@@ -699,16 +620,16 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 22,
+    "fires_active": 20,
     "fuel": {
       "brent_aud": 127.2,
       "change_pct": -8.5,
       "pump_cents": -7,
       "week_ago_aud": 139.1
     },
-    "grid_demand_fall_pct": 2.0,
-    "grid_demand_mw": 1613,
-    "grid_demand_usual_mw": 1433,
+    "grid_demand_fall_pct": 3.4,
+    "grid_demand_mw": 1565,
+    "grid_demand_usual_mw": 1427,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -721,14 +642,14 @@
       "days": [
         {
           "date": "2026-12-13",
-          "gust": 39,
+          "gust": 45,
           "rain": 0,
           "tmax": 34,
           "tmin": 20
         },
         {
           "date": "2026-12-14",
-          "gust": 44,
+          "gust": 42,
           "rain": 0,
           "tmax": 33,
           "tmin": 16
@@ -738,7 +659,7 @@
           "gust": 45,
           "rain": 0,
           "tmax": 34,
-          "tmin": 16
+          "tmin": 17
         }
       ]
     },
@@ -793,7 +714,7 @@
     "ai_hack": [
       "PM demands AI companies help solve hacking wave ahead of G20 - ABC News & Headlines – Australian Broadcasting Corporation",
       "Can video games stop AI hackers? In tests, a NetHack trap slowed AI agents but did not stop them - Nacionale",
-      "UK Atomic Energy Authority hit by cyber incident - Katherine Times"
+      "Autonomous AI Attack Traps, Cryptographic Signing Flaws, and Cloud Infrastructure Breaches Rock Security Operations + Video - Howl.Link"
     ],
     "airspace": [
       "Polymarket Odds Today: Iran Airspace, OpenAI IPO, Army-Navy - RG.org",
@@ -840,18 +761,16 @@
     ],
     "cloud": [
       "Microsoft 365's weekend outage is resolved now - Mashable",
-      "Microsoft 365 outage hits desktop clients, company says - TradingView",
-      "Can't Sign In To Outlook Or Word? Microsoft Confirms It's Investigating 365 Sign-In Errors - NDTV Profit"
+      "Microsoft 365 Outage Leaves Users Stuck in Desktop Sign-In Loops - CyberSecurityNews",
+      "Microsoft 365 outage hits desktop clients, company says - TradingView"
+    ],
+    "cn_signals": [
+      "Even the U.S. Navy Secretary Concedes Ground: Inside China’s Shipbuilding Resurgence - 巴士的報"
     ],
     "cyber_attrib": [
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
       "Spy agency warns AI hackers can steal data in minutes, as enemy nations target Australians - The Australian",
-      "Hackers can now strike in under three hours as AI speeds up attacks, FBI warns - CNBC Africa"
-    ],
-    "cyber_au": [
-      "Team Australia must mobilise quickly against malicious cyber threats - AFR",
-      "What happened when a cyber attack took major UK retailer offline for weeks? - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Woolies’ crisis deepens as cyber attack paralyses key systems - The Australian"
+      "FBI Warns Just How Fast AI-Powered Hackers Now Move - Newser"
     ],
     "cyber_ot": [
       "Hackers behind summer water utility intrusions used automated, low-sophistication malware, cybersecurity firm says - Reuters",
@@ -861,21 +780,22 @@
     "cyber_state": [
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber",
-      "Russian state hackers likely behind wiper malware attack on Poland’s power grid - The Record from Recorded Future News"
+      "Sandworm Blamed for Wiper Attack on Polish Power Grid - Dark Reading"
     ],
     "cyber_supply": [
-      "Britain’s Nuclear Agency Just Went Dark - www.mcgoo.com.au",
       "Citrix releases patches for six critical NetScaler flaws - Pasquale Pillitteri",
-      "Microsoft IIS Zero-Day CVE-2026-105519: SafeBreach Coverage for the Exploited Access Bypass - Security Boulevard"
+      "Microsoft IIS Zero-Day CVE-2026-105519: SafeBreach Coverage for the Exploited Access Bypass - Security Boulevard",
+      "Britain’s Nuclear Agency Just Went Dark - www.mcgoo.com.au"
+    ],
+    "deepfake": [
+      "The Blogs: Humbled, Hopeful - The Times of Israel",
+      "A video of Venezuela’s defense minister was made with AI, but it does not disprove Infobae’s report - Cazadores de Fake News",
+      "AI vs AI detector: Pangram 'scandals' roil internet - France 24"
     ],
     "dieoff": [
       "DENR Investigates Mysterious Deaths of 73 Sea Turtles in Romblon - Daily Tribune",
       "DENR probes deaths of 73 sea turtles in Romblon - Daily Tribune",
-      "TASK FORCE PAWIKAN\n\nRomblon Governor Trina Firmalo-Fabic said the provincial government has formed a Task Force Pawikan to lead an inter-agency investigation and response to the mysterious deaths of marine turtles, with the number of dead turtles found across the province now reaching 85.\n\nThe task force will coordinate efforts among concerned government agencies to determine the cause of the deaths and address the incident.\n\n📷: Nonoy Quarre - Facebook"
-    ],
-    "food_recall": [
-      "More than 1.8 million cases of Waffle House, Wendy's biscuits recalled over listeria contamination - Fox Business",
-      "Cereal recalled at Walmart, Aldi & other NC stores after reports of teeth damage - Yahoo"
+      "Halloween: Six most haunted castles in Scotland with spooky tales from the past - ScottishNews.com"
     ],
     "fuel_au": [
       "Iran fuel crisis deepens amid war and sanctions - DW.com",
@@ -895,7 +815,8 @@
     ],
     "masscas": [
       "Five injured, including infant, in crash near Silver Dollar City - OzarksFirst.com",
-      "Victorville, CA – Young Boy and Two Drivers Hospitalized After Three-Vehicle Collision at Air Expressway and Village DriveThe wreck happened at 3:03 p.m. on December 11, 2026, at Air Expressway and Village Drive.\n\nVictorville, CA – Three people, including a young boy, were injured in a three-vehicle collision involving a school bus at a Victorville intersection Friday afternoon, according to the California Highway Patrol. (https://www.chp.ca.gov/)\n\nThe wreck happened at 3:03 p.m. on December 11, 2026, at Air Expressway and Village Drive.\n\nThe vehicles involved were a yellow school bus serving the Oro Grande School District, a red Chevrolet Impala, and a gray Hyundai IONIQ 5. The bus, marked with the First Student name, sustained damage to its front driver’s side panel and tire. The Impala suffered significant front-end damage and came to rest against the driver’s side of the bus.\n\nThe Hyundai sustained extensive rear-end damage, leaving its rear bumper nearly detached.\n\nThe male driver - Facebook"
+      "Victorville, CA – Young Boy and Two Drivers Hospitalized After Three-Vehicle Collision at Air Expressway and Village DriveThe wreck happened at 3:03 p.m. on December 11, 2026, at Air Expressway and Village Drive.\n\nVictorville, CA – Three people, including a young boy, were injured in a three-vehicle collision involving a school bus at a Victorville intersection Friday afternoon, according to the California Highway Patrol. (https://www.chp.ca.gov/)\n\nThe wreck happened at 3:03 p.m. on December 11, 2026, at Air Expressway and Village Drive.\n\nThe vehicles involved were a yellow school bus serving the Oro Grande School District, a red Chevrolet Impala, and a gray Hyundai IONIQ 5. The bus, marked with the First Student name, sustained damage to its front driver’s side panel and tire. The Impala suffered significant front-end damage and came to rest against the driver’s side of the bus.\n\nThe Hyundai sustained extensive rear-end damage, leaving its rear bumper nearly detached.\n\nThe male driver - Facebook",
+      "Armed bystander stops deadly attack outside Milwaukee mosque, killing gunman - Jang"
     ],
     "medicine_shortage": [
       "National menopause medication shortage leaves Manitoba patients counting patches, seeking alternatives - Yahoo News Canada",
@@ -905,6 +826,11 @@
       "Iraq plans military courts for Popular Mobilisation Forces - The New Arab",
       "A 20-year-war on drugs continues to see Mexico bleed - EL PAÍS English",
       "Ukraine to overhaul mobilization system by reducing exemptions and toughening penalties for draft evasion - UkrMedia News"
+    ],
+    "national_outage": [
+      "Why did Dhaka suddenly plunge into darkness in the middle of the day? - Prothom Alo English",
+      "Three days to freedom: A city still in the dark - The Business Standard",
+      "Trump says not considering military action on Cuba 'quite yet' - International - World - Ahram Online"
     ],
     "outage_au": [
       "NAB outage: Bank says no evidence of data breach amid cyberattack - Forbes Australia",
@@ -921,6 +847,10 @@
       "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
+    "sapn": [
+      "When the Apps Go Dark: Your Household Backup Plan After the Woolworths and NAB Cyber Attacks - The Original PC Doctor",
+      "WWE Honors Bronson Reed With Rhea Ripley Tribute in Perth - bsinews.id"
+    ],
     "scams": [
       "Massachusetts Man Says an AI-Powered Romance Scam Cost Him £297,000 Meant for His Retirement - www.techtimes.co.uk"
     ],
@@ -929,12 +859,19 @@
       "Locals urged to stay alert as scams surge in Cranbourne - Cranbourne Star News",
       "Regulator Warns Donors to Watch for Fake Charity Scams This Festive Season - Wisevoter"
     ],
+    "shipping_attacks": [
+      "Tanker Hit in Hormuz Had 19 Indian Sailors Aboard, Ministry Says - Bloomberg.com",
+      "Iran Escalates Hormuz Threat to Include Ships Calling at Israeli Ports - The Maritime Executive",
+      "Iran Claims 2 Oil Tankers Exploded Near Strait Of Hormuz - https://houseofsaud.com/",
+      "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount - WSJ",
+      "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime"
+    ],
     "strikes": [
       "What led the United States to strike Shayrat air base in 2017? - Britannica",
       "U.S. Forces Kill 2 in Strike on Suspected Narco Boat in Eastern Pacific - USNI News",
       "Firestorm Pursues Drone Microfactory Sales To U.S. Forces In Asia - Aviation Week",
       "How many troops were wounded in the Kuwait drone strike? At least 43, an unredacted Army report shows - Nacionale",
-      "43 US Troops Wounded In Iran's Kuwait Drone Strike, Pentagon Faces 'Cover-Up' Storm Over Casualties - The Times of India"
+      "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz - U.S. Central Command (.mil)"
     ]
   },
   "prediction_markets": [
@@ -954,7 +891,7 @@
       "yes": 0.9
     },
     {
-      "d24h": -0.7,
+      "d24h": -0.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 3.1
     },
@@ -969,7 +906,7 @@
       "yes": 0.9
     },
     {
-      "d24h": 0.3,
+      "d24h": 0.2,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
       "yes": 2.4
     },
@@ -981,7 +918,7 @@
     {
       "d24h": 0.3,
       "q": "Will China invade Taiwan by June 30, 2027?",
-      "yes": 4.9
+      "yes": 5.0
     },
     {
       "d24h": 0.1,
@@ -1044,9 +981,9 @@
       "yes": 10.5
     },
     {
-      "d24h": 5.0,
+      "d24h": 4.5,
       "q": "Will China blockade Taiwan by December 31, 2027?",
-      "yes": 14.5
+      "yes": 14.0
     },
     {
       "d24h": null,
@@ -1295,20 +1232,10 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Report Cyber - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1327,12 +1254,10 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (australian incidents, edge-device exploitation, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited ",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (edge-device exploitation and ransomware). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threa",
       "domains": [
-        "Australian incidents",
         "Edge-device exploitation",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -1344,24 +1269,17 @@
         {
           "detail": "ransom au ratio = 4.33",
           "name": "Australian ransomware victims above normal"
-        },
-        {
-          "detail": "Report Cyber - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "Australia's cyberattack wave widens to major bank, federal justice agency and state government",
-          "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 45,
-      "trend": "steady"
+      "score": 25,
+      "trend": "down"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and edge-device exploitation). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leader",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (ai-enabled hacking, cloud services and edge-device exploitation). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campai",
       "domains": [
         "AI-enabled hacking",
+        "Cloud services",
         "Edge-device exploitation"
       ],
       "key": "ai",
@@ -1371,12 +1289,16 @@
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
+          "detail": "NET Stock Falls In Overnight Trade: Apple Services Report Disruption, Outage Rumors Swirl — But Cloudflare Says No Widespread Outage",
+          "name": "Major cloud or AI service outage"
+        },
+        {
           "detail": "kev edge 7d = 5",
           "name": "Several VPN / firewall flaws exploited this week"
         }
       ],
-      "score": 25,
-      "trend": "steady"
+      "score": 35,
+      "trend": "up"
     }
   ],
   "sectors_relative_5d": {
@@ -1392,7 +1314,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-13 12:34:00"
+    "stamp": "2026-12-13 12:48:00"
   },
   "status_pages": [
     {
@@ -1405,7 +1327,13 @@
     }
   ],
   "tankers": "normal",
-  "telecom_drop_pct": {},
+  "telecom_drop_pct": {
+    "Aussie Broadband": null,
+    "Optus": 6.3,
+    "TPG": null,
+    "Telstra": 0.0,
+    "Vodafone": 0.0
+  },
   "us_departure_orders": [
     "Belarus"
   ],
