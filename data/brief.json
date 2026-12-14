@@ -33,7 +33,7 @@
       "confirmed": false,
       "first_seen": "2026-12-14T07:08:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T18:41:00Z",
+      "last_seen": "2026-12-14T18:57:00Z",
       "name": "Anthony Albanese Meets With",
       "title": "Anthony Albanese Meets With AI CEO’s Amid Australia’s Cyber Attack Crisis | 10 News"
     },
@@ -41,7 +41,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T18:41:00Z",
+      "last_seen": "2026-12-14T18:57:00Z",
       "name": "Australia Post",
       "title": "Data of over 5 million Australians compromised in cyberattack on Australia Post"
     },
@@ -49,7 +49,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T18:41:00Z",
+      "last_seen": "2026-12-14T18:57:00Z",
       "name": "Bunnings",
       "title": "Bunnings hack hit more systems in ecommerce stack"
     },
@@ -57,7 +57,7 @@
       "confirmed": true,
       "first_seen": "2026-12-13T21:30:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T18:41:00Z",
+      "last_seen": "2026-12-14T18:57:00Z",
       "name": "Regional Australia Bank",
       "title": "Regional Australia Bank is investigating a cyber security incident and potential data breach"
     },
@@ -65,7 +65,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T18:41:00Z",
+      "last_seen": "2026-12-14T18:57:00Z",
       "name": "Woolworths",
       "title": "Australia’s Woolworths investigating cyber attack incident"
     },
@@ -251,8 +251,8 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "overloading websites (DDoS)",
@@ -346,20 +346,19 @@
     }
   ],
   "failed_sources": {
-    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 429, \"message\": \"Unable to perform query. Too many requests",
-    "internet": "RuntimeError: Iran ping-slash24: TimeoutError: The read operation timed out; Iran bgp: TimeoutError: The read operation "
+    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 429, \"message\": \"Unable to perform query. Too many requests"
   },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-14T18:41:00Z",
+  "generated_at": "2026-12-14T18:57:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 18,
-    "Black Sea": null,
+    "Baltic / Kaliningrad": 15,
+    "Black Sea": 50,
     "Israel & Eastern Mediterranean": 3,
     "Korea": 0,
-    "Persian Gulf": 6,
+    "Persian Gulf": 5,
     "South Australia": 0,
     "Sydney / NSW": 0,
     "Taiwan Strait": 0
@@ -521,12 +520,19 @@
       "target": "Meta"
     }
   ],
-  "internet_drop_pct": {},
+  "internet_drop_pct": {
+    "China": null,
+    "Iran": null,
+    "Israel": null,
+    "Russia": null,
+    "South Korea": 0.2,
+    "Taiwan": 0.9
+  },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-15T05:00:00",
-      "avg_handover_min": 66,
-      "cleared_3h": 33,
+      "avg_handover_min": 70,
+      "cleared_3h": 36,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -548,13 +554,13 @@
     "fires_active": 26,
     "fuel": {
       "brent_aud": 131.8,
-      "change_pct": -4.4,
+      "change_pct": -4.3,
       "pump_cents": -4,
       "week_ago_aud": 137.8
     },
-    "grid_demand_fall_pct": -0.2,
-    "grid_demand_mw": 1444,
-    "grid_demand_usual_mw": 1359,
+    "grid_demand_fall_pct": -0.4,
+    "grid_demand_mw": 1450,
+    "grid_demand_usual_mw": 1361,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -571,7 +577,7 @@
         "dist": "10-25 km",
         "event": "Grass Fire",
         "headline": "ONE TREE HILL : GRASS FIRE",
-        "id": "F-261215-0020 ONE TREE HILL, KELLY RD / YORKTOWN RD  (GRASS ",
+        "id": "F-261215-0020 One Tree Hill, Kelly Rd / Yorktown Rd  (Grass ",
         "level": null,
         "notify": false
       },
@@ -589,7 +595,7 @@
       "air": {
         "aqi": 28,
         "peak_pm25_48h": 8,
-        "pm25": 6
+        "pm25": 5
       },
       "air_word": "Good",
       "days": [
@@ -626,23 +632,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.5,
-      "price": 0.646
+      "change_pct": -0.52,
+      "price": 0.6459
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": 0.52,
-      "price": 85.21
+      "change_pct": 0.78,
+      "price": 85.43
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.44,
-      "price": 3689.9
+      "change_pct": -1.41,
+      "price": 3691.0
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 3.05,
-      "price": 23.96
+      "change_pct": 0.65,
+      "price": 23.4
     }
   },
   "national_shocks": {
@@ -659,8 +665,8 @@
   "news_watch": {
     "ai_hack": [
       "AI hacking agents can be derailed by a game of Tetris, researchers find - Bitdefender",
-      "You Can Derail AI-Powered Hackers by Leaving an Unbeatable Video Game Lying Around, Because They Start Playing It and Get Obsessed - Futurism",
-      "What is ARTEX? A cybersecurity expert explains hackers’ new AI-powered tool - The Conversation"
+      "AI-Driven Hacking Wave Targets US Space, Energy and Patent Agencies - Modern Diplomacy",
+      "You Can Derail AI-Powered Hackers by Leaving an Unbeatable Video Game Lying Around, Because They Start Playing It and Get Obsessed - Futurism"
     ],
     "airspace": [
       "Kuwait Closes Airspace as Iran Announces New Wave of Attacks on Gulf States - Avi-Go",
@@ -680,17 +686,17 @@
     "aviation_halt": [
       "Ground stop issued at Tampa International Airport due to thunderstorms - Tampa Bay 28",
       "Kuwait Closes Airspace as Iran Announces New Wave of Attacks on Gulf States - Avi-Go",
-      "Five European Airlines Disclose Customer Data Breaches - SecurityWeek"
+      "Ground stop lifted for Tampa airport - WFLA"
     ],
     "bank_outage": [
       "Making sense of cyber headlines: scams to watch for and how to protect yourself - La Trobe University",
-      "Ex-NAB chief urges cash plan for major bank hacks - The Australian",
-      "Commonwealth Bank app crashes across Australia - 7NEWS"
+      "Commonwealth Bank app crashes across Australia - 7NEWS",
+      "Ex-NAB chief urges cash plan for major bank hacks - The Australian"
     ],
     "blood": [
       "Army, residents hold cycling expedition to honour 1971 martyrs - Inshorts",
-      "Mangaluru: St Aloysius University NCC wings hold blood donation camp - Daijiworld",
-      "Army, residents pay tribute to 1971 martyrs through cycling expedition - The Tribune"
+      "Army, residents pay tribute to 1971 martyrs through cycling expedition - The Tribune",
+      "Mangaluru: St Aloysius University NCC wings hold blood donation camp - Daijiworld"
     ],
     "breach_asx": [
       "Lunch Wrap: ASX slips as Woolies cops $180m cyber attack sales hit - Stockhead",
@@ -705,22 +711,22 @@
     "cables": [
       "Preparing Australia for regional cable security incidents - The Strategist | ASPI's analysis and commentary site",
       "Türkiye expands undersea cable role as ‘digital bridge’ amid cyber threats - Anadolu Ajansı",
-      "Bezeq signs Telecom Italia deal for subsea cable to Italy - Globes - Israel Business News"
+      "Türkiye expands its role as a digital bridge through undersea cables — Anadolu Agency - UA.NEWS"
     ],
     "chem": [
       "UK takes Iran chemical weapons reports 'very seriously' - Ticker News",
-      "Chlorine Gas Leak at Louisiana Chemical Plant Hospitalizes 10 - Tasnim",
-      "UK concerned by reports of Iran developing chemical weapons, defence secretary says - The National"
+      "UK concerned by reports of Iran developing chemical weapons, defence secretary says - The National",
+      "Chlorine Gas Leak at Louisiana Chemical Plant Hospitalizes 10 - Tasnim"
     ],
     "cloud": [
       "Global Azure Outage: Storage Incident Resolved - remio",
       "India's biggest airline cancels more than 200 flights after Microsoft outage - BBC",
-      "Microsoft is investigating a new outage affecting Microsoft 365 services, including Teams - TechCrunch"
+      "Microsoft 365 Outage Exposes Weaknesses in Cloud Resilience and Incident Response - infoq.com"
     ],
     "cyber_attrib": [
       "UK blames Russia’s FSB for cyberattack on energy sector, sanctions spy unit - The Record from Recorded Future News",
-      "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
-      "Spy agency warns AI hackers can steal data in minutes, as enemy nations target Australians - The Australian"
+      "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies - The New York Times",
+      "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC"
     ],
     "cyber_au": [
       "Australians turn to independent grocers as cyber-attack on Woolworths continues to bite - The Guardian",
@@ -745,7 +751,7 @@
     "deepfake": [
       "Former Russian President Dmitry Medvedev posts AI-generated ‘Pulp Fiction’ slop in which he and Sergey Lavrov gun down French President Emmanuel Macron and Ukrainian President Volodymyr Zelensky - Meduza",
       "Kyiv police bust deepfake fraud call centre targeting foreigners - UkrMedia News",
-      "RedAlert Trojan Campaign: Fake Emergency Alert App Spread via SMS Spoofing Israeli Home Front Command - CloudSEK"
+      "Former Quinnipiac Student Charged Over AI-Generated Fake Gunman Photo During Campus Swatting - University Herald"
     ],
     "dieoff": [
       "Authorities have yet to establish the scientific cause of the mass deaths of marine turtles in Romblon province, but are investigating possible links to destructive fishing practices by commercial vessels and marine pollution. - Facebook",
@@ -754,13 +760,13 @@
     ],
     "flash": [
       "Mt Malcolm Mines Enters Trading Halt Ahead of Proposed Material Capital Raise - Kalkine",
-      "Vident Asset Management Will Close and Liquidate AKAF - TradingView",
-      "Canadian Investment Regulatory Organization Trading Halt - PLTH - The Manila Times"
+      "Invictus Energy shares halted on ASX ahead of Musuma-1 well results - Herald.co.zw",
+      "Vident Asset Management Will Close and Liquidate AKAF - TradingView"
     ],
     "food_recall": [
       "Biscuits Sold at Popular Fast-Food Chains Recalled at FDA’s Most Serious Level - Good Housekeeping",
-      "Millville Berry Cereal Recalled at ALDI Over Choking Risk - Dickson County Source",
-      "Nearly 2 Million Cases Of Frozen Biscuits Served At Waffle House, Wendy’s, And Dairy Queen Recalled - AOL.co.uk"
+      "Nearly 2 Million Cases Of Frozen Biscuits Served At Waffle House, Wendy’s, And Dairy Queen Recalled - AOL.co.uk",
+      "Over 1.8 Million Cases of Frozen Biscuits Recalled for Potential Listeria Contamination - People.com"
     ],
     "fuel_au": [
       "ACCC investigation into Ampol, BP, Mobil, and Viva ends - Drive",
@@ -769,15 +775,15 @@
     ],
     "gulf_strikes": [
       "Saudi Arabia says Houthi attack on Riyadh thwarted - The Canberra Times",
-      "Saudi Arabia says Houthi attack on Riyadh thwarted - The Senior",
       "Aston Martin F1 staff quit over deal with Israeli military drone maker Ondas - The Guardian",
+      "Saudi Arabia says Houthi attack on Riyadh thwarted - The Senior",
       "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies - Al Jazeera",
       "Houthis threaten Jeddah port as Saudi Arabia reports drone attack: What to know - Al-Monitor"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know - Patch",
-      "Zayn Malik hospitalised with mystery illness - News.com.au"
+      "Zayn Malik hospitalised with mystery illness - News.com.au",
+      "'Mystery Illness' Making Massachusetts Residents Miserable: What To Know - Patch"
     ],
     "masscas": [
       "Pregnant woman rescued from horror bus crash in Germany - The Mirror",
@@ -798,13 +804,13 @@
     ],
     "national_outage": [
       "SNCF restores TER ticket sales after nationwide outage - Railway Supply",
-      "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales",
-      "Ghana summons MTN over nationwide outage amid calls for compensation - IntelliNews"
+      "Ghana summons MTN over nationwide outage amid calls for compensation - IntelliNews",
+      "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales"
     ],
     "outage_au": [
       "Instagram, Facebook and WhatsApp access problems fixed, says Meta - The Guardian",
-      "Instagram, WhatsApp and Facebook outage hits thousands amid wave of cyberattacks - SMH.com.au",
-      "Big call after major Aus bank outage - Yahoo News Australia"
+      "Big call after major Aus bank outage - Yahoo News Australia",
+      "Instagram, WhatsApp and Facebook outage hits thousands amid wave of cyberattacks - SMH.com.au"
     ],
     "reservists": [
       "Defense minister pledges to review reservist system - Taipei Times",
@@ -817,8 +823,8 @@
       "UVB-76: A Researcher Assisted by AI Predicts Transmissions - Brief IA"
     ],
     "sahealth": [
-      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia",
+      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
       "Vaccine clinic opens after four teens infected in measles outbreak - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "sapn": [
@@ -845,13 +851,13 @@
       "One killed, 4 injured after Iranian commercial vessel hit in Hormuz - Shipping Telegraph",
       "Iran’s 24-month Hormuz ban on ships visiting Israeli ports: What we know - Al Jazeera",
       "Fourth tanker catches fire after hitting naval mine east of Strait of Hormuz: Iran’s Navy - PressTV",
-      "US Military Denies Iranian Report Of 5 Tankers Hitting Sea Mines In Strait Of Hormuz - Marine Insight"
+      "Iranian Army Says Three Tankers Hit Mines, Catch Fire East Of Strait Of Hormuz: how 41 outlets split - NewsCord"
     ],
     "strikes": [
+      "Iran claims drone attack on US-used air base in Kuwait - NewsNation",
       "Kuwait condemns Iran drone attack against air base used by US - Daily Sabah",
       "Iran claims attack on Kuwait base used by US forces - The Hill",
       "Iran Claims Missile and Drone Strike on US Air Base in Kuwait - Caspian Post",
-      "Iran claims drone attack on US-used air base in Kuwait - NewsNation",
       "Iran Launches Retaliatory Drone, Missile Strike on U.S.Base in Kuwait - thekabultribune.com"
     ]
   },
@@ -882,7 +888,7 @@
       "yes": 7.5
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "China x Taiwan military clash before 2027?",
       "yes": 0.7
     },
@@ -919,7 +925,7 @@
     {
       "d24h": null,
       "q": "Iran-Oman Hormuz Agreement by December 31?",
-      "yes": 3.9
+      "yes": 4.0
     },
     {
       "d24h": 0.2,
@@ -952,12 +958,12 @@
       "yes": 19.5
     },
     {
-      "d24h": -2.1,
+      "d24h": -0.5,
       "q": "Will Nick Stewart attend a US x Iran diplomatic meeting by December 31, 2026?",
-      "yes": 3.4
+      "yes": 5.0
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.5,
       "q": "Will China blockade Taiwan by December 31, 2027?",
       "yes": 9.5
     }
@@ -1186,7 +1192,7 @@
         }
       ],
       "score": 10,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1297,7 +1303,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "You Can Derail AI-Powered Hackers by Leaving an Unbeatable Video Game Lying Around, Because They Start Playing It and Get Obsessed",
+          "detail": "AI-Driven Hacking Wave Targets US Space, Energy and Patent Agencies",
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
@@ -1321,7 +1327,7 @@
     "defence_au": -2.19,
     "defence_eu": 4.95,
     "defence_us": 3.06,
-    "pandemic": -7.63
+    "pandemic": -7.08
   },
   "space_weather": {
     "g_forecast": 0,
@@ -1330,7 +1336,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-14 18:50:00"
+    "stamp": "2026-12-14 19:05:00"
   },
   "status_pages": [
     {
@@ -1345,10 +1351,10 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": null,
-    "Optus": null,
+    "Optus": 0.0,
     "TPG": null,
-    "Telstra": 0.0,
-    "Vodafone": null
+    "Telstra": null,
+    "Vodafone": 0.0
   },
   "us_departure_orders": [
     "Belarus"
