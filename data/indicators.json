@@ -1,12 +1,11 @@
 {
-  "generated_at": "2026-12-14T13:33:00Z",
+  "generated_at": "2026-12-14T13:44:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (roads and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "convergence": "Only one kind of sign is showing (weather). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
-        "Roads",
         "Weather"
       ],
       "key": "local",
@@ -18,20 +17,12 @@
           "name": "Bureau severe weather or heatwave warning for SA",
           "short": "Bureau severe weather or heatwave…",
           "weight": 15
-        },
-        {
-          "detail": "BARATTA ROAD: RD_CLOSURE; MORGAN VALE ROAD: RD_CLOSURE",
-          "domain": "Roads",
-          "id": "roads",
-          "name": "Fire, flood or storm road closures in SA",
-          "short": "Fire, flood or storm road closures in SA",
-          "weight": 10
         }
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 25,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -67,6 +58,12 @@
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
+          "weight": 10
+        },
+        {
+          "domain": "Roads",
+          "id": "roads",
+          "name": "Fire, flood or storm road closures in SA",
           "weight": 10
         },
         {
@@ -751,7 +748,7 @@
           "weight": 10
         },
         {
-          "detail": "Australia’s shopping giant Woolworths says cyberattack costs millions in sales",
+          "detail": "Australia Post customer data for sale on dark web as Woolworths takes $180m hit from cyberattack",
           "domain": "Australian incidents",
           "id": "au",
           "name": "Major Australian cyber incident reported",
@@ -837,7 +834,7 @@
           "weight": 15
         },
         {
-          "detail": "Microsoft says Azure services restored after global outage",
+          "detail": "Oh no, not again: Microsoft tackling major global Azure outage",
           "domain": "Cloud services",
           "id": "cloud",
           "name": "Major cloud or AI service outage",
