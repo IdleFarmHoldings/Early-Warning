@@ -7,7 +7,13 @@
     "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
     "Report Cyber - Cyber.gov.au"
   ],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "mil_mideast": {
+      "median": 2.0,
+      "status": "ANOMALY",
+      "value": 17
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "What the NSA’s advisory means for encryption",
@@ -33,7 +39,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T03:53:00Z",
+      "last_seen": "2026-12-14T04:08:00Z",
       "name": "Australia Post",
       "title": "Aussies report suspicious charges after Australia Post breach"
     },
@@ -41,15 +47,15 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T03:53:00Z",
+      "last_seen": "2026-12-14T04:08:00Z",
       "name": "Bunnings",
-      "title": "Australia's Wesfarmers flags further customer data breach at Bunnings"
+      "title": "Bunnings joins growing list of hacked Australian businesses"
     },
     {
       "confirmed": false,
       "first_seen": "2026-12-14T00:32:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T03:53:00Z",
+      "last_seen": "2026-12-14T04:08:00Z",
       "name": "Company",
       "title": "Company owned by Australian energy giant Origin hit by cyberattack"
     },
@@ -57,7 +63,7 @@
       "confirmed": true,
       "first_seen": "2026-12-13T21:30:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T03:53:00Z",
+      "last_seen": "2026-12-14T04:08:00Z",
       "name": "Regional Australia Bank",
       "title": "Regional Australia Bank is investigating a cyber security incident and potential data breach"
     },
@@ -310,8 +316,8 @@
         "tampering with physical equipment",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "AI-driven hacking",
         "overloading websites (DDoS)",
+        "AI-driven hacking",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -400,20 +406,22 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "telecom": "RuntimeError: Telstra ping-slash24: TimeoutError: The read operation timed out; Telstra bgp: TimeoutError: The read oper"
+  },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-14T03:53:00Z",
+  "generated_at": "2026-12-14T04:08:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": null,
-    "Black Sea": 52,
-    "Israel & Eastern Mediterranean": 3,
-    "Korea": 0,
-    "Persian Gulf": 8,
-    "South Australia": 2,
-    "Sydney / NSW": 0,
+    "Baltic / Kaliningrad": 87,
+    "Black Sea": 26,
+    "Israel & Eastern Mediterranean": 0,
+    "Korea": 2,
+    "Persian Gulf": 7,
+    "South Australia": 3,
+    "Sydney / NSW": 2,
     "Taiwan Strait": 0
   },
   "incidents": [
@@ -428,18 +436,6 @@
       "needs_confirming": true,
       "severity": "Warning",
       "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Good chance ‘major banks will get taken down’, says ‘godfather of AI’",
-        "Regional Australia Bank is investigating a cyber security incident and potential data breach",
-        "Commonwealth Bank app crashes across Australia"
-      ],
-      "needs_confirming": false,
-      "severity": "Warning",
-      "target": "Banking & payments"
     },
     {
       "attack_reported": true,
@@ -465,21 +461,21 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Company owned by Australian energy giant Origin hit by cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Company"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "Australia Cyber Attack Crisis: December 2026 Roundup"
       ],
       "needs_confirming": false,
       "severity": "Info",
       "target": "Australia"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Company owned by Australian energy giant Origin hit by cyberattack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Company"
     },
     {
       "attack_reported": true,
@@ -532,6 +528,28 @@
       "target": "Chinese-Speaking Hackers"
     },
     {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "AFG's CRM goes offline after cyber incident"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "AFG's CRM"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": true,
+      "headlines": [
+        "Good chance ‘major banks will get taken down’, says ‘godfather of AI’",
+        "Regional Australia Bank is investigating a cyber security incident and potential data breach",
+        "Commonwealth Bank app crashes across Australia"
+      ],
+      "needs_confirming": false,
+      "severity": "Warning",
+      "target": "Banking & payments"
+    },
+    {
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
@@ -542,21 +560,31 @@
       "needs_confirming": false,
       "severity": "Warning",
       "target": "Microsoft"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "The ‘GOAT’s of weed control mow down infestation"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "The"
     }
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": null,
+    "Iran": 0.0,
     "Israel": null,
-    "Russia": 0.0,
+    "Russia": null,
     "South Korea": 0.0,
-    "Taiwan": null
+    "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-14T14:00:00",
       "avg_handover_min": 61,
-      "cleared_3h": 68,
+      "cleared_3h": 71,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -575,16 +603,16 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 22,
+    "fires_active": 23,
     "fuel": {
       "brent_aud": 127.3,
       "change_pct": -8.5,
       "pump_cents": -7,
       "week_ago_aud": 139.1
     },
-    "grid_demand_fall_pct": -1.2,
-    "grid_demand_mw": 879,
-    "grid_demand_usual_mw": 191,
+    "grid_demand_fall_pct": -8.0,
+    "grid_demand_mw": 949,
+    "grid_demand_usual_mw": 214,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -592,7 +620,7 @@
         "dist": "25-60 km",
         "event": "Grass Fire",
         "headline": "RIVERTON : GRASS FIRE",
-        "id": "F-261214-0070 Riverton, Horrocks Hwy (Grass Fire)",
+        "id": "F-261214-0070 RIVERTON, HORROCKS HWY (GRASS FIRE)",
         "level": null,
         "notify": false
       }
@@ -638,25 +666,25 @@
       "Morgan Vale Road, Pine Valley Station: MORGAN MAIL RD Closed due to flooding over road",
       "Pine Valley Road, Pine Valley Station: PINE VALLEY RD Closed due to flooding over road"
     ],
-    "rooftop_pv_mw": 2602,
+    "rooftop_pv_mw": 2557,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.33,
-      "price": 0.6514
+      "change_pct": 0.36,
+      "price": 0.6516
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -1.2,
-      "price": 83.75
+      "change_pct": -1.11,
+      "price": 83.83
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.52,
-      "price": 3724.3
+      "change_pct": -0.5,
+      "price": 3724.9
     },
     "VIX": {
       "big_move": false,
@@ -678,8 +706,8 @@
   "news_watch": {
     "ai_hack": [
       "What is ARTEX? A cybersecurity expert explains hackers’ new AI-powered tool - The Conversation",
-      "Autonomous AI Hacking With ARTEX: 21 Million Tokens Burned in Local Security Testing + Video - Howl.Link",
-      "From disrupted checkouts to canceled IPOs, why Asia-Pacific is bearing the brunt of AI-driven cyberattacks - Fortune"
+      "From disrupted checkouts to canceled IPOs, why Asia-Pacific is bearing the brunt of AI-driven cyberattacks - Fortune",
+      "Autonomous AI Hacking With ARTEX: 21 Million Tokens Burned in Local Security Testing + Video - Howl.Link"
     ],
     "airspace": [
       "Polymarket Odds of Full Iranian Airspace Closure by 31 December Fall to 28%, Down About 24 Points in a Day - Avi-Go"
@@ -697,7 +725,7 @@
     "aviation_halt": [
       "Second ground stop at DFW Airport lifted Sunday; delays still expected due to weather - WFAA",
       "Stuck in a Ground Stop? Here’s Whether Travel Insurance Actually Covers Your Canceled or Delayed Flight - Clarin.com",
-      "'SNL' Weekend Update skewers Nicky Hilton's viral lobster salad comments - Mashable"
+      "IndiGo cancels over 280 flights amid global Microsoft outage, says services stabilising - Deccan Herald"
     ],
     "bank_outage": [
       "Commonwealth Bank app crashes across Australia - 7NEWS",
@@ -712,7 +740,12 @@
     "breach_asx": [
       "Woolworths takes $180m sales hit with worse to come after cyberattack - AFR",
       "ASX loses ground as Woolies counts cost of cyber attack - Adelaide Now",
-      "Bunnings reveals cyber attack to ASX in latest Aussie company targeted: 'Remain alert' - Yahoo Finance Australia"
+      "ASX edges lower; Qantas jumps as oil dives; Origin reveals cyber incident - SMH.com.au"
+    ],
+    "breach_au": [
+      "Regional Australia Bank is investigating a cyber security incident and potential data breach - Banking Day",
+      "Woolworths suffers $180m hit after cyber-attack as Australia Post stolen customer offered for sale online - The Guardian",
+      "Bunnings joins growing list of hacked Australian businesses - Information Age | ACS"
     ],
     "cables": [
       "Preparing Australia for regional cable security incidents - The Strategist | ASPI's analysis and commentary site",
@@ -726,7 +759,7 @@
     "cloud": [
       "Oh no, not again: Microsoft tackling major global Azure outage - Cyber Daily",
       "Microsoft works to restore Azure Storage after global outage - Ticker News",
-      "Azure Storage Outage Persists as Microsoft Restores Servers - The Defiant"
+      "Microsoft outage, again! What went wrong with Azure this time? - Open Magazine"
     ],
     "cyber_attrib": [
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
@@ -734,9 +767,9 @@
       "FBI Warns Just How Fast AI-Powered Hackers Now Move - Newser"
     ],
     "cyber_au": [
+      "Woolworths suffers $180m hit after cyber-attack as Australia Post stolen customer offered for sale online - The Guardian",
       "Regional Australia Bank is investigating a cyber security incident and potential data breach - Banking Day",
-      "Australia Post customer data stolen in cyber attack listed for sale on dark web for $23,000 - The West Australian",
-      "Australia’s shopping giant Woolworths says cyberattack costs millions in sales - Arab News"
+      "Australia Post customer data stolen in cyber attack listed for sale on dark web for $23,000 - The West Australian"
     ],
     "cyber_ot": [
       "Hackers behind summer water utility intrusions used automated, low-sophistication malware, cybersecurity firm says - Reuters",
@@ -749,14 +782,14 @@
       "Sandworm Blamed for Wiper Attack on Polish Power Grid - Dark Reading"
     ],
     "cyber_supply": [
-      "Cisco Email Security Zero-Day Lets Attackers Gain Root Access Through Malicious Email - www.thelec.net",
+      "Cisco Email Security Zero-Day Lets Attackers Gain Root Access Through Malicious Email - THE ELEC, Korea Electronics Industry Media",
       "Windows 11: Microsoft Releases 3 Updates In 4 Days To Fix Zero-Day And Bluetooth Flaws - Forbes",
       "Exchange OWA Vulnerability: No Fix, Cloud From $4 - shattered.io"
     ],
     "deepfake": [
       "You better watch out: AI-generated scam ads on the rise, especially during festive seasons - The Star",
-      "Editorial: AI-Generated Public Comments Must Be Cut Off - Contra Costa News",
-      "2026 in Review: The Year That Cybersecurity Went Autonomous - GovTech"
+      "2026 in Review: The Year That Cybersecurity Went Autonomous - GovTech",
+      "Weekly Recap: Goldman cuts target and Xiaomi repurchases 4 million shares - TradingView"
     ],
     "dieoff": [
       "Moldovan MP seeks inquiry into deaths at Costiujeni psychiatric hospital - logos-pres.md",
@@ -782,7 +815,7 @@
       "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies - Al Jazeera",
       "F1 team ends deal with military drone maker after staff walkout - ABC News & Headlines – Australian Broadcasting Corporation",
       "Houthis Claim Five Attacks on Saudi Pipeline, Jeddah Port, Riyadh - The Defense Post",
-      "Saudi-led coalition says Houthi drone intercepted over Riyadh - Anadolu Ajansı"
+      "Middle East latest: Iran's IRGC claims five tankers hit by naval mines in Strait of Hormuz - The National"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -795,6 +828,7 @@
       "Victorville, CA – Young Boy and Two Drivers Hospitalized After Three-Vehicle Collision at Air Expressway and Village DriveThe wreck happened at 3:03 p.m. on December 11, 2026, at Air Expressway and Village Drive.\n\nVictorville, CA – Three people, including a young boy, were injured in a three-vehicle collision involving a school bus at a Victorville intersection Friday afternoon, according to the California Highway Patrol. (https://www.chp.ca.gov/)\n\nThe wreck happened at 3:03 p.m. on December 11, 2026, at Air Expressway and Village Drive.\n\nThe vehicles involved were a yellow school bus serving the Oro Grande School District, a red Chevrolet Impala, and a gray Hyundai IONIQ 5. The bus, marked with the First Student name, sustained damage to its front driver’s side panel and tire. The Impala suffered significant front-end damage and came to rest against the driver’s side of the bus.\n\nThe Hyundai sustained extensive rear-end damage, leaving its rear bumper nearly detached.\n\nThe male driver - Facebook"
     ],
     "medicine_shortage": [
+      "Western Australia expands training scheme for GPs to treat ADHD patients - PS News",
       "Young doctor's cancer journey prompts medical graduate to stay regional - ABC News & Headlines – Australian Broadcasting Corporation",
       "National menopause medication shortage leaves Manitoba patients counting patches, seeking alternatives - Yahoo News Canada"
     ],
@@ -854,14 +888,14 @@
     "strikes": [
       "Iran says it destroyed US drone communications center at Kuwaiti air base - Anadolu Ajansı",
       "U.S. Forces Kill 2 in Strike on Suspected Narco Boat in Eastern Pacific - USNI News",
-      "Firestorm Pursues Drone Microfactory Sales To U.S. Forces In Asia - Aviation Week",
       "Iran says 3 US oil tankers hit naval mines in ‘costly night’ for US forces - NewsNation",
+      "Firestorm Pursues Drone Microfactory Sales To U.S. Forces In Asia - Aviation Week",
       "What led the United States to strike Shayrat air base in 2017? - Britannica"
     ]
   },
   "prediction_markets": [
     {
-      "d24h": -0.1,
+      "d24h": 0.0,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 1.8
     },
@@ -871,12 +905,12 @@
       "yes": 0.3
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.1,
       "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
-      "yes": 0.9
+      "yes": 0.8
     },
     {
-      "d24h": -1.0,
+      "d24h": -1.1,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 2.8
     },
@@ -896,7 +930,7 @@
       "yes": 2.1
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.1,
       "q": "Will Russia invade another country in 2026?",
       "yes": 0.7
     },
@@ -966,7 +1000,7 @@
       "yes": 9.5
     },
     {
-      "d24h": -0.1,
+      "d24h": 0.0,
       "q": "US-Iran Nuclear Deal by January 31, 2027?",
       "yes": 2.9
     }
@@ -1185,10 +1219,20 @@
       "trend": "steady"
     },
     {
-      "band": "Low",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (military air). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, internet blackout in iran or israel and new us embassy departure order in the region.",
+      "domains": [
+        "Military air"
+      ],
       "key": "mideast",
-      "score": 0,
-      "trend": "steady"
+      "lit": [
+        {
+          "detail": "mil_mideast 17 vs usual 2.0",
+          "name": "Unusual military air activity over the region"
+        }
+      ],
+      "score": 15,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1320,7 +1364,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": -0.74,
+    "defence_au": -0.97,
     "defence_eu": 4.42,
     "defence_us": 1.55,
     "pandemic": -2.53
@@ -1332,7 +1376,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-14 04:02:00"
+    "stamp": "2026-12-14 04:16:00"
   },
   "status_pages": [
     {
@@ -1345,13 +1389,7 @@
     }
   ],
   "tankers": "normal",
-  "telecom_drop_pct": {
-    "Aussie Broadband": null,
-    "Optus": null,
-    "TPG": 0.2,
-    "Telstra": null,
-    "Vodafone": 0.0
-  },
+  "telecom_drop_pct": {},
   "us_departure_orders": [
     "Belarus"
   ],
@@ -1386,6 +1424,14 @@
     "Yemen": 4
   },
   "watching": [
+    {
+      "active": true,
+      "first_seen": "2026-12-14T04:08:00Z",
+      "last_seen": "2026-12-14T04:08:00Z",
+      "region": "the Middle East",
+      "text": "17 military aircraft visible over Middle East & Gulf (usual ~2.0)",
+      "what": "unusual military flights"
+    },
     {
       "active": false,
       "first_seen": "2026-12-13T15:27:00Z",
