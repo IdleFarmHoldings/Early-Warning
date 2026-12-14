@@ -1,6 +1,12 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [],
+  "acsc": [
+    "Further critical vulnerabilities in Microsoft web applications - Cyber.gov.au",
+    "Updated joint guidance on careful adoption of agentic AI services - Cyber.gov.au",
+    "Critical vulnerability in Microsoft .NET Framework - Cyber.gov.au",
+    "Australian businesses targeted with fake IT support calls - Cyber.gov.au",
+    "Report Cyber - Cyber.gov.au"
+  ],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -24,10 +30,18 @@
   },
   "au_hacks": [
     {
+      "confirmed": false,
+      "first_seen": "2026-12-14T07:08:00Z",
+      "kind": "news",
+      "last_seen": "2026-12-14T07:23:00Z",
+      "name": "Anthony Albanese Meets With",
+      "title": "Anthony Albanese Meets With AI CEO’s Amid Australia’s Cyber Attack Crisis | 10 News"
+    },
+    {
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T07:08:00Z",
+      "last_seen": "2026-12-14T07:23:00Z",
       "name": "Australia Post",
       "title": "Woolworths Faces $180 Million Cyberattack Fallout as Stolen Australia Post Data Surfaces Online"
     },
@@ -35,7 +49,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T07:08:00Z",
+      "last_seen": "2026-12-14T07:23:00Z",
       "name": "Bunnings",
       "title": "Bunnings hack hit more systems in ecommerce stack"
     },
@@ -43,7 +57,7 @@
       "confirmed": false,
       "first_seen": "2026-12-14T06:43:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T07:08:00Z",
+      "last_seen": "2026-12-14T07:23:00Z",
       "name": "Businesses",
       "title": "Businesses could lose $50k a week due to Woolworths cyber attack"
     },
@@ -51,7 +65,7 @@
       "confirmed": false,
       "first_seen": "2026-12-14T00:32:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T07:08:00Z",
+      "last_seen": "2026-12-14T07:23:00Z",
       "name": "Company",
       "title": "Company owned by Australian energy giant Origin hit by cyberattack"
     },
@@ -59,7 +73,7 @@
       "confirmed": true,
       "first_seen": "2026-12-13T21:30:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T07:08:00Z",
+      "last_seen": "2026-12-14T07:23:00Z",
       "name": "Regional Australia Bank",
       "title": "Regional Australia Bank is investigating a cyber security incident and potential data breach"
     },
@@ -67,17 +81,9 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-14T07:08:00Z",
+      "last_seen": "2026-12-14T07:23:00Z",
       "name": "Woolworths",
       "title": "How the Woolworths (ASX:WOW) Cyber Incident Reached Dan Murphy's and BWS: What It Means for Endeavour Group (ASX:EDV)"
-    },
-    {
-      "confirmed": false,
-      "first_seen": "2026-12-14T07:08:00Z",
-      "kind": "news",
-      "last_seen": "2026-12-14T07:08:00Z",
-      "name": "Anthony Albanese Meets With",
-      "title": "Anthony Albanese Meets With AI CEO’s Amid Australia’s Cyber Attack Crisis | 10 News"
     },
     {
       "confirmed": false,
@@ -395,21 +401,21 @@
     }
   ],
   "failed_sources": {
-    "acsc": "HTTPError: HTTP Error 429: Too Many Requests"
+    "maritime": "TimeoutError: "
   },
   "gdacs_orange_red": [
     "Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
     "Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela"
   ],
-  "generated_at": "2026-12-14T07:08:00Z",
+  "generated_at": "2026-12-14T07:23:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 9,
-    "Black Sea": 25,
-    "Israel & Eastern Mediterranean": 8,
-    "Korea": 2,
-    "Persian Gulf": 7,
-    "South Australia": 3,
-    "Sydney / NSW": 1,
+    "Baltic / Kaliningrad": 7,
+    "Black Sea": 42,
+    "Israel & Eastern Mediterranean": 9,
+    "Korea": 3,
+    "Persian Gulf": 6,
+    "South Australia": 0,
+    "Sydney / NSW": 0,
     "Taiwan Strait": 0
   },
   "incidents": [
@@ -424,6 +430,17 @@
       "needs_confirming": true,
       "severity": "Warning",
       "target": "Supermarkets & food"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "Good chance ‘major banks will get taken down’, says ‘godfather of AI’",
+        "Regional Australia Bank is investigating a cyber security incident and potential data breach"
+      ],
+      "needs_confirming": false,
+      "severity": "Warning",
+      "target": "Banking & payments"
     },
     {
       "attack_reported": true,
@@ -479,11 +496,11 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Australia Post customer data stolen in cyber attack listed for sale on dark web for $23,000"
+        "AFG CRM to remain offline this week after major cyber incident"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Australia Post"
+      "target": "AFG CRM"
     },
     {
       "attack_reported": true,
@@ -526,16 +543,24 @@
       "target": "Chinese-Speaking Hackers"
     },
     {
-      "attack_reported": false,
-      "confirmed": true,
+      "attack_reported": true,
+      "confirmed": false,
       "headlines": [
-        "Commonwealth Bank app down across Australia",
-        "When will the RBA cut rates? NAB now tips four cuts in 2027, starting in May",
-        "Good chance ‘major banks will get taken down’, says ‘godfather of AI’"
+        "CBI arrests three people over ₹26 crore fintech cyberattack"
       ],
-      "needs_confirming": true,
-      "severity": "Warning",
-      "target": "Banking & payments"
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "CBI"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "From disrupted checkouts to canceled IPOs, why Asia-Pacific is bearing the brunt of AI-driven cyberattacks"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "From"
     },
     {
       "attack_reported": false,
@@ -543,7 +568,7 @@
       "headlines": [
         "Is Meta down? Instagram, Facebook, WhatsApp outage reported by users in US and Australia",
         "Facebook, Instagram and WhatsApp Down for Thousands of Users in Meta Outage",
-        "Meta outage hits Instagram, Facebook and WhatsApp as users report issues"
+        "Instagram, WhatsApp and Facebook outage hits thousands amid wave of cyberattacks"
       ],
       "needs_confirming": false,
       "severity": "Warning",
@@ -553,9 +578,9 @@
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
-        "Meta platforms WhatsApp, Instagram and Facebook face widespread outage amid Microsoft Azure disruption",
         "Microsoft Azure outage: What caused the disruption and how businesses are being affected",
-        "Microsoft says Azure outage broadly mitigated after disruption across multiple regions"
+        "Microsoft Azure outage hits services worldwide, flights cancelled, passengers stranded: What has happened | World News",
+        "IndiGo cancels over 250 flights after Microsoft Azure outage"
       ],
       "needs_confirming": false,
       "severity": "Warning",
@@ -563,9 +588,9 @@
     }
   ],
   "internet_drop_pct": {
-    "China": null,
-    "Iran": 0.4,
-    "Israel": 1.7,
+    "China": 1.3,
+    "Iran": null,
+    "Israel": null,
     "Russia": null,
     "South Korea": null,
     "Taiwan": null
@@ -573,7 +598,7 @@
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-14T17:00:00",
-      "avg_handover_min": 85,
+      "avg_handover_min": 83,
       "cleared_3h": 71,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
@@ -595,14 +620,14 @@
     "fire_danger_ok": true,
     "fires_active": 24,
     "fuel": {
-      "brent_aud": 128.0,
+      "brent_aud": 128.1,
       "change_pct": -8.0,
       "pump_cents": -7,
       "week_ago_aud": 139.1
     },
-    "grid_demand_fall_pct": -4.3,
-    "grid_demand_mw": 1837,
-    "grid_demand_usual_mw": 1207,
+    "grid_demand_fall_pct": -6.0,
+    "grid_demand_mw": 1946,
+    "grid_demand_usual_mw": 1241,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -632,17 +657,17 @@
         },
         {
           "date": "2026-12-15",
-          "gust": 42,
+          "gust": 38,
           "rain": 0,
-          "tmax": 35,
-          "tmin": 17
+          "tmax": 34,
+          "tmin": 16
         },
         {
           "date": "2026-12-16",
-          "gust": 36,
+          "gust": 38,
           "rain": 0,
           "tmax": 37,
-          "tmin": 18
+          "tmin": 17
         }
       ]
     },
@@ -663,18 +688,18 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.39,
-      "price": 0.6518
+      "change_pct": 0.33,
+      "price": 0.6514
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -0.99,
-      "price": 83.93
+      "change_pct": -1.42,
+      "price": 83.57
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.34,
-      "price": 3731.1
+      "change_pct": -0.25,
+      "price": 3734.5
     },
     "VIX": {
       "big_move": false,
@@ -699,9 +724,6 @@
       "Autonomous AI Hacking With ARTEX: 21 Million Tokens Burned in Local Security Testing + Video - Howl.Link",
       "Good chance ‘major banks will get taken down’, says ‘godfather of AI’ - South China Morning Post"
     ],
-    "airspace": [
-      "Polymarket Odds of Full Iranian Airspace Closure by 31 December Fall to 28%, Down About 24 Points in a Day - Avi-Go"
-    ],
     "au_hack_feeds": [
       "Australia must prepare for next generation of cyber threats, academic  warns - Cyber Daily",
       "NZ Reserve Bank pulls website offline after discovering vulnerabilities - Cyber Daily",
@@ -713,14 +735,9 @@
       "Australia to vaccinate sea lions against bird flu - Inside Government NZ"
     ],
     "aviation_halt": [
+      "Kuwait Closes Airspace as Iran Announces New Wave of Attacks on Gulf States - Avi-Go",
       "Second ground stop at DFW Airport lifted Sunday; delays still expected due to weather - WFAA",
-      "FAA Orders Ground Stop at DFW Airport Over Staffing Shortage - Avi-Go",
       "Stuck in a Ground Stop? Here’s Whether Travel Insurance Actually Covers Your Canceled or Delayed Flight - Clarin.com"
-    ],
-    "bank_outage": [
-      "Commonwealth Bank app crashes across Australia - 7NEWS",
-      "CommBank restores app and NetBank access after outage; cards and ATMs kept working - Howl.Link",
-      "NAB forecasts four interest rate cuts in 2027 going against other major banks - Yahoo Finance Australia"
     ],
     "blood": [
       "“A RIDE IN REMEMBRANCE; A GIFT OF LIFE IN HONOUR OF THE BRAVE” - Face2News",
@@ -729,8 +746,8 @@
     ],
     "breach_asx": [
       "Lunch Wrap: ASX slips as Woolies cops $180m cyber attack sales hit - Stockhead",
-      "How the Woolworths (ASX:WOW) Cyber Incident Reached Dan Murphy's and BWS: What It Means for Endeavour Group (ASX:EDV) - Kalkine",
-      "Woolworths braces for ballooning sales hit as shoppers flock to Coles - AFR"
+      "Woolworths braces for ballooning sales hit as shoppers flock to Coles - AFR",
+      "How the Woolworths (ASX:WOW) Cyber Incident Reached Dan Murphy's and BWS: What It Means for Endeavour Group (ASX:EDV) - Kalkine"
     ],
     "breach_au": [
       "Regional Australia Bank is investigating a cyber security incident and potential data breach - Banking Day",
@@ -747,9 +764,9 @@
       "Foreign Ministry hands over OPCW chief message to chemical attack victims - سانا"
     ],
     "cloud": [
-      "Azure Storage Outage Persists as Microsoft Restores Servers - The Defiant",
       "Oh no, not again: Microsoft tackling major global Azure outage - Cyber Daily",
-      "Meta platforms WhatsApp, Instagram and Facebook face widespread outage amid Microsoft Azure disruption - شبكة تواصل الإخبارية"
+      "Azure Storage Outage Persists as Microsoft Restores Servers - The Defiant",
+      "Microsoft restores Azure storage after outage disrupts flights, school software and business apps - GeekWire"
     ],
     "cyber_attrib": [
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
@@ -783,7 +800,7 @@
     ],
     "dieoff": [
       "In Bangladesh, there was a series of mysterious deaths of Russians who took part in the construction of nuclear power plants - eia.media",
-      "Halloween: Six most haunted castles in Scotland with spooky tales from the past - ScottishNews.com",
+      "Mysterious deaths: another Russian from the Ruppur NPP died in Bangladesh - EADaily",
       "Moldovan MP seeks inquiry into deaths at Costiujeni psychiatric hospital - logos-pres.md"
     ],
     "flash": [
@@ -806,17 +823,12 @@
       "F1 team ends deal with military drone maker after staff walkout - ABC News & Headlines – Australian Broadcasting Corporation",
       "Middle East latest: Iran's IRGC claims five tankers hit by naval mines in Strait of Hormuz - The National",
       "Saudi Defenses Destroy a Houthi Drone Launched at Riyadh - شبكة تواصل الإخبارية",
-      "Aston Martin F1 staff quit over deal with Israeli military drone maker Ondas - The Guardian"
+      "Houthis Claim Five Attacks on Saudi Pipeline, Jeddah Port, Riyadh - The Defense Post"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
       "NEWS OF THE WEEK: Perez Hilton hospitalised with mystery illness - The Australian",
       "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
-    ],
-    "masscas": [
-      "Polish citizen among two killed in northern Germany FlixBus crash - TVP World",
-      "Two killed and several injured in FlixBus crash en route to Hamburg - Euronews.com",
-      "Two dead & 20 injured in bus crash as pregnant woman trapped under wreckage - The Sun"
     ],
     "medicine_shortage": [
       "Western Australia expands training scheme for GPs to treat ADHD patients - PS News",
@@ -824,9 +836,9 @@
       "National menopause medication shortage leaves Manitoba patients counting patches, seeking alternatives - Yahoo News Canada"
     ],
     "mobilisation": [
-      "Court Hands Down Sentence to Jehovah's Witness for Refusing to Take the Oath - UA.NEWS",
       "Air Defense Captain Died on Duty from Heart Disease: Why the Court Overturned the Ministry of Defense's Refusal to Pay 15 Million UAH - Судово-юридична газета",
-      "Ukraine has secured release of over 9,000 military personnel and 915 civilians from Russian captivity — Ukraine's ombudsman - Rubryka"
+      "Ukraine has secured release of over 9,000 military personnel and 915 civilians from Russian captivity — Ukraine's ombudsman - Rubryka",
+      "Court Hands Down Sentence to Jehovah's Witness for Refusing to Take the Oath - UA.NEWS"
     ],
     "national_outage": [
       "The city that will be plunged into darkness for six minutes in 2027 - Ink.com",
@@ -835,7 +847,7 @@
     ],
     "outage_au": [
       "Is Meta down? Instagram, Facebook, WhatsApp outage reported by users in US and Australia - The Guardian",
-      "NAB outage: Bank says no evidence of data breach amid cyberattack - Forbes Australia",
+      "Instagram, WhatsApp and Facebook outage hits thousands amid wave of cyberattacks - SMH.com.au",
       "Big call after major Aus bank outage - Yahoo News Australia"
     ],
     "reservists": [
@@ -845,6 +857,7 @@
     ],
     "ru_signals": [
       "The Vigilant // SITREP Index 41 Guarded · De-escalating - Buttondown",
+      "In the Park with a bloody past shot again man · EIA - eia.media",
       "After Putin’s announcement, ‘doomsday radio’ broadcasts coded message - GlobalInfo.az"
     ],
     "sahealth": [
@@ -862,7 +875,7 @@
     ],
     "scams": [
       "As AI makes cyber crime cheaper, what can Australian businesses do to catch up? - SmartCompany",
-      "Everything You Know About Fraud is Changing - Fintech Singapore",
+      "AI-Enabled Fraud Pays Criminals Almost Five Times More - Fintech Singapore",
       "Cambodia eyes tougher laws on AI fraud and human trafficking - Khmer Times"
     ],
     "scams_au": [
@@ -871,11 +884,11 @@
       "Perth man conned by scammers exploiting recent cyber attacks - PerthNow"
     ],
     "shipping_attacks": [
+      "One killed, 4 injured after Iranian commercial vessel hit in Hormuz - Shipping Telegraph",
       "Iran’s 24-month Hormuz ban on ships visiting Israeli ports: What we know - Al Jazeera",
       "Iran Escalates Hormuz Threat to Include Ships Calling at Israeli Ports - The Maritime Executive",
       "Tanker Hit in Hormuz Had 19 Indian Sailors Aboard, Ministry Says - Bloomberg.com",
-      "Iran Claims 2 Oil Tankers Exploded Near Strait Of Hormuz - https://houseofsaud.com/",
-      "Persian Gulf diesel exports return to prewar levels as loadings east of Hormuz hit record - Baird Maritime"
+      "Iran Claims 2 Oil Tankers Exploded Near Strait Of Hormuz - https://houseofsaud.com/"
     ],
     "strikes": [
       "Iran Launches Retaliatory Drone, Missile Strike on U.S.Base in Kuwait - thekabultribune.com",
@@ -917,7 +930,7 @@
       "yes": 0.9
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.3,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
       "yes": 2.1
     },
@@ -1248,10 +1261,20 @@
       "trend": "steady"
     },
     {
-      "band": "Low",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "domains": [
+        "Cyber"
+      ],
       "key": "ausinfra",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "Report Cyber - Cyber.gov.au",
+          "name": "New Australian cyber alert (ACSC)"
+        }
+      ],
+      "score": 15,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1276,10 +1299,11 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (australian incidents, edge-device exploitation and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and",
+      "convergence": "Signs are converging across 4 separate areas (australian incidents, edge-device exploitation, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited ",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
+        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -1293,12 +1317,16 @@
           "name": "Australian ransomware victims above normal"
         },
         {
+          "detail": "Report Cyber - Cyber.gov.au",
+          "name": "New Australian cyber alert (ACSC)"
+        },
+        {
           "detail": "Anthony Albanese Meets With AI CEO’s Amid Australia’s Cyber Attack Crisis | 10 News",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 35,
-      "trend": "down"
+      "score": 45,
+      "trend": "up"
     },
     {
       "band": "Elevated",
@@ -1340,7 +1368,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-14 07:16:00"
+    "stamp": "2026-12-14 07:29:00"
   },
   "status_pages": [
     {
@@ -1355,10 +1383,10 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": null,
-    "Optus": null,
-    "TPG": 0.0,
-    "Telstra": null,
-    "Vodafone": null
+    "Optus": 0.0,
+    "TPG": null,
+    "Telstra": 0.0,
+    "Vodafone": 0.0
   },
   "us_departure_orders": [
     "Belarus"
