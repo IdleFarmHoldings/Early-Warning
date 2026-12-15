@@ -1,11 +1,12 @@
 {
-  "generated_at": "2026-12-15T20:38:00Z",
+  "generated_at": "2026-12-15T20:42:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (weather). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "convergence": "Two different kinds of sign are showing together (roads and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
+        "Roads",
         "Weather"
       ],
       "key": "local",
@@ -17,12 +18,20 @@
           "name": "Bureau severe weather or heatwave warning for SA",
           "short": "Bureau severe weather or heatwave…",
           "weight": 15
+        },
+        {
+          "detail": "BARATTA ROAD: RD_CLOSURE; MORGAN VALE ROAD: RD_CLOSURE",
+          "domain": "Roads",
+          "id": "roads",
+          "name": "Fire, flood or storm road closures in SA",
+          "short": "Fire, flood or storm road closures in SA",
+          "weight": 10
         }
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 15,
-      "trend": "steady",
+      "score": 25,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -58,12 +67,6 @@
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
-          "weight": 10
-        },
-        {
-          "domain": "Roads",
-          "id": "roads",
-          "name": "Fire, flood or storm road closures in SA",
           "weight": 10
         },
         {
@@ -382,9 +385,8 @@
     },
     {
       "band": "Low",
-      "convergence": "Two different kinds of sign are showing together (markets and state signalling). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Markets",
         "State signalling"
       ],
       "key": "russia",
@@ -396,20 +398,12 @@
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
           "short": "Russian signalling",
           "weight": 5
-        },
-        {
-          "detail": "European defence stocks +7.4% vs market over 5 days",
-          "domain": "Markets",
-          "id": "def",
-          "name": "European defence stocks outperforming (5 days)",
-          "short": "European defence stocks outperforming",
-          "weight": 5
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 10,
-      "trend": "steady",
+      "score": 5,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -464,6 +458,12 @@
           "id": "blood",
           "name": "Military blood supplies / field hospitals (Russia)",
           "weight": 10
+        },
+        {
+          "domain": "Markets",
+          "id": "def",
+          "name": "European defence stocks outperforming (5 days)",
+          "weight": 5
         },
         {
           "domain": "Cyber",
@@ -563,7 +563,7 @@
       "key": "ausinfra",
       "lit": [
         {
-          "detail": "Opportunities for AI in cyber defence - Cyber.gov.au",
+          "detail": "Partner Portal - Cyber.gov.au",
           "domain": "Cyber",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
@@ -641,8 +641,9 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "convergence": "Two different kinds of sign are showing together (chemical weapons and health). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
       "domains": [
+        "Chemical weapons",
         "Health"
       ],
       "key": "bio",
@@ -654,12 +655,20 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)",
           "short": "WHO outbreak report",
           "weight": 15
+        },
+        {
+          "detail": "UK warns over Iran chemical weapons reports as Gulf attacks escalate",
+          "domain": "Chemical weapons",
+          "id": "chem",
+          "name": "Chemical / nerve-agent attack or mass poisoning reported",
+          "short": "Chemical attack",
+          "weight": 15
         }
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 15,
-      "trend": "down",
+      "score": 30,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Health",
@@ -690,12 +699,6 @@
           "id": "masscas",
           "name": "Mass casualty declarations (any country)",
           "weight": 5
-        },
-        {
-          "domain": "Chemical weapons",
-          "id": "chem",
-          "name": "Chemical / nerve-agent attack or mass poisoning reported",
-          "weight": 15
         },
         {
           "domain": "Health",
@@ -731,7 +734,7 @@
           "weight": 15
         },
         {
-          "detail": "Opportunities for AI in cyber defence - Cyber.gov.au",
+          "detail": "Partner Portal - Cyber.gov.au",
           "domain": "Official alerts",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
@@ -814,7 +817,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "AI-powered hacking wave targets NASA, US energy and patent agencies",
+          "detail": "NASA, federal agencies hit in AI-powered cyberattack campaign",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
@@ -841,7 +844,7 @@
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
       "score": 35,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Mass exploitation",
