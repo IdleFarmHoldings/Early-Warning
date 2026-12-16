@@ -2,13 +2,17 @@
   "bom": [
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {},
+  "errors": {
+    "news_emergency": "HTTPError: HTTP Error 429: Too Many Requests",
+    "news_hospital": "HTTPError: HTTP Error 429: Too Many Requests",
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +32,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-16T19:05:00Z",
+  "generated_at": "2026-12-16T19:21:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -58,7 +62,6 @@
         "title": "Preferred Bidder Chosen for Kalgoorlie Vanadium Battery Project - Mirage News"
       }
     ],
-    "hospital": [],
     "power": [
       {
         "date": "Mon, 14 Dec 2026 23:26:00 GMT",
@@ -86,29 +89,7 @@
       }
     ]
   },
-  "outlook": [
-    {
-      "date": "2026-12-17",
-      "gust": 42,
-      "rain": 0,
-      "tmax": 37,
-      "tmin": 20
-    },
-    {
-      "date": "2026-12-18",
-      "gust": 32,
-      "rain": 3,
-      "tmax": 31,
-      "tmin": 24
-    },
-    {
-      "date": "2026-12-19",
-      "gust": 36,
-      "rain": 0,
-      "tmax": 39,
-      "tmin": 25
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
     {
       "id": "20261216T1811Z-woolworths-online-2027",
