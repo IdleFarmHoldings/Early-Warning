@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T06:47:00Z",
+  "generated_at": "2026-12-16T07:02:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -103,22 +103,27 @@
       "why": "The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead."
     },
     {
-      "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
-      "domains": [],
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (military air). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unusual military air activity over the region, internet blackout in iran or israel and new us embassy departure order in the region.",
+      "domains": [
+        "Military air"
+      ],
       "key": "mideast",
-      "lit": [],
-      "name": "Middle East war & Gulf shipping",
-      "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 0,
-      "trend": "steady",
-      "unlit": [
+      "lit": [
         {
+          "detail": "tankers 10 vs usual 2.0",
           "domain": "Military air",
           "id": "tankers",
           "name": "Air-refuelling tanker surge",
+          "short": "Air-refuelling tanker surge",
           "weight": 15
-        },
+        }
+      ],
+      "name": "Middle East war & Gulf shipping",
+      "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
+      "score": 15,
+      "trend": "up",
+      "unlit": [
         {
           "domain": "Military air",
           "id": "air",
@@ -494,26 +499,31 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (military air). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
+      "domains": [
+        "Military air"
+      ],
       "key": "nuclear",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "tankers 10 vs usual 2.0",
+          "domain": "Military air",
+          "id": "tankers",
+          "name": "Air-refuelling tanker surge",
+          "short": "Air-refuelling tanker surge",
+          "weight": 10
+        }
+      ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 0,
-      "trend": "steady",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Nuclear command",
           "id": "nc3",
           "name": "US nuclear command aircraft unusual",
           "weight": 30
-        },
-        {
-          "domain": "Military air",
-          "id": "tankers",
-          "name": "Air-refuelling tanker surge",
-          "weight": 10
         },
         {
           "domain": "Elite movement",
