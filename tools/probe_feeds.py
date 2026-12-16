@@ -67,12 +67,29 @@ import json
 import os
 MKD = "https://asx.api.markitdigital.com/asx-research/1.0"
 RADAR = "https://api.cloudflare.com/client/v4/radar"
-CANDIDATES = [("asxlist", f"{MKD}/markets/announcements?itemsPerPage=100"),
-              ("asxlist", f"{MKD}/markets/announcements?itemsPerPage=100&page=1"),
-              ("asxlist", f"{MKD}/markets/announcements?itemsPerPage=100&page=2"),
-              ("asxlist", f"{MKD}/markets/announcements?itemsPerPage=500")]
-CANDIDATES += [("asxlist", f"{MKD}/companies/{s}/announcements?count=50&market_sensitive=false")
-               for s in ("wow", "wes", "nab", "mvf", "ama", "flt", "org", "auv", "ing", "edv", "dhg", "mpl", "tls")]
+CANDIDATES = []
+# Second round: how far back 500 / 1000 announcements reach, every trading halt in them, and whether a halt's own
+# document (which says WHY trading stopped) can be fetched from GitHub's servers.
+try:
+    _req = urllib.request.Request(f"{MKD}/markets/announcements?itemsPerPage=1000",
+                                  headers={"User-Agent": COLLECTOR_UA, "Accept": "application/json"})
+    _items = json.loads(urllib.request.urlopen(_req, timeout=40).read())["data"]["items"]
+    print(f"1000-list: {len(_items)} items, newest {_items[0]['date']}, oldest {_items[-1]['date']}", flush=True)
+    _halts = [i for i in _items if any(w in (i.get("headline") or "").lower() for w in ("halt", "pause in trading", "suspension"))]
+    for i in _halts[:25]:
+        print(f"   HALT {i['date']} {i['symbol']} {(i.get('companyInfo') or [{}])[0].get('displayName')} "
+              f"{(i.get('companyInfo') or [{}])[0].get('industry')} | {i['headline']} | key={i['documentKey']}", flush=True)
+    _cy = [i for i in _items if "cyber" in (i.get("headline") or "").lower()]
+    for i in _cy[:10]:
+        print(f"   CYBER {i['date']} {i['symbol']} | {i['headline']}", flush=True)
+    for i in _halts[:2]:
+        k = i["documentKey"]
+        ids = k.split("-")[1] if k.count("-") >= 2 else k
+        for u in (f"{MKD}/file/{k}",
+                  f"https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId={ids}"):
+            CANDIDATES.append(("asxfile", u))
+except Exception as _e:  # noqa: BLE001
+    print(f"1000-list failed: {type(_e).__name__}: {_e}", flush=True)
 CANDIDATES += [("radar", f"{RADAR}/{p}") for p in (
     "traffic_anomalies?location=AU&dateRange=28d&limit=10&format=json",
     "annotations/outages?location=AU&dateRange=28d&limit=10&format=json",
@@ -99,6 +116,21 @@ def _asx_lines(data):
         lines.append(f"   first item keys: {sorted(items[0])}")
     return "\n".join(lines)
 
+
+for group, url in [c for c in CANDIDATES if c[0] == "asxfile"]:
+    t0 = time.time()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": COLLECTOR_UA}), timeout=40) as r:
+            body = r.read(3_000_000)
+            res = f"{r.status} {r.headers.get('Content-Type')} {len(body)} bytes pdf={body[:5] == b'%PDF-'} | {body[:300]!r}"
+            if b"<html" in body[:2000].lower():
+                import re as _re
+                _links = sorted(set(_re.findall(rb"[\w/.-]+\.pdf", body)))[:5]
+                res += f" | links: {_links}"
+    except Exception as e:  # noqa: BLE001
+        body = e.read(300) if hasattr(e, "read") else b""
+        res = f"{type(e).__name__}: {e} | {body!r}"
+    print(f"[asxfile] {time.time() - t0:5.1f}s {url[:150]}\n    -> {res}", flush=True)
 
 for group, url in [c for c in CANDIDATES if c[0] in ("asxlist", "radar")]:
     t0 = time.time()
