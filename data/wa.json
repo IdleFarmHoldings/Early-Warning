@@ -1,14 +1,17 @@
 {
   "bom": [
-    "Severe heatwave warning for Western Australia"
+    "Severe heatwave warning for Western Australia",
+    "Severe Thunderstorm Warning for Goldfields forecast district"
   ],
-  "errors": {},
+  "errors": {
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +31,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-16T10:51:00Z",
+  "generated_at": "2026-12-16T11:07:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -92,30 +95,21 @@
       }
     ]
   },
-  "outlook": [
-    {
-      "date": "2026-12-16",
-      "gust": 45,
-      "rain": 1,
-      "tmax": 36,
-      "tmin": 21
-    },
-    {
-      "date": "2026-12-17",
-      "gust": 40,
-      "rain": 0,
-      "tmax": 35,
-      "tmin": 20
-    },
-    {
-      "date": "2026-12-18",
-      "gust": 32,
-      "rain": 0,
-      "tmax": 32,
-      "tmin": 23
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-16T11:07:00Z",
+      "confirmed": true,
+      "id": "20261216T1117-wa-bom-severethunderstormwarningforgoldfieldsforec",
+      "message": "Severe Thunderstorm Warning for Goldfields forecast district. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
+      "priority": 4,
+      "region": "wa",
+      "sent_at": "2026-12-16T11:07:00Z",
+      "tags": [
+        "cloud_with_lightning"
+      ],
+      "title": "Bureau warning for your area"
+    },
     {
       "at": "2026-12-16T03:18:00Z",
       "confirmed": true,
@@ -417,18 +411,6 @@
         "cloud_with_lightning"
       ],
       "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-12T07:58:00Z",
-      "confirmed": true,
-      "id": "20261212T0802-inc-banking-payments",
-      "message": "Is Commonwealth Bank down? CommBank app and NetBank outage, but cards and ATMs still work. 7 reports from 7 outlets; also affecting bank, banks, government. Our own checks have not confirmed any outage. Be wary of emails or texts about it, and keep some cash handy in case payments are affected. Check the board.",
-      "priority": 4,
-      "sent_at": "2026-12-12T07:58:00Z",
-      "tags": [
-        "warning"
-      ],
-      "title": "Banking & payments: cyber attack in Australia"
     }
   ],
   "warnings_near": [],
