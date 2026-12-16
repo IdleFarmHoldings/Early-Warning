@@ -3,13 +3,15 @@
     "Severe heatwave warning for Western Australia",
     "Severe Thunderstorm Warning for Goldfields forecast district"
   ],
-  "errors": {},
+  "errors": {
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -29,7 +31,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-16T11:22:00Z",
+  "generated_at": "2026-12-16T11:36:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -93,29 +95,7 @@
       }
     ]
   },
-  "outlook": [
-    {
-      "date": "2026-12-16",
-      "gust": 45,
-      "rain": 1,
-      "tmax": 36,
-      "tmin": 21
-    },
-    {
-      "date": "2026-12-17",
-      "gust": 40,
-      "rain": 0,
-      "tmax": 35,
-      "tmin": 20
-    },
-    {
-      "date": "2026-12-18",
-      "gust": 32,
-      "rain": 0,
-      "tmax": 32,
-      "tmin": 23
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
     {
       "at": "2026-12-16T11:07:00Z",
@@ -433,8 +413,24 @@
       "title": "Bureau warning for your area"
     }
   ],
-  "warnings_near": [],
-  "warnings_state": 8,
+  "warnings_near": [
+    {
+      "action": "Monitor conditions",
+      "dist": "25-60 km",
+      "hazard": "Storm",
+      "headline": "parts of GOLDFIELDS MIDLANDS",
+      "id": "6b2275165516fc01074d0106",
+      "level": "Advice",
+      "map": {
+        "lat": -29.6936,
+        "lon": 121.02893
+      },
+      "named": false,
+      "type": "Storm Advice",
+      "updated": "2026-12-16T11:37:07.397Z"
+    }
+  ],
+  "warnings_state": 9,
   "worst_fire_danger": {
     "North Goldfields": "High",
     "South Goldfields": "Moderate"
