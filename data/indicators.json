@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T07:13:00Z",
+  "generated_at": "2026-12-16T07:29:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -104,18 +104,18 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (military air). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unusual military air activity over the region, internet blackout in iran or israel and new us embassy departure order in the region.",
+      "convergence": "Only one kind of sign is showing (military air). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, internet blackout in iran or israel and new us embassy departure order in the region.",
       "domains": [
         "Military air"
       ],
       "key": "mideast",
       "lit": [
         {
-          "detail": "tankers 10 vs usual 2",
+          "detail": "mil_mideast 18 vs usual 3.0",
           "domain": "Military air",
-          "id": "tankers",
-          "name": "Air-refuelling tanker surge",
-          "short": "Air-refuelling tanker surge",
+          "id": "air",
+          "name": "Unusual military air activity over the region",
+          "short": "Unusual military air activity over the…",
           "weight": 15
         }
       ],
@@ -126,8 +126,8 @@
       "unlit": [
         {
           "domain": "Military air",
-          "id": "air",
-          "name": "Unusual military air activity over the region",
+          "id": "tankers",
+          "name": "Air-refuelling tanker surge",
           "weight": 15
         },
         {
@@ -499,31 +499,26 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (military air). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [
-        "Military air"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
+      "domains": [],
       "key": "nuclear",
-      "lit": [
-        {
-          "detail": "tankers 10 vs usual 2",
-          "domain": "Military air",
-          "id": "tankers",
-          "name": "Air-refuelling tanker surge",
-          "short": "Air-refuelling tanker surge",
-          "weight": 10
-        }
-      ],
+      "lit": [],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 10,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Nuclear command",
           "id": "nc3",
           "name": "US nuclear command aircraft unusual",
           "weight": 30
+        },
+        {
+          "domain": "Military air",
+          "id": "tankers",
+          "name": "Air-refuelling tanker surge",
+          "weight": 10
         },
         {
           "domain": "Elite movement",
@@ -815,10 +810,9 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and cloud services). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
+      "convergence": "Only one kind of sign is showing (ai-enabled hacking). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
       "domains": [
-        "AI-enabled hacking",
-        "Cloud services"
+        "AI-enabled hacking"
       ],
       "key": "ai",
       "lit": [
@@ -829,20 +823,12 @@
           "name": "Reports of AI-driven hacking campaigns",
           "short": "Reports of AI-driven hacking campaigns",
           "weight": 15
-        },
-        {
-          "detail": "Microsoft Outage Affects Cloud Services, a Month After Major Disruption",
-          "domain": "Cloud services",
-          "id": "cloud",
-          "name": "Major cloud or AI service outage",
-          "short": "Major cloud or AI service outage",
-          "weight": 10
         }
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 25,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Mass exploitation",
@@ -866,6 +852,12 @@
           "domain": "Markets",
           "id": "vix",
           "name": "Market fear index jumps 25%+ in a day",
+          "weight": 10
+        },
+        {
+          "domain": "Cloud services",
+          "id": "cloud",
+          "name": "Major cloud or AI service outage",
           "weight": 10
         },
         {
