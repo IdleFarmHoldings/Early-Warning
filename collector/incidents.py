@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 from common import CONFIG, iso
+import asx as asxmod
 
 CFG = CONFIG.get("incidents", {})
 
@@ -69,7 +70,8 @@ TARGETS = [
     (3, "Supermarkets & food", r"\b(Coles|Woolworths|Woolies|Aldi|IGA|Foodland|Drakes|Metcash|supermarkets?)\b"),
     (3, "Fuel supply", r"\b(Ampol|Viva Energy|BP Australia|Caltex|Mobil|United Petroleum|fuel (terminals?|pumps?|supply|distribution)|"
                        r"petrol stations?|servos?)\b"),
-    (3, "Health & hospitals", r"\b(SA Health|hospitals?|Medicare|pharmac(y|ies)|ambulance|My Health Record|pathology)\b"),
+    (3, "Health & hospitals", r"\b(SA Health|hospitals?|Medicare|pharmac(y|ies)|ambulance|My Health Record|pathology|"
+                              r"Medibank|Bupa|HCF|nib health)\b"),
     (3, "Government services", r"\b(myGov|Centrelink|Services Australia|ATO|Service SA|SA Government|SA Police)\b"),
     (2, "Microsoft", r"\b(Microsoft( 365)?|Office 365|Outlook|Teams|Azure|Windows|Entra)\b"),
     (2, "Amazon Web Services", r"\b(AWS|Amazon Web Services)\b"),
@@ -171,10 +173,12 @@ def classify(head):
     return 1, None
 
 
-def collect(news, now, telecom=None, local=None, status=None):
+def collect(news, now, telecom=None, local=None, status=None, asx=None):
     """Group recent incident headlines by target. Returns {label: cluster}.
     status: active incidents from the providers' own status pages (firsthand.fetch_status()["active"]);
-    only BIG ones join, as one official report each."""
+    only BIG ones join, as one official report each.
+    asx: cyber disclosures to the stock exchange (asx.fetch()["disclosures"]); a big brand's own notice joins its
+    target as one official report (smaller companies are told by auhacks.py)."""
     clusters = {}
     seen = set()
     for key in FEEDS:
@@ -236,6 +240,18 @@ def collect(news, now, telecom=None, local=None, status=None):
                              "attack": bool(ATTACK.search(inc["title"])), "spread": [], "official": True,
                              "status_page": True})
         c["pubs"].add(pub.lower())
+    # The company's own notice to the stock exchange: first-hand, usually hours before the news (asx.py).
+    for d in asx or []:
+        tier, label = classify(d["name"])
+        if tier < 3 or not label:
+            continue
+        c = clusters.setdefault(label, {"label": label, "tier": tier, "reports": [], "pubs": set(),
+                                        "first": now, "last": now})
+        c["tier"] = max(c["tier"], tier)
+        c["reports"].append({"title": asxmod.title(d), "pub": "ASX announcement", "at": d["at"], "link": d.get("link", ""),
+                             "sa": False, "au": True, "au_head": True, "global": False, "after": False, "attack": True,
+                             "spread": [], "official": True, "asx": True, "asx_message": asxmod.message(d)})
+        c["pubs"].add("asx announcement")
     if (local or {}).get("possible_blackout"):
         c = clusters.setdefault("Power grid", {"label": "Power grid", "tier": 4, "reports": [], "pubs": set(),
                                                "first": now, "last": now})
@@ -268,6 +284,9 @@ def score(c, prev=None, now=None):
         vel = 3
     # A provider declaring its own top-severity incident counts as spreading: it has many customers by definition.
     if any(r.get("status_page") for r in reps):
+        vel = max(vel, 2)
+    # So does a listed company telling the stock exchange: it only does that when it is material.
+    if any(r.get("asx") for r in reps):
         vel = max(vel, 2)
     # 3. Criticality: tier of the target
     crit = c["tier"]
@@ -314,7 +333,8 @@ def score(c, prev=None, now=None):
             # cause does (9 Dec 2026: "NAB hit by cyber attack" was outnumbered by "NAB outage" stories).
             "attack": n_attack >= 2 or n_attack * 2 >= len(reps),
             "orgs": _named(reps),
-            "rationale": why, "headlines": [{"title": r["title"], "pub": r["pub"], "at": r["at"], "link": r["link"]}
+            "rationale": why, "headlines": [{"title": r["title"], "pub": r["pub"], "at": r["at"], "link": r["link"],
+                                             **({"asx_message": r["asx_message"]} if r.get("asx") else {})}
                                             for r in sorted(reps, key=lambda r: (not r.get("after"), r["at"]), reverse=True)[:4]]}
 
 
@@ -327,11 +347,11 @@ PLATFORM_ADVICE = {
 }
 
 
-def triage(news, now, state, telecom=None, local=None, status=None):
+def triage(news, now, state, telecom=None, local=None, status=None, asx=None):
     """Score every current incident. Updates state['incidents'] for velocity tracking."""
     mem = state.setdefault("incidents", {})
     out = []
-    for label, c in collect(news, now, telecom, local, status).items():
+    for label, c in collect(news, now, telecom, local, status, asx).items():
         s = score(c, mem.get(label), now)
         m = mem.setdefault(label, {"first_seen": s["first_seen"]})
         m.update({"reports": s["reports"], "last_seen": iso(now), "severity": s["severity"]})
@@ -412,6 +432,15 @@ def incident_alerts(scored, state, now, first_run):
                   if platform else None) or ("Be wary of emails or texts about it, and keep some cash handy in case payments are affected."
                   if s.get("attack") else "Use cash and phone calls as backup." if s["criticality"] >= 3
                   else "Use phone or SMS for anything urgent.")
+        asx_only = [h for h in s["headlines"] if h["pub"] == "ASX announcement"]
+        if asx_only and s["reports"] == len(asx_only):
+            # Only the company's own notice to the stock exchange so far: say so, it is usually hours before the news.
+            h = next((h for h in asx_only if _orgs(h["title"]) & new_orgs), asx_only[0]) if new_orgs else asx_only[0]
+            out.append({"key": key, "channels": channels, "category": "cyber",
+                        "title": f"{s['target']}: cyber attack in Australia"[:90],
+                        "message": f"{h.get('asx_message') or h['title']} {advice} Check the board."[:390],
+                        "priority": 5 if crit else 4, "confirmed": True, "tags": ["warning"]})
+            continue
         firsthand = [h for h in s["headlines"] if h["pub"].endswith("status page")]
         if firsthand and s["reports"] == len(firsthand):
             # Only the provider's own status page so far: say so plainly instead of "1 reports from 1 outlets".

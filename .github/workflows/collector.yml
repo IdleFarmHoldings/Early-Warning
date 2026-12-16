@@ -50,8 +50,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install websocket client
-        run: pip install -q websockets==13.1
+      - name: Install websocket client and PDF reader (ASX trading-halt documents)
+        run: pip install -q websockets==13.1 pypdf==5.1.0 cryptography==44.0.0
 
       - name: Collect, alert and save (repeats through the hour)
         run: |

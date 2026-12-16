@@ -31,6 +31,7 @@ import campaigns  # noqa: E402
 import satellites  # noqa: E402
 import incidents  # noqa: E402
 import auhacks  # noqa: E402
+import asx  # noqa: E402
 import shocks  # noqa: E402
 import chan  # noqa: E402
 import walocal  # noqa: E402
@@ -837,12 +838,24 @@ def main():
     alerts += [dict(a, sa_only=True) if a.get("key") == "esc-local" else a
                for a in precursor_alerts(scenarios, prev_ind, state, now, first_run)]  # local signs are SA ones
 
+    # The stock exchange: listed companies telling the market about a cyber incident, or halting trading over one
+    asx_out = None
+    t0 = time.time()
+    try:
+        asx_out = asx.fetch(state, now)
+        health["asx"] = {"ok": True, "secs": round(time.time() - t0, 1)}
+        if asx_out.get("errors"):
+            health["asx"]["partial_errors"] = asx_out["errors"][:5]
+    except Exception as e:  # noqa: BLE001 - must never stop the rest of the check
+        health["asx"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+    asx_found = (asx_out or {}).get("disclosures") or []
+
     # Incident triage: proximity x velocity x criticality for outages and cyber incidents
     inc = []
     try:
         inc = incidents.triage((results.get("news_watch") or {}).get("watch"), now, state,
                                (results.get("telecom") or {}).get("networks"), loc.get("summary") or {},
-                               (results.get("status_pages") or {}).get("active"))
+                               (results.get("status_pages") or {}).get("active"), asx_found)
         alerts += incidents.incident_alerts(inc, state, now, first_run)
         health["incidents"] = {"ok": True}
     except Exception as e:  # noqa: BLE001 - triage must never stop the rest of the check
@@ -853,7 +866,7 @@ def main():
     try:
         ah, au_hacks = auhacks.assess(results.get("au_hacks"), (results.get("news_watch") or {}).get("watch"), state, now,
                                       first_run, (family.PRIVATE or {}).get("services"), inc,
-                                      load_json("data/latest.json", {}).get("recent_alerts"))
+                                      load_json("data/latest.json", {}).get("recent_alerts"), asx_found)
         alerts += ah
         health["au_hacks_check"] = {"ok": True}
     except Exception as e:  # noqa: BLE001 - must never stop the rest of the check
@@ -925,6 +938,7 @@ def main():
     summary["national_shocks"] = shock_out
     summary["watching"] = watch_list(state, now)
     summary["status_pages"] = results.get("status_pages")
+    summary["asx"] = asx_out
     summary["ukmto"] = results.get("ukmto")
     summary["space_weather"] = family_out.get("space_weather")
     try:  # 4chan chatter: tip-off for the analysis only, never a phone alert

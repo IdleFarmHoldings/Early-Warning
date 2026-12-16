@@ -11,10 +11,14 @@ Sources (all public, checked from GitHub's servers on 11 Dec 2026):
 - ransomware.live: victims that ransomware gangs list on their leak sites, filtered to Australia. These are the
   criminals' own claims, so they never push on their own: board only, unless the family uses that business.
 - Have I Been Pwned's latest added breach (verified leaked data; CC BY 4.0, credited in the message).
+- The stock exchange's own announcements (asx.py, 16 Dec 2026): a listed company telling the ASX about a cyber
+  incident, or halting trading because of one. The company's own words, usually hours before the news.
 
 "Confirmed" means 2+ outlets, or a headline where the company itself speaks (says, confirms, reveals, tells the ASX).
-Big brands the incident triage already tracks (incidents.ORGS) and companies on the family's private list (handled by
-family.breach_alerts, phones only) are left to those checks, so nothing is told twice.
+Big brands the incident triage pushes (an essential-service target, tier 3+: banks, supermarkets, telcos, fuel, health,
+government) and companies on the family's private list (handled by family.breach_alerts, phones only) are left to those
+checks, so nothing is told twice. Other big brands (Qantas, Australia Post...) are told here: the triage has no target
+for them, so it would never push them (found 16 Dec 2026).
 Pure functions apart from fetch(), so they can be tested offline.
 """
 import json
@@ -216,15 +220,21 @@ def news_hacks(news, now):
     return groups
 
 
+def _triaged(text):
+    """The incident triage pushes this company itself: a big brand under an essential-service target (tier 3+)."""
+    return bool(incidents._orgs(text)) and incidents.classify(text)[0] >= 3
+
+
 def active(now):
     until = CFG.get("until")
     return bool(CFG.get("enabled", True)) and (not until or now.astimezone(ADL).strftime("%Y-%m-%d") <= until)
 
 
-def assess(fetched, news, state, now, first_run, services=None, scored=None, recent=None):
+def assess(fetched, news, state, now, first_run, services=None, scored=None, recent=None, asx_found=None):
     """Alerts for hacks at Australian businesses, and the public list for the board. Returns (alerts, board_list).
     recent: alerts already sent (latest.json recent_alerts), including the analysis's own, so a company the family
-    was told about in the last 3 days is not told again."""
+    was told about in the last 3 days is not told again.
+    asx_found: cyber disclosures to the stock exchange (asx.fetch()["disclosures"])."""
     fetched = fetched or {}
     a = Alerts(state, now, first_run)
     private = Alerts(state, now, first_run)
@@ -258,16 +268,38 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
             return True
         return False
 
+    # 0. The stock exchange: a listed company's own notice of a cyber incident (usually hours before the news)
+    import asx
+    for d in sorted(asx_found or [], key=lambda d: d["at"]):
+        name = d["name"]
+        note(name, "asx", asx.title(d), d.get("link", ""), True)
+        k = name.lower()
+        if (_triaged(name) or not d.get("named") or incidents._orgs(name) & _recent_orgs
+                or re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", pushed_inc)
+                or any(re.search(r"(?<!\w)" + re.escape(b.strip().lower()) + r"(?!\w)", pushed_inc)
+                       for b in (d.get("brands") or "").split(",") if len(b.strip()) > 3)):
+            continue  # the triage pushes it, no company name to show, or already told
+        s = _family_match(name, None, services) or next(
+            (m for b in (d.get("brands") or "").split(",") if (m := _family_match(b.strip(), None, services))), None)
+        msg = (f"{asx.message(d)} If you have an account or shop there, ignore texts, emails or calls about it or about "
+               "a refund, and log in only through its own app or website.")
+        if s:
+            private.add(f"breach-{family._hid(s)}", 24 * 7, f"Hack at {s}, which you use"[:90], msg[:400], 3, "lock",
+                        category="cyber", confirmed=True)
+            continue
+        push(name, f"Hack at {name} (Australia)", msg[:400])
+
     # 1. News: confirmed hacks of named Australian businesses
     for g in sorted(news_hacks(news, now).values(), key=lambda g: g["at"]):
         top = g["heads"][0]
         if not g["au"] or g["foreign"]:
             continue
         note(g["name"], "news", top["head"], top["link"], g["confirmed"])
-        if (not g["confirmed"] or not g.get("live", True) or incidents._orgs(g["name"]) or incidents._orgs(top["head"]) & _recent_orgs
+        if (not g["confirmed"] or not g.get("live", True) or _triaged(g["name"]) or _triaged(top["head"])
+                or incidents._orgs(top["head"]) & _recent_orgs
                 or re.search(r"(?<!\w)" + re.escape(g["name"].lower()) + r"(?!\w)", pushed_inc)
                 or _family_match(g["name"], None, services)):
-            continue  # unconfirmed, a big brand the triage tracks, already pushed, or the family's own list
+            continue  # unconfirmed, a big brand the triage pushes, already pushed, or the family's own list
         push(g["name"], f"Hack at {g['name']} (Australia)",
              f"{top['head'][:180]}. If you have an account or shop there, ignore texts, emails or calls about it or "
              "about a refund, and log in only through its own app or website.")
@@ -304,7 +336,7 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
         if au:
             note(h["Title"], "breach list", f"{h['Title']}: {count} in leaked data (Have I Been Pwned)",
                  "https://haveibeenpwned.com/", True)
-            if not s and not incidents._orgs(h["Title"]) and h["Title"].lower() not in pushed_inc:
+            if not s and not _triaged(h["Title"]) and h["Title"].lower() not in pushed_inc:
                 push(h["Title"], f"Hack at {h['Title']} (Australia)", msg)
 
     for al in private.out:  # names a business the family uses: phones only, never the public log

@@ -129,6 +129,10 @@ def build(latest, indicators, campaigns=None):
         # Providers' own status pages: first-hand, official. big = the provider's top severity.
         "status_pages": [{k: i.get(k) for k in ("provider", "title", "big", "started", "where", "au")}
                          for i in ((L.get("status_pages") or {}).get("active") or [])[:10]],
+        # Companies telling the stock exchange about a cyber incident in the last 24 h (the company's own words,
+        # usually hours before the news). kind: announcement, or halt (trading halted; reason from the halt document).
+        "asx_disclosures": [{k: d.get(k) for k in ("name", "symbol", "brands", "kind", "headline", "reason", "at")}
+                            for d in ((L.get("asx") or {}).get("disclosures") or [])[:10]],
         "analyst": {src: _titles(items, 4) for src, items in (L.get("analyst_latest") or {}).items()}
         if isinstance(L.get("analyst_latest"), dict) else {},
         "scenarios": [{"key": s.get("key"), "score": s.get("score"), "band": s.get("band"), "trend": s.get("trend")}

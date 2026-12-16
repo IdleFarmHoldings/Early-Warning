@@ -1522,5 +1522,10 @@
     "until": "2027-01-31",
     "per_day": 3,
     "priority": 3
+  },
+  "asx": {
+    "_comment": "The stock exchange's own announcements (collector/asx.py, user's choice 16 Dec 2026): a listed company telling the ASX about a cyber incident, or halting trading over one, usually hours before the news. Big brands under an essential-service target are pushed by the incident triage (both channels, priority 4); other companies by small_hacks (Early warning, priority 3, its daily cap and end date apply). per_call: announcements read each check (1000 cover about two days). halts_per_check: trading-halt documents read each check.",
+    "per_call": 300,
+    "halts_per_check": 8
   }
 }
