@@ -23,6 +23,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       NTFY_PROACTIVE: ${{ secrets.NTFY_PROACTIVE }}
+      NTFY_REACTIVE: ${{ secrets.NTFY_REACTIVE }}
+      NTFY_WA: ${{ secrets.NTFY_WA }}
     steps:
       - uses: actions/checkout@v4
       - name: Check out the live data

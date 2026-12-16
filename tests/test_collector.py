@@ -583,6 +583,19 @@ def test_watchdog_decisions():
     assert acts == {"recovered"} and not st["stale"]
 
 
+def test_watchdog_outage_reaches_every_channel():
+    import watchdog
+    sent, real = [], watchdog.push
+    watchdog.push = lambda channel, title, message, **kw: sent.append((channel, message, kw["click"]))
+    try:
+        watchdog.tell_everyone("System check", lambda ch: f"rely on {watchdog.FALLBACK[ch]}", priority=4)
+    finally:
+        watchdog.push = real
+    assert [c for c, _, _ in sent] == ["proactive", "reactive", "wa"]
+    assert "Emergency WA" in sent[2][1] and sent[2][2].endswith("wa.html")
+    assert "Alert SA" in sent[0][1] and "Alert SA" in sent[1][1]
+
+
 def test_ed_and_roads_parsing():
     import localsa
     ed = localsa.parse_ed_rows([{"DTM": "2026-11-10T20:00:00", "HOSP_SHORT": "FMC", "WTBS": "22", "CAP": "63", "AVG_WAIT": "109.46"},

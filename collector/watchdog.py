@@ -1,5 +1,5 @@
-"""Watchdog: is the collector still updating? Restart it if stalled; alert phones if data is over 2 hours old,
-and say when it recovers. Runs as its own GitHub workflow so a stuck collector cannot silence it."""
+"""Watchdog: is the collector still updating? Restart it if stalled; alert every channel if data is over 2 hours
+old, and say when it recovers. Runs as its own GitHub workflow so a stuck collector cannot silence it."""
 import argparse
 import json
 import subprocess
@@ -40,6 +40,19 @@ def decide(now, last_update, running, queued, state):
     return actions, state
 
 
+# Where each channel should look while the system is down
+FALLBACK = {"proactive": "Alert SA, ABC Radio Adelaide 891 AM and official sources",
+            "reactive": "Alert SA, ABC Radio Adelaide 891 AM and official sources",
+            "wa": "Emergency WA, ABC local radio and official sources"}
+
+
+def tell_everyone(title, message, **kw):
+    """An outage (and its end) goes to every channel: nobody should think they are covered when they are not.
+    message(channel) gives that channel's text. A channel with no topic set is skipped by push."""
+    for channel in FALLBACK:
+        push(channel, title, message(channel), click=CONFIG["wa"]["board_url"] if channel == "wa" else CONFIG["board_url"], **kw)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--running", type=int, default=0)
@@ -56,10 +69,10 @@ def main():
         state["restarted_at"] = iso(now)
         print("restart:", r.returncode, r.stderr[:200])
     if "alert" in actions:
-        push("proactive", "System check: updates have stopped",
-             f"The Early Warning collector has not updated for about {hours:.1f} hours. Automatic restart attempted. "
-             "Until it recovers, rely on Alert SA, ABC Radio Adelaide 891 AM and official sources.",
-             priority=4, tags=["warning"], click=CONFIG["board_url"])
+        tell_everyone("System check: updates have stopped",
+                      lambda ch: f"The Early Warning collector has not updated for about {hours:.1f} hours. "
+                                 f"Automatic restart attempted. Until it recovers, rely on {FALLBACK[ch]}.",
+                      priority=4, tags=["warning"])
     # The twice-daily analysis should update status.json by ~4:45 am and pm Adelaide time
     upd = load_json("data/status.json", {}).get("updatedAt")
     try:
@@ -77,9 +90,9 @@ def main():
     elif a_age is not None:
         state.pop("analysis_alerted_at", None)
     if "recovered" in actions:
-        push("proactive", "System check: updates are back",
-             "The Early Warning collector is updating normally again.", priority=2, tags=["white_check_mark"],
-             click=CONFIG["board_url"])
+        tell_everyone("System check: updates are back",
+                      lambda ch: "The Early Warning collector is updating normally again.",
+                      priority=2, tags=["white_check_mark"])
     save_json("data/watchdog.json", state)
     print(f"data age {state['data_age_minutes']} min, running={a.running}, queued={a.queued}, actions={sorted(actions)}")
 
