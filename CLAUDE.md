@@ -60,8 +60,8 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   Australian business gets one Early warning note at priority 3, at most 3 a day, until 31 Jan 2027; after that, board
   only (`brief.json` `au_hacks`). Sources: Cyber Daily and iTnews feeds, an ASX-disclosure news search (`breach_asx`),
   ransomware.live (Australian victims; criminals' claims, never pushed unless the family uses that business) and
-  Have I Been Pwned's latest breach. Big brands in `incidents.ORGS`, family-list companies and anything in recent alerts
-  are left alone. "Told the ASX" no longer files a hack under "Banking & payments" (`incidents.ASX_DISCLOSURE`).
+  Have I Been Pwned's latest breach. Big brands the triage pushes (tier 3+ target), family-list companies and anything in
+  recent alerts are left alone; other big brands (Qantas, Australia Post) are told here (16 Dec 2026: both checks dropped them). "Told the ASX" no longer files a hack under "Banking & payments" (`incidents.ASX_DISCLOSURE`).
 - News alone never sets off the emergency alarm (priority 5, both channels, repeats). Critical also needs something
   measured or first-hand to agree: our own telemetry (carrier drop, SA grid demand collapse) or a provider's status
   page. A news-only incident that would be Critical goes out once as a Warning saying so, and is marked
@@ -119,6 +119,19 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   Local news must name the town or "Goldfields" in the headline (`news_region`); "Boulder" brought in Colorado stories.
 - DFES's total fire ban layout is undocumented (it was empty when built): `parse_fire_bans` matches districts / council
   areas anywhere in each ban. Check it against a real ban when one is declared.
+
+## Stock exchange (ASX) disclosures
+
+- `collector/asx.py` (user's choice, 16 Dec 2026: "this is an early warning system after all"): every check reads the
+  ASX's public announcements list (`asx.api.markitdigital.com/asx-research/1.0/markets/announcements`, no key; 1000
+  items cover ~2 days) for cyber headlines, and reads each new trading halt's document (`/file/<documentKey>`, PDF via
+  `pypdf`, installed by `collector.yml`) for a cyber reason. These are the company's own words, usually hours before the
+  news (1Bill and Wesfarmers ~8 h, Monash IVF's halt a day before its breach notice). Only the last 24 h can alert.
+- Big brands under a tier 3+ triage target join incident triage as one official report (velocity 2): Warning, both
+  channels, priority 4. Others go through `auhacks` (small_hacks cap and end date). `brief.json` `asx_disclosures`.
+- Do not use the `cdn-api.markitdigital.com ... ?access_token=` file address seen on asx.com.au: that key is not ours.
+- Matcher wording is tested against real ASX headlines in `tests/test_asx.py`; cyber security companies' business
+  news ("contract win", "placement") is excluded.
 
 ## First-hand sources
 
