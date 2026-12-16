@@ -156,3 +156,15 @@ def test_pdf_text_reads_a_real_pdf():
     buf = BytesIO()
     w.write(buf)
     assert asx.pdf_text(buf.getvalue()).strip() == ""
+
+
+def test_small_asx_note_waits_for_the_morning():
+    found = asx.disclosures(asx.parse_list(listing(
+        row("UNI", "UNIVERSAL STORE HOLDINGS LIMITED", "UNI provides update on data breach"))), {}, NOW)
+    midnight = datetime(2026, 12, 16, 13, 45, tzinfo=timezone.utc)  # 00:15 in Adelaide
+    state = {}
+    alerts, board = auhacks.assess({}, {}, state, midnight, False, asx_found=found)
+    assert alerts == [] and board[0]["kind"] == "asx"  # on the board straight away, phones wait
+    morning = datetime(2026, 12, 16, 20, 45, tzinfo=timezone.utc)  # 07:15 in Adelaide, still within 24 h
+    alerts, _ = auhacks.assess({}, {}, state, morning, False, asx_found=found)
+    assert [a["title"] for a in alerts] == ["Hack at Universal Store Holdings (Australia)"]

@@ -274,6 +274,9 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
         name = d["name"]
         note(name, "asx", asx.title(d), d.get("link", ""), True)
         k = name.lower()
+        hour = now.astimezone(ADL).hour
+        if hour >= 22 or hour < 7:
+            continue  # a priority 3 note can wait for the morning (still fresh then: notices alert for 24 h)
         if (_triaged(name) or not d.get("named") or incidents._orgs(name) & _recent_orgs
                 or re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", pushed_inc)
                 or any(re.search(r"(?<!\w)" + re.escape(b.strip().lower()) + r"(?!\w)", pushed_inc)
