@@ -60,6 +60,64 @@ CANDIDATES = [("dfes", "https://api.emergency.wa.gov.au/v1/warnings"),
               ("fuelwatch", "https://www.fuelwatch.wa.gov.au/fuelwatch/fuelWatchRSS?Product=1&Suburb=Northbridge"),
               ("bom", "ftp://ftp.bom.gov.au/anon/gen/fwo/IDZ00067.warnings_wa.xml")]
 
+# Earlier warning of hacks and outages (16 Dec 2026): the ASX's own announcements feed (paging, page size, and past
+# cyber headlines of companies that were hacked, to test the matcher on real wording) and Cloudflare Radar
+# (needs the CLOUDFLARE_RADAR_TOKEN secret; without it Radar answers 401).
+import json
+import os
+MKD = "https://asx.api.markitdigital.com/asx-research/1.0"
+RADAR = "https://api.cloudflare.com/client/v4/radar"
+CANDIDATES = [("asxlist", f"{MKD}/markets/announcements?itemsPerPage=100"),
+              ("asxlist", f"{MKD}/markets/announcements?itemsPerPage=100&page=1"),
+              ("asxlist", f"{MKD}/markets/announcements?itemsPerPage=100&page=2"),
+              ("asxlist", f"{MKD}/markets/announcements?itemsPerPage=500")]
+CANDIDATES += [("asxlist", f"{MKD}/companies/{s}/announcements?count=50&market_sensitive=false")
+               for s in ("wow", "wes", "nab", "mvf", "ama", "flt", "org", "auv", "ing", "edv", "dhg", "mpl", "tls")]
+CANDIDATES += [("radar", f"{RADAR}/{p}") for p in (
+    "traffic_anomalies?location=AU&dateRange=28d&limit=10&format=json",
+    "annotations/outages?location=AU&dateRange=28d&limit=10&format=json",
+    "attacks/layer7/top/locations/target?dateRange=1d&limit=12&format=json",
+    "attacks/layer7/top/locations/target?dateRange=7d&limit=12&format=json",
+    "attacks/layer3/top/locations/target?dateRange=1d&limit=12&format=json",
+    "attacks/layer7/timeseries?location=AU&dateRange=2d&aggInterval=1h&format=json",
+    "attacks/layer3/timeseries?location=AU&direction=TARGET&dateRange=2d&aggInterval=1h&format=json",
+    "attacks/layer7/top/industry?location=AU&dateRange=7d&limit=10&format=json",
+    "http/timeseries?location=AU&dateRange=2d&aggInterval=1h&format=json")]
+TOKEN = os.environ.get("CLOUDFLARE_RADAR_TOKEN", "")
+print(f"Radar token present: {bool(TOKEN)}", flush=True)
+
+
+def _asx_lines(data):
+    d = data.get("data") or {}
+    items = d.get("items") if isinstance(d, dict) else d
+    lines = [f"keys={list(d)[:10] if isinstance(d, dict) else type(d).__name__} items={len(items or [])}"]
+    for i in (items or [])[:60]:
+        co = (i.get("companyInfo") or [{}])[0].get("displayName", "") if isinstance(i.get("companyInfo"), list) else ""
+        lines.append(f"   {i.get('date')} {i.get('symbol', '')} ps={i.get('isPriceSensitive')} {i.get('announcementTypes')} "
+                     f"{co} | {i.get('headline')}")
+    if items:
+        lines.append(f"   first item keys: {sorted(items[0])}")
+    return "\n".join(lines)
+
+
+for group, url in [c for c in CANDIDATES if c[0] in ("asxlist", "radar")]:
+    t0 = time.time()
+    hdr = {"User-Agent": COLLECTOR_UA, "Accept": "application/json"}
+    if group == "radar" and TOKEN:
+        hdr["Authorization"] = f"Bearer {TOKEN}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=40) as r:
+            body = r.read(5_000_000)
+            data = json.loads(body)
+            res = f"{r.status} {len(body)} bytes\n" + (_asx_lines(data) if group == "asxlist"
+                                                       else json.dumps(data)[:3000])
+    except Exception as e:  # noqa: BLE001
+        body = e.read(400) if hasattr(e, "read") else b""
+        res = f"{type(e).__name__}: {e} | {body!r}"
+    print(f"[{group}] {time.time() - t0:5.1f}s {url[:120]}\n    -> {res}", flush=True)
+    time.sleep(0.5)
+CANDIDATES = []
+
 for group, url in CANDIDATES:
     for ua_name, ua in (("collector", COLLECTOR_UA),):
         t0 = time.time()
