@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:38:00Z",
+  "generated_at": "2026-12-16T23:53:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -416,7 +416,7 @@
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
       "score": 30,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -725,13 +725,12 @@
     },
     {
       "band": "High",
-      "convergence": "Signs are converging across 6 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts, ransomware and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
+      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
         "Exploited vulnerabilities",
         "Official alerts",
-        "Ransomware",
         "State actors"
       ],
       "key": "cyber",
@@ -753,14 +752,6 @@
           "weight": 15
         },
         {
-          "detail": "ransom au ratio = 2.0",
-          "domain": "Ransomware",
-          "id": "ransom",
-          "name": "Australian ransomware victims above normal",
-          "short": "Australian ransomware victims above…",
-          "weight": 10
-        },
-        {
           "detail": "Partner Portal - Cyber.gov.au",
           "domain": "Official alerts",
           "id": "acsc",
@@ -777,7 +768,7 @@
           "weight": 15
         },
         {
-          "detail": "Why Australians should treat cyberattack preparedness the same way they prepare for bushfires and floods",
+          "detail": "Cyberattack wave: Australia Investigates criminal links as AI threats escalate",
           "domain": "Australian incidents",
           "id": "au",
           "name": "Major Australian cyber incident reported",
@@ -787,8 +778,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 70,
-      "trend": "up",
+      "score": 60,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -801,6 +792,12 @@
           "id": "ics",
           "name": "Spike in scanning of industrial-control systems",
           "weight": 15
+        },
+        {
+          "domain": "Ransomware",
+          "id": "ransom",
+          "name": "Australian ransomware victims above normal",
+          "weight": 10
         },
         {
           "domain": "Communications",
@@ -843,7 +840,7 @@
           "weight": 15
         },
         {
-          "detail": "US Justice Department breached as part of AI-powered hacking wave",
+          "detail": "Google says the first autonomous AI cyberattack has happened. It won't be the last.",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
