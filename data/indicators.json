@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:42:00Z",
+  "generated_at": "2026-12-17T17:57:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -11,7 +11,7 @@
       "key": "local",
       "lit": [
         {
-          "detail": "Extreme Fire Weather Warning for Upper South East fire district for 18 December; Cancellation of heatwave warning for South Australia",
+          "detail": "Extreme Fire Weather Warning for Upper South East fire district for 18 December; Cancellation of Fire Weather Warning for Riverland fire district for 18 December",
           "domain": "Weather",
           "id": "bom",
           "name": "Bureau severe weather or heatwave warning for SA",
@@ -376,10 +376,11 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (state signalling and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "State signalling"
+        "State signalling",
+        "Undersea cables"
       ],
       "key": "russia",
       "lit": [
@@ -390,12 +391,20 @@
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
           "short": "Russian signalling",
           "weight": 5
+        },
+        {
+          "detail": "Hong Kong vessel AAI PRELUDE ~341 min",
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Russian / Chinese vessels loitering over Baltic cables",
+          "short": "Russian / Chinese vessels loitering…",
+          "weight": 10
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 5,
-      "trend": "steady",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -461,12 +470,6 @@
           "domain": "Cyber",
           "id": "cyber",
           "name": "Russian wiper / Sandworm activity reports",
-          "weight": 10
-        },
-        {
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Russian / Chinese vessels loitering over Baltic cables",
           "weight": 10
         },
         {
@@ -724,7 +727,7 @@
       "key": "cyber",
       "lit": [
         {
-          "detail": "kev ratio = 3.12",
+          "detail": "kev ratio = 3.38",
           "domain": "Exploited vulnerabilities",
           "id": "kev",
           "name": "Surge in newly exploited vulnerabilities (2x normal week)",
@@ -811,10 +814,11 @@
       "why": "Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, edge-device exploitation, mass exploitation and synthetic media). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: flash crash or exchange trading halt, market fear index jumps 25%+ in a day and major cloud or ai service outage.",
+      "band": "High",
+      "convergence": "Signs are converging across 5 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, mass exploitation and synthetic media). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: flash crash or exchange trading halt, market fear index jumps 25%+ in a day and phone / internet carrier outage.",
       "domains": [
         "AI-enabled hacking",
+        "Cloud services",
         "Edge-device exploitation",
         "Mass exploitation",
         "Synthetic media"
@@ -822,7 +826,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "kev vendors ratio = 2.86",
+          "detail": "kev vendors ratio = 3.14",
           "domain": "Mass exploitation",
           "id": "breadth",
           "name": "Exploited flaws across unusually many vendors at once",
@@ -846,6 +850,14 @@
           "weight": 15
         },
         {
+          "detail": "Microsoft 365 Sees Another Global Outage, Third Within A Week",
+          "domain": "Cloud services",
+          "id": "cloud",
+          "name": "Major cloud or AI service outage",
+          "short": "Major cloud or AI service outage",
+          "weight": 10
+        },
+        {
           "detail": "kev edge 7d = 4",
           "domain": "Edge-device exploitation",
           "id": "edge",
@@ -856,8 +868,8 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 55,
-      "trend": "down",
+      "score": 65,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Markets",
@@ -869,12 +881,6 @@
           "domain": "Markets",
           "id": "vix",
           "name": "Market fear index jumps 25%+ in a day",
-          "weight": 10
-        },
-        {
-          "domain": "Cloud services",
-          "id": "cloud",
-          "name": "Major cloud or AI service outage",
           "weight": 10
         },
         {
