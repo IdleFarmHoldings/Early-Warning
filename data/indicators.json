@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T18:49:00Z",
+  "generated_at": "2026-12-17T19:04:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -376,13 +376,22 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (electronic warfare and state signalling). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unusual military air activity (eastern europe), mobilisation / reservist reports (russia / nato) and us nuclear command aircraft unusual.",
       "domains": [
+        "Electronic warfare",
         "State signalling"
       ],
       "key": "russia",
       "lit": [
+        {
+          "detail": "gps_baltic 52 vs usual 20.0",
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Baltic / Black Sea)",
+          "short": "GPS jamming spike",
+          "weight": 15
+        },
         {
           "detail": "Russia flaunts Yars nuclear drills in Siberia to mask battlefield failures in Ukraine — ISW",
           "domain": "State signalling",
@@ -394,15 +403,9 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 5,
-      "trend": "down",
+      "score": 20,
+      "trend": "up",
       "unlit": [
-        {
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Baltic / Black Sea)",
-          "weight": 15
-        },
         {
           "domain": "Military air",
           "id": "air",
@@ -633,8 +636,9 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, pandemic-response stocks outperforming (5 days) and chemical / nerve-agent attack or mass poisoning reported.",
+      "convergence": "Signs are converging across 3 separate areas (chemical weapons, health and trade). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more). The strongest signs not yet showing: unknown illness / pneumonia cluster reported, pandemic-response stocks outperforming (5 days) and australian medicine or ppe shortage reports.",
       "domains": [
+        "Chemical weapons",
         "Health",
         "Trade"
       ],
@@ -655,12 +659,20 @@
           "name": "Countries restricting medical supply exports",
           "short": "Medical export curbs",
           "weight": 20
+        },
+        {
+          "detail": "Tumbler Ridge shooter discussed chemical weapons with ChatGPT months before deadly attack",
+          "domain": "Chemical weapons",
+          "id": "chem",
+          "name": "Chemical / nerve-agent attack or mass poisoning reported",
+          "short": "Chemical attack",
+          "weight": 15
         }
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 35,
-      "trend": "steady",
+      "score": 50,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Health",
@@ -685,12 +697,6 @@
           "id": "masscas",
           "name": "Mass casualty declarations (any country)",
           "weight": 5
-        },
-        {
-          "domain": "Chemical weapons",
-          "id": "chem",
-          "name": "Chemical / nerve-agent attack or mass poisoning reported",
-          "weight": 15
         },
         {
           "domain": "Health",
