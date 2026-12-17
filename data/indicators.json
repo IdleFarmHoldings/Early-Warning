@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:21:00Z",
+  "generated_at": "2026-12-17T03:35:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -11,7 +11,7 @@
       "key": "local",
       "lit": [
         {
-          "detail": "Extreme Fire Weather Warning for Riverland and Upper South East fire districts for 17 December; Severe heatwave warning for South Australia",
+          "detail": "Extreme Fire Weather Warning for Riverland and Upper South East fire districts for 17 December; Cancellation of heatwave warning for South Australia",
           "domain": "Weather",
           "id": "bom",
           "name": "Bureau severe weather or heatwave warning for SA",
@@ -719,12 +719,13 @@
     },
     {
       "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
+      "convergence": "Signs are converging across 6 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts, ransomware and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
         "Exploited vulnerabilities",
         "Official alerts",
+        "Ransomware",
         "State actors"
       ],
       "key": "cyber",
@@ -744,6 +745,14 @@
           "name": "Several VPN / firewall flaws exploited this week",
           "short": "Several VPN / firewall flaws exploited…",
           "weight": 15
+        },
+        {
+          "detail": "ransom au ratio = 2.67",
+          "domain": "Ransomware",
+          "id": "ransom",
+          "name": "Australian ransomware victims above normal",
+          "short": "Australian ransomware victims above…",
+          "weight": 10
         },
         {
           "detail": "Partner Portal - Cyber.gov.au",
@@ -772,8 +781,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 60,
-      "trend": "steady",
+      "score": 70,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -786,12 +795,6 @@
           "id": "ics",
           "name": "Spike in scanning of industrial-control systems",
           "weight": 15
-        },
-        {
-          "domain": "Ransomware",
-          "id": "ransom",
-          "name": "Australian ransomware victims above normal",
-          "weight": 10
         },
         {
           "domain": "Communications",
@@ -842,7 +845,7 @@
           "weight": 15
         },
         {
-          "detail": "When a Woman’s Face Becomes a Weapon: Pakistan’s Deepfake Emergency",
+          "detail": "🚨 DEEPFAKE VIDEO ALERT! Several social media accounts are circulating a manipulated video purportedly showing Union Minister of Commerce and",
           "domain": "Synthetic media",
           "id": "deepfake",
           "name": "Deepfakes of leaders or fake official alerts",
