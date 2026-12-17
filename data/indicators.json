@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:02:00Z",
+  "generated_at": "2026-12-17T20:18:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -22,7 +22,7 @@
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
       "score": 15,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -550,10 +550,11 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Elevated",
+      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber"
+        "Cyber",
+        "Undersea cables"
       ],
       "key": "ausinfra",
       "lit": [
@@ -564,12 +565,20 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 15
+        },
+        {
+          "detail": "Hong Kong vessel OOCL BEIJING ~50 min",
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "short": "Foreign vessel loitering over…",
+          "weight": 20
         }
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 15,
-      "trend": "steady",
+      "score": 35,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Communications",
@@ -600,12 +609,6 @@
           "id": "masscas",
           "name": "Mass casualty / Code Brown declared in Australia",
           "weight": 10
-        },
-        {
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "weight": 20
         },
         {
           "domain": "Undersea cables",
@@ -727,7 +730,7 @@
       "key": "cyber",
       "lit": [
         {
-          "detail": "kev ratio = 3.38",
+          "detail": "kev ratio = 3.5",
           "domain": "Exploited vulnerabilities",
           "id": "kev",
           "name": "Surge in newly exploited vulnerabilities (2x normal week)",
@@ -767,7 +770,7 @@
           "weight": 15
         },
         {
-          "detail": "Australia warns against panic buying as Woolworths hack leaves some shelves bare",
+          "detail": "Australia tells shoppers to avoid panic buying after cyberattack | Daily Sabah",
           "domain": "Australian incidents",
           "id": "au",
           "name": "Major Australian cyber incident reported",
@@ -825,7 +828,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "kev vendors ratio = 3.14",
+          "detail": "kev vendors ratio = 3.29",
           "domain": "Mass exploitation",
           "id": "breadth",
           "name": "Exploited flaws across unusually many vendors at once",
@@ -833,7 +836,7 @@
           "weight": 15
         },
         {
-          "detail": "Australia's hacking crisis offers a glimpse of AI-powered threats ahead",
+          "detail": "US Justice Department caught up in AI-powered NemesIIS hacking spree",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
