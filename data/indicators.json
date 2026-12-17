@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:54:00Z",
+  "generated_at": "2026-12-17T08:00:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -393,7 +393,7 @@
           "weight": 15
         },
         {
-          "detail": "European defence stocks +8.7% vs market over 5 days",
+          "detail": "European defence stocks +6.9% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
@@ -640,10 +640,11 @@
       "why": "The 2023 Optus outage cut mobile, NBN, EFTPOS and some 000 calls nationwide for 12 hours. Hostile states pre-position in critical infrastructure; GPS jamming over Australia would be a new and serious sign."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "band": "Elevated",
+      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, pandemic-response stocks outperforming (5 days) and chemical / nerve-agent attack or mass poisoning reported.",
       "domains": [
-        "Health"
+        "Health",
+        "Trade"
       ],
       "key": "bio",
       "lit": [
@@ -654,23 +655,25 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)",
           "short": "WHO outbreak report",
           "weight": 15
+        },
+        {
+          "detail": "Chinese miners seek nine-month delay to Zimbabwe lithium export ban",
+          "domain": "Trade",
+          "id": "exports",
+          "name": "Countries restricting medical supply exports",
+          "short": "Medical export curbs",
+          "weight": 20
         }
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 15,
-      "trend": "down",
+      "score": 35,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Health",
           "id": "illness",
           "name": "Unknown illness / pneumonia cluster reported",
-          "weight": 20
-        },
-        {
-          "domain": "Trade",
-          "id": "exports",
-          "name": "Countries restricting medical supply exports",
           "weight": 20
         },
         {
@@ -713,14 +716,15 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
+      "band": "High",
+      "convergence": "Signs are converging across 6 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts, ransomware and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
         "Exploited vulnerabilities",
         "Official alerts",
-        "Ransomware"
+        "Ransomware",
+        "State actors"
       ],
       "key": "cyber",
       "lit": [
@@ -757,7 +761,15 @@
           "weight": 10
         },
         {
-          "detail": "Real reason Australia’s cyberattack wave is about to get worse",
+          "detail": "Iran-Linked Hackers Target Israel With UEFI Wiper",
+          "domain": "State actors",
+          "id": "state",
+          "name": "Reports of state hackers / pre-positioning / wipers",
+          "short": "Reports of state hackers /…",
+          "weight": 15
+        },
+        {
+          "detail": "New Zealand and Canada issue cyberattack advice, Australia faces business disruptions",
           "domain": "Australian incidents",
           "id": "au",
           "name": "Major Australian cyber incident reported",
@@ -767,8 +779,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 55,
-      "trend": "down",
+      "score": 70,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -780,12 +792,6 @@
           "domain": "Infrastructure probing",
           "id": "ics",
           "name": "Spike in scanning of industrial-control systems",
-          "weight": 15
-        },
-        {
-          "domain": "State actors",
-          "id": "state",
-          "name": "Reports of state hackers / pre-positioning / wipers",
           "weight": 15
         },
         {
@@ -811,12 +817,11 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, edge-device exploitation, mass exploitation and synthetic media). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: flash crash or exchange trading halt, market fear index jumps 25%+ in a day and major cloud or ai service outage.",
+      "convergence": "Signs are converging across 3 separate areas (ai-enabled hacking, edge-device exploitation and mass exploitation). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: deepfakes of leaders or fake official alerts, flash crash or exchange trading halt and market fear index jumps 25%+ in a day.",
       "domains": [
         "AI-enabled hacking",
         "Edge-device exploitation",
-        "Mass exploitation",
-        "Synthetic media"
+        "Mass exploitation"
       ],
       "key": "ai",
       "lit": [
@@ -837,14 +842,6 @@
           "weight": 15
         },
         {
-          "detail": "When a Woman’s Face Becomes a Weapon: Pakistan’s Deepfake Emergency",
-          "domain": "Synthetic media",
-          "id": "deepfake",
-          "name": "Deepfakes of leaders or fake official alerts",
-          "short": "Deepfakes of leaders or fake official…",
-          "weight": 15
-        },
-        {
           "detail": "kev edge 7d = 4",
           "domain": "Edge-device exploitation",
           "id": "edge",
@@ -855,9 +852,15 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 55,
-      "trend": "steady",
+      "score": 40,
+      "trend": "down",
       "unlit": [
+        {
+          "domain": "Synthetic media",
+          "id": "deepfake",
+          "name": "Deepfakes of leaders or fake official alerts",
+          "weight": 15
+        },
         {
           "domain": "Markets",
           "id": "flash",
