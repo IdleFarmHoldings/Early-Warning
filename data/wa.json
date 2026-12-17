@@ -3,15 +3,13 @@
     "Extreme heatwave warning for Western Australia",
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-  },
+  "errors": {},
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -31,7 +29,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-17T21:43:00Z",
+  "generated_at": "2026-12-17T21:59:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -51,8 +49,42 @@
     "roads": [],
     "water": []
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2026-12-18",
+      "gust": 35,
+      "rain": 0,
+      "tmax": 34,
+      "tmin": 25
+    },
+    {
+      "date": "2026-12-19",
+      "gust": 35,
+      "rain": 0,
+      "tmax": 39,
+      "tmin": 26
+    },
+    {
+      "date": "2026-12-20",
+      "gust": 35,
+      "rain": 0,
+      "tmax": 40,
+      "tmin": 26
+    }
+  ],
   "recent_alerts": [
+    {
+      "at": "2026-12-17T21:59:00Z",
+      "confirmed": true,
+      "id": "20261217T2205-auhack-jumbo-interactive",
+      "message": "Jumbo Interactive told the stock exchange: \"Gatherwell - Cyber Security Incident\". This is the company's own notice, usually hours before the news. If you have an account or shop there, ignore texts, emails or calls about it or about a refund, and log in only through its own app or website.",
+      "priority": 3,
+      "sent_at": "2026-12-17T21:59:00Z",
+      "tags": [
+        "lock"
+      ],
+      "title": "Hack at Jumbo Interactive (Australia)"
+    },
     {
       "at": "2026-12-17T20:32:00Z",
       "confirmed": true,
@@ -354,18 +386,6 @@
         "fire_engine"
       ],
       "title": "DFES: Bushfire at Kalgoorlie"
-    },
-    {
-      "at": "2026-12-14T14:30:00Z",
-      "confirmed": true,
-      "id": "20261214T1441-inc-internet-core-dns-cdn",
-      "message": "Azure status page: Microsoft Azure: Active- Azure DNS. The company has declared a major incident on its own status page, so websites and apps that rely on it may not work for a while. No sign yet that it is an attack. Check the board.",
-      "priority": 4,
-      "sent_at": "2026-12-14T14:30:00Z",
-      "tags": [
-        "warning"
-      ],
-      "title": "Internet core (DNS / CDN): outage worldwide"
     }
   ],
   "warnings_near": [],
