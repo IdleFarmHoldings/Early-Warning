@@ -1,14 +1,15 @@
 {
-  "bom": [],
-  "errors": {
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-  },
+  "bom": [
+    "Extreme heatwave warning for Western Australia",
+    "Severe heatwave warning for Western Australia"
+  ],
+  "errors": {},
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +29,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-17T06:32:00Z",
+  "generated_at": "2026-12-17T06:47:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -59,8 +60,43 @@
     ],
     "water": []
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2026-12-17",
+      "gust": 44,
+      "rain": 0,
+      "tmax": 36,
+      "tmin": 20
+    },
+    {
+      "date": "2026-12-18",
+      "gust": 39,
+      "rain": 0,
+      "tmax": 34,
+      "tmin": 24
+    },
+    {
+      "date": "2026-12-19",
+      "gust": 43,
+      "rain": 0,
+      "tmax": 40,
+      "tmin": 26
+    }
+  ],
   "recent_alerts": [
+    {
+      "at": "2026-12-17T06:47:00Z",
+      "confirmed": true,
+      "id": "20261217T0653-wa-bom-extremeheatwavewarningforwesternaustralia",
+      "message": "Extreme heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
+      "priority": 4,
+      "region": "wa",
+      "sent_at": "2026-12-17T06:47:00Z",
+      "tags": [
+        "cloud_with_lightning"
+      ],
+      "title": "Bureau warning for your area"
+    },
     {
       "at": "2026-12-17T03:41:00Z",
       "confirmed": true,
@@ -359,23 +395,10 @@
         "lock"
       ],
       "title": "Hack at Regional Australia Bank (Australia)"
-    },
-    {
-      "at": "2026-12-14T01:03:00Z",
-      "confirmed": true,
-      "id": "20261214T0114-wa-bom-extremefireweatherwarningforburrupfiredistr",
-      "message": "Extreme Fire Weather Warning for Burrup fire district for 14 December. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-14T01:03:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
     }
   ],
   "warnings_near": [],
-  "warnings_state": 9,
+  "warnings_state": 10,
   "worst_fire_danger": {
     "North Goldfields": "High",
     "South Goldfields": "Moderate"
