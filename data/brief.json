@@ -34,7 +34,7 @@
       "confirmed": false,
       "first_seen": "2026-12-17T22:14:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "Alliance Airlines",
       "title": "Alliance Airlines staff and commercial data stolen in cyber attack"
     },
@@ -42,7 +42,7 @@
       "confirmed": true,
       "first_seen": "2026-12-18T09:23:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "AMP Bank",
       "title": "Australian Shares Close Higher; AMP Bank Discloses Data Breach"
     },
@@ -50,7 +50,7 @@
       "confirmed": true,
       "first_seen": "2026-12-18T08:16:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "Christmas",
       "title": "Christmas chaos in Australia as cyberattack hits supermarket giant"
     },
@@ -58,7 +58,7 @@
       "confirmed": false,
       "first_seen": "2026-12-17T00:30:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "Corrective Services NSW",
       "title": "Corrective Services NSW visitor system impacted by data breach, major incident declared"
     },
@@ -66,7 +66,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "NAB",
       "title": "NAB customers face online banking disruptions one week after cyber attack"
     },
@@ -74,7 +74,7 @@
       "confirmed": true,
       "first_seen": "2026-12-13T02:29:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "Woolies",
       "title": "Woolies cyberattack puts ASX bosses on notice ahead of earnings season"
     },
@@ -82,7 +82,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "Woolworths",
       "title": "Woolworths cyber attack leaves farmers without pay"
     },
@@ -90,7 +90,7 @@
       "confirmed": true,
       "first_seen": "2026-12-12T06:20:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "Woolworths Group",
       "title": "What Woolworths Group (ASX:WOW)'s Cyberattack Disruption Means For Shareholders"
     },
@@ -98,7 +98,7 @@
       "confirmed": true,
       "first_seen": "2026-12-16T04:45:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T20:10:00Z",
+      "last_seen": "2026-12-18T20:26:00Z",
       "name": "Yotpo",
       "title": "Yotpo hack: Kmart latest Australian retailer exposed in global cyberattack"
     },
@@ -312,8 +312,8 @@
         "tampering with physical equipment",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -403,18 +403,20 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "maritime": "TimeoutError: "
+  },
   "gdacs_orange_red": [
     "Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam"
   ],
-  "generated_at": "2026-12-18T20:10:00Z",
+  "generated_at": "2026-12-18T20:26:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 64,
+    "Baltic / Kaliningrad": 59,
     "Black Sea": null,
-    "Israel & Eastern Mediterranean": 0,
+    "Israel & Eastern Mediterranean": 4,
     "Korea": 2,
-    "Persian Gulf": 5,
-    "South Australia": 6,
+    "Persian Gulf": 18,
+    "South Australia": 0,
     "Sydney / NSW": 0,
     "Taiwan Strait": 0
   },
@@ -423,33 +425,23 @@
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
-        "Woolworths cyber attack leaves farmers without pay",
-        "Christmas chaos in Australia as cyberattack hits supermarket giant"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
         "Banks Face Wave of AI-Powered Cyberattacks Suspected to Be Linked to China and State-Sponsored Hackers",
+        "Nearly 5,000 people affected by AMP Bank cyber attack",
         "AI-Powered Hackers Break Into Banks to Manipulate Payment Systems and Steal Money"
       ],
       "needs_confirming": false,
-      "severity": "Info",
+      "severity": "Warning",
       "target": "Banking & payments"
     },
     {
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Cyberattack compromises 11,600 files at Australia’s Queensland Justice Department"
+        "Woolworths cyber attack leaves farmers without pay"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Cyberattack"
+      "target": "Supermarkets & food"
     },
     {
       "attack_reported": true,
@@ -465,21 +457,21 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "10 Things To Know About Global Surge In AI-Powered Cyber-Attacks"
+        "Cyberattack compromises 11,600 files at Australia’s Queensland Justice Department"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Other services"
+      "target": "Cyberattack"
     },
     {
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "AI-driven cyberattacks expected to intensify in 2027: Report"
+        "10 Things To Know About Global Surge In AI-Powered Cyber-Attacks"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "AI-driven"
+      "target": "Other services"
     },
     {
       "attack_reported": true,
@@ -528,16 +520,16 @@
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.0,
-    "Israel": 0.1,
-    "Russia": 0.4,
+    "Israel": 0.2,
+    "Russia": 1.0,
     "South Korea": 0.2,
-    "Taiwan": 1.0
+    "Taiwan": 0.9
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-19T06:00:00",
       "avg_handover_min": 67,
-      "cleared_3h": 38,
+      "cleared_3h": 36,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -563,16 +555,16 @@
       "Mount Lofty Ranges": "Extreme / Extreme"
     },
     "fire_danger_ok": true,
-    "fires_active": 17,
+    "fires_active": 16,
     "fuel": {
       "brent_aud": 135.5,
       "change_pct": 6.5,
       "pump_cents": 5,
       "week_ago_aud": 127.2
     },
-    "grid_demand_fall_pct": 2.7,
-    "grid_demand_mw": 1286,
-    "grid_demand_usual_mw": 1419,
+    "grid_demand_fall_pct": 3.9,
+    "grid_demand_mw": 1252,
+    "grid_demand_usual_mw": 1413,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -609,25 +601,25 @@
     "possible_blackout": false,
     "power_news": [],
     "road_hazards": [],
-    "rooftop_pv_mw": 11,
+    "rooftop_pv_mw": 0,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 1.3,
-      "price": 0.6475
+      "change_pct": 1.27,
+      "price": 0.6473
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -1.9,
-      "price": 87.96
+      "change_pct": -1.88,
+      "price": 87.97
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.72,
-      "price": 3670.5
+      "change_pct": -1.68,
+      "price": 3672.0
     },
     "VIX": {
       "big_move": false,
@@ -649,7 +641,7 @@
   "news_watch": {
     "ai_hack": [
       "The Chinese AI weapon supercharging cyber attacks - The Australian",
-      "AI-driven cyberattacks expected to intensify in 2027: Report - A News",
+      "Banks Face Wave of AI-Powered Cyberattacks Suspected to Be Linked to China and State-Sponsored Hackers - Gadget Review",
       "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings? - MarketWatch"
     ],
     "airspace": [
@@ -668,8 +660,8 @@
     ],
     "aviation_halt": [
       "Southwest Airline’s hard-earned lessons from the nationwide ground stop - CFO Brew",
-      "One Router. Seventeen Air Traffic Centers. A Nationwide Ground Stop. - AeroVironment",
-      "Raymond James lifts American Airlines, downgrades Alaska Air after FAA ground stop - Investing.com"
+      "US making ‘significant oversight changes’ after aviation telecom outage - The Mighty 790 KFGO",
+      "One Router. Seventeen Air Traffic Centers. A Nationwide Ground Stop. - AeroVironment"
     ],
     "bank_outage": [
       "NAB resolves alarming internet banking outage - News24",
@@ -716,8 +708,8 @@
     ],
     "cyber_au": [
       "Nearly 5,000 people affected by AMP Bank cyber attack - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Lender data accessed in Simpology cyber incident - mpamag.com",
-      "Cyberattack compromises 11,600 files at Australia’s Queensland Justice Department - سانا"
+      "Australian supermarkets ration Christmas as cyber fallout spreads - Daily Voice Of Asia",
+      "Yotpo hack: Kmart latest Australian retailer exposed in global cyberattack - 7NEWS"
     ],
     "cyber_ot": [
       "'Of extreme gravity': Hacked freezers in Europe expose a blind spot in America's food, blood, and medicine supply - Fortune",
@@ -752,15 +744,15 @@
     "food_recall": [
       "Flower Foods Recalling Multiple Bread Products Sold At Target, Walmart For Potential Aluminum Fragments - WRFA-LP 107.9 FM",
       "Food recalls in Kansas you may have missed: Fudge, granola, cereals and veggies - Wichita Eagle",
-      "Flowers Foods Recalls 36 Breads in 12 States Over Aluminum - Daily Voice Of Asia"
+      "CONSUMER ALERT: Sliced Bread Recalled at Regional Grocers Over Possible Aluminum Fragments - NYVT Media"
     ],
     "fuel_au": [
       "‘Work with us’: Coles makes rare plea to curb Christmas grocery shopping - News24"
     ],
     "gulf_strikes": [
       "Yemen's Houthis claim attacks on Riyadh landmark, Jeddah port, other Saudi facilities - China Daily",
-      "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies - Al Jazeera",
       "Saudi-led coalition says it intercepted two Houthi drones targeting Riyadh - Anadolu Ajansı",
+      "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies - Al Jazeera",
       "Saudi economy reckons with impact of war as Houthis attack landmark towers - Reuters",
       "Houthis Claim Five Attacks on Saudi Pipeline, Jeddah Port, Riyadh - The Defense Post"
     ],
@@ -770,7 +762,7 @@
       "Dr. Siegel on measles comeback, mystery illness outbreak on cruise ship - Fox News"
     ],
     "masscas": [
-      "Navy medics’ large-scale trial of potential future sea-going hospital facilities - Royal Navy",
+      "Navy medics’ large-scale trial of potential future sea-going hospital facility - Royal Navy",
       "Blanchfield Army Community Hospital Celebrates 2026 Highlights - Clarksville Online",
       "Prowers County Board of Commissioners meeting of December 15, 2026 - The Prowers Journal"
     ],
@@ -798,6 +790,7 @@
       "Andy Sullivan: Against the Grain - Beech Tree News"
     ],
     "ru_signals": [
+      "Oreshnik, Yars & nuclear drills! Russia build-up sends chill through Europe as Belarus warns NATO - WION",
       "Lukashenko says Belarus 'ready' to work towards Ukraine war end - Times of Suriname"
     ],
     "sahealth": [
@@ -852,7 +845,7 @@
       "yes": 0.9
     },
     {
-      "d24h": -0.3,
+      "d24h": -1.4,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 4.8
     },
@@ -867,7 +860,7 @@
       "yes": 0.6
     },
     {
-      "d24h": -0.4,
+      "d24h": -0.5,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
       "yes": 2.1
     },
@@ -882,7 +875,7 @@
       "yes": 0.8
     },
     {
-      "d24h": -0.2,
+      "d24h": 0.0,
       "q": "Will China invade Taiwan by June 30, 2027?",
       "yes": 4.3
     },
@@ -917,9 +910,9 @@
       "yes": 1.2
     },
     {
-      "d24h": 3.5,
+      "d24h": 4.0,
       "q": "Will Russia invade another country by December 31, 2027?",
-      "yes": 18.0
+      "yes": 18.5
     },
     {
       "d24h": 0.0,
@@ -927,7 +920,7 @@
       "yes": 2.1
     },
     {
-      "d24h": 0.2,
+      "d24h": 0.0,
       "q": "Will Russia test a nuclear weapon by December 31 2026?",
       "yes": 0.7
     },
@@ -942,9 +935,9 @@
       "yes": 22.0
     },
     {
-      "d24h": 0.2,
+      "d24h": 0.1,
       "q": "Will Nick Stewart attend a US x Iran diplomatic meeting by December 31, 2026?",
-      "yes": 3.2
+      "yes": 3.1
     },
     {
       "d24h": 0.0,
@@ -959,7 +952,7 @@
     {
       "d24h": null,
       "q": "Will the U.S. invade Iran by January 31, 2027?",
-      "yes": 4.3
+      "yes": 4.2
     }
   ],
   "quakes_m6_24h": [
@@ -1222,9 +1215,19 @@
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [
+        "State signalling"
+      ],
       "key": "russia",
-      "score": 0,
-      "trend": "steady"
+      "lit": [
+        {
+          "detail": "Oreshnik, Yars & nuclear drills! Russia build-up sends chill through Europe as Belarus warns NATO",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)"
+        }
+      ],
+      "score": 5,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1308,7 +1311,7 @@
           "name": "Reports of state hackers / pre-positioning / wipers"
         },
         {
-          "detail": "Cyberattack compromises 11,600 files at Australia’s Queensland Justice Department",
+          "detail": "Yotpo hack: Kmart latest Australian retailer exposed in global cyberattack",
           "name": "Major Australian cyber incident reported"
         }
       ],
@@ -1332,7 +1335,7 @@
           "name": "Exploited flaws across unusually many vendors at once"
         },
         {
-          "detail": "AI-Powered Hackers Breach US Justice Department Via Critical Microsoft NemesIIS Vulnerability",
+          "detail": "Banks Face Wave of AI-Powered Cyberattacks Suspected to Be Linked to China and State-Sponsored Hackers",
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
@@ -1355,8 +1358,8 @@
   "sectors_relative_5d": {
     "defence_au": 6.23,
     "defence_eu": -1.12,
-    "defence_us": -4.73,
-    "pandemic": -0.56
+    "defence_us": -4.62,
+    "pandemic": -0.49
   },
   "space_weather": {
     "g_forecast": 1,
@@ -1365,7 +1368,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-18 20:14:00"
+    "stamp": "2026-12-18 20:27:00"
   },
   "status_pages": [
     {
@@ -1388,9 +1391,9 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
-    "Optus": 0.0,
+    "Optus": 2.1,
     "TPG": 0.0,
-    "Telstra": 0.0,
+    "Telstra": 0.3,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
