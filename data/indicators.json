@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T02:18:00Z",
+  "generated_at": "2026-12-18T02:32:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -205,25 +205,14 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
-      "domains": [
-        "Markets"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
+      "domains": [],
       "key": "taiwan",
-      "lit": [
-        {
-          "detail": "Australian defence stocks +7.4% vs market over 5 days",
-          "domain": "Markets",
-          "id": "def",
-          "name": "Defence stocks outperforming (US / Australia)",
-          "short": "Defence stocks outperforming",
-          "weight": 5
-        }
-      ],
+      "lit": [],
       "name": "Taiwan Strait / South China Sea crisis",
       "sa_impact": "Trade and fuel: most of Australia's refined fuel and many goods pass the South China Sea. A blockade would disrupt fuel, medicines and electronics within weeks; Australian forces could be drawn in.",
-      "score": 5,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Maritime",
@@ -284,6 +273,12 @@
           "id": "blood",
           "name": "Military blood drives / field hospitals (China / Taiwan)",
           "weight": 10
+        },
+        {
+          "domain": "Markets",
+          "id": "def",
+          "name": "Defence stocks outperforming (US / Australia)",
+          "weight": 5
         },
         {
           "domain": "Cyber",
@@ -552,11 +547,10 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (cyber and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
       "domains": [
-        "Cyber",
-        "Undersea cables"
+        "Cyber"
       ],
       "key": "ausinfra",
       "lit": [
@@ -567,20 +561,12 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 15
-        },
-        {
-          "detail": "Hong Kong vessel OOCL BEIJING ~211 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Foreign vessel loitering over Australian cable corridors",
-          "short": "Foreign vessel loitering over…",
-          "weight": 20
         }
       ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 35,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Communications",
@@ -611,6 +597,12 @@
           "id": "masscas",
           "name": "Mass casualty / Code Brown declared in Australia",
           "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Foreign vessel loitering over Australian cable corridors",
+          "weight": 20
         },
         {
           "domain": "Undersea cables",
@@ -666,7 +658,7 @@
           "weight": 20
         },
         {
-          "detail": "Tumbler Ridge shooter discussed chemical weapons with ChatGPT months before deadly attack",
+          "detail": "US Imposes Additional Sanctions And Export Control Restrictions On Russia In Connection With UK Nerve Agent Attack",
           "domain": "Chemical weapons",
           "id": "chem",
           "name": "Chemical / nerve-agent attack or mass poisoning reported",
