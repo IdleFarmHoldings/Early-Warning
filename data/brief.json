@@ -34,15 +34,23 @@
       "confirmed": false,
       "first_seen": "2026-12-17T22:14:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T06:00:00Z",
+      "last_seen": "2026-12-18T06:15:00Z",
       "name": "Alliance Airlines",
       "title": "Alliance Airlines staff and commercial data stolen in cyber attack"
+    },
+    {
+      "confirmed": true,
+      "first_seen": "2026-12-18T06:00:00Z",
+      "kind": "news",
+      "last_seen": "2026-12-18T06:15:00Z",
+      "name": "Australian Shares Close Higher",
+      "title": "Australian Shares Close Higher; AMP Bank Discloses Data Breach"
     },
     {
       "confirmed": false,
       "first_seen": "2026-12-17T19:42:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T06:00:00Z",
+      "last_seen": "2026-12-18T06:15:00Z",
       "name": "Coles",
       "title": "Australia's first known AI-assisted hack hit Coles harder than reported"
     },
@@ -50,7 +58,7 @@
       "confirmed": false,
       "first_seen": "2026-12-17T00:30:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T06:00:00Z",
+      "last_seen": "2026-12-18T06:15:00Z",
       "name": "Corrective Services NSW",
       "title": "Corrective Services NSW visitor system impacted by data breach, major incident declared"
     },
@@ -58,7 +66,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T06:00:00Z",
+      "last_seen": "2026-12-18T06:15:00Z",
       "name": "NAB",
       "title": "NAB customers face online banking disruptions one week after cyber attack"
     },
@@ -66,7 +74,7 @@
       "confirmed": true,
       "first_seen": "2026-12-17T20:02:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T06:00:00Z",
+      "last_seen": "2026-12-18T06:15:00Z",
       "name": "Virgin Australia",
       "title": "Virgin Australia says customers not affected by recent data breach"
     },
@@ -74,17 +82,9 @@
       "confirmed": true,
       "first_seen": "2026-12-13T02:29:00Z",
       "kind": "news",
-      "last_seen": "2026-12-18T06:00:00Z",
+      "last_seen": "2026-12-18T06:15:00Z",
       "name": "Woolies",
       "title": "Woolies cyberattack puts ASX bosses on notice ahead of earnings season"
-    },
-    {
-      "confirmed": true,
-      "first_seen": "2026-12-18T06:00:00Z",
-      "kind": "news",
-      "last_seen": "2026-12-18T06:00:00Z",
-      "name": "Australian Shares Close Higher",
-      "title": "Australian Shares Close Higher; AMP Bank Discloses Data Breach"
     },
     {
       "confirmed": false,
@@ -308,8 +308,8 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -402,21 +402,19 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {
-    "maritime": "TimeoutError: "
-  },
+  "failed_sources": {},
   "gdacs_orange_red": [
     "Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam"
   ],
-  "generated_at": "2026-12-18T06:00:00Z",
+  "generated_at": "2026-12-18T06:15:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 63,
-    "Black Sea": null,
-    "Israel & Eastern Mediterranean": 9,
-    "Korea": 2,
-    "Persian Gulf": 12,
+    "Baltic / Kaliningrad": 24,
+    "Black Sea": 9,
+    "Israel & Eastern Mediterranean": 7,
+    "Korea": 0,
+    "Persian Gulf": 5,
     "South Australia": 0,
-    "Sydney / NSW": 1,
+    "Sydney / NSW": 0,
     "Taiwan Strait": 1
   },
   "incidents": [
@@ -424,13 +422,33 @@
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
-        "National Australia Bank faces 2nd outage in 9 days",
-        "NAB resolves alarming internet banking outage",
-        "JPM Notes Rising AI-Driven Cyberattack Threats; Earnings Downside Risks of HSBC and STANCHART Reflected; CN Banks Preferred Over HK Banks"
+        "Australian banks face $20b capital hit under cyberattack stress test scenario",
+        "Australian Shares Close Higher; AMP Bank Discloses Data Breach",
+        "National Australia Bank faces 2nd outage in 9 days"
       ],
       "needs_confirming": true,
       "severity": "Warning",
       "target": "Banking & payments"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "‘Dangerous incentive’: Ex-Optus CMO warns firms are waiting days to disclose cyberattacks"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Phone & internet networks"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "What’s the latest update on the Woolworths cyber-attack? And is Coles going to cope with a Christmas rush?"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Supermarkets & food"
     },
     {
       "attack_reported": true,
@@ -447,11 +465,91 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "Government urges Australians to avoid Christmas panic buying amid cyberattack concerns"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Government"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "Virgin Australia says customers not affected by recent data breach"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Virgin Australia"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Behind Australia's cyber attacks, a hidden battle is playing out"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Behind Australia's"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "What is Yotpo? The platform hit by a cyberattack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "What"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "The Chinese AI weapon supercharging cyber attacks"
       ],
       "needs_confirming": false,
       "severity": "Info",
       "target": "The Chinese AI"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Data breach contained: union"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Data"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Major loan platform used by brokers taken down in cyber incident"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Major"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "US State Department Takes Systems Offline After Possible Breach, Weeks After Payment Platform Hack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "US State Department"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Experts: States Should Brace for AI Cyber Attack Crisis"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Experts"
     },
     {
       "attack_reported": true,
@@ -474,16 +572,6 @@
       "target": "Withdraw"
     },
     {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "U.S. Justice Department investigates data breach following NemesIIS cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Other services"
-    },
-    {
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
@@ -495,8 +583,8 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 1.3,
-    "Iran": 0.2,
+    "China": 1.4,
+    "Iran": 0.5,
     "Israel": 0.3,
     "Russia": 0.0,
     "South Korea": 0.0,
@@ -517,6 +605,7 @@
       "Strong Wind Warning for coastal waters between Murray Mouth and SA-VIC Border and for Gulf St Vincent for 19 December",
       "Extreme Fire Weather Warning for Upper South East fire district for 18 December",
       "Cancellation of Fire Weather Warning for Riverland fire district for 18 December",
+      "Extreme Fire Weather Warning for West Coast, Eastern Eyre Peninsula, Mid North, Mount Lofty Ranges, Yorke Peninsula and Upper South East fire districts for 19 D",
       "Severe heatwave warning for South Australia"
     ],
     "cable_watch": [
@@ -531,16 +620,16 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 18,
+    "fires_active": 20,
     "fuel": {
       "brent_aud": 135.4,
-      "change_pct": 1.5,
+      "change_pct": 1.4,
       "pump_cents": 1,
       "week_ago_aud": 133.5
     },
-    "grid_demand_fall_pct": -10.6,
-    "grid_demand_mw": 691,
-    "grid_demand_usual_mw": 1375,
+    "grid_demand_fall_pct": -10.3,
+    "grid_demand_mw": 762,
+    "grid_demand_usual_mw": 1489,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -581,7 +670,7 @@
       "EASTERN ROAD, None: RD_CLOSURE",
       "MORGAN VALE ROAD, None: RD_CLOSURE"
     ],
-    "rooftop_pv_mw": 1908,
+    "rooftop_pv_mw": 2074,
     "sawater_news": [],
     "watch_and_act": [
       "Watch and Act:Bushfire ALAWOONA - Prepare to Leave"
@@ -590,18 +679,18 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 1.23,
-      "price": 0.6471
+      "change_pct": 1.31,
+      "price": 0.6476
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.48,
-      "price": 87.44
+      "change_pct": -2.46,
+      "price": 87.45
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.13,
-      "price": 3692.5
+      "change_pct": -1.18,
+      "price": 3690.7
     },
     "VIX": {
       "big_move": false,
@@ -646,6 +735,11 @@
       "Will FLL flights be back to normal Friday? What Fort Lauderdale travelers should do after the flooding - Nacionale",
       "Ground stop at Fort Lauderdale-Hollywood International Airport lifted, delays expected - WPLG Local 10"
     ],
+    "bank_outage": [
+      "NAB resolves alarming internet banking outage - News24",
+      "NAB customers face online banking disruptions one week after cyber attack - Yahoo Finance Australia",
+      "Banking chaos: NAB says digital services back online after morning outage - 7NEWS"
+    ],
     "blood": [
       "Governor Gianforte Encourages Montanans To Give the Lifesaving Gift of Blood Donation - State of Montana Newsroom (.gov)",
       "Operations may be cancelled because of 'critically low' supplies of blood - Kent Live",
@@ -657,8 +751,8 @@
       "Woolies cyberattack puts ASX bosses on notice ahead of earnings season - Capital Brief"
     ],
     "breach_au": [
-      "Australia's first known AI-assisted hack hit Coles harder than reported - ABC News & Headlines – Australian Broadcasting Corporation",
       "NAB customers face online banking disruptions one week after cyber attack - Yahoo Finance Australia",
+      "Australia's first known AI-assisted hack hit Coles harder than reported - ABC News & Headlines – Australian Broadcasting Corporation",
       "NAB resolves alarming internet banking outage - News24"
     ],
     "cables": [
@@ -681,6 +775,11 @@
       "FBI warns of North Korean cyber campaign targeting crypto workers - Ticker News",
       "FBI Warns Hackers Accessed Confidential Quantum Research - ForkLog"
     ],
+    "cyber_au": [
+      "Australia's first known AI-assisted hack hit Coles harder than reported - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Government urges Australians to avoid Christmas panic buying amid cyberattack concerns - Neos Kosmos",
+      "Virgin Australia says customers not affected by recent data breach - HR Leader"
+    ],
     "cyber_ot": [
       "'Of extreme gravity': Hacked freezers in Europe expose a blind spot in America's food, blood, and medicine supply - Fortune",
       "Tens of thousands of UK fridges secured from hackers in secret nationwide operation - BBC",
@@ -691,15 +790,25 @@
       "Iran-Linked Hackers Target Israeli Defense-Linked Firm With RandReaper UEFI Wiper - Cyber Press",
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET"
     ],
+    "cyber_supply": [
+      "CVE-2026-142119: Critical ONLYOFFICE RCE Vulnerability - SOC Prime",
+      "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data - The Hacker News",
+      "Cisco Warns of Actively Exploited Critical Firewall Flaw - DIGIT.FYI"
+    ],
     "deepfake": [
       "Video of Trump bashing Macron at G20 is deepfake - AFP Fact Check",
       "Ministry of External Affairs Debunks AI-Generated Fake Claims on 'Trump's Trust in Modi' Viral Posts - The Sentinel - of this Land, for its People",
-      "European Central Bank: Rates up 25 bps as persistent energy costs lift inflation projections - TradingView"
+      "Communications minister faces calls for his resignation over AI-generated policy blunder - EWN"
     ],
     "dieoff": [
+      "Marine mystery: PNP, PCG probe mass deaths of sea turtles in Romblon - Manila Bulletin",
       "PNP probes illegal fishing amid mass turtle deaths in Romblon - GMA Network",
-      "Halloween: Six most haunted castles in Scotland with spooky tales from the past - ScottishNews.com",
-      "What killed 159 pawikans in Romblon? - Manila Bulletin"
+      "Halloween: Six most haunted castles in Scotland with spooky tales from the past - ScottishNews.com"
+    ],
+    "flash": [
+      "New Age Exploration Requests Trading Halt Ahead of Material Capital Raise Announcement - Kalkine",
+      "Augustus Minerals Enters Trading Halt Ahead of Material Capital Raising on 18 December 2026 - Kalkine",
+      "South Korea's No. 1 Farm Machinery Maker Daedong Falls Into Court Hands: ₩56.3 Billion Rights Offering Withdrawn, Trading Halted - finance.biggo.com"
     ],
     "food_recall": [
       "There’s a Massive Bread Recall—Here’s a Full List of Impacted Products - Good Housekeeping",
@@ -711,6 +820,13 @@
       "Shelf gaps to continue for some days: Australia warns against panic buying after supermarket hack - RTL Today",
       "Housing shortage could trigger quick price rebound - https://newsreel.com.au/"
     ],
+    "gulf_strikes": [
+      "Saudi-led coalition says it intercepted two Houthi drones targeting Riyadh - Anadolu Ajansı",
+      "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies - Al Jazeera",
+      "Yemen's Houthis claim attacks on Riyadh landmark, Jeddah port, other Saudi facilities - China Daily",
+      "Houthi Threats Cut Ships Waiting Off Jeddah Port by 40%, but the Port Keeps Working - Hellenic Shipping News",
+      "Houthis Claim Five Attacks on Saudi Pipeline, Jeddah Port, Riyadh - The Defense Post"
+    ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
       "Perez Hilton hospitalised with mystery illness - The Australian",
@@ -718,11 +834,16 @@
     ],
     "masscas": [
       "Ho, ho, whoa. Enjoy the holidays, but watch out for these injuries and illnesses - AAMC",
-      "Nighttime drama at a Plzeň boarding school: 11 students hospitalized as emergency crews declare a mass-casualty incident - www.aktu.news",
-      "'No One Will Be the Same After This' : Journalists Are Barred From Gaza. Foreign Doctors Are Telling Its Story - Haaretz"
+      "'No One Will Be the Same After This' : Journalists Are Barred From Gaza. Foreign Doctors Are Telling Its Story - Haaretz",
+      "Nighttime drama at a Plzeň boarding school: 11 students hospitalized as emergency crews declare a mass-casualty incident - www.aktu.news"
     ],
     "medexport": [
       "Zimbabwe consults lithium miners on processing progress as January concentrate export ban nears - IntelliNews"
+    ],
+    "mobilisation": [
+      "Government changed the rules for reserving employees from mobilization: quotas are being reduced from 100% - Українські Національні Новини (УНН)",
+      "A woman was mobilized to the Armed Forces of Ukraine through recruiting but did not receive 50,000 UAH from the community: why the court denied the payment - Судово-юридична газета",
+      "Iraq seizes three warehouses of drones and weapons on the outskirts of Baghdad - جريدة القدس"
     ],
     "murray": [
       "River Murray in strong position to meet summer water demands - Shepparton News"
@@ -730,7 +851,7 @@
     "national_outage": [
       "Nigeria suffers nationwide blackout after grid collapses twice in 24 hours - Al Jazeera",
       "Nigeria blackouts: National grid collapse leaves millions without power - BBC",
-      "Nigeria hit by nationwide blackout after power grid collapse - Island.lk"
+      "Second Grid Collapse in 24 Hours Raises Sabotage Fears — NISO - Real Broadcasting Network"
     ],
     "outage_au": [
       "NAB resolves alarming internet banking outage - News24",
@@ -738,13 +859,18 @@
       "NAB hit by new outage, says no link to recent cyber attacks - Ticker News"
     ],
     "reservists": [
+      "Reserve Reinforcement Act: Bundestag votes to end the “double voluntarism” system - Table.Briefings",
       "Faces Of The IDF: Behind The Uniform - i24NEWS",
-      "Germany passes law introducing mandatory training for reservists - Yahoo",
-      "Defense ministry explains Taiwan new reserve training schedule - Taiwan News"
+      "Germany passes law introducing mandatory training for reservists - Yahoo"
     ],
     "ru_signals": [
       "Russia flaunts Yars nuclear drills in Siberia to mask battlefield failures in Ukraine — ISW - The New Voice of Ukraine",
       "Lukashenko says Belarus 'ready' to work towards Ukraine war end, slams West - Bangladesh Sangbad Sangstha (BSS)"
+    ],
+    "sahealth": [
+      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
+      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
+      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
       "One month on, local MP wants answers on major power outage - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -754,12 +880,12 @@
     "scams": [
       "Can Australia’s digital ID rollout help businesses hold less customer data? - Biometric Update",
       "Fireblocks Says It Averted Over US$500 Million in Crypto Losses in 3 Months - Fintech Singapore",
-      "MoneyGram Uses Crossmint Infrastructure to Deliver Remittances in USDC - Fintech Singapore"
+      "MAS and FinDev Canada to Boost Climate Investment in Asia - Fintech Singapore"
     ],
     "scams_au": [
       "Scammers use teen's cancer videos for fake fundraiser - ABC News & Headlines – Australian Broadcasting Corporation",
-      "“Your WhatsApp Account Is Suspended, Verify Now”: How scammers use fake alerts after major outages and how - The Economic Times",
-      "Last-Minute Christmas Shopping Scams: How to Spot an AI-Built Fake Store Before You Pay - The Original PC Doctor"
+      "The text messages every Aussie needs to ignore after your data was leaked by Woolworths and Australia Post - Daily Mail",
+      "“Your WhatsApp Account Is Suspended, Verify Now”: How scammers use fake alerts after major outages and how - The Economic Times"
     ],
     "shipping_attacks": [
       "Oil prices surge 4% as Iran escalates attacks on Middle East tankers - CNBC",
@@ -778,7 +904,7 @@
   },
   "prediction_markets": [
     {
-      "d24h": 0.0,
+      "d24h": -0.1,
       "q": "Will the U.S. invade Iran before 2027?",
       "yes": 1.6
     },
@@ -788,7 +914,7 @@
       "yes": 0.4
     },
     {
-      "d24h": 0.6,
+      "d24h": 0.7,
       "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
       "yes": 1.4
     },
@@ -808,9 +934,9 @@
       "yes": 0.6
     },
     {
-      "d24h": 0.2,
+      "d24h": -0.3,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
-      "yes": 2.3
+      "yes": 2.2
     },
     {
       "d24h": 0.1,
@@ -818,12 +944,12 @@
       "yes": 0.4
     },
     {
-      "d24h": 0.1,
+      "d24h": 0.2,
       "q": "Will Russia invade another country in 2026?",
-      "yes": 0.8
+      "yes": 0.9
     },
     {
-      "d24h": -0.4,
+      "d24h": -0.2,
       "q": "Will China invade Taiwan by June 30, 2027?",
       "yes": 4.3
     },
@@ -853,9 +979,9 @@
       "yes": 0.5
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 1.4
+      "yes": 1.3
     },
     {
       "d24h": -1.0,
@@ -868,7 +994,7 @@
       "yes": 2.1
     },
     {
-      "d24h": 0.1,
+      "d24h": 0.2,
       "q": "Will Russia test a nuclear weapon by December 31 2026?",
       "yes": 0.7
     },
@@ -895,11 +1021,20 @@
     {
       "d24h": null,
       "q": "Will the U.S. invade Iran by January 31, 2027?",
-      "yes": 4.2
+      "yes": 4.0
     }
   ],
   "quakes_m6_24h": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-18T06:15:00Z",
+      "channels": [
+        "proactive"
+      ],
+      "confirmed": true,
+      "message": "Extreme Fire Weather Warning for West Coast, Eastern Eyre Peninsula, Mid North, Mount Lofty Ranges, Yorke Peni",
+      "title": "Bureau warning for our area"
+    },
     {
       "at": "2026-12-18T05:46:00Z",
       "channels": [
@@ -1082,15 +1217,6 @@
       "confirmed": null,
       "message": "Woolworths says its online shopping, hit by hackers, won't be back until the new year, and some store shelves ",
       "title": "Woolworths: online shopping down until 2027"
-    },
-    {
-      "at": "2026-12-16T18:09:00Z",
-      "channels": [
-        "proactive"
-      ],
-      "confirmed": true,
-      "message": "Severe heatwave warning for South Australia. Check bom.gov.au/sa/warnings for the detail and timing, and secur",
-      "title": "Bureau warning for our area"
     }
   ],
   "scenarios": [
@@ -1149,20 +1275,25 @@
       "trend": "steady"
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (state signalling and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe",
       "domains": [
-        "State signalling"
+        "State signalling",
+        "Undersea cables"
       ],
       "key": "russia",
       "lit": [
         {
           "detail": "Russia flaunts Yars nuclear drills in Siberia to mask battlefield failures in Ukraine — ISW",
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)"
+        },
+        {
+          "detail": "Hong Kong vessel AAI PRELUDE ~131 min",
+          "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
-      "score": 5,
-      "trend": "steady"
+      "score": 15,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1214,8 +1345,9 @@
     },
     {
       "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (edge-device exploitation, exploited vulnerabilities, official alerts, ransomware and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge ",
+      "convergence": "Signs are converging across 6 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts, ransomware and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by q",
       "domains": [
+        "Australian incidents",
         "Edge-device exploitation",
         "Exploited vulnerabilities",
         "Official alerts",
@@ -1243,10 +1375,14 @@
         {
           "detail": "Iran-Linked Hackers Target Israel With UEFI Wiper",
           "name": "Reports of state hackers / pre-positioning / wipers"
+        },
+        {
+          "detail": "Australia's first known AI-assisted hack hit Coles harder than reported",
+          "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 60,
-      "trend": "down"
+      "score": 70,
+      "trend": "up"
     },
     {
       "band": "Elevated",
@@ -1288,7 +1424,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-18 06:02:00"
+    "stamp": "2026-12-18 06:19:00"
   },
   "status_pages": [
     {
@@ -1310,10 +1446,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": 1.0,
-    "TPG": 0.1,
-    "Telstra": 0.2,
+    "Aussie Broadband": 0.1,
+    "Optus": 4.2,
+    "TPG": 0.2,
+    "Telstra": 1.3,
     "Vodafone": 5.0
   },
   "us_departure_orders": [
