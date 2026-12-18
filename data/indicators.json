@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:55:00Z",
+  "generated_at": "2026-12-18T21:02:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -386,10 +386,11 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (state signalling and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "State signalling"
+        "State signalling",
+        "Undersea cables"
       ],
       "key": "russia",
       "lit": [
@@ -400,12 +401,20 @@
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
           "short": "Russian signalling",
           "weight": 5
+        },
+        {
+          "detail": "Hong Kong vessel AAI PRELUDE ~392 min",
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Russian / Chinese vessels loitering over Baltic cables",
+          "short": "Russian / Chinese vessels loitering…",
+          "weight": 10
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 5,
-      "trend": "steady",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -471,12 +480,6 @@
           "domain": "Cyber",
           "id": "cyber",
           "name": "Russian wiper / Sandworm activity reports",
-          "weight": 10
-        },
-        {
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Russian / Chinese vessels loitering over Baltic cables",
           "weight": 10
         },
         {
@@ -721,12 +724,13 @@
     },
     {
       "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
+      "convergence": "Signs are converging across 6 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts, ransomware and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
         "Exploited vulnerabilities",
         "Official alerts",
+        "Ransomware",
         "State actors"
       ],
       "key": "cyber",
@@ -746,6 +750,14 @@
           "name": "Several VPN / firewall flaws exploited this week",
           "short": "Several VPN / firewall flaws exploited…",
           "weight": 15
+        },
+        {
+          "detail": "ransom au ratio = 2.67",
+          "domain": "Ransomware",
+          "id": "ransom",
+          "name": "Australian ransomware victims above normal",
+          "short": "Australian ransomware victims above…",
+          "weight": 10
         },
         {
           "detail": "Cyber preparedness checklists for organisations - Cyber.gov.au",
@@ -774,8 +786,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 60,
-      "trend": "down",
+      "score": 70,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -788,12 +800,6 @@
           "id": "ics",
           "name": "Spike in scanning of industrial-control systems",
           "weight": 15
-        },
-        {
-          "domain": "Ransomware",
-          "id": "ransom",
-          "name": "Australian ransomware victims above normal",
-          "weight": 10
         },
         {
           "domain": "Communications",
