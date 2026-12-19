@@ -1,11 +1,12 @@
 {
-  "generated_at": "2026-12-19T19:28:00Z",
+  "generated_at": "2026-12-19T19:43:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (roads and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (hospitals, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
+        "Hospitals",
         "Roads",
         "Weather"
       ],
@@ -26,11 +27,19 @@
           "name": "Fire, flood or storm road closures in SA",
           "short": "Fire, flood or storm road closures in SA",
           "weight": 10
+        },
+        {
+          "detail": "Lyell McEwin; Modbury; Queen Elizabeth",
+          "domain": "Hospitals",
+          "id": "ed",
+          "name": "Three or more Adelaide emergency departments 'very busy'",
+          "short": "Three or more Adelaide emergency…",
+          "weight": 10
         }
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 25,
+      "score": 35,
       "trend": "up",
       "unlit": [
         {
@@ -67,12 +76,6 @@
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
-          "weight": 10
-        },
-        {
-          "domain": "Hospitals",
-          "id": "ed",
-          "name": "Three or more Adelaide emergency departments 'very busy'",
           "weight": 10
         },
         {
@@ -392,7 +395,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~267 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~282 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
@@ -641,9 +644,10 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "convergence": "Two different kinds of sign are showing together (health and hospitals). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
       "domains": [
-        "Health"
+        "Health",
+        "Hospitals"
       ],
       "key": "bio",
       "lit": [
@@ -654,12 +658,20 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)",
           "short": "WHO outbreak report",
           "weight": 15
+        },
+        {
+          "detail": "Lyell McEwin; Modbury; Queen Elizabeth",
+          "domain": "Hospitals",
+          "id": "ed",
+          "name": "Three or more Adelaide emergency departments 'very busy'",
+          "short": "Adelaide EDs very busy",
+          "weight": 10
         }
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 15,
-      "trend": "steady",
+      "score": 25,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Health",
@@ -701,12 +713,6 @@
           "domain": "Health",
           "id": "dieoff",
           "name": "Unexplained mass deaths or animal die-offs",
-          "weight": 10
-        },
-        {
-          "domain": "Hospitals",
-          "id": "ed",
-          "name": "Three or more Adelaide emergency departments 'very busy'",
           "weight": 10
         }
       ],
