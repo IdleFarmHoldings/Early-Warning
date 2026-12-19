@@ -1,25 +1,16 @@
 {
-  "generated_at": "2026-12-19T07:16:00Z",
+  "generated_at": "2026-12-19T07:23:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (bushfire, fire weather and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
+      "convergence": "Two different kinds of sign are showing together (fire weather and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
       "domains": [
-        "Bushfire",
         "Fire weather",
         "Weather"
       ],
       "key": "local",
       "lit": [
-        {
-          "detail": "Watch and Act:Bushfire BRIMBAGO - Leave now if not prepared",
-          "domain": "Bushfire",
-          "id": "wa",
-          "name": "CFS Watch and Act in SA",
-          "short": "CFS Watch and Act in SA",
-          "weight": 10
-        },
         {
           "detail": "Mount Lofty Ranges: Extreme",
           "domain": "Fire weather",
@@ -47,14 +38,20 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 55,
-      "trend": "steady",
+      "score": 45,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
           "id": "ew",
           "name": "CFS Emergency Warning in SA",
           "weight": 25
+        },
+        {
+          "domain": "Bushfire",
+          "id": "wa",
+          "name": "CFS Watch and Act in SA",
+          "weight": 10
         },
         {
           "domain": "Power grid",
@@ -498,15 +495,26 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [],
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and forecast markets jump on nuclear use.",
+      "domains": [
+        "Mobilisation"
+      ],
       "key": "nuclear",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "US introduces automatic military draft registration for millions of young men",
+          "domain": "Mobilisation",
+          "id": "mob",
+          "name": "Mobilisation reports (any major power)",
+          "short": "Mobilisation reports",
+          "weight": 15
+        }
+      ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 0,
-      "trend": "down",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -543,12 +551,6 @@
           "id": "gold",
           "name": "Gold up 4%+ in a day",
           "weight": 10
-        },
-        {
-          "domain": "Mobilisation",
-          "id": "mob",
-          "name": "Mobilisation reports (any major power)",
-          "weight": 15
         },
         {
           "domain": "Prediction markets",
