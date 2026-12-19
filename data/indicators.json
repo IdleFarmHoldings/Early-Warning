@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:00:00Z",
+  "generated_at": "2026-12-19T15:08:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -716,12 +716,13 @@
     },
     {
       "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
+      "convergence": "Signs are converging across 6 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts, ransomware and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
         "Exploited vulnerabilities",
         "Official alerts",
+        "Ransomware",
         "State actors"
       ],
       "key": "cyber",
@@ -741,6 +742,14 @@
           "name": "Several VPN / firewall flaws exploited this week",
           "short": "Several VPN / firewall flaws exploited…",
           "weight": 15
+        },
+        {
+          "detail": "ransom au ratio = 3.0",
+          "domain": "Ransomware",
+          "id": "ransom",
+          "name": "Australian ransomware victims above normal",
+          "short": "Australian ransomware victims above…",
+          "weight": 10
         },
         {
           "detail": "Cyber preparedness checklists for organisations - Cyber.gov.au",
@@ -769,8 +778,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 60,
-      "trend": "down",
+      "score": 70,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -783,12 +792,6 @@
           "id": "ics",
           "name": "Spike in scanning of industrial-control systems",
           "weight": 15
-        },
-        {
-          "domain": "Ransomware",
-          "id": "ransom",
-          "name": "Australian ransomware victims above normal",
-          "weight": 10
         },
         {
           "domain": "Communications",
@@ -812,13 +815,15 @@
       "why": "Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, edge-device exploitation, fraud waves and mass exploitation). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: deepfakes of leaders or fake official alerts, flash crash or exchange trading halt and market fear index jumps 25%+ in a day.",
+      "band": "High",
+      "convergence": "Signs are converging across 6 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, fraud waves, mass exploitation and synthetic media). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: flash crash or exchange trading halt, market fear index jumps 25%+ in a day and phone / internet carrier outage.",
       "domains": [
         "AI-enabled hacking",
+        "Cloud services",
         "Edge-device exploitation",
         "Fraud waves",
-        "Mass exploitation"
+        "Mass exploitation",
+        "Synthetic media"
       ],
       "key": "ai",
       "lit": [
@@ -839,6 +844,22 @@
           "weight": 15
         },
         {
+          "detail": "Did AI-generated attack ads backfire on candidates using them in the 2026 midterms?",
+          "domain": "Synthetic media",
+          "id": "deepfake",
+          "name": "Deepfakes of leaders or fake official alerts",
+          "short": "Deepfakes of leaders or fake official…",
+          "weight": 15
+        },
+        {
+          "detail": "Microsoft's Own Security Scan Triggered Major Azure Outage Across Multiple Regions",
+          "domain": "Cloud services",
+          "id": "cloud",
+          "name": "Major cloud or AI service outage",
+          "short": "Major cloud or AI service outage",
+          "weight": 10
+        },
+        {
           "detail": "AI voice cloning scams threaten Canadians as fraudsters exploit familiar voices",
           "domain": "Fraud waves",
           "id": "scams",
@@ -857,15 +878,9 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 45,
-      "trend": "down",
+      "score": 70,
+      "trend": "up",
       "unlit": [
-        {
-          "domain": "Synthetic media",
-          "id": "deepfake",
-          "name": "Deepfakes of leaders or fake official alerts",
-          "weight": 15
-        },
         {
           "domain": "Markets",
           "id": "flash",
@@ -876,12 +891,6 @@
           "domain": "Markets",
           "id": "vix",
           "name": "Market fear index jumps 25%+ in a day",
-          "weight": 10
-        },
-        {
-          "domain": "Cloud services",
-          "id": "cloud",
-          "name": "Major cloud or AI service outage",
           "weight": 10
         },
         {
