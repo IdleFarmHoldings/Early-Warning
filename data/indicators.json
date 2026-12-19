@@ -1,17 +1,26 @@
 {
-  "generated_at": "2026-12-19T05:05:00Z",
+  "generated_at": "2026-12-19T05:19:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (fire weather, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
+      "band": "High",
+      "convergence": "Signs are converging across 4 separate areas (bushfire, fire weather, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
       "domains": [
+        "Bushfire",
         "Fire weather",
         "Roads",
         "Weather"
       ],
       "key": "local",
       "lit": [
+        {
+          "detail": "Watch and Act:Bushfire BRIMBAGO - Leave now if not prepared",
+          "domain": "Bushfire",
+          "id": "wa",
+          "name": "CFS Watch and Act in SA",
+          "short": "CFS Watch and Act in SA",
+          "weight": 10
+        },
         {
           "detail": "Mount Lofty Ranges: Extreme",
           "domain": "Fire weather",
@@ -47,20 +56,14 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 55,
-      "trend": "steady",
+      "score": 65,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Bushfire",
           "id": "ew",
           "name": "CFS Emergency Warning in SA",
           "weight": 25
-        },
-        {
-          "domain": "Bushfire",
-          "id": "wa",
-          "name": "CFS Watch and Act in SA",
-          "weight": 10
         },
         {
           "domain": "Power grid",
@@ -390,14 +393,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [
+        "State signalling"
+      ],
       "key": "russia",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "Oreshnik, Yars & nuclear drills! Russia build-up sends chill through Europe as Belarus warns NATO",
+          "domain": "State signalling",
+          "id": "signals",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
+          "short": "Russian signalling",
+          "weight": 5
+        }
+      ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 0,
-      "trend": "down",
+      "score": 5,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -452,12 +466,6 @@
           "id": "blood",
           "name": "Military blood supplies / field hospitals (Russia)",
           "weight": 10
-        },
-        {
-          "domain": "State signalling",
-          "id": "signals",
-          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "weight": 5
         },
         {
           "domain": "Markets",
@@ -819,11 +827,12 @@
     },
     {
       "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, mass exploitation and synthetic media). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: flash crash or exchange trading halt, market fear index jumps 25%+ in a day and phone / internet carrier outage.",
+      "convergence": "Signs are converging across 6 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, fraud waves, mass exploitation and synthetic media). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: flash crash or exchange trading halt, market fear index jumps 25%+ in a day and phone / internet carrier outage.",
       "domains": [
         "AI-enabled hacking",
         "Cloud services",
         "Edge-device exploitation",
+        "Fraud waves",
         "Mass exploitation",
         "Synthetic media"
       ],
@@ -862,6 +871,14 @@
           "weight": 10
         },
         {
+          "detail": "AI voice cloning scams threaten Canadians as fraudsters exploit familiar voices",
+          "domain": "Fraud waves",
+          "id": "scams",
+          "name": "Surge in AI voice-clone / deepfake scams in Australia",
+          "short": "Surge in AI voice-clone / deepfake…",
+          "weight": 5
+        },
+        {
           "detail": "kev edge 7d = 4",
           "domain": "Edge-device exploitation",
           "id": "edge",
@@ -872,8 +889,8 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 65,
-      "trend": "down",
+      "score": 70,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Markets",
@@ -892,12 +909,6 @@
           "id": "tel",
           "name": "Phone / internet carrier outage",
           "weight": 10
-        },
-        {
-          "domain": "Fraud waves",
-          "id": "scams",
-          "name": "Surge in AI voice-clone / deepfake scams in Australia",
-          "weight": 5
         },
         {
           "domain": "Allied infrastructure",
