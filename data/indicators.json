@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T08:51:00Z",
+  "generated_at": "2026-12-20T09:07:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -381,13 +381,22 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (mobilisation and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
       "domains": [
+        "Mobilisation",
         "Undersea cables"
       ],
       "key": "russia",
       "lit": [
+        {
+          "detail": "Germany Makes Reservist Training Mandatory in Russia War Preparations",
+          "domain": "Mobilisation",
+          "id": "mob",
+          "name": "Mobilisation / reservist reports (Russia / NATO)",
+          "short": "Mobilisation / reservist reports",
+          "weight": 15
+        },
         {
           "detail": "Hong Kong vessel AAI PRELUDE ~204 min",
           "domain": "Undersea cables",
@@ -399,8 +408,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 10,
-      "trend": "steady",
+      "score": 25,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -412,12 +421,6 @@
           "domain": "Military air",
           "id": "air",
           "name": "Unusual military air activity (Eastern Europe)",
-          "weight": 15
-        },
-        {
-          "domain": "Mobilisation",
-          "id": "mob",
-          "name": "Mobilisation / reservist reports (Russia / NATO)",
           "weight": 15
         },
         {
@@ -754,7 +757,7 @@
           "weight": 10
         },
         {
-          "detail": "Australia's department for national security hit by cyber attack",
+          "detail": "Cyberattack hits Australia's Home Affairs department",
           "domain": "Australian incidents",
           "id": "au",
           "name": "Major Australian cyber incident reported",
