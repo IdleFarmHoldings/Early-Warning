@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T00:02:00Z",
+  "generated_at": "2026-12-20T00:18:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -392,7 +392,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~51 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~66 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
@@ -403,7 +403,7 @@
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
       "score": 10,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -713,14 +713,14 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and state actors). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
         "Exploited vulnerabilities",
         "Official alerts",
-        "State actors"
+        "Ransomware"
       ],
       "key": "cyber",
       "lit": [
@@ -741,20 +741,20 @@
           "weight": 15
         },
         {
+          "detail": "ransom au ratio = 3.0",
+          "domain": "Ransomware",
+          "id": "ransom",
+          "name": "Australian ransomware victims above normal",
+          "short": "Australian ransomware victims above…",
+          "weight": 10
+        },
+        {
           "detail": "Cyber preparedness checklists for organisations - Cyber.gov.au",
           "domain": "Official alerts",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 10
-        },
-        {
-          "detail": "Iran-Linked Hackers Target Israel With UEFI Wiper",
-          "domain": "State actors",
-          "id": "state",
-          "name": "Reports of state hackers / pre-positioning / wipers",
-          "short": "Reports of state hackers /…",
-          "weight": 15
         },
         {
           "detail": "Australian retailer Kmart apologises after customers hit in cyberattack",
@@ -767,7 +767,7 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 60,
+      "score": 55,
       "trend": "down",
       "unlit": [
         {
@@ -783,10 +783,10 @@
           "weight": 15
         },
         {
-          "domain": "Ransomware",
-          "id": "ransom",
-          "name": "Australian ransomware victims above normal",
-          "weight": 10
+          "domain": "State actors",
+          "id": "state",
+          "name": "Reports of state hackers / pre-positioning / wipers",
+          "weight": 15
         },
         {
           "domain": "Communications",
