@@ -34,7 +34,7 @@
       "confirmed": false,
       "first_seen": "2026-12-17T22:14:00Z",
       "kind": "news",
-      "last_seen": "2026-12-20T21:40:00Z",
+      "last_seen": "2026-12-20T21:55:00Z",
       "name": "Alliance Airlines",
       "title": "Alliance Airlines staff and commercial data stolen in cyber attack"
     },
@@ -42,7 +42,7 @@
       "confirmed": true,
       "first_seen": "2026-12-20T03:28:00Z",
       "kind": "news",
-      "last_seen": "2026-12-20T21:40:00Z",
+      "last_seen": "2026-12-20T21:55:00Z",
       "name": "Home Affairs",
       "title": "Cyberattack targets Australia’s Department of Home Affairs"
     },
@@ -50,7 +50,7 @@
       "confirmed": false,
       "first_seen": "2026-12-20T19:56:00Z",
       "kind": "news",
-      "last_seen": "2026-12-20T21:40:00Z",
+      "last_seen": "2026-12-20T21:55:00Z",
       "name": "Rolex Australia",
       "title": "Rolex Australia Hit By Data Breach, Here’s What Actually Happened"
     },
@@ -58,7 +58,7 @@
       "confirmed": false,
       "first_seen": "2026-12-20T09:07:00Z",
       "kind": "news",
-      "last_seen": "2026-12-20T21:40:00Z",
+      "last_seen": "2026-12-20T21:55:00Z",
       "name": "Weekend",
       "title": "Weekend ruined for 1000s of Aussie golfers after latest breach"
     },
@@ -309,8 +309,8 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "overloading websites (DDoS)",
@@ -408,34 +408,25 @@
     "gdacs": "URLError: <urlopen error timed out>"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-20T21:40:00Z",
+  "generated_at": "2026-12-20T21:55:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 62,
+    "Baltic / Kaliningrad": 63,
     "Black Sea": null,
-    "Israel & Eastern Mediterranean": 0,
-    "Korea": 0,
-    "Persian Gulf": 12,
-    "South Australia": 2,
-    "Sydney / NSW": 5,
+    "Israel & Eastern Mediterranean": 4,
+    "Korea": 5,
+    "Persian Gulf": 13,
+    "South Australia": 0,
+    "Sydney / NSW": 2,
     "Taiwan Strait": 0
   },
   "incidents": [
     {
       "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Kmart and Aldi Australia disclose cyberattacks"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
       "confirmed": true,
       "headlines": [
         "Home Affairs Cyber Incident Forces Government Services Offline",
-        "Home Affairs joins long list of cyberattack victims ahead of national cabinet meeting"
+        "Home Affairs joins long list of cyberattack victims ahead of national cabinet meeting",
+        "Home Affairs \"non-core online services\" hit by cyber attack"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -481,6 +472,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Rolex Australia"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Pick n Pay Data Breach: 34 Customers, 6-Day Outage"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Pick"
     },
     {
       "attack_reported": true,
@@ -536,21 +537,21 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.2,
-    "Israel": 0.3,
+    "Iran": 0.4,
+    "Israel": 0.2,
     "Russia": 0.0,
     "South Korea": 0.2,
     "Taiwan": 1.1
   },
   "local_sa": {
     "ambulance": {
-      "as_of": null,
-      "avg_handover_min": null,
-      "cleared_3h": null,
-      "p1_on_time_pct": null,
-      "p2_month": null,
-      "p2_on_time_pct": null,
-      "status": null
+      "as_of": "2026-12-21T08:00:00",
+      "avg_handover_min": 50,
+      "cleared_3h": 37,
+      "p1_on_time_pct": 71.4,
+      "p2_month": "Nov-26",
+      "p2_on_time_pct": 53.8,
+      "status": "Slow"
     },
     "bom": [
       "Strong Wind Warning for coastal waters between WA-SA Border and Fowlers Bay for 21 December",
@@ -575,16 +576,16 @@
       "pump_cents": 5,
       "week_ago_aud": 127.3
     },
-    "grid_demand_fall_pct": 2.5,
-    "grid_demand_mw": 1434,
-    "grid_demand_usual_mw": 1231,
+    "grid_demand_fall_pct": 4.7,
+    "grid_demand_mw": 1401,
+    "grid_demand_usual_mw": 1201,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
       "air": {
-        "aqi": 23,
-        "peak_pm25_48h": 10,
-        "pm25": 4
+        "aqi": 24,
+        "peak_pm25_48h": 11,
+        "pm25": 6
       },
       "air_word": "Good",
       "days": [
@@ -621,8 +622,8 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.22,
-      "price": 0.646
+      "change_pct": 0.17,
+      "price": 0.6457
     },
     "Brent oil": {
       "big_move": false,
@@ -642,8 +643,14 @@
   },
   "national_shocks": {
     "faa": {
-      "airports": 0,
-      "ground_stops": [],
+      "airports": 1,
+      "ground_stops": [
+        {
+          "airport": "SEA",
+          "end": "2:45 pm PST",
+          "reason": "snow or ice"
+        }
+      ],
       "national": false
     },
     "shocks": [],
@@ -678,6 +685,7 @@
       "Cyber expert warns NAB’s shock $0 balance outage signals a dangerous new banking normal - Herald Sun"
     ],
     "blood": [
+      "Gaza's Field Hospitals Flood Again as Nearly 1.4 Million People Shelter in Tents - Latin Times",
       "Voluntary Blood Donation Camp by SNM at Muthi Rakwalan - Early Times"
     ],
     "breach_asx": [
@@ -688,7 +696,7 @@
     "breach_au": [
       "Cyberattack hits Australia’s Home Affairs Department - Al Jazeera",
       "Home Affairs Cyber Incident Forces Government Services Offline - Australian Cyber Security Magazine",
-      "Australia: Home Affairs department hacked in wave of cyberattacks - BBC"
+      "No confirmation of which services hit by Home Affairs cyber attack - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "cables": [
       "Google announces new subsea cable 'Equiano', connecting Africa and Europe - Yeni Safak English",
@@ -712,8 +720,8 @@
     ],
     "cyber_au": [
       "Cyberattack hits Australia’s Home Affairs Department - Al Jazeera",
-      "Home Affairs Cyber Incident Forces Government Services Offline - Australian Cyber Security Magazine",
-      "No confirmation of which services hit by Home Affairs cyber attack - ABC News & Headlines – Australian Broadcasting Corporation"
+      "No confirmation of which services hit by Home Affairs cyber attack - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Home Affairs Cyber Incident Forces Government Services Offline - Australian Cyber Security Magazine"
     ],
     "cyber_ot": [
       "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian",
@@ -757,13 +765,13 @@
       "Saudi-led coalition says Houthi drone hits Jeddah gas facility - Al Jazeera",
       "Yemen's Houthis attack LPG firm in Saudi port of Jeddah - The New Arab",
       "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says - CNBC",
-      "Saudi-Led Coalition Says Houthi Drone Hit Jeddah Gas Facility - The Defense Post",
-      "Houthi drone strikes gas facility in Saudi Arabia's Jeddah - Middle East Online"
+      "Jeddah Gas Facility Hit by Houthi Drone as Saudi Coalition Warns - ClashReport",
+      "Saudi-Led Coalition Says Houthi Drone Hit Jeddah Gas Facility - The Defense Post"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
-      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au",
-      "'Mystery Illness’ Making Massachusetts Residents Miserable: What To Know - Patch"
+      "Perez Hilton hospitalised with mystery illness - The Australian",
+      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au"
     ],
     "masscas": [
       "Colorado first responders prepare for the worst with mass casualty incident training - Yahoo",
@@ -774,14 +782,14 @@
       "Medicine supply ‘crisis’ is putting patients at risk - The Times"
     ],
     "mobilisation": [
-      "Law enforcement opens more than 100 criminal cases over recruitment center violations, commissioner says - The New Voice of Ukraine",
-      "Emergency medical worker mobilized despite reservation not being in the registry – court canceled the TCC order - Судово-юридична газета",
-      "Lubinec highlighted positive changes in the mobilization process and pointed out shortcomings in the work of the Territorial Mobilization Commission - UA.NEWS"
+      "From 'hypocrisy' to 'historic opportunity': Israel's leaders on extending military service - Ynetnews",
+      "At least five cities in Libya declare mobilization against Haftar - Yeni Safak English",
+      "Israeli premier seeks significant increase in regular army personnel in short term - A News"
     ],
     "national_outage": [
       "Cuba grid collapse: The situation is growing more dire, experts say - ABC News - Breaking News, Latest News and Videos",
-      "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales",
-      "Electricity grid collapse in Nigeria twice within two days.. fears of sabotage - arabcanadanews.ca"
+      "Electricity grid collapse in Nigeria twice within two days.. fears of sabotage - arabcanadanews.ca",
+      "Nigeria Hit by Second Grid Collapse in 48 Hours - Oz Arab Media"
     ],
     "outage_au": [
       "Major big four bank hit by outage - The Nightly",
@@ -809,7 +817,7 @@
     "scams_au": [
       "‘Verify everything’: Warning after cyber chaos - News.com.au",
       "ACNC warns Australians to beware of fake charity scams ahead of Christmas - Cyber Daily",
-      "BBB Scam Alert: Holiday packages and gift cards: Common scams targeting seniors this season - Dispatch Argus"
+      "Woolworths and Coles Warn Shoppers About Data Scams - www.suaralandak.co.id"
     ],
     "shipping_attacks": [
       "At least six tankers hit near Hormuz as IRGC announces tighter control - Euronews.com",
@@ -828,9 +836,9 @@
   },
   "prediction_markets": [
     {
-      "d24h": 0.1,
+      "d24h": 0.0,
       "q": "Will the U.S. invade Iran before 2027?",
-      "yes": 1.0
+      "yes": 0.9
     },
     {
       "d24h": -0.2,
@@ -843,7 +851,7 @@
       "yes": 0.9
     },
     {
-      "d24h": -0.4,
+      "d24h": -0.3,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 3.0
     },
@@ -878,7 +886,7 @@
       "yes": 4.2
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.3,
       "q": "Will Russia invade a NATO country by December 31, 2026?",
       "yes": 0.8
     },
@@ -938,9 +946,9 @@
       "yes": 7.5
     },
     {
-      "d24h": 2.2,
+      "d24h": 2.5,
       "q": "US-Iran Nuclear Deal by January 31, 2027?",
-      "yes": 5.2
+      "yes": 5.5
     },
     {
       "d24h": 0.0,
@@ -950,10 +958,10 @@
     {
       "d24h": null,
       "q": "US-Iran Nuclear Deal by December 31, 2027?",
-      "yes": 33.0
+      "yes": 34.5
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.1,
       "q": "Will the U.S. invade Iran by January 31, 2027?",
       "yes": 3.5
     }
@@ -1215,12 +1223,12 @@
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)"
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~67 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~83 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
       "score": 30,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1341,7 +1349,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-20 21:43:00"
+    "stamp": "2026-12-20 21:59:00"
   },
   "status_pages": [
     {
@@ -1363,7 +1371,7 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.7,
     "Optus": 0.0,
     "TPG": 0.0,
     "Telstra": 0.0,
