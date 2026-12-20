@@ -3,13 +3,15 @@
     "Extreme heatwave warning for Western Australia",
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {},
+  "errors": {
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -29,7 +31,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-20T03:58:00Z",
+  "generated_at": "2026-12-20T04:04:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -60,30 +62,20 @@
     "roads": [],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2026-12-20",
-      "gust": 51,
-      "rain": 5,
-      "tmax": 43,
-      "tmin": 26
-    },
-    {
-      "date": "2026-12-21",
-      "gust": 68,
-      "rain": 8,
-      "tmax": 36,
-      "tmin": 16
-    },
-    {
-      "date": "2026-12-22",
-      "gust": 46,
-      "rain": 0,
-      "tmax": 25,
-      "tmin": 13
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-20T04:04:00Z",
+      "confirmed": false,
+      "id": "20261220T0409-watch-mideast",
+      "message": "2 different kinds of sign in the last 6 hours: GPS jamming over Israel & Eastern Mediterranean: 56% of 27 aircraft affected for 45+ min (usual ~3.0%); 6 long-range private jets at NZ / Hawaii / Patagonia (usual ~0). Signs lining up like this have come before military action, but nothing is confirmed. Check the board.",
+      "priority": 4,
+      "sent_at": "2026-12-20T04:04:00Z",
+      "tags": [
+        "eyes"
+      ],
+      "title": "Early signs lining up: the Middle East"
+    },
     {
       "at": "2026-12-20T01:46:00Z",
       "confirmed": true,
@@ -375,19 +367,6 @@
       "priority": 4,
       "region": "wa",
       "sent_at": "2026-12-17T11:22:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-17T06:47:00Z",
-      "confirmed": true,
-      "id": "20261217T0653-wa-bom-extremeheatwavewarningforwesternaustralia",
-      "message": "Extreme heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-17T06:47:00Z",
       "tags": [
         "cloud_with_lightning"
       ],
