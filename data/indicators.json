@@ -1,12 +1,11 @@
 {
-  "generated_at": "2026-12-20T00:33:00Z",
+  "generated_at": "2026-12-20T00:39:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (roads and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "convergence": "Only one kind of sign is showing (weather). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
-        "Roads",
         "Weather"
       ],
       "key": "local",
@@ -18,20 +17,12 @@
           "name": "Bureau severe weather or heatwave warning for SA",
           "short": "Bureau severe weather or heatwave…",
           "weight": 15
-        },
-        {
-          "detail": "BARATTA ROAD: RD_CLOSURE; MORGAN VALE ROAD: RD_CLOSURE",
-          "domain": "Roads",
-          "id": "roads",
-          "name": "Fire, flood or storm road closures in SA",
-          "short": "Fire, flood or storm road closures in SA",
-          "weight": 10
         }
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 25,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -67,6 +58,12 @@
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
+          "weight": 10
+        },
+        {
+          "domain": "Roads",
+          "id": "roads",
+          "name": "Fire, flood or storm road closures in SA",
           "weight": 10
         },
         {
@@ -384,24 +381,15 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (elite movement and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Elite movement",
         "Undersea cables"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "retreat_bizjets 6 vs usual 0",
-          "domain": "Elite movement",
-          "id": "jets",
-          "name": "Private jets heading to retreat destinations",
-          "short": "Private jets heading to retreat…",
-          "weight": 10
-        },
-        {
-          "detail": "Hong Kong vessel AAI PRELUDE ~81 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~87 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
@@ -411,8 +399,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 20,
-      "trend": "up",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -448,6 +436,12 @@
           "domain": "Diplomatic",
           "id": "dep",
           "name": "New US embassy departure order (Russia / Belarus / Ukraine region)",
+          "weight": 10
+        },
+        {
+          "domain": "Elite movement",
+          "id": "jets",
+          "name": "Private jets heading to retreat destinations",
           "weight": 10
         },
         {
@@ -496,26 +490,15 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (elite movement). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, mobilisation reports (any major power) and forecast markets jump on nuclear use.",
-      "domains": [
-        "Elite movement"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
+      "domains": [],
       "key": "nuclear",
-      "lit": [
-        {
-          "detail": "retreat_bizjets 6 vs usual 0",
-          "domain": "Elite movement",
-          "id": "jets",
-          "name": "Private jets heading to retreat destinations",
-          "short": "Private jets heading to retreat…",
-          "weight": 15
-        }
-      ],
+      "lit": [],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 15,
-      "trend": "up",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -528,6 +511,12 @@
           "id": "tankers",
           "name": "Air-refuelling tanker surge",
           "weight": 10
+        },
+        {
+          "domain": "Elite movement",
+          "id": "jets",
+          "name": "Private jets heading to retreat destinations",
+          "weight": 15
         },
         {
           "domain": "Elite movement",
@@ -819,12 +808,11 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 5 separate areas (ai-enabled hacking, cloud services, edge-device exploitation, fraud waves and mass exploitation). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: deepfakes of leaders or fake official alerts, flash crash or exchange trading halt and market fear index jumps 25%+ in a day.",
+      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, cloud services, edge-device exploitation and mass exploitation). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: deepfakes of leaders or fake official alerts, flash crash or exchange trading halt and market fear index jumps 25%+ in a day.",
       "domains": [
         "AI-enabled hacking",
         "Cloud services",
         "Edge-device exploitation",
-        "Fraud waves",
         "Mass exploitation"
       ],
       "key": "ai",
@@ -854,14 +842,6 @@
           "weight": 10
         },
         {
-          "detail": "Teen’s deepfake air-drop nightmare",
-          "domain": "Fraud waves",
-          "id": "scams",
-          "name": "Surge in AI voice-clone / deepfake scams in Australia",
-          "short": "Surge in AI voice-clone / deepfake…",
-          "weight": 5
-        },
-        {
           "detail": "kev edge 7d = 4",
           "domain": "Edge-device exploitation",
           "id": "edge",
@@ -872,8 +852,8 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 55,
-      "trend": "steady",
+      "score": 50,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Synthetic media",
@@ -898,6 +878,12 @@
           "id": "tel",
           "name": "Phone / internet carrier outage",
           "weight": 10
+        },
+        {
+          "domain": "Fraud waves",
+          "id": "scams",
+          "name": "Surge in AI voice-clone / deepfake scams in Australia",
+          "weight": 5
         },
         {
           "domain": "Allied infrastructure",
