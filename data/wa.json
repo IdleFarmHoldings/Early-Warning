@@ -3,14 +3,15 @@
     "Severe heatwave warning for Western Australia"
   ],
   "errors": {
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    "news_emergency": "HTTPError: HTTP Error 429: Too Many Requests",
+    "news_power": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -21,7 +22,7 @@
     },
     "South Goldfields": {
       "today": "Moderate",
-      "tomorrow": "High"
+      "tomorrow": "Moderate"
     }
   },
   "fuel": {
@@ -30,7 +31,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-20T08:00:00Z",
+  "generated_at": "2026-12-20T08:15:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -62,11 +63,32 @@
         "title": "Police fear dad ‘may not survive’ injuries allegedly caused by son doing doughnuts in remote community - Kalgoorlie Miner"
       }
     ],
-    "power": [],
     "roads": [],
     "water": []
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2026-12-20",
+      "gust": 51,
+      "rain": 5,
+      "tmax": 43,
+      "tmin": 26
+    },
+    {
+      "date": "2026-12-21",
+      "gust": 68,
+      "rain": 8,
+      "tmax": 36,
+      "tmin": 16
+    },
+    {
+      "date": "2026-12-22",
+      "gust": 46,
+      "rain": 0,
+      "tmax": 25,
+      "tmin": 13
+    }
+  ],
   "recent_alerts": [
     {
       "at": "2026-12-20T04:04:00Z",
@@ -378,9 +400,9 @@
     }
   ],
   "warnings_near": [],
-  "warnings_state": 14,
+  "warnings_state": 13,
   "worst_fire_danger": {
     "North Goldfields": "High",
-    "South Goldfields": "High"
+    "South Goldfields": "Moderate"
   }
 }
