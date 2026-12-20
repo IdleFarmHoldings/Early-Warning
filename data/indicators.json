@@ -1,15 +1,24 @@
 {
-  "generated_at": "2026-12-20T04:55:00Z",
+  "generated_at": "2026-12-20T05:10:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (weather). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "convergence": "Two different kinds of sign are showing together (bushfire and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
+        "Bushfire",
         "Weather"
       ],
       "key": "local",
       "lit": [
+        {
+          "detail": "Watch and Act:Bushfire MANGALO - Prepare to Leave",
+          "domain": "Bushfire",
+          "id": "wa",
+          "name": "CFS Watch and Act in SA",
+          "short": "CFS Watch and Act in SA",
+          "weight": 10
+        },
         {
           "detail": "Extreme Fire Weather Warning for Yorke Peninsula fire district for 20 December; Severe heatwave warning for South Australia",
           "domain": "Weather",
@@ -21,20 +30,14 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 15,
-      "trend": "steady",
+      "score": 25,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Bushfire",
           "id": "ew",
           "name": "CFS Emergency Warning in SA",
           "weight": 25
-        },
-        {
-          "domain": "Bushfire",
-          "id": "wa",
-          "name": "CFS Watch and Act in SA",
-          "weight": 10
         },
         {
           "domain": "Fire weather",
@@ -758,7 +761,7 @@
           "weight": 15
         },
         {
-          "detail": "Australia’s Home Affairs hit by cyber attack on online services",
+          "detail": "Australia's Home Affairs hit by cyber attack affecting online services",
           "domain": "Australian incidents",
           "id": "au",
           "name": "Major Australian cyber incident reported",
