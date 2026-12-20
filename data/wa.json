@@ -2,13 +2,15 @@
   "bom": [
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {},
+  "errors": {
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +30,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-20T17:20:00Z",
+  "generated_at": "2026-12-20T17:35:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -80,30 +82,20 @@
     ],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2026-12-21",
-      "gust": 67,
-      "rain": 16,
-      "tmax": 38,
-      "tmin": 16
-    },
-    {
-      "date": "2026-12-22",
-      "gust": 49,
-      "rain": 0,
-      "tmax": 25,
-      "tmin": 13
-    },
-    {
-      "date": "2026-12-23",
-      "gust": 40,
-      "rain": 0,
-      "tmax": 26,
-      "tmin": 13
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-20T17:35:00Z",
+      "confirmed": true,
+      "id": "20261220T1741-who-2026-DON638",
+      "message": "On 18 December 2026, the National Disease Control and Prevention Administration of China notified the World Health Organization (WHO) of three laboratory-confirmed cases of Middle East respiratory syndrome coronavirus (M https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+      "priority": 3,
+      "sent_at": "2026-12-20T17:35:00Z",
+      "tags": [
+        "microbe"
+      ],
+      "title": "WHO outbreak report: Middle East respiratory syndrome (MERS) - China"
+    },
     {
       "at": "2026-12-20T11:42:00Z",
       "confirmed": true,
@@ -400,18 +392,6 @@
         "lock"
       ],
       "title": "Hack at Virgin Australia (Australia)"
-    },
-    {
-      "at": "2026-12-17T16:14:00Z",
-      "confirmed": true,
-      "id": "20261217T1620-gdacs-DR1018545",
-      "message": "Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018545",
-      "priority": 3,
-      "sent_at": "2026-12-17T16:14:00Z",
-      "tags": [
-        "warning"
-      ],
-      "title": "Orange disaster alert: Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam"
     }
   ],
   "warnings_near": [],
