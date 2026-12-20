@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T00:18:00Z",
+  "generated_at": "2026-12-20T00:33:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -384,15 +384,24 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (elite movement and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
+        "Elite movement",
         "Undersea cables"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~66 min",
+          "detail": "retreat_bizjets 6 vs usual 0",
+          "domain": "Elite movement",
+          "id": "jets",
+          "name": "Private jets heading to retreat destinations",
+          "short": "Private jets heading to retreat…",
+          "weight": 10
+        },
+        {
+          "detail": "Hong Kong vessel AAI PRELUDE ~81 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
@@ -402,8 +411,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 10,
-      "trend": "steady",
+      "score": 20,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -439,12 +448,6 @@
           "domain": "Diplomatic",
           "id": "dep",
           "name": "New US embassy departure order (Russia / Belarus / Ukraine region)",
-          "weight": 10
-        },
-        {
-          "domain": "Elite movement",
-          "id": "jets",
-          "name": "Private jets heading to retreat destinations",
           "weight": 10
         },
         {
@@ -493,15 +496,26 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [],
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (elite movement). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, mobilisation reports (any major power) and forecast markets jump on nuclear use.",
+      "domains": [
+        "Elite movement"
+      ],
       "key": "nuclear",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "retreat_bizjets 6 vs usual 0",
+          "domain": "Elite movement",
+          "id": "jets",
+          "name": "Private jets heading to retreat destinations",
+          "short": "Private jets heading to retreat…",
+          "weight": 15
+        }
+      ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 0,
-      "trend": "steady",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -514,12 +528,6 @@
           "id": "tankers",
           "name": "Air-refuelling tanker surge",
           "weight": 10
-        },
-        {
-          "domain": "Elite movement",
-          "id": "jets",
-          "name": "Private jets heading to retreat destinations",
-          "weight": 15
         },
         {
           "domain": "Elite movement",
@@ -768,7 +776,7 @@
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
       "score": 55,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Global threat level",
