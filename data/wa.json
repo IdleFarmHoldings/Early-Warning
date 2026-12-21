@@ -1,17 +1,17 @@
 {
   "bom": [
-    "Severe Thunderstorm Warning for Gascoyne, Goldfields and Eucla forecast districts",
+    "Severe Thunderstorm Warning for Gascoyne, Goldfields, Eucla and South Interior forecast districts",
     "Extreme Fire Weather Warning for Swan Inland North fire district for 22 December"
   ],
   "errors": {
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    "news_roads": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -31,7 +31,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-21T07:01:00Z",
+  "generated_at": "2026-12-21T07:16:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -58,8 +58,43 @@
     ],
     "water": []
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2026-12-21",
+      "gust": 65,
+      "rain": 7,
+      "tmax": 37,
+      "tmin": 17
+    },
+    {
+      "date": "2026-12-22",
+      "gust": 47,
+      "rain": 0,
+      "tmax": 26,
+      "tmin": 13
+    },
+    {
+      "date": "2026-12-23",
+      "gust": 40,
+      "rain": 0,
+      "tmax": 27,
+      "tmin": 14
+    }
+  ],
   "recent_alerts": [
+    {
+      "at": "2026-12-21T07:16:00Z",
+      "confirmed": true,
+      "id": "20261221T0723-wa-bom-severethunderstormwarningforgascoynegoldfie",
+      "message": "Severe Thunderstorm Warning for Gascoyne, Goldfields, Eucla and South Interior forecast districts. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
+      "priority": 4,
+      "region": "wa",
+      "sent_at": "2026-12-21T07:16:00Z",
+      "tags": [
+        "cloud_with_lightning"
+      ],
+      "title": "Bureau warning for your area"
+    },
     {
       "at": "2026-12-21T06:23:00Z",
       "confirmed": true,
@@ -353,19 +388,6 @@
       "priority": 4,
       "region": "wa",
       "sent_at": "2026-12-18T06:52:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-18T05:23:00Z",
-      "confirmed": true,
-      "id": "20261218T0529-wa-bom-severeheatwavewarningforwesternaustralia",
-      "message": "Severe heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-18T05:23:00Z",
       "tags": [
         "cloud_with_lightning"
       ],
