@@ -2,13 +2,16 @@
   "bom": [
     "Extreme Fire Weather Warning for Swan Inland North fire district for 22 December"
   ],
-  "errors": {},
+  "errors": {
+    "news_roads": "HTTPError: HTTP Error 429: Too Many Requests",
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +31,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-21T22:47:00Z",
+  "generated_at": "2026-12-21T23:02:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -55,30 +58,21 @@
     ],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2026-12-22",
-      "gust": 48,
-      "rain": 0,
-      "tmax": 25,
-      "tmin": 13
-    },
-    {
-      "date": "2026-12-23",
-      "gust": 41,
-      "rain": 0,
-      "tmax": 27,
-      "tmin": 14
-    },
-    {
-      "date": "2026-12-24",
-      "gust": 38,
-      "rain": 0,
-      "tmax": 30,
-      "tmin": 14
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-21T23:02:00Z",
+      "confirmed": true,
+      "id": "20261221T2307-wa-bom-extremefireweatherwarningforswaninlandnorth",
+      "message": "Extreme Fire Weather Warning for Swan Inland North fire district for 22 December. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
+      "priority": 4,
+      "region": "wa",
+      "sent_at": "2026-12-21T23:02:00Z",
+      "tags": [
+        "cloud_with_lightning"
+      ],
+      "title": "Bureau warning for your area"
+    },
     {
       "at": "2026-12-21T20:43:00Z",
       "confirmed": true,
@@ -377,18 +371,6 @@
         "warning"
       ],
       "title": "Internet core (DNS / CDN): outage"
-    },
-    {
-      "at": "2026-12-18T16:29:00Z",
-      "confirmed": true,
-      "id": "20261218T1635-auhack-amp-bank",
-      "message": "Australian Shares Close Higher; AMP Bank Discloses Data Breach. If you have an account or shop there, ignore texts, emails or calls about it or about a refund, and log in only through its own app or website.",
-      "priority": 3,
-      "sent_at": "2026-12-18T16:29:00Z",
-      "tags": [
-        "lock"
-      ],
-      "title": "Hack at AMP Bank (Australia)"
     }
   ],
   "warnings_near": [],
