@@ -34,7 +34,7 @@
       "confirmed": true,
       "first_seen": "2026-12-20T03:28:00Z",
       "kind": "news",
-      "last_seen": "2026-12-21T11:20:00Z",
+      "last_seen": "2026-12-21T11:36:00Z",
       "name": "Home Affairs",
       "title": "Australia's Home Affairs Department Takes Some Services Offline after Cyber Incident"
     },
@@ -42,7 +42,7 @@
       "confirmed": false,
       "first_seen": "2026-12-21T03:48:00Z",
       "kind": "news",
-      "last_seen": "2026-12-21T11:20:00Z",
+      "last_seen": "2026-12-21T11:36:00Z",
       "name": "Media",
       "title": "Media monitoring portal hack puts Canberra in the dark"
     },
@@ -50,7 +50,7 @@
       "confirmed": true,
       "first_seen": "2026-12-16T10:13:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-21T11:20:00Z",
+      "last_seen": "2026-12-21T11:36:00Z",
       "name": "Origin Energy",
       "title": "Origin Energy (ASX:ORG) Shares May Be A Bargain On Cyberattack Concerns"
     },
@@ -58,7 +58,7 @@
       "confirmed": true,
       "first_seen": "2026-12-20T19:56:00Z",
       "kind": "news",
-      "last_seen": "2026-12-21T11:20:00Z",
+      "last_seen": "2026-12-21T11:36:00Z",
       "name": "Rolex Australia",
       "title": "Rolex Australia Confirms Data Breach, Warns Customers of Potential Phishing Attacks"
     },
@@ -159,62 +159,7 @@
     ],
     "bursts": []
   },
-  "chokepoints": {
-    "Bab el-Mandeb Strait": {
-      "avg_7d": 26.3,
-      "change_pct": -2.6,
-      "last_date": "2026-12-13",
-      "usual_7d": 27.0
-    },
-    "Lombok Strait": {
-      "avg_7d": 36.6,
-      "change_pct": -6.2,
-      "last_date": "2026-12-13",
-      "usual_7d": 39.0
-    },
-    "Luzon Strait": {
-      "avg_7d": 104.3,
-      "change_pct": 0.8,
-      "last_date": "2026-12-13",
-      "usual_7d": 103.4
-    },
-    "Malacca Strait": {
-      "avg_7d": 230.3,
-      "change_pct": 5.1,
-      "last_date": "2026-12-13",
-      "usual_7d": 219.1
-    },
-    "Strait of Hormuz": {
-      "avg_7d": 3.7,
-      "change_pct": 13.0,
-      "last_date": "2026-12-13",
-      "usual_7d": 3.3
-    },
-    "Suez Canal": {
-      "avg_7d": 42.6,
-      "change_pct": -4.2,
-      "last_date": "2026-12-13",
-      "usual_7d": 44.4
-    },
-    "Sunda Strait": {
-      "avg_7d": 31.4,
-      "change_pct": -6.4,
-      "last_date": "2026-12-13",
-      "usual_7d": 33.6
-    },
-    "Taiwan Strait": {
-      "avg_7d": 207.6,
-      "change_pct": -8.7,
-      "last_date": "2026-12-13",
-      "usual_7d": 227.3
-    },
-    "Torres Strait": {
-      "avg_7d": 8.4,
-      "change_pct": -3.3,
-      "last_date": "2026-12-13",
-      "usual_7d": 8.7
-    }
-  },
+  "chokepoints": {},
   "cisa": [
     "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
     "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
@@ -293,7 +238,7 @@
         "2026-12-20 ?: Chinese AI hacking tool fuels surge in attacks on global banks - WSJ (named attacker)",
         "2026-12-19 United States: Russian Jailed in US for Role in ICS Hacking Spree (same pattern)"
       ],
-      "incidents_7d": 38,
+      "incidents_7d": 37,
       "official_warning": true,
       "score": 100,
       "sectors": [
@@ -309,12 +254,12 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "AI-driven hacking",
         "overloading websites (DDoS)",
+        "AI-driven hacking",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -405,16 +350,17 @@
     }
   ],
   "failed_sources": {
+    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 429, \"message\": \"Unable to perform query. Too many requests",
     "gdacs": "URLError: <urlopen error timed out>"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-21T11:20:00Z",
+  "generated_at": "2026-12-21T11:36:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 18,
-    "Black Sea": 17,
-    "Israel & Eastern Mediterranean": 2,
-    "Korea": 0,
-    "Persian Gulf": 6,
+    "Baltic / Kaliningrad": 20,
+    "Black Sea": 24,
+    "Israel & Eastern Mediterranean": 6,
+    "Korea": 1,
+    "Persian Gulf": 13,
     "South Australia": 0,
     "Sydney / NSW": 0,
     "Taiwan Strait": 0
@@ -551,16 +497,6 @@
       "target": "Carnegie Mellon University"
     },
     {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Surging cyber attacks spark calls to keep more cash at home"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Surging"
-    },
-    {
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
@@ -572,8 +508,9 @@
     },
     {
       "attack_reported": false,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
+        "Financial Security (FinSec) Series with Dr Philip Takyi When Microsoft goes dark: The global economic, financial security and national sovereignty implications ",
         "Microsoft 365 Outage Triggers Login Errors; India Not Impacted"
       ],
       "needs_confirming": false,
@@ -602,18 +539,18 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.0,
-    "Iran": 2.2,
+    "China": 0.1,
+    "Iran": 2.4,
     "Israel": 0.4,
     "Russia": 0.0,
     "South Korea": 0.0,
-    "Taiwan": 0.3
+    "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-21T21:00:00",
-      "avg_handover_min": 66,
-      "cleared_3h": 77,
+      "avg_handover_min": 67,
+      "cleared_3h": 78,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -640,16 +577,16 @@
       "Mount Lofty Ranges": "High / Extreme"
     },
     "fire_danger_ok": true,
-    "fires_active": 19,
+    "fires_active": 20,
     "fuel": {
       "brent_aud": 135.9,
-      "change_pct": 5.2,
+      "change_pct": 5.1,
       "pump_cents": 4,
       "week_ago_aud": 129.2
     },
-    "grid_demand_fall_pct": 6.4,
-    "grid_demand_mw": 2569,
-    "grid_demand_usual_mw": 1668,
+    "grid_demand_fall_pct": 5.2,
+    "grid_demand_mw": 2541,
+    "grid_demand_usual_mw": 1645,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -707,23 +644,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.67,
-      "price": 0.6489
+      "change_pct": 0.64,
+      "price": 0.6487
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.19,
-      "price": 88.05
+      "change_pct": -2.1,
+      "price": 88.13
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.34,
-      "price": 3665.4
+      "change_pct": -0.38,
+      "price": 3664.0
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 1.78,
-      "price": 17.7
+      "change_pct": 1.96,
+      "price": 17.73
     }
   },
   "national_shocks": {
@@ -812,17 +749,17 @@
     "cyber_state": [
       "Iran-Linked Hackers Target Israel With UEFI Wiper - BankInfoSecurity",
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
-      "Iran-Linked Hackers Breach FBI Director’s Personal Email, Hit Stryker With Wiper Attack - The Hacker News"
+      "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber"
     ],
     "cyber_supply": [
+      "Quantum CatDV Server Flaws Exploited to Create Admin Accounts and Inject SQL: Upgrade to 10.8.1 Now - Rescana",
       "Over 1,000 Organizations Hit Within 24 Hours of Microsoft Patch Release as AI Accelerates 'Zero-Day Attacks' - BigGo Finance",
-      "Washington Post, Mayo Clinic & PepsiCo Leaks, WinRAR 0-Day - SOCRadar",
-      "Satya Nadella Urges Early AI Access for Cyber Defenders and Lower Defense Costs - Windows Forum"
+      "Washington Post, Mayo Clinic & PepsiCo Leaks, WinRAR 0-Day - SOCRadar"
     ],
     "deepfake": [
       "UK actors want personality rights. Do Australian performers need them too? - https://thepoint.com.au/",
       "Altered video flips praise for northern Indian state's chief minister into criticism - AFP Fact Check",
-      "AI-generated dramas reshape China’s entertainment industry - Qazinform"
+      "The Hidden Risks of China’s AI Generated Audiences and the Illusion of Understanding - Homeland Security Today"
     ],
     "dieoff": [
       "Tulfo seeks probe into mass deaths of sea turtles in Romblon - Inquirer.net",
@@ -858,7 +795,7 @@
     "masscas": [
       "7 people injured in mass casualty incident at Angeles National Forest, fire department says - ABC7 Los Angeles",
       "From nine countries to Israel: Medical professionals train to save lives in times of crisis - Ynetnews",
-      "Twelve dead and dozens injured as lorry and bus collide in Sharjah - The National"
+      "Kaplan Medical Center chief represents Israel at Shanghai healthcare innovation conference - The Jerusalem Post"
     ],
     "medicine_shortage": [
       "Medicine supply crisis putting patients at risk in England, pharmacists warn - The Guardian",
@@ -886,7 +823,7 @@
     "reservists": [
       "A tale of two Kaplans: Inside Israel's new right-wing protest movement - interview - The Jerusalem Post",
       "\"At This Age, You're Telling Me to Put on a Uniform Again?\" Germany Moves to Mandate Reserve Duty, With Call-Ups Until Age 65 - 아시아경제",
-      "Eisenkot moves to exempt ultra-Orthodox from military service to shore up coalition - thecradle.co"
+      "Auckland FC Reserves Promoted to OFC Pro League Squad - Auckland FC"
     ],
     "ru_signals": [
       "\"Doomsday radio\" sends new message - GlobalInfo.az"
@@ -897,9 +834,9 @@
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "scams": [
-      "Pat Cummins deepfake riles up Indian cricket fans - www.aap.com.au",
       "A Family Safe Word Could Protect You From AI Voice Cloning Scams - The 420.in",
-      "Scam Predictions For 2027: AI Fraud, Deepfakes And Identity Theft - Forbes"
+      "Pat Cummins deepfake riles up Indian cricket fans - https://aapnews.aap.com.au/",
+      "Seedly Data Breach Exposes Financial Records Nearly a Year After App Closure - Fintech Singapore"
     ],
     "scams_au": [
       "Tech Bytes: Australia tightens rules on tech giants as AI-powered scams escalate - Proactive financial news",
@@ -948,7 +885,7 @@
       "yes": 7.5
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.1,
       "q": "China x Taiwan military clash before 2027?",
       "yes": 0.6
     },
@@ -1311,7 +1248,7 @@
         }
       ],
       "score": 5,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1359,7 +1296,7 @@
         }
       ],
       "score": 40,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Elevated",
@@ -1417,7 +1354,7 @@
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
-          "detail": "Pat Cummins deepfake riles up Indian cricket fans",
+          "detail": "A Family Safe Word Could Protect You From AI Voice Cloning Scams",
           "name": "Surge in AI voice-clone / deepfake scams in Australia"
         },
         {
@@ -1431,7 +1368,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": 20.12,
-    "defence_eu": 2.83,
+    "defence_eu": 2.69,
     "defence_us": -4.51,
     "pandemic": -0.73
   },
@@ -1442,7 +1379,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-21 11:25:00"
+    "stamp": "2026-12-21 11:41:00"
   },
   "status_pages": [
     {
@@ -1464,11 +1401,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": 4.1,
+    "Aussie Broadband": 0.6,
+    "Optus": 0.0,
     "TPG": 0.0,
-    "Telstra": 0.6,
-    "Vodafone": 4.8
+    "Telstra": 0.1,
+    "Vodafone": 0.0
   },
   "us_departure_orders": [
     "Belarus"
