@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T12:06:00Z",
+  "generated_at": "2026-12-21T12:13:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -725,8 +725,9 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (edge-device exploitation, exploited vulnerabilities, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
+      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and spike in scanning of industrial-control systems.",
       "domains": [
+        "Australian incidents",
         "Edge-device exploitation",
         "Exploited vulnerabilities",
         "Official alerts",
@@ -765,12 +766,20 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 10
+        },
+        {
+          "detail": "Australia's department for national security hit by cyber attack",
+          "domain": "Australian incidents",
+          "id": "au",
+          "name": "Major Australian cyber incident reported",
+          "short": "Major Australian cyber incident reported",
+          "weight": 10
         }
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 45,
-      "trend": "down",
+      "score": 55,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -789,12 +798,6 @@
           "id": "state",
           "name": "Reports of state hackers / pre-positioning / wipers",
           "weight": 15
-        },
-        {
-          "domain": "Australian incidents",
-          "id": "au",
-          "name": "Major Australian cyber incident reported",
-          "weight": 10
         },
         {
           "domain": "Communications",
@@ -837,7 +840,7 @@
           "weight": 15
         },
         {
-          "detail": "SCX takes fight to AI-powered hackers",
+          "detail": "AI-powered hacking kits supercharge cybercriminals",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
