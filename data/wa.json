@@ -2,15 +2,13 @@
   "bom": [
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-  },
+  "errors": {},
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -30,8 +28,22 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-21T00:31:00Z",
-  "incidents_near": [],
+  "generated_at": "2026-12-21T00:47:00Z",
+  "incidents_near": [
+    {
+      "dist": "under 5 km",
+      "id": "6b28768f6bc9348f5bc9ef00",
+      "magnitude": null,
+      "map": {
+        "lat": -30.74431,
+        "lon": 121.47325
+      },
+      "status": "On scene",
+      "type": "Other Incident",
+      "updated": "2026-12-21T00:49:26.473Z",
+      "where": "Kalgoorlie"
+    }
+  ],
   "news": {
     "emergency": [
       {
@@ -57,7 +69,29 @@
     ],
     "water": []
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2026-12-21",
+      "gust": 64,
+      "rain": 11,
+      "tmax": 37,
+      "tmin": 16
+    },
+    {
+      "date": "2026-12-22",
+      "gust": 48,
+      "rain": 0,
+      "tmax": 26,
+      "tmin": 13
+    },
+    {
+      "date": "2026-12-23",
+      "gust": 38,
+      "rain": 0,
+      "tmax": 27,
+      "tmin": 13
+    }
+  ],
   "recent_alerts": [
     {
       "at": "2026-12-20T17:35:00Z",
@@ -370,7 +404,7 @@
     }
   ],
   "warnings_near": [],
-  "warnings_state": 12,
+  "warnings_state": 13,
   "worst_fire_danger": {
     "North Goldfields": "High",
     "South Goldfields": "Moderate"
