@@ -1,12 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Practical cyber security advice - Cyber.gov.au",
-    "Get cyber ready before Christmas - Cyber.gov.au",
-    "Cyber preparedness checklists for organisations - Cyber.gov.au",
-    "Multiple vulnerabilities in Cisco Secure Firewall ASA and FTD - Cyber.gov.au",
-    "Partner Portal - Cyber.gov.au"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -53,7 +47,7 @@
       "confirmed": true,
       "first_seen": "2026-12-22T07:38:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-22T11:27:00Z",
+      "last_seen": "2026-12-22T11:42:00Z",
       "name": "Dicker Data",
       "title": "Dicker Data tells the ASX: Cyber Security Incident"
     },
@@ -61,7 +55,7 @@
       "confirmed": false,
       "first_seen": "2026-12-22T07:24:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T11:27:00Z",
+      "last_seen": "2026-12-22T11:42:00Z",
       "name": "Golf Australia",
       "title": "Golf Australia cyber attack: MiClub identified as entry point in breach affecting more than 4,400 golfers"
     },
@@ -69,7 +63,7 @@
       "confirmed": true,
       "first_seen": "2026-12-20T03:28:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T11:27:00Z",
+      "last_seen": "2026-12-22T11:42:00Z",
       "name": "Home Affairs",
       "title": "Cyberattack hits Australia’s Home Affairs department"
     },
@@ -77,7 +71,7 @@
       "confirmed": true,
       "first_seen": "2026-12-22T05:41:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-22T11:27:00Z",
+      "last_seen": "2026-12-22T11:42:00Z",
       "name": "Nib Holdings",
       "title": "Nib Holdings tells the ASX: Cyber Update"
     },
@@ -85,25 +79,25 @@
       "confirmed": true,
       "first_seen": "2026-12-16T10:13:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-22T11:27:00Z",
+      "last_seen": "2026-12-22T11:42:00Z",
       "name": "Origin Energy",
       "title": "Origin Energy (ASX:ORG) Shares May Be A Bargain On Cyberattack Concerns"
     },
     {
       "confirmed": true,
-      "first_seen": "2026-12-10T21:33:00Z",
+      "first_seen": "2026-12-22T11:27:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T11:27:00Z",
-      "name": "Woolworths",
-      "title": "Woolworths hack threatens $1.1b sales hit, spillover to Endeavour"
+      "last_seen": "2026-12-22T11:42:00Z",
+      "name": "Universal Store Holdings Limited",
+      "title": "Universal Store Holdings Limited (ASX:UNI) Balances Store Expansion With a December Data-Breach Response"
     },
     {
       "confirmed": true,
-      "first_seen": "2026-12-22T11:27:00Z",
+      "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T11:27:00Z",
-      "name": "Universal Store Holdings Limited",
-      "title": "Universal Store Holdings Limited (ASX:UNI) Balances Store Expansion With a December Data-Breach Response"
+      "last_seen": "2026-12-22T11:42:00Z",
+      "name": "Woolworths",
+      "title": "Woolworths hack threatens $1.1b sales hit, spillover to Endeavour"
     },
     {
       "confirmed": true,
@@ -273,8 +267,8 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "overloading websites (DDoS)",
@@ -369,21 +363,22 @@
     }
   ],
   "failed_sources": {
+    "acsc": "HTTPError: HTTP Error 429: Too Many Requests",
     "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 429, \"message\": \"Unable to perform query. Too many requests"
   },
   "gdacs_orange_red": [
     "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI>=VII)."
   ],
-  "generated_at": "2026-12-22T11:27:00Z",
+  "generated_at": "2026-12-22T11:42:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 22,
+    "Baltic / Kaliningrad": 15,
     "Black Sea": null,
-    "Israel & Eastern Mediterranean": 6,
-    "Korea": 1,
-    "Persian Gulf": 22,
+    "Israel & Eastern Mediterranean": 2,
+    "Korea": 0,
+    "Persian Gulf": 12,
     "South Australia": 0,
     "Sydney / NSW": 0,
-    "Taiwan Strait": 0
+    "Taiwan Strait": 1
   },
   "incidents": [
     {
@@ -539,6 +534,16 @@
       "target": "Ivanti Shuts"
     },
     {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Cyber Attack Disaster Declaration"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Cyber"
+    },
+    {
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
@@ -592,17 +597,17 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 1.7,
-    "Israel": 0.0,
+    "Iran": 1.6,
+    "Israel": 0.4,
     "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
-      "as_of": "2026-12-22T21:00:00",
-      "avg_handover_min": 61,
-      "cleared_3h": 55,
+      "as_of": "2026-12-22T22:00:00",
+      "avg_handover_min": 58,
+      "cleared_3h": 53,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -631,16 +636,16 @@
       "Mount Lofty Ranges": "Extreme / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 19,
+    "fires_active": 18,
     "fuel": {
       "brent_aud": 136.5,
       "change_pct": 4.3,
       "pump_cents": 4,
       "week_ago_aud": 130.9
     },
-    "grid_demand_fall_pct": 10.7,
-    "grid_demand_mw": 1614,
-    "grid_demand_usual_mw": 1720,
+    "grid_demand_fall_pct": 3.2,
+    "grid_demand_mw": 1624,
+    "grid_demand_usual_mw": 1681,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -703,23 +708,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.58,
-      "price": 0.6502
+      "change_pct": 0.62,
+      "price": 0.6505
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -1.24,
-      "price": 89.49
+      "change_pct": -1.0,
+      "price": 89.7
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.76,
-      "price": 3608.2
+      "change_pct": -0.85,
+      "price": 3605.0
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 3.94,
-      "price": 17.67
+      "change_pct": 4.35,
+      "price": 17.74
     }
   },
   "national_shocks": {
@@ -750,7 +755,7 @@
     "avian_au": [
       "Vancouver Island location identified as positive avian influenza zone - Victoria News",
       "Hong Kong Suspends Poultry Imports Amid Avian Influenza Outbreaks in Europe - 巴士的報",
-      "Hong Kong Suspends Poultry Imports Due to H5N1 Avian Influenza Outbreaks in Europe and the US - 巴士的報"
+      "New Zealand detects first H5N1 bird flu case, starts vaccination of endangered species - DD News"
     ],
     "aviation_halt": [
       "Sea-Tac Airport addresses backlash from weather-related ground stop, flight cancelations - KIRO 7 News Seattle",
@@ -763,7 +768,6 @@
       "Big four banks see share price decline in 2026 - InvestorDaily"
     ],
     "blood": [
-      "Operation Sindoor showed India will go to any extent to protect its citizens: Rajnath Singh - DD News",
       "Military Medical Academy: Party work and political work are implemented comprehensively, flexibly, and creatively. - Vietnam.vn"
     ],
     "breach_asx": [
@@ -806,8 +810,8 @@
     ],
     "cyber_ot": [
       "Water System Cyber Attack: Is Your Tap Water Safe? | GOS - globaloilshock.com",
-      "Hackers behind summer water utility intrusions used automated, low-sophistication malware, cybersecurity firm says - Reuters",
-      "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian"
+      "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian",
+      "Hackers behind summer water utility intrusions used automated, low-sophistication malware, cybersecurity firm says - Reuters"
     ],
     "cyber_state": [
       "Iran-Linked Hackers Target Israel With UEFI Wiper - BankInfoSecurity",
@@ -821,8 +825,8 @@
     ],
     "deepfake": [
       "AI-generated or AI-assisted? The distinction UK copyright law can’t draw - Legal Cheek",
-      "Outrage as Trump posts image of names of his political opponents on gravestones - Indy100",
-      "Edmond Yakani disowns AI-generated audio message using his voice - Eye Radio"
+      "Edmond Yakani disowns AI-generated audio message using his voice - Eye Radio",
+      "Outrage as Trump posts image of names of his political opponents on gravestones - Indy100"
     ],
     "dieoff": [
       "sudden unexpected unexplained deaths in infants – The NEN - North Edinburgh News",
@@ -833,6 +837,11 @@
       "Dateline (ASX:DTR) Is in a Trading Halt: What Would a Colosseum Funding and Offtake Deal Change? - Kalkine",
       "CN Energy Group. Inc. Announces Nasdaq Trading Halt - Nasdaq",
       "US1 Critical Minerals Requests Trading Halt Ahead of Court Judgment on Apex Agreement Dispute - Kalkine"
+    ],
+    "food_recall": [
+      "Popular Brand of Spring Mix Salad Greens Recalled in 6 States Over Listeria Risk: See the Product List - TODAY.com",
+      "Dog Food Recall List: Brands, Lot Codes and Refunds - Digital Boom",
+      "Is the packaged food in your kitchen safe? How to check if a product has been recalled by FSSAI online - The Economic Times"
     ],
     "fuel_au": [
       "Gaza: Another harsh winter brings more preventable deaths - MSF Australia",
@@ -869,11 +878,6 @@
       "Maksym Zhorin commented on Vitaliy Kim's mobilization - UA.NEWS",
       "US military holds drills near Cuba amid rising tensions - MedyaPress"
     ],
-    "national_outage": [
-      "Power generation rebounds, nears 5,000MW after grid collapse – FG - Punch Newspapers",
-      "Park plunged into darkness as pay disputes grow - Bangalore Mirror",
-      "Power outage leaves parts of Disneyland in the dark - USA Today"
-    ],
     "outage_au": [
       "Extended outage spoils Christmas trade in Harvey - ABC News & Headlines – Australian Broadcasting Corporation",
       "Major Aussie bank hit with outage - The Australian",
@@ -904,11 +908,11 @@
       "AI fakes target festive shoppers: how to spot a scam before you pay - Geelong Independent"
     ],
     "shipping_attacks": [
-      "Oil tanker catches fire after hitting mine in Strait of Hormuz - AzerNews",
       "Strait of Hormuz ship attacks reach new weekly record - BBC",
+      "Oil tanker catches fire after hitting mine in Strait of Hormuz - AzerNews",
       "At least six tankers hit near Hormuz as IRGC announces 'new phase' of control - Euronews.com",
-      "Iran Army says oil tanker hits mine east of Hormuz, downs another US MQ-1 drone - PressTV",
-      "The US got oil flowing through Hormuz again. Then Iran changed tactics - Ynetnews"
+      "More ships hit in Hormuz as Iran seeks new routes to evade US blockade - Iran International",
+      "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz - CNBC"
     ],
     "strikes": [
       "Iran says it targeted US Patriot missile system at Kuwait air base - Middle East Monitor",
@@ -928,6 +932,11 @@
       "d24h": 0.0,
       "q": "Will China invade Taiwan by end of 2026?",
       "yes": 0.2
+    },
+    {
+      "d24h": 0.0,
+      "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
+      "yes": 0.9
     },
     {
       "d24h": -0.6,
@@ -1018,11 +1027,6 @@
       "d24h": -0.5,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
       "yes": 6.5
-    },
-    {
-      "d24h": 0.0,
-      "q": "Iran invades Kuwait by December 31, 2026?",
-      "yes": 0.4
     },
     {
       "d24h": -1.0,
@@ -1267,7 +1271,7 @@
         }
       ],
       "score": 60,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1310,20 +1314,10 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Practical cyber security advice - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1353,13 +1347,11 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 5 separate areas (australian incidents, edge-device exploitation, exploited vulnerabilities, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: ",
+      "convergence": "Signs are converging across 3 separate areas (australian incidents, edge-device exploitation and exploited vulnerabilities). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited fl",
       "domains": [
         "Australian incidents",
         "Edge-device exploitation",
-        "Exploited vulnerabilities",
-        "Official alerts",
-        "Ransomware"
+        "Exploited vulnerabilities"
       ],
       "key": "cyber",
       "lit": [
@@ -1372,20 +1364,12 @@
           "name": "Several VPN / firewall flaws exploited this week"
         },
         {
-          "detail": "ransom au ratio = 4.33",
-          "name": "Australian ransomware victims above normal"
-        },
-        {
-          "detail": "Practical cyber security advice - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        },
-        {
           "detail": "Australia's department for national security hit by cyber attack",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 55,
-      "trend": "steady"
+      "score": 35,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1416,7 +1400,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": 15.28,
-    "defence_eu": -1.4,
+    "defence_eu": -1.39,
     "defence_us": -4.74,
     "pandemic": 3.26
   },
@@ -1427,7 +1411,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-22 11:29:00"
+    "stamp": "2026-12-22 11:47:00"
   },
   "status_pages": [
     {
@@ -1449,7 +1433,7 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.8,
+    "Aussie Broadband": 1.0,
     "Optus": 0.0,
     "TPG": 0.0,
     "Telstra": 0.0,
