@@ -1,7 +1,13 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
   "acsc": [],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "nc3": {
+      "median": 0.0,
+      "status": "ANOMALY",
+      "value": 4
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "Editors’ picks for 2026: ‘Hedging our bets: a Japanese option for managing risk in the AUKUS Optimal Pathway’",
@@ -303,8 +309,8 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "overloading websites (DDoS)",
@@ -406,22 +412,22 @@
     "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI>=VII).",
     "Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam"
   ],
-  "generated_at": "2026-12-22T02:25:00Z",
+  "generated_at": "2026-12-22T02:40:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 80,
-    "Black Sea": 48,
-    "Israel & Eastern Mediterranean": 3,
+    "Baltic / Kaliningrad": 83,
+    "Black Sea": 46,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 2,
-    "Persian Gulf": 6,
+    "Persian Gulf": 4,
     "South Australia": 0,
-    "Sydney / NSW": 4,
-    "Taiwan Strait": 0
+    "Sydney / NSW": 8,
+    "Taiwan Strait": 2
   },
   "incidents": [],
   "internet_drop_pct": {
-    "China": 0.0,
-    "Iran": 0.7,
-    "Israel": 0.0,
+    "China": 0.2,
+    "Iran": 0.6,
+    "Israel": 0.1,
     "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
@@ -447,7 +453,9 @@
     ],
     "cable_watch": [],
     "cfs_feed_ok": true,
-    "cfs_warnings": [],
+    "cfs_warnings": [
+      "Emergency Warning:Bushfire PATA - Take Shelter Now"
+    ],
     "ed_very_busy": [],
     "fire_ban_districts": [
       "Mount Lofty Ranges"
@@ -457,18 +465,27 @@
       "Mount Lofty Ranges": "Extreme / Extreme"
     },
     "fire_danger_ok": true,
-    "fires_active": 20,
+    "fires_active": 23,
     "fuel": {
       "brent_aud": 136.5,
       "change_pct": 4.3,
       "pump_cents": 4,
       "week_ago_aud": 130.9
     },
-    "grid_demand_fall_pct": -10.4,
-    "grid_demand_mw": 2170,
-    "grid_demand_usual_mw": 736,
+    "grid_demand_fall_pct": -2.9,
+    "grid_demand_mw": 2233,
+    "grid_demand_usual_mw": 739,
     "grid_lor_level": 0,
     "nearby_incidents": [
+      {
+        "area": "24 PARACOMBE RD PARACOMBE",
+        "dist": "10-25 km",
+        "event": "Grass Fire",
+        "headline": "PARACOMBE : GRASS FIRE",
+        "id": "F-261222-0141 Paracombe, Paracombe Rd (Grass Fire)",
+        "level": null,
+        "notify": false
+      },
       {
         "area": "613 BONDLEIGH RD ROCKLEIGH",
         "dist": "25-60 km",
@@ -526,25 +543,25 @@
       "EASTERN ROAD, None: RD_CLOSURE",
       "MORGAN VALE ROAD, None: RD_CLOSURE"
     ],
-    "rooftop_pv_mw": 1892,
+    "rooftop_pv_mw": 2307,
     "sawater_news": [],
     "watch_and_act": []
   },
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.38,
-      "price": 0.6489
+      "change_pct": 0.35,
+      "price": 0.6487
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -1.79,
-      "price": 88.41
+      "change_pct": -1.69,
+      "price": 88.5
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.3,
-      "price": 3630.2
+      "change_pct": -1.14,
+      "price": 3636.0
     },
     "VIX": {
       "big_move": false,
@@ -562,7 +579,7 @@
     "tracking_glitch": false,
     "traffic_not_normal": {}
   },
-  "nc3": "normal",
+  "nc3": "ANOMALY",
   "news_watch": {},
   "prediction_markets": [
     {
@@ -626,9 +643,9 @@
       "yes": 0.1
     },
     {
-      "d24h": 0.6,
+      "d24h": 0.5,
       "q": "Iran nuclear test before 2027?",
-      "yes": 1.1
+      "yes": 1.0
     },
     {
       "d24h": 0.0,
@@ -676,9 +693,9 @@
       "yes": 0.4
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.6,
       "q": "US-Iran Nuclear Deal by January 31, 2027?",
-      "yes": 5.3
+      "yes": 5.0
     },
     {
       "d24h": 0.0,
@@ -688,6 +705,24 @@
   ],
   "quakes_m6_24h": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-22T02:40:00Z",
+      "channels": [
+        "proactive"
+      ],
+      "confirmed": true,
+      "message": "Emergency Warning:Bushfire PATA - Take Shelter Now. Check alert.sa.gov.au and ABC Radio Adelaide 891 AM and fo",
+      "title": "CFS Emergency Warning"
+    },
+    {
+      "at": "2026-12-22T02:40:00Z",
+      "channels": [
+        "proactive"
+      ],
+      "confirmed": false,
+      "message": "5 automatic warning signs showing. None confirmed:\n• NEW CFS Emergency Warning in SA: Emergency Warning:Bushfi",
+      "title": "Warning signs building: Local emergency in SA (bushfire, heat, power)"
+    },
     {
       "at": "2026-12-22T00:08:00Z",
       "channels": [
@@ -852,37 +887,24 @@
       "confirmed": true,
       "message": "Severe heatwave warning for South Australia. Check bom.gov.au/sa/warnings for the detail and timing, and secur",
       "title": "Bureau warning for our area"
-    },
-    {
-      "at": "2026-12-21T03:32:00Z",
-      "channels": [
-        "proactive"
-      ],
-      "confirmed": true,
-      "message": "Forecast near home tomorrow: 38 C with gusts to 76 km/h. That is bad fire weather. Tonight: check the CFS fire",
-      "title": "Tomorrow: hot and windy"
-    },
-    {
-      "at": "2026-12-20T18:11:00Z",
-      "channels": [
-        "proactive"
-      ],
-      "confirmed": null,
-      "message": "No new big hack overnight; Home Affairs, Aldi, Kmart and Woolworths are still recovering, so ignore texts or c",
-      "title": "Daily digest: Level 3 Elevated"
     }
   ],
   "scenarios": [
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (fire weather, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging",
+      "band": "High",
+      "convergence": "Signs are converging across 4 separate areas (bushfire, fire weather, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fire",
       "domains": [
+        "Bushfire",
         "Fire weather",
         "Roads",
         "Weather"
       ],
       "key": "local",
       "lit": [
+        {
+          "detail": "Emergency Warning:Bushfire PATA - Take Shelter Now",
+          "name": "CFS Emergency Warning in SA"
+        },
         {
           "detail": "Mount Lofty Ranges: Extreme",
           "name": "Extreme or Catastrophic fire danger near Adelaide"
@@ -900,8 +922,8 @@
           "name": "Fire, flood or storm road closures in SA"
         }
       ],
-      "score": 55,
-      "trend": "steady"
+      "score": 80,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -918,7 +940,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +14.6% vs market over 5 days",
+          "detail": "Australian defence stocks +13.2% vs market over 5 days",
           "name": "Defence stocks outperforming (US / Australia)"
         }
       ],
@@ -927,31 +949,56 @@
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (nuclear command). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
+      "domains": [
+        "Nuclear command"
+      ],
       "key": "korea",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "nc3 4 vs usual 0.0",
+          "name": "US nuclear command aircraft unusual"
+        }
+      ],
+      "score": 10,
+      "trend": "up"
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (nuclear command and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe)",
       "domains": [
+        "Nuclear command",
         "Undersea cables"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~551 min",
+          "detail": "nc3 4 vs usual 0.0",
+          "name": "US nuclear command aircraft unusual"
+        },
+        {
+          "detail": "Hong Kong vessel AAI PRELUDE ~581 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
-      "score": 10,
-      "trend": "down"
+      "score": 25,
+      "trend": "up"
     },
     {
-      "band": "Low",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (nuclear command). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: private jets heading to retreat destinations, mobilisation reports (any major power) and forecast markets jump on nuclear use.",
+      "domains": [
+        "Nuclear command"
+      ],
       "key": "nuclear",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "nc3 4 vs usual 0.0",
+          "name": "US nuclear command aircraft unusual"
+        }
+      ],
+      "score": 30,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1024,7 +1071,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 14.56,
+    "defence_au": 13.24,
     "defence_eu": -1.88,
     "defence_us": -4.74,
     "pandemic": 3.26
@@ -1036,7 +1083,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-22 02:34:00"
+    "stamp": "2026-12-22 02:50:00"
   },
   "status_pages": [
     {
@@ -1061,7 +1108,7 @@
     "Aussie Broadband": 0.1,
     "Optus": 0.0,
     "TPG": 0.0,
-    "Telstra": 0.4,
+    "Telstra": 0.5,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
@@ -1101,7 +1148,7 @@
     {
       "active": true,
       "first_seen": "2026-12-22T02:10:00Z",
-      "last_seen": "2026-12-22T02:10:00Z",
+      "last_seen": "2026-12-22T02:40:00Z",
       "region": "several regions",
       "text": "4 US nuclear command aircraft (E-4B / E-6B) airborne (usual ~0.0)",
       "what": "US nuclear-command aircraft activity"

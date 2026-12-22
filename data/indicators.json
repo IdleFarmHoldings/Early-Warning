@@ -1,17 +1,26 @@
 {
-  "generated_at": "2026-12-22T02:25:00Z",
+  "generated_at": "2026-12-22T02:40:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (fire weather, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
+      "band": "High",
+      "convergence": "Signs are converging across 4 separate areas (bushfire, fire weather, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), tight power supply in sa (aemo lack of reserve, level 2+) and reports of widespread power outages in sa.",
       "domains": [
+        "Bushfire",
         "Fire weather",
         "Roads",
         "Weather"
       ],
       "key": "local",
       "lit": [
+        {
+          "detail": "Emergency Warning:Bushfire PATA - Take Shelter Now",
+          "domain": "Bushfire",
+          "id": "ew",
+          "name": "CFS Emergency Warning in SA",
+          "short": "CFS Emergency Warning in SA",
+          "weight": 25
+        },
         {
           "detail": "Mount Lofty Ranges: Extreme",
           "domain": "Fire weather",
@@ -47,15 +56,9 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 55,
-      "trend": "steady",
+      "score": 80,
+      "trend": "up",
       "unlit": [
-        {
-          "domain": "Bushfire",
-          "id": "ew",
-          "name": "CFS Emergency Warning in SA",
-          "weight": 25
-        },
         {
           "domain": "Bushfire",
           "id": "wa",
@@ -220,7 +223,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +14.6% vs market over 5 days",
+          "detail": "Australian defence stocks +13.2% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "Defence stocks outperforming (US / Australia)",
@@ -328,14 +331,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (nuclear command). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
+      "domains": [
+        "Nuclear command"
+      ],
       "key": "korea",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "nc3 4 vs usual 0.0",
+          "domain": "Nuclear command",
+          "id": "nc3",
+          "name": "US nuclear command aircraft unusual",
+          "short": "US nuclear command aircraft unusual",
+          "weight": 10
+        }
+      ],
       "name": "Korean Peninsula conflict",
       "sa_impact": "Indirect: market shock, Australian citizens in Korea and Japan, and US-allied commitments. Little direct physical risk to SA.",
-      "score": 0,
-      "trend": "down",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Maritime",
@@ -368,12 +382,6 @@
           "weight": 15
         },
         {
-          "domain": "Nuclear command",
-          "id": "nc3",
-          "name": "US nuclear command aircraft unusual",
-          "weight": 10
-        },
-        {
           "domain": "Space",
           "id": "sat",
           "name": "Spy-satellite passes converging on Korea",
@@ -389,15 +397,24 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (nuclear command and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
+        "Nuclear command",
         "Undersea cables"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~551 min",
+          "detail": "nc3 4 vs usual 0.0",
+          "domain": "Nuclear command",
+          "id": "nc3",
+          "name": "US nuclear command aircraft unusual",
+          "short": "US nuclear command aircraft unusual",
+          "weight": 15
+        },
+        {
+          "detail": "Hong Kong vessel AAI PRELUDE ~581 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
@@ -407,8 +424,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 10,
-      "trend": "down",
+      "score": 25,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -433,12 +450,6 @@
           "id": "net",
           "name": "Internet disruption in Russia",
           "weight": 10
-        },
-        {
-          "domain": "Nuclear command",
-          "id": "nc3",
-          "name": "US nuclear command aircraft unusual",
-          "weight": 15
         },
         {
           "domain": "Diplomatic",
@@ -498,22 +509,27 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [],
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (nuclear command). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: private jets heading to retreat destinations, mobilisation reports (any major power) and forecast markets jump on nuclear use.",
+      "domains": [
+        "Nuclear command"
+      ],
       "key": "nuclear",
-      "lit": [],
-      "name": "Nuclear use or alert",
-      "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 0,
-      "trend": "down",
-      "unlit": [
+      "lit": [
         {
+          "detail": "nc3 4 vs usual 0.0",
           "domain": "Nuclear command",
           "id": "nc3",
           "name": "US nuclear command aircraft unusual",
+          "short": "US nuclear command aircraft unusual",
           "weight": 30
-        },
+        }
+      ],
+      "name": "Nuclear use or alert",
+      "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
+      "score": 30,
+      "trend": "up",
+      "unlit": [
         {
           "domain": "Military air",
           "id": "tankers",
