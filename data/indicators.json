@@ -1,14 +1,13 @@
 {
-  "generated_at": "2026-12-22T11:21:00Z",
+  "generated_at": "2026-12-22T11:27:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "High",
-      "convergence": "Signs are converging across 4 separate areas (fire weather, power grid, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
+      "convergence": "Signs are converging across 3 separate areas (fire weather, power grid and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
       "domains": [
         "Fire weather",
         "Power grid",
-        "Roads",
         "Weather"
       ],
       "key": "local",
@@ -38,14 +37,6 @@
           "weight": 15
         },
         {
-          "detail": "BARATTA ROAD: RD_CLOSURE; MORGAN VALE ROAD: RD_CLOSURE",
-          "domain": "Roads",
-          "id": "roads",
-          "name": "Fire, flood or storm road closures in SA",
-          "short": "Fire, flood or storm road closures in SA",
-          "weight": 10
-        },
-        {
           "detail": "Power Cut to 10,000 Homes Amid South Australia Bushfires; South Australia braces for catastrophic bushfires as power cuts hit",
           "domain": "Power grid",
           "id": "power",
@@ -56,8 +47,8 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 70,
-      "trend": "steady",
+      "score": 60,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -81,6 +72,12 @@
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
+          "weight": 10
+        },
+        {
+          "domain": "Roads",
+          "id": "roads",
+          "name": "Fire, flood or storm road closures in SA",
           "weight": 10
         },
         {
