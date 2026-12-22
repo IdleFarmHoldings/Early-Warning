@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T03:43:00Z",
+  "generated_at": "2026-12-22T03:59:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -112,14 +112,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "domains": [
+        "Electronic warfare"
+      ],
       "key": "mideast",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "gps_gulf 38 vs usual 8.0; gps_israel 44 vs usual 3",
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Gulf / Israel)",
+          "short": "GPS jamming spike",
+          "weight": 10
+        }
+      ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 0,
-      "trend": "steady",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Military air",
@@ -132,12 +143,6 @@
           "id": "air",
           "name": "Unusual military air activity over the region",
           "weight": 15
-        },
-        {
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Gulf / Israel)",
-          "weight": 10
         },
         {
           "domain": "Communications",
@@ -223,7 +228,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +15.7% vs market over 5 days",
+          "detail": "Australian defence stocks +16.9% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "Defence stocks outperforming (US / Australia)",
@@ -393,25 +398,14 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
-      "domains": [
-        "Undersea cables"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [],
       "key": "russia",
-      "lit": [
-        {
-          "detail": "Hong Kong vessel AAI PRELUDE ~605 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Russian / Chinese vessels loitering over Baltic cables",
-          "short": "Russian / Chinese vessels loitering…",
-          "weight": 10
-        }
-      ],
+      "lit": [],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 10,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -483,6 +477,12 @@
           "domain": "Cyber",
           "id": "cyber",
           "name": "Russian wiper / Sandworm activity reports",
+          "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Russian / Chinese vessels loitering over Baltic cables",
           "weight": 10
         },
         {
@@ -685,7 +685,7 @@
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
       "score": 40,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Health",
