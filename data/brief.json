@@ -53,7 +53,7 @@
       "confirmed": true,
       "first_seen": "2026-12-20T01:46:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T14:03:00Z",
+      "last_seen": "2026-12-22T14:18:00Z",
       "name": "Australia’s Home Affairs",
       "title": "Cyberattack hits Australia’s Home Affairs department"
     },
@@ -61,23 +61,23 @@
       "confirmed": true,
       "first_seen": "2026-12-22T07:38:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-22T14:03:00Z",
+      "last_seen": "2026-12-22T14:18:00Z",
       "name": "Dicker Data",
       "title": "Dicker Data tells the ASX: Cyber Security Incident"
     },
     {
-      "confirmed": false,
+      "confirmed": true,
       "first_seen": "2026-12-22T07:24:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T14:03:00Z",
+      "last_seen": "2026-12-22T14:18:00Z",
       "name": "Golf Australia",
-      "title": "Golf Australia cyber attack: MiClub identified as entry point in breach affecting more than 4,400 golfers"
+      "title": "Golf Australia cyber incident affects 4,405 golfers across 38 clubs"
     },
     {
       "confirmed": true,
       "first_seen": "2026-12-22T05:41:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-22T14:03:00Z",
+      "last_seen": "2026-12-22T14:18:00Z",
       "name": "Nib Holdings",
       "title": "Nib Holdings tells the ASX: Cyber Update"
     },
@@ -85,7 +85,7 @@
       "confirmed": true,
       "first_seen": "2026-12-16T10:13:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-22T14:03:00Z",
+      "last_seen": "2026-12-22T14:18:00Z",
       "name": "Origin Energy",
       "title": "Origin Energy (ASX:ORG) Shares May Be A Bargain On Cyberattack Concerns"
     },
@@ -93,7 +93,7 @@
       "confirmed": true,
       "first_seen": "2026-12-22T11:27:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T14:03:00Z",
+      "last_seen": "2026-12-22T14:18:00Z",
       "name": "Universal Store Holdings Limited",
       "title": "Universal Store Holdings Limited (ASX:UNI) Balances Store Expansion With a December Data-Breach Response"
     },
@@ -101,7 +101,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T14:03:00Z",
+      "last_seen": "2026-12-22T14:18:00Z",
       "name": "Woolworths",
       "title": "Woolworths hack threatens $1.1b sales hit, spillover to Endeavour"
     },
@@ -273,12 +273,12 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "AI-driven hacking",
         "overloading websites (DDoS)",
+        "AI-driven hacking",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -369,21 +369,21 @@
     }
   ],
   "failed_sources": {
-    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 499, \"message\": \"Token Required\", \"messageCode\": \"GWM_0003\""
+    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 429, \"message\": \"Unable to perform query. Too many requests"
   },
   "gdacs_orange_red": [
     "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI>=VII)."
   ],
-  "generated_at": "2026-12-22T14:03:00Z",
+  "generated_at": "2026-12-22T14:18:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 18,
-    "Black Sea": null,
-    "Israel & Eastern Mediterranean": 2,
+    "Baltic / Kaliningrad": 21,
+    "Black Sea": 57,
+    "Israel & Eastern Mediterranean": 7,
     "Korea": 0,
-    "Persian Gulf": 7,
+    "Persian Gulf": 3,
     "South Australia": null,
     "Sydney / NSW": null,
-    "Taiwan Strait": 0
+    "Taiwan Strait": 1
   },
   "incidents": [
     {
@@ -513,7 +513,7 @@
       "attack_reported": false,
       "confirmed": true,
       "headlines": [
-        "Microsoft Confirms Xbox Sign-In Outage Hitting Consoles, PC And Cloud Gaming",
+        "Microsoft 365 outage hit more than four in ten UK businesses with at least 10 staff",
         "Microsoft found internal security scan had triggered Azure outage lasting over 18 hours",
         "Microsoft 365 Outage Triggers Login Errors; India Not Impacted"
       ],
@@ -563,8 +563,9 @@
     },
     {
       "attack_reported": false,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
+        "Xbox hit by major outage days before Christmas",
         "Xbox servers down. Rainbox Six, Roblox, GTA6, and more not accessible due to outage."
       ],
       "needs_confirming": false,
@@ -583,7 +584,7 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 2.0,
+    "China": 2.1,
     "Iran": 0.0,
     "Israel": 0.0,
     "Russia": 0.0,
@@ -594,7 +595,7 @@
     "ambulance": {
       "as_of": "2026-12-23T00:00:00",
       "avg_handover_min": 63,
-      "cleared_3h": 53,
+      "cleared_3h": 52,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -619,14 +620,14 @@
     "fire_danger_ok": true,
     "fires_active": 16,
     "fuel": {
-      "brent_aud": 136.5,
+      "brent_aud": 136.6,
       "change_pct": 5.1,
       "pump_cents": 4,
       "week_ago_aud": 130.0
     },
-    "grid_demand_fall_pct": 0.1,
-    "grid_demand_mw": 1525,
-    "grid_demand_usual_mw": 1544,
+    "grid_demand_fall_pct": -0.6,
+    "grid_demand_mw": 1554,
+    "grid_demand_usual_mw": 1540,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -660,7 +661,7 @@
           "date": "2026-12-23",
           "gust": 60,
           "rain": 2,
-          "tmax": 18,
+          "tmax": 19,
           "tmin": 11
         },
         {
@@ -695,23 +696,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.56,
-      "price": 0.6501
+      "change_pct": 0.58,
+      "price": 0.6502
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": 1.28,
-      "price": 91.77
+      "change_pct": 0.83,
+      "price": 91.36
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -1.1,
-      "price": 3596.0
+      "change_pct": -0.79,
+      "price": 3607.0
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 4.41,
-      "price": 17.75
+      "change_pct": 4.29,
+      "price": 17.73
     }
   },
   "national_shocks": {
@@ -740,19 +741,19 @@
       "ACNC warns Australians to beware of fake charity scams ahead of Christmas - Cyber Daily"
     ],
     "avian_au": [
+      "Hungary Culls 18,500 Breeding Ducks After H5N1 Bird Flu Is Confirmed in Szabolcs-Szatmár-Bereg County - Nature World News",
       "Vancouver Island location identified as positive avian influenza zone - Victoria News",
-      "Hungary Culls 18,500 Ducks After Bird Flu Case - Nature World News",
       "Hong Kong Suspends Poultry Imports Amid Avian Influenza Outbreaks in Europe - 巴士的報"
     ],
     "aviation_halt": [
-      "Sea-Tac Airport addresses backlash from weather-related ground stop, flight cancelations - KIRO 7 News Seattle",
+      "SEA Airport addresses backlash from weather-related ground stop, flight cancelations - KIRO 7 News Seattle",
       "Some flights between Missoula and Seattle impacted by SeaTac's Sunday ground stop - NBC Montana",
       "Christmas Heavy Snow Paralyzes Seattle: People, Cars, and Flights Grounded - SBS 뉴스"
     ],
     "bank_outage": [
       "FSU member looks to ‘next chapter’ after NAB’s ‘horrendous’ restructure - Finance Sector Union",
-      "China decries US disruption of its Latin America ties after visas revoked - Al Jazeera",
-      "Sri Lanka to Crack Down on Visa Overstays, Illegal Tourism Business - U.S. News & World Report"
+      "ANZ-Roy Morgan Consumer Confidence up marginally by 0.8 points to 69.6 final reading for 2026 - Roy Morgan Research",
+      "China decries US disruption of its Latin America ties after visas revoked - Al Jazeera"
     ],
     "blood": [
       "From military modernisation to historic victory: Azerbaijan’s defence transformation - Latest news from Azerbaijan",
@@ -781,8 +782,8 @@
     ],
     "cloud": [
       "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code - SecurityWeek",
-      "Man jailed in Singapore over Scoot seat recline assault - Ticker News",
-      "Microsoft found internal security scan had triggered Azure outage lasting over 18 hours - The Times of India"
+      "Will Xbox give compensation for the outage? Microsoft hasn't offered any Game Pass credit yet - Nacionale",
+      "Microsoft 365 outage hit more than four in ten UK businesses with at least 10 staff - Business Matters"
     ],
     "cn_signals": [
       "Putin’s new Arctic strategy calls for wartime footing, with implications for Alaska - Alaska Story"
@@ -794,8 +795,8 @@
     ],
     "cyber_au": [
       "Golf Australia CONNECT cyber-incident preliminary investigation findings - Golf Australia Magazine",
-      "Australia warns of growing cyberattack threat and increasingly sophisticated tactics - France 24",
-      "GA CONNECT: cyber incident update - GOLF.com.au"
+      "Golf Australia cyber incident affects 4,405 golfers across 38 clubs - Australasian Leisure Management Magazine",
+      "Australia warns of growing cyberattack threat and increasingly sophisticated tactics - France 24"
     ],
     "cyber_ot": [
       "Water System Cyber Attack: Is Your Tap Water Safe? | GOS - globaloilshock.com",
@@ -814,8 +815,8 @@
     ],
     "deepfake": [
       "AI-generated or AI-assisted? The distinction UK copyright law can’t draw - Legal Cheek",
-      "Edmond Yakani disowns AI-generated audio message using his voice - Eye Radio",
-      "Japan defence minister faces scrutiny over death of soldier in suspected beating - The Straits Times"
+      "Outrage as Trump posts image of names of his political opponents on gravestones - Indy100",
+      "Edmond Yakani disowns AI-generated audio message using his voice - Eye Radio"
     ],
     "dieoff": [
       "sudden unexpected unexplained deaths in infants – The NEN - North Edinburgh News",
@@ -828,9 +829,9 @@
       "US1 Critical Minerals Requests Trading Halt Ahead of Court Judgment on Apex Agreement Dispute - Kalkine"
     ],
     "food_recall": [
+      "Biscuits, berries & chips — some of the biggest recalls for SC shoppers this year - The State",
       "Popular Brand of Spring Mix Salad Greens Recalled in 6 States Over Listeria Risk: See the Product List - TODAY.com",
-      "Dog Food Recall List: Brands, Lot Codes and Refunds - Digital Boom",
-      "Is the packaged food in your kitchen safe? How to check if a product has been recalled by FSSAI online - The Economic Times"
+      "Dog Food Recall List: Brands, Lot Codes and Refunds - Digital Boom"
     ],
     "fuel_au": [
       "Gaza: Another harsh winter brings more preventable deaths - MSF Australia",
@@ -840,9 +841,9 @@
     "gulf_strikes": [
       "Saudi-led coalition says Houthi drone hits Jeddah gas facility - Al Jazeera",
       "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says - CNBC",
+      "Houthis claim strike sparks fire at Saudi Arabia’s Uthmaniyah gas plant - Türkiye Today",
       "Saudi-Led Coalition Intercepts Houthi Missile and Drones as It Strikes Taiz - ClashReport",
-      "US okays possible sale to Saudi Arabia of missile warning, satellite control systems - The Times of Israel",
-      "Coalition hits Houthis in Taiz, knocks down missile, drones targeting Saudi Arabia - Arab News"
+      "US okays possible sale to Saudi Arabia of missile warning, satellite control systems - The Times of Israel"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -899,7 +900,7 @@
     "scams_au": [
       "Locals urged to stay alert as scams surge in Cranbourne - Pakenham Officer Star News",
       "4 things you can do to help keep your super safe - Super Members Council",
-      "Australian Competition Tribunal decides Coles’ acquisition of a supermarket and liquor site lease in Kalgoorlie may proceed - The National Tribune"
+      "What TrendLife found in last season’s Christmas scam texts - TrendLife"
     ],
     "shipping_attacks": [
       "At least six tankers hit near Hormuz as IRGC announces 'new phase' of control - Euronews.com",
@@ -953,9 +954,9 @@
       "yes": 1.6
     },
     {
-      "d24h": 0.0,
+      "d24h": 0.1,
       "q": "Will Russia invade another country in 2026?",
-      "yes": 0.7
+      "yes": 0.8
     },
     {
       "d24h": 0.0,
@@ -1045,6 +1046,16 @@
   ],
   "quakes_m6_24h": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-22T14:18:00Z",
+      "channels": [
+        "proactive",
+        "wa"
+      ],
+      "confirmed": true,
+      "message": "Golf Australia cyber incident affects 4,405 golfers across 38 clubs. If you have an account or shop there, ign",
+      "title": "Hack at Golf Australia (Australia)"
+    },
     {
       "at": "2026-12-22T13:41:00Z",
       "channels": [
@@ -1221,16 +1232,6 @@
       "confirmed": true,
       "message": "Severe Weather Warning for Eastern Eyre Peninsula, Lower Eyre Peninsula, Yorke Peninsula and Mount Lofty Range",
       "title": "Bureau warning for our area"
-    },
-    {
-      "at": "2026-12-21T20:43:00Z",
-      "channels": [
-        "proactive",
-        "wa"
-      ],
-      "confirmed": true,
-      "message": "Trade Window Holdings told the stock exchange: \"Security incident affecting TW Origin\". This is the company's ",
-      "title": "Hack at Trade Window Holdings (Australia)"
     }
   ],
   "scenarios": [
@@ -1258,7 +1259,7 @@
         }
       ],
       "score": 40,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1371,7 +1372,7 @@
           "name": "New Australian cyber alert (ACSC)"
         },
         {
-          "detail": "Australia warns of growing cyberattack threat and increasingly sophisticated tactics",
+          "detail": "Golf Australia cyber incident affects 4,405 golfers across 38 clubs",
           "name": "Major Australian cyber incident reported"
         }
       ],
@@ -1380,9 +1381,10 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (ai-enabled hacking, edge-device exploitation and mass exploitation). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage cam",
+      "convergence": "Signs are converging across 4 separate areas (ai-enabled hacking, cloud services, edge-device exploitation and mass exploitation). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyb",
       "domains": [
         "AI-enabled hacking",
+        "Cloud services",
         "Edge-device exploitation",
         "Mass exploitation"
       ],
@@ -1397,17 +1399,21 @@
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
+          "detail": "Xbox hit by major outage days before Christmas",
+          "name": "Major cloud or AI service outage"
+        },
+        {
           "detail": "kev edge 7d = 4",
           "name": "Several VPN / firewall flaws exploited this week"
         }
       ],
-      "score": 40,
-      "trend": "steady"
+      "score": 50,
+      "trend": "up"
     }
   ],
   "sectors_relative_5d": {
     "defence_au": 15.28,
-    "defence_eu": -1.22,
+    "defence_eu": -1.37,
     "defence_us": -4.74,
     "pandemic": 3.26
   },
@@ -1418,7 +1424,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-22 14:06:00"
+    "stamp": "2026-12-22 14:18:00"
   },
   "status_pages": [
     {
@@ -1443,7 +1449,7 @@
     "Aussie Broadband": 0.0,
     "Optus": 1.0,
     "TPG": 0.0,
-    "Telstra": 0.3,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
