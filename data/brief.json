@@ -41,18 +41,10 @@
   ],
   "au_hacks": [
     {
-      "confirmed": false,
-      "first_seen": "2026-12-21T11:50:00Z",
-      "kind": "news",
-      "last_seen": "2026-12-22T00:08:00Z",
-      "name": "Australia’s Growing",
-      "title": "Australia’s Growing Data Breach Risks Raise Questions About Personal Information Exposure"
-    },
-    {
       "confirmed": true,
       "first_seen": "2026-12-20T03:28:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T00:08:00Z",
+      "last_seen": "2026-12-22T00:12:00Z",
       "name": "Home Affairs",
       "title": "Australia Home Affairs Cyberattack Follows Wave of Major Breaches"
     },
@@ -60,7 +52,7 @@
       "confirmed": false,
       "first_seen": "2026-12-21T15:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T00:08:00Z",
+      "last_seen": "2026-12-22T00:12:00Z",
       "name": "Karawara",
       "title": "Karawara house fire; St John Ambulance strained; Australia’s cyber attack crisis"
     },
@@ -68,7 +60,7 @@
       "confirmed": false,
       "first_seen": "2026-12-21T03:48:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T00:08:00Z",
+      "last_seen": "2026-12-22T00:12:00Z",
       "name": "Media",
       "title": "Media monitoring portal hack puts Canberra in the dark"
     },
@@ -76,7 +68,7 @@
       "confirmed": true,
       "first_seen": "2026-12-16T10:13:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-22T00:08:00Z",
+      "last_seen": "2026-12-22T00:12:00Z",
       "name": "Origin Energy",
       "title": "Origin Energy (ASX:ORG) Shares May Be A Bargain On Cyberattack Concerns"
     },
@@ -84,7 +76,7 @@
       "confirmed": true,
       "first_seen": "2026-12-21T20:28:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-22T00:08:00Z",
+      "last_seen": "2026-12-22T00:12:00Z",
       "name": "Trade Window Holdings",
       "title": "Trade Window Holdings tells the ASX: Security incident affecting TW Origin"
     },
@@ -92,9 +84,17 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-22T00:08:00Z",
+      "last_seen": "2026-12-22T00:12:00Z",
       "name": "Woolworths",
       "title": "The Woolworths cyber attack proves a supermarket duopoly is not a national security plan"
+    },
+    {
+      "confirmed": false,
+      "first_seen": "2026-12-21T11:50:00Z",
+      "kind": "news",
+      "last_seen": "2026-12-22T00:08:00Z",
+      "name": "Australia’s Growing",
+      "title": "Australia’s Growing Data Breach Risks Raise Questions About Personal Information Exposure"
     },
     {
       "confirmed": false,
@@ -360,30 +360,30 @@
     }
   ],
   "failed_sources": {
-    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 429, \"message\": \"Unable to perform query. Too many requests",
-    "maritime": "TimeoutError: "
+    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 429, \"message\": \"Unable to perform query. Too many requests"
   },
   "gdacs_orange_red": [
     "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI>=VII).",
     "Drought is on going in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam"
   ],
-  "generated_at": "2026-12-22T00:08:00Z",
+  "generated_at": "2026-12-22T00:12:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": null,
-    "Black Sea": 40,
-    "Israel & Eastern Mediterranean": 3,
+    "Black Sea": 25,
+    "Israel & Eastern Mediterranean": 7,
     "Korea": 0,
-    "Persian Gulf": 9,
+    "Persian Gulf": 5,
     "South Australia": 0,
-    "Sydney / NSW": 7,
+    "Sydney / NSW": 3,
     "Taiwan Strait": 0
   },
   "incidents": [
     {
       "attack_reported": true,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
-        "The Woolworths cyber attack proves a supermarket duopoly is not a national security plan"
+        "The Woolworths cyber attack proves a supermarket duopoly is not a national security plan",
+        "The Woolworths cyberattack has sent shoppers elsewhere. Will they come back?"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -535,6 +535,16 @@
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
+        "Internet outage directed by govt: Cloudflare Radar"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Phone & internet networks"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
         "Cyber expert warns NAB’s shock $0 balance outage signals a dangerous new banking normal"
       ],
       "needs_confirming": false,
@@ -553,18 +563,18 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.0,
+    "China": 0.1,
     "Iran": 0.2,
     "Israel": 0.0,
-    "Russia": 0.1,
+    "Russia": 0.2,
     "South Korea": 0.1,
-    "Taiwan": 0.1
+    "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-22T10:00:00",
-      "avg_handover_min": 58,
-      "cleared_3h": 36,
+      "avg_handover_min": 59,
+      "cleared_3h": 40,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -591,16 +601,16 @@
       "Mount Lofty Ranges": "Extreme / Extreme"
     },
     "fire_danger_ok": true,
-    "fires_active": 22,
+    "fires_active": 21,
     "fuel": {
-      "brent_aud": 136.4,
+      "brent_aud": 136.5,
       "change_pct": 4.2,
       "pump_cents": 3,
       "week_ago_aud": 130.9
     },
-    "grid_demand_fall_pct": 1.8,
-    "grid_demand_mw": 1910,
-    "grid_demand_usual_mw": 852,
+    "grid_demand_fall_pct": 2.2,
+    "grid_demand_mw": 1901,
+    "grid_demand_usual_mw": 878,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -663,18 +673,18 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.44,
-      "price": 0.6493
+      "change_pct": 0.45,
+      "price": 0.6494
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -1.46,
-      "price": 88.71
+      "change_pct": -1.37,
+      "price": 88.79
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.98,
-      "price": 3641.9
+      "change_pct": -1.08,
+      "price": 3638.3
     },
     "VIX": {
       "big_move": false,
@@ -722,7 +732,7 @@
     "bank_outage": [
       "ANZ-Roy Morgan Consumer Confidence up marginally by 0.8 points to 69.6 final reading for 2026 - Roy Morgan Research",
       "Cyber expert warns NAB’s shock $0 balance outage signals a dangerous new banking normal - Herald Sun",
-      "Consumer confidence year end lift - ANZ"
+      "Australia's department for national security hit by cyber attack - Sky News"
     ],
     "blood": [
       "Outbreak of disease carried by mosquitoes halts blood donation in Rome - Yeni Safak English",
@@ -747,7 +757,7 @@
     "chem": [
       "Iranian chemist’s killing puts suspected chemical weapons program in focus - Iran International",
       "Blast near Tehran tests Iran’s rival spy agencies, revives Israeli assassination fears - Al-Monitor",
-      "Israel Raises Possibility of Pre-emptive Strike on Iran Over Alleged Chemical Weapons Programme - UG Diplomat"
+      "Syrian army says US-led air strike hit Daesh poison gas depot, killing hundreds - Yeni Safak English"
     ],
     "cloud": [
       "Microsoft 365 Outage: Exchange Failure Lasted Nearly 24 Hours, IAPP Urges Resilience Planning - Windows Forum",
@@ -804,7 +814,7 @@
       "Dave’s Killer Bread, Nature’s Own and more recalled — here’s what you need to know - MSN"
     ],
     "fuel_au": [
-      "NT cracks down on fuel price compliance following recent infringement - www.ownerdriver.com.au",
+      "A look back at 2026 in trucking cartoons - Big Rigs",
       "Why Europe Dodged a Diesel Shortage but Still Paid More at the Pump - www.stonex.com",
       "Help truckies keep Australia moving safely this Christmas - NatRoad"
     ],
@@ -862,9 +872,9 @@
       "Thousands without power amid catastrophic fire danger day - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "scams": [
+      "2026: Ten UOW researchers secure more than $5.15 million in ARC fellowships - University of Wollongong - University of Wollongong – UOW",
       "A \"Proudly Human\" Mark Is Coming to Online Video - Women Love Tech",
-      "Pat Cummins deepfake riles up Indian cricket fans - aap.com.au",
-      "Seedly Data Breach Exposes Financial Records Nearly a Year After App Closure - Fintech Singapore"
+      "Pat Cummins deepfake riles up Indian cricket fans - aap.com.au"
     ],
     "scams_au": [
       "AI fakes target festive shoppers: how to spot a scam before you pay - Geelong Independent",
@@ -882,8 +892,8 @@
       "US forces strike drug trafficking boat in Eastern Pacific, three survive - Baird Maritime",
       "Iran says it targeted Patriot missile defense system at Kuwaiti air base - Anadolu Ajansı",
       "US forces behind Iraq strike that killed Iran-backed militia commander: Official - Al Arabiya English",
-      "Iraq says drone attack on civilian car killed four - The National",
-      "IRGC says missile strike on Patriot air defense system at Kuwait air base - Howl.link"
+      "IRGC says missile strike on Patriot air defense system at Kuwait air base - Howl.link",
+      "Iraq says drone attack on civilian car killed four - The National"
     ]
   },
   "prediction_markets": [
@@ -943,9 +953,9 @@
       "yes": 0.1
     },
     {
-      "d24h": 0.5,
+      "d24h": 0.6,
       "q": "Iran nuclear test before 2027?",
-      "yes": 1.0
+      "yes": 1.1
     },
     {
       "d24h": -1.0,
@@ -1230,7 +1240,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +12.1% vs market over 5 days",
+          "detail": "Australian defence stocks +13.6% vs market over 5 days",
           "name": "Defence stocks outperforming (US / Australia)"
         }
       ],
@@ -1245,9 +1255,19 @@
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [
+        "Undersea cables"
+      ],
       "key": "russia",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "Hong Kong vessel AAI PRELUDE ~428 min",
+          "name": "Russian / Chinese vessels loitering over Baltic cables"
+        }
+      ],
+      "score": 10,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1272,10 +1292,9 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (chemical weapons, health and trade). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (health and trade). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-r",
       "domains": [
-        "Chemical weapons",
         "Health",
         "Trade"
       ],
@@ -1288,14 +1307,10 @@
         {
           "detail": "Patients at risk due to medicine shortage 'crisis' | Coventry Telegraph - newspaper",
           "name": "Australian medicine or PPE shortage reports"
-        },
-        {
-          "detail": "Deaths in Syria due to alleged chlorine gas attack",
-          "name": "Chemical / nerve-agent attack or mass poisoning reported"
         }
       ],
-      "score": 40,
-      "trend": "steady"
+      "score": 25,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1366,7 +1381,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 12.09,
+    "defence_au": 13.56,
     "defence_eu": -1.12,
     "defence_us": -4.74,
     "pandemic": 3.26
@@ -1378,7 +1393,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-22 00:10:00"
+    "stamp": "2026-12-22 00:16:00"
   },
   "status_pages": [
     {
