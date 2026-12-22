@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T05:05:00Z",
+  "generated_at": "2026-12-22T05:20:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "High",
-      "convergence": "Signs are converging across 4 separate areas (bushfire, fire weather, power grid and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), tight power supply in sa (aemo lack of reserve, level 2+) and cfs watch and act in sa.",
+      "convergence": "Signs are converging across 4 separate areas (bushfire, fire weather, power grid and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
       "domains": [
         "Bushfire",
         "Fire weather",
@@ -14,12 +14,12 @@
       "key": "local",
       "lit": [
         {
-          "detail": "Emergency Warning:Bushfire PATA - Take Shelter Now",
+          "detail": "Watch and Act:Bushfire PATA - Prepare to Leave; Watch and Act:Bushfire PATA - Prepare to Leave",
           "domain": "Bushfire",
-          "id": "ew",
-          "name": "CFS Emergency Warning in SA",
-          "short": "CFS Emergency Warning in SA",
-          "weight": 25
+          "id": "wa",
+          "name": "CFS Watch and Act in SA",
+          "short": "CFS Watch and Act in SA",
+          "weight": 10
         },
         {
           "detail": "Mount Lofty Ranges: Extreme",
@@ -56,14 +56,14 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 85,
-      "trend": "steady",
+      "score": 70,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
-          "id": "wa",
-          "name": "CFS Watch and Act in SA",
-          "weight": 10
+          "id": "ew",
+          "name": "CFS Emergency Warning in SA",
+          "weight": 25
         },
         {
           "domain": "Power grid",
@@ -112,25 +112,14 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
-      "domains": [
-        "Electronic warfare"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "domains": [],
       "key": "mideast",
-      "lit": [
-        {
-          "detail": "gps_gulf 42 vs usual 8.0",
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Gulf / Israel)",
-          "short": "GPS jamming spike",
-          "weight": 10
-        }
-      ],
+      "lit": [],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 10,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Military air",
@@ -143,6 +132,12 @@
           "id": "air",
           "name": "Unusual military air activity over the region",
           "weight": 15
+        },
+        {
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Gulf / Israel)",
+          "weight": 10
         },
         {
           "domain": "Communications",
@@ -228,7 +223,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +15.0% vs market over 5 days",
+          "detail": "Australian defence stocks +14.3% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "Defence stocks outperforming (US / Australia)",
