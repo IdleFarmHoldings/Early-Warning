@@ -34,7 +34,7 @@
       "confirmed": false,
       "first_seen": "2026-12-22T23:48:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T10:37:00Z",
+      "last_seen": "2026-12-23T10:43:00Z",
       "name": "360m",
       "title": "$360m sales bonanza for Coles after Woolworths cyber attack"
     },
@@ -42,7 +42,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T00:18:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T10:37:00Z",
+      "last_seen": "2026-12-23T10:43:00Z",
       "name": "4k Aussie",
       "title": "4k Aussie golfers hit in latest hack"
     },
@@ -50,7 +50,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T08:09:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T10:37:00Z",
+      "last_seen": "2026-12-23T10:43:00Z",
       "name": "Australia Post",
       "title": "Australia Post Data Breach Exposes 5 Million Customers and 335,000 Staff"
     },
@@ -58,7 +58,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T05:13:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T10:37:00Z",
+      "last_seen": "2026-12-23T10:43:00Z",
       "name": "Australian Petbarn",
       "title": "Australian Petbarn customers sent warning after data breach involving PayPal and IP addresses"
     },
@@ -66,7 +66,7 @@
       "confirmed": true,
       "first_seen": "2026-12-23T08:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T10:37:00Z",
+      "last_seen": "2026-12-23T10:43:00Z",
       "name": "Dicker",
       "title": "Dicker Data's (ASX:DDR) Cyber Incident Touched 57 Microsoft Tenancies: What Partners and Shareholders Know So Far"
     },
@@ -74,7 +74,7 @@
       "confirmed": true,
       "first_seen": "2026-12-16T10:13:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-23T10:37:00Z",
+      "last_seen": "2026-12-23T10:43:00Z",
       "name": "Origin Energy",
       "title": "Origin Energy (ASX:ORG) Shares May Be A Bargain On Cyberattack Concerns"
     },
@@ -82,7 +82,7 @@
       "confirmed": true,
       "first_seen": "2026-12-22T11:27:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T10:37:00Z",
+      "last_seen": "2026-12-23T10:43:00Z",
       "name": "Universal Store Holdings Limited",
       "title": "Universal Store Holdings Limited (ASX:UNI) Balances Store Expansion With a December Data-Breach Response"
     },
@@ -90,7 +90,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T05:50:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T10:37:00Z",
+      "last_seen": "2026-12-23T10:43:00Z",
       "name": "University of Queensland",
       "title": "University of Queensland data breach of 14,861 records, unconfirmed"
     },
@@ -309,8 +309,8 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "overloading websites (DDoS)",
@@ -404,17 +404,20 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "markets": "RuntimeError: all market quotes failed",
+    "sectors": "RuntimeError: APT: HTTPError; LAKE: HTTPError; MRNA: HTTPError"
+  },
   "gdacs_orange_red": [
     "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI>=VII)."
   ],
-  "generated_at": "2026-12-23T10:37:00Z",
+  "generated_at": "2026-12-23T10:43:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": 15,
-    "Black Sea": 10,
-    "Israel & Eastern Mediterranean": 3,
+    "Black Sea": 26,
+    "Israel & Eastern Mediterranean": 12,
     "Korea": 0,
-    "Persian Gulf": 3,
+    "Persian Gulf": 6,
     "South Australia": 0,
     "Sydney / NSW": 0,
     "Taiwan Strait": 1
@@ -656,13 +659,13 @@
     "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
-    "Taiwan": 0.0
+    "Taiwan": 0.1
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-23T21:00:00",
-      "avg_handover_min": 67,
-      "cleared_3h": 79,
+      "avg_handover_min": 68,
+      "cleared_3h": 75,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -694,9 +697,9 @@
       "pump_cents": 5,
       "week_ago_aud": 131.2
     },
-    "grid_demand_fall_pct": -0.6,
-    "grid_demand_mw": 1492,
-    "grid_demand_usual_mw": 1783,
+    "grid_demand_fall_pct": 0.0,
+    "grid_demand_mw": 1483,
+    "grid_demand_usual_mw": 1718,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -732,33 +735,18 @@
     },
     "possible_blackout": false,
     "power_news": [],
-    "road_hazards": [],
-    "rooftop_pv_mw": 17,
+    "road_hazards": [
+      "BARATTA ROAD, None: RD_CLOSURE",
+      "CAMERON HIGHWAY, None: RD_CLOSURE",
+      "EASTERN ROAD, None: RD_CLOSURE",
+      "KAROONDA HIGHWAY, None: RD_CLOSURE",
+      "MORGAN VALE ROAD, None: RD_CLOSURE"
+    ],
+    "rooftop_pv_mw": 20,
     "sawater_news": [],
     "watch_and_act": []
   },
-  "markets": {
-    "AUD/USD": {
-      "big_move": false,
-      "change_pct": 0.08,
-      "price": 0.6499
-    },
-    "Brent oil": {
-      "big_move": false,
-      "change_pct": -5.9,
-      "price": 88.36
-    },
-    "Gold": {
-      "big_move": false,
-      "change_pct": 0.33,
-      "price": 3619.2
-    },
-    "VIX": {
-      "big_move": false,
-      "change_pct": 1.47,
-      "price": 17.25
-    }
-  },
+  "markets": {},
   "national_shocks": {
     "faa": {
       "airports": 0,
@@ -787,9 +775,9 @@
       "Bird Flu Vaccine Progress Offers Hope for Christmas Turkeys - Mirage News"
     ],
     "aviation_halt": [
+      "Trains cancelled, flights grounded after snow hits Britain - Yeni Safak English",
       "FAA Issues Ground Stop at Houston's Bush Intercontinental Airport as Severe Weather Hits - Avi-Go",
-      "Houston Hobby Airport ground stop lifted, but storms could bring more delays - Houston Chronicle",
-      "Houston Airport Ground Stop Lifted, Delta Waiver Dec 23–24 - Travel Tourister"
+      "Houston Hobby Airport ground stop lifted, but storms could bring more delays - Houston Chronicle"
     ],
     "bank_outage": [
       "Down 18%, are NAB shares the ASX’s biggest bank bargain for 2027? - The Motley Fool Australia",
@@ -822,8 +810,8 @@
     ],
     "cloud": [
       "Is the Xbox outage connected to Microsoft's Outlook and Azure outages? Microsoft hasn't linked them - Nacionale",
-      "CrowdStrike Windows Outage Lessons: Map Business Dependencies and Limit Update Rollouts - Windows Forum",
-      "Microsoft’s Xbox hit by sign-in outage across platforms - Daily Observer"
+      "Weekly Recap: Microsoft reports Q1 revenue growth and projects Azure growth of 49% to 50% - TradingView",
+      "CrowdStrike Windows Outage Lessons: Map Business Dependencies and Limit Update Rollouts - Windows Forum"
     ],
     "cn_signals": [
       "Manhattan Five Partners and Plansee Group Form Joint Venture to Supply 20,000+ Tons of Tungsten Oxide for U.S. Strategic Stockpile - 01net"
@@ -834,8 +822,8 @@
       "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC"
     ],
     "cyber_au": [
-      "Australian Petbarn customers sent warning after data breach involving PayPal and IP addresses - 7NEWS",
       "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis - The Guardian",
+      "Australian Petbarn customers sent warning after data breach involving PayPal and IP addresses - 7NEWS",
       "ASIC goes offline over Christmas to avoid risk of cyber attack - ABC News & Headlines – Australian Broadcasting Corporation"
     ],
     "cyber_ot": [
@@ -850,8 +838,8 @@
     ],
     "cyber_supply": [
       "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks - SecurityWeek",
-      "Microsoft Warns of Exchange Server Zero-Day Already Exploited in Attacks - Arageek",
-      "Trellix HX: Zero-day exploited – 3 critical bugs - SecNews.gr"
+      "Trellix HX: Zero-day exploited – 3 critical bugs - SecNews.gr",
+      "Trellix Confirms Hackers Exploiting 0-Day Vulnerability in HX Security Appliances - CyberSecurityNews"
     ],
     "deepfake": [
       "Deepfakes: When proving the truth becomes harder than creating a lie - Digital Information World",
@@ -860,13 +848,18 @@
     ],
     "dieoff": [
       "El Niño Forces Manatee Rescues in Central Amazon, Where 66% of Lakes Have Shrunk by Half - Folha de S.Paulo",
-      "Fear grips Assin Kyiano following mysterious deaths of 4 teenage students after GH¢2,000 goes missing - GhanaWeb",
-      "‘Let Assembly live up to people’s expectations’: Mukul Sangma - Syllad"
+      "‘Let Assembly live up to people’s expectations’: Mukul Sangma - Syllad",
+      "Petani: Bird flu, a danger to farms, Albania increases surveillance! - Balkanweb.com"
     ],
     "flash": [
       "Manuka Resources Enters Trading Halt Pending Nebari Loan Facility Announcement - Kalkine",
       "Manuka Resources announces trading halt ahead of ‘material’ news on loan facility - BusinessDesk",
       "Clearvue Technologies Enters Trading Halt Pending Capital Raising Announcement - Kalkine"
+    ],
+    "food_recall": [
+      "Popular Nestle chocolates issued 'do not eat' alert as food recall announced - Daily Express",
+      "Puddings recalled over glass fragment fears accidentally sold again - 1News",
+      "'Do not drink' alcohol recall as vodka may contain 'industrial solvent' - Howl.link"
     ],
     "fuel_au": [
       "SportWest’s 70 greatest moments and people of WA sport: Part I - The West Australian",
@@ -882,7 +875,7 @@
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
       "The 'mystery illness of 2026' has the internet stumped. The cause may surprise you. - Yahoo Health",
-      "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au"
+      "Perez Hilton hospitalised with mystery illness - The Australian"
     ],
     "masscas": [
       "102nd CERFP partners with Providence Medical Center hospitals on decontamination procedures - DVIDS",
@@ -903,7 +896,7 @@
     ],
     "mobilisation": [
       "Saudi-led coalition intercepts Houthi cruise missile, drone targeting western Saudi Arabia - Anadolu Ajansı",
-      "Jehovah's Witness Priest Refused to Shovel Snow and Unload Warehouse in the Military Due to Faith: What the Court Decided - Судово-юридична газета",
+      "Putin gives mobilization deferments to students, doctoral candidates, physicians - Yeni Safak English",
       "Lebanon’s sovereignty cannot be built on coercion | Daily Sabah - Daily Sabah"
     ],
     "national_outage": [
@@ -995,9 +988,9 @@
       "yes": 0.2
     },
     {
-      "d24h": -0.8,
+      "d24h": -0.7,
       "q": "US-Iran Hormuz Agreement by December 31, 2026?",
-      "yes": 0.8
+      "yes": 0.9
     },
     {
       "d24h": 0.1,
@@ -1080,9 +1073,9 @@
       "yes": 4.5
     },
     {
-      "d24h": -0.1,
+      "d24h": -0.2,
       "q": "Will the U.S. invade Iran by January 31, 2027?",
-      "yes": 3.1
+      "yes": 3.0
     },
     {
       "d24h": null,
@@ -1282,10 +1275,11 @@
   ],
   "scenarios": [
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (power grid and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and ext",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 3 separate areas (power grid, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging l",
       "domains": [
         "Power grid",
+        "Roads",
         "Weather"
       ],
       "key": "local",
@@ -1295,12 +1289,16 @@
           "name": "Bureau severe weather or heatwave warning for SA"
         },
         {
+          "detail": "BARATTA ROAD: RD_CLOSURE; MORGAN VALE ROAD: RD_CLOSURE",
+          "name": "Fire, flood or storm road closures in SA"
+        },
+        {
           "detail": "Will I get compensation for the SA power cut? Probably not from SA Power Networks, but check your insurance; Power cut to thousands of South Australian homes to",
           "name": "Reports of widespread power outages in SA"
         }
       ],
-      "score": 30,
-      "trend": "steady"
+      "score": 40,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1310,19 +1308,9 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile / live-fire navigation warnings near taiwan, gps jamming over the taiwan strait and internet disruption in taiwan.",
-      "domains": [
-        "Markets"
-      ],
       "key": "taiwan",
-      "lit": [
-        {
-          "detail": "Australian defence stocks +13.1% vs market over 5 days",
-          "name": "Defence stocks outperforming (US / Australia)"
-        }
-      ],
-      "score": 5,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Low",
@@ -1332,9 +1320,19 @@
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [
+        "Undersea cables"
+      ],
       "key": "russia",
-      "score": 0,
-      "trend": "steady"
+      "lit": [
+        {
+          "detail": "Hong Kong vessel AAI PRELUDE ~53 min",
+          "name": "Russian / Chinese vessels loitering over Baltic cables"
+        }
+      ],
+      "score": 10,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1437,12 +1435,7 @@
       "trend": "steady"
     }
   ],
-  "sectors_relative_5d": {
-    "defence_au": 13.13,
-    "defence_eu": 2.32,
-    "defence_us": -4.74,
-    "pandemic": 3.26
-  },
+  "sectors_relative_5d": {},
   "space_weather": {
     "g_forecast": 1,
     "g_forecast_date": "2026-12-24",
@@ -1450,7 +1443,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-23 10:41:00"
+    "stamp": "2026-12-23 10:48:00"
   },
   "status_pages": [
     {
@@ -1472,10 +1465,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
-    "Optus": 0.0,
+    "Aussie Broadband": 0.3,
+    "Optus": 1.0,
     "TPG": 0.0,
-    "Telstra": 0.3,
+    "Telstra": 0.5,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
