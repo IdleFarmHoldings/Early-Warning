@@ -34,7 +34,7 @@
       "confirmed": false,
       "first_seen": "2026-12-22T23:48:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T21:40:00Z",
+      "last_seen": "2026-12-23T21:55:00Z",
       "name": "360m",
       "title": "$360m sales bonanza for Coles after Woolworths cyber attack"
     },
@@ -42,7 +42,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T00:18:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T21:40:00Z",
+      "last_seen": "2026-12-23T21:55:00Z",
       "name": "4k Aussie",
       "title": "4k Aussie golfers hit in latest hack"
     },
@@ -50,7 +50,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T08:09:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T21:40:00Z",
+      "last_seen": "2026-12-23T21:55:00Z",
       "name": "Australia Post",
       "title": "Australia Post Data Breach Exposes 5 Million Customers and 335,000 Staff"
     },
@@ -58,7 +58,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T05:13:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T21:40:00Z",
+      "last_seen": "2026-12-23T21:55:00Z",
       "name": "Australian Petbarn",
       "title": "Australian Petbarn customers sent warning after data breach involving PayPal and IP addresses"
     },
@@ -66,7 +66,7 @@
       "confirmed": true,
       "first_seen": "2026-12-23T08:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T21:40:00Z",
+      "last_seen": "2026-12-23T21:55:00Z",
       "name": "Dicker",
       "title": "Dicker Data's (ASX:DDR) Cyber Incident Touched 57 Microsoft Tenancies: What Partners and Shareholders Know So Far"
     },
@@ -74,7 +74,7 @@
       "confirmed": true,
       "first_seen": "2026-12-16T10:13:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-23T21:40:00Z",
+      "last_seen": "2026-12-23T21:55:00Z",
       "name": "Origin Energy",
       "title": "Origin Energy (ASX:ORG) Shares May Be A Bargain On Cyberattack Concerns"
     },
@@ -82,7 +82,7 @@
       "confirmed": true,
       "first_seen": "2026-12-22T11:27:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T21:40:00Z",
+      "last_seen": "2026-12-23T21:55:00Z",
       "name": "Universal Store Holdings Limited",
       "title": "Universal Store Holdings Limited (ASX:UNI) Balances Store Expansion With a December Data-Breach Response"
     },
@@ -405,21 +405,31 @@
     }
   ],
   "failed_sources": {},
-  "gdacs_orange_red": [
-    "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI>=VII)."
-  ],
-  "generated_at": "2026-12-23T21:40:00Z",
+  "gdacs_orange_red": [],
+  "generated_at": "2026-12-23T21:55:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 50,
+    "Baltic / Kaliningrad": 64,
     "Black Sea": null,
     "Israel & Eastern Mediterranean": 0,
     "Korea": 0,
-    "Persian Gulf": 19,
-    "South Australia": 3,
-    "Sydney / NSW": 3,
+    "Persian Gulf": 23,
+    "South Australia": 0,
+    "Sydney / NSW": 1,
     "Taiwan Strait": 0
   },
   "incidents": [
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "ServiceNow warns of critical AI Platform zero-day exploited in cyberattacks",
+        "Hackers Exploit Critical ServiceNow AI Platform Zero-Day to Execute Arbitrary Code",
+        "Hackers Exploit ServiceNow AI 0-Day to Execute Malicious Code Without Login"
+      ],
+      "needs_confirming": false,
+      "severity": "Warning",
+      "target": "Identity & SaaS"
+    },
     {
       "attack_reported": true,
       "confirmed": true,
@@ -430,27 +440,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Internet core (DNS / CDN)"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "$360m sales bonanza for Coles after Woolworths cyber attack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Hackers Exploit Critical ServiceNow AI Platform Zero-Day to Execute Arbitrary Code",
-        "Hackers Exploit ServiceNow AI 0-Day to Execute Malicious Code Without Login"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Identity & SaaS"
     },
     {
       "attack_reported": true,
@@ -536,6 +525,16 @@
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
+        "Xbox Global Outage Disrupts User Sign-Ins And Digital Games Across Consoles"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Xbox Global"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
         "The Outages of 2026: 11 Failures, in the Providers’ Words"
       ],
       "needs_confirming": false,
@@ -564,8 +563,8 @@
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-24T08:00:00",
-      "avg_handover_min": 42,
-      "cleared_3h": 22,
+      "avg_handover_min": 39,
+      "cleared_3h": 20,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -578,38 +577,30 @@
     "cable_watch": [],
     "cfs_feed_ok": true,
     "cfs_warnings": [],
-    "ed_very_busy": [],
+    "ed_very_busy": [
+      "Royal Adelaide"
+    ],
     "fire_ban_districts": [],
     "fire_danger": {
       "Adelaide Metropolitan": "No Rating / No Rating",
       "Mount Lofty Ranges": "Moderate / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 13,
+    "fires_active": 12,
     "fuel": {
       "brent_aud": 136.1,
       "change_pct": 2.5,
       "pump_cents": 2,
       "week_ago_aud": 132.8
     },
-    "grid_demand_fall_pct": 6.7,
-    "grid_demand_mw": 989,
-    "grid_demand_usual_mw": 1258,
+    "grid_demand_fall_pct": 4.9,
+    "grid_demand_mw": 998,
+    "grid_demand_usual_mw": 1231,
     "grid_lor_level": 0,
-    "nearby_incidents": [
-      {
-        "area": "6 BROUGHTON RD ELIZABETH VALE",
-        "dist": "10-25 km",
-        "event": "Structure Fire",
-        "headline": "ELIZABETH VALE : STRUCTURE FIRE",
-        "id": "F-261224-0026 ELIZABETH VALE, BROUGHTON RD (STRUCTURE FIRE)",
-        "level": null,
-        "notify": false
-      }
-    ],
+    "nearby_incidents": [],
     "outlook": {
       "air": {
-        "aqi": 49,
+        "aqi": 50,
         "peak_pm25_48h": 14,
         "pm25": 13
       },
@@ -653,13 +644,13 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -6.0,
-      "price": 88.27
+      "change_pct": -5.95,
+      "price": 88.31
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.87,
-      "price": 3638.7
+      "change_pct": 0.9,
+      "price": 3639.6
     },
     "VIX": {
       "big_move": false,
@@ -698,9 +689,9 @@
       "Keep your poultry protected this summer - West Vic News"
     ],
     "aviation_halt": [
+      "Timeline of the FAA nationwide ground stop: How it developed - ABC News - Breaking News, Latest News and Videos",
       "Cyberattacks are getting faster, and the cost is spreading to consumers - CTech",
-      "United Airlines briefly has 'systemwide' disruption to departing flights - ABC News - Breaking News, Latest News and Videos",
-      "One Router. Seventeen Air Traffic Centers. A Nationwide Ground Stop. - AeroVironment"
+      "Trains cancelled, flights grounded after snow hits Britain - Yeni Safak English"
     ],
     "bank_outage": [
       "Brussels cracks down on Serbia’s Russian shortcut into Schengen and tightens visa rules for Georgia - EU Perspectives",
@@ -758,7 +749,7 @@
     "cyber_supply": [
       "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks - SecurityWeek",
       "CISA orders urgent fix for exploited ServiceNow AI zero-day before Christmas deadline - CEO Economy",
-      "ServiceNow warns of AI Platform zero-day exploited in attacks - BleepingComputer"
+      "ServiceNow warns of critical AI Platform zero-day exploited in cyberattacks - Beinsure"
     ],
     "deepfake": [
       "Judge says most employment appeal filings are probably AI-generated - Resultsense",
@@ -841,8 +832,8 @@
     ],
     "sapn": [
       "No warning before forced power outages on high fire risk day, publican says - ABC News & Headlines – Australian Broadcasting Corporation",
-      "Where to still print Christmas photos in Adelaide as the Fujifilm outage continues - Glam Adelaide",
-      "Woolies sweetener lures back customers before Christmas - InDaily South Australia"
+      "Cool Change Eases Riverland Fire Conditions - Oz Arab Media",
+      "Adelaide’s only premium outlet centre Harbour Town kicks off Boxing Day sales early - Glam Adelaide"
     ],
     "scams": [
       "The Best Cybersecurity Advice Experts Gave Me in 2026: Tips to Protect Your Money, Privacy, and Sanity - PCMag Australia",
@@ -852,7 +843,7 @@
     "scams_au": [
       "Australian Government has a 'Scam Alert' for citizens after country's biggest retail store remains offlin - The Times of India",
       "Australia First Home Guarantee Explained: Buy With a 5% Deposit and No Lenders Mortgage Insurance — The Price Cap to Check First - www.mcgoo.com.au",
-      "Australia Parenting Payment Explained: Up to $1,080.20 a Fortnight for Single Parents — The Child Age Rule That Decides Your Claim - www.mcgoo.com.au"
+      "Australia Paid Parental Leave Explained: 26 Weeks at $1,004.70 a Week From July 2026 — The Work Test New Parents Must Pass - www.mcgoo.com.au"
     ],
     "shipping_attacks": [
       "Strait of Hormuz ship attacks reach new weekly record - BBC",
@@ -881,7 +872,7 @@
       "yes": 0.2
     },
     {
-      "d24h": -0.3,
+      "d24h": -0.1,
       "q": "US-Iran Final Nuclear Deal by December 31, 2026?",
       "yes": 0.4
     },
@@ -896,7 +887,7 @@
       "yes": 7.5
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.1,
       "q": "China x Taiwan military clash before 2027?",
       "yes": 0.5
     },
@@ -906,19 +897,19 @@
       "yes": 0.8
     },
     {
-      "d24h": -0.4,
+      "d24h": -0.6,
       "q": "Will Russia invade another country in 2026?",
-      "yes": 0.4
-    },
-    {
-      "d24h": 0.3,
-      "q": "Will China invade Taiwan by June 30, 2027?",
-      "yes": 4.3
+      "yes": 0.2
     },
     {
       "d24h": -0.2,
       "q": "Will Russia invade a NATO country by December 31, 2026?",
       "yes": 0.5
+    },
+    {
+      "d24h": 0.3,
+      "q": "Will China invade Taiwan by June 30, 2027?",
+      "yes": 4.3
     },
     {
       "d24h": 0.2,
@@ -971,7 +962,7 @@
       "yes": 10.0
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.5,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
       "yes": 6.0
     },
@@ -983,7 +974,7 @@
     {
       "d24h": null,
       "q": "NATO downs another Russian drone by December 31?",
-      "yes": 42.0
+      "yes": 50.0
     },
     {
       "d24h": null,
@@ -1003,7 +994,7 @@
     {
       "d24h": null,
       "q": "US-Iran Hormuz Agreement by December 31, 2027?",
-      "yes": 48.0
+      "yes": 47.5
     }
   ],
   "quakes_m6_24h": [],
@@ -1332,7 +1323,7 @@
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
-          "detail": "Global Microsoft Outage – What Policyholders Need To Know",
+          "detail": "Xbox Global Outage Disrupts User Sign-Ins And Digital Games Across Consoles",
           "name": "Major cloud or AI service outage"
         }
       ],
@@ -1353,7 +1344,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-23 21:42:00"
+    "stamp": "2026-12-23 21:58:00"
   },
   "status_pages": [
     {
@@ -1376,9 +1367,9 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
-    "Optus": 2.0,
-    "TPG": 0.1,
-    "Telstra": 0.1,
+    "Optus": 0.0,
+    "TPG": 0.3,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
