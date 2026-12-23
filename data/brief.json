@@ -7,7 +7,13 @@
     "Multiple vulnerabilities in Cisco Secure Firewall ASA and FTD - Cyber.gov.au",
     "ISM OSCAL v2026.12.18 - Cyber.gov.au"
   ],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "gps_gulf": {
+      "median": 6,
+      "status": "ANOMALY",
+      "value": 28
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "Editors’ picks for 2026: ‘We’ve probably just seen the USAF’s secret electromagnetic attacker’",
@@ -44,7 +50,7 @@
       "confirmed": false,
       "first_seen": "2026-12-22T23:48:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "360m",
       "title": "$360m sales bonanza for Coles after Woolworths cyber attack"
     },
@@ -52,7 +58,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T00:18:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "4k Aussie",
       "title": "4k Aussie golfers hit in latest hack"
     },
@@ -60,7 +66,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T08:09:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "Australia Post",
       "title": "Australia Post Data Breach Exposes 5 Million Customers and 335,000 Staff"
     },
@@ -68,7 +74,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T23:08:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "Australia's Praemium",
       "title": "Australia's Praemium's wealth management platform hit by cyberattack"
     },
@@ -76,7 +82,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T05:13:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "Australian Petbarn",
       "title": "Australian Petbarn customers sent warning after data breach involving PayPal and IP addresses"
     },
@@ -84,7 +90,7 @@
       "confirmed": true,
       "first_seen": "2026-12-23T08:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "Dicker",
       "title": "Dicker Data's (ASX:DDR) Cyber Incident Touched 57 Microsoft Tenancies: What Partners and Shareholders Know So Far"
     },
@@ -92,7 +98,7 @@
       "confirmed": true,
       "first_seen": "2026-12-16T10:13:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "Origin Energy",
       "title": "Origin Energy (ASX:ORG) Shares May Be A Bargain On Cyberattack Concerns"
     },
@@ -100,7 +106,7 @@
       "confirmed": true,
       "first_seen": "2026-12-23T22:31:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "Praemium",
       "title": "Praemium tells the ASX: Important update regarding security incident for Powerwrap"
     },
@@ -108,7 +114,7 @@
       "confirmed": true,
       "first_seen": "2026-12-22T11:27:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T23:38:00Z",
+      "last_seen": "2026-12-23T23:44:00Z",
       "name": "Universal Store Holdings Limited",
       "title": "Universal Store Holdings Limited (ASX:UNI) Balances Store Expansion With a December Data-Breach Response"
     },
@@ -323,8 +329,8 @@
         "tampering with physical equipment",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -416,30 +422,18 @@
   ],
   "failed_sources": {},
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-23T23:38:00Z",
+  "generated_at": "2026-12-23T23:44:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": null,
-    "Black Sea": 17,
-    "Israel & Eastern Mediterranean": 6,
-    "Korea": 1,
-    "Persian Gulf": 22,
-    "South Australia": 5,
-    "Sydney / NSW": 2,
+    "Baltic / Kaliningrad": 80,
+    "Black Sea": 8,
+    "Israel & Eastern Mediterranean": 9,
+    "Korea": 0,
+    "Persian Gulf": 28,
+    "South Australia": 0,
+    "Sydney / NSW": 4,
     "Taiwan Strait": 0
   },
   "incidents": [
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "ServiceNow warns of critical AI Platform zero-day exploited in cyberattacks",
-        "Hackers Exploit Critical ServiceNow AI Platform Zero-Day to Execute Arbitrary Code",
-        "Hackers Exploit ServiceNow AI 0-Day to Execute Malicious Code Without Login"
-      ],
-      "needs_confirming": false,
-      "severity": "Warning",
-      "target": "Identity & SaaS"
-    },
     {
       "attack_reported": true,
       "confirmed": true,
@@ -450,6 +444,17 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Internet core (DNS / CDN)"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "ServiceNow warns of critical AI Platform zero-day exploited in cyberattacks",
+        "Hackers Exploit Critical ServiceNow AI Platform Zero-Day to Execute Arbitrary Code"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Identity & SaaS"
     },
     {
       "attack_reported": true,
@@ -544,8 +549,9 @@
     },
     {
       "attack_reported": false,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
+        "Warnings of cyber disruptions spur demand for cash at Canadian ATMs",
         "Why card payments and bank transfers can fail at the same time"
       ],
       "needs_confirming": false,
@@ -586,7 +592,7 @@
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.3,
-    "Israel": 0.0,
+    "Israel": 0.1,
     "Russia": 0.1,
     "South Korea": 0.0,
     "Taiwan": 0.0
@@ -595,7 +601,7 @@
     "ambulance": {
       "as_of": "2026-12-24T10:00:00",
       "avg_handover_min": 41,
-      "cleared_3h": 33,
+      "cleared_3h": 36,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -614,16 +620,16 @@
       "Mount Lofty Ranges": "Moderate / Moderate"
     },
     "fire_danger_ok": true,
-    "fires_active": 12,
+    "fires_active": 11,
     "fuel": {
       "brent_aud": 136.1,
-      "change_pct": 2.4,
+      "change_pct": 2.3,
       "pump_cents": 2,
       "week_ago_aud": 133.0
     },
-    "grid_demand_fall_pct": 7.1,
-    "grid_demand_mw": 843,
-    "grid_demand_usual_mw": 983,
+    "grid_demand_fall_pct": 15.1,
+    "grid_demand_mw": 770,
+    "grid_demand_usual_mw": 925,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -672,13 +678,13 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -5.91,
-      "price": 88.35
+      "change_pct": -5.88,
+      "price": 88.38
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.93,
-      "price": 3640.8
+      "change_pct": 0.96,
+      "price": 3642.0
     },
     "VIX": {
       "big_move": false,
@@ -694,9 +700,7 @@
     },
     "shocks": [],
     "tracking_glitch": false,
-    "traffic_not_normal": {
-      "AE": "DOWN"
-    }
+    "traffic_not_normal": {}
   },
   "nc3": "normal",
   "news_watch": {
@@ -721,7 +725,7 @@
     "aviation_halt": [
       "Timeline of the FAA nationwide ground stop: How it developed - ABC News - Breaking News, Latest News and Videos",
       "Cyberattacks are getting faster, and the cost is spreading to consumers - CTech",
-      "Trains cancelled, flights grounded after snow hits Britain - Yeni Safak English"
+      "Tracking a flight? FlightAware and other tools for checking flight status, cancellations - Mashable"
     ],
     "bank_outage": [
       "Brussels cracks down on Serbia’s Russian shortcut into Schengen and tightens visa rules for Georgia - EU Perspectives",
@@ -748,8 +752,8 @@
     ],
     "chem": [
       "Syria’s chemical weapons attacks: A breakthrough for justice in France - Atlantic Council",
-      "First came unnamed sources. Now comes Eisenkot's threat against Iran's alleged chemical weapons - TRT World",
-      "Iran Rejects Chemical Weapons Allegations - WANA News Agency"
+      "AI toy for kids divulges chemical weapons recipe - ABC News & Headlines – Australian Broadcasting Corporation",
+      "First came unnamed sources. Now comes Eisenkot's threat against Iran's alleged chemical weapons - TRT World"
     ],
     "cloud": [
       "Why Did Anthropic Shed $236 Billion in Two Days? - Disruption Banking",
@@ -784,12 +788,12 @@
     "deepfake": [
       "A year of deception: The AI fakes that shaped 2026 - AFP Fact Check",
       "Judge says most employment appeal filings are probably AI-generated - Resultsense",
-      "Deepfakes: When proving the truth becomes harder than creating a lie - Digital Information World"
+      "Fact check: Viral video of tsunami hitting UAE is AI-generated - The Express Tribune"
     ],
     "dieoff": [
+      "Cantabria Bird Flu Confirmed in Wild Goose at Santoña as Region Warns Poultry Owners - Nature World News",
       "Major update in execution-style murders of California chocolatier and friend on Panama farm - New York Post",
-      "El Niño Forces Manatee Rescues in Central Amazon, Where 66% of Lakes Have Shrunk by Half - Folha de S.Paulo",
-      "Cantabria Bird Flu Confirmed in Wild Goose at Santoña as Region Warns Poultry Owners - Nature World News"
+      "Major update in execution-style murders of California chocolatier and friend on Panama farm - AOL.com"
     ],
     "flash": [
       "Clearvue Technologies Enters Trading Halt Pending Capital Raising Announcement - Kalkine",
@@ -823,10 +827,12 @@
       "102nd CERFP partners with Providence Medical Center hospitals on decontamination procedures - DVIDS",
       "White Sulphur Springs hospital nears January opening - Fairfield Sun Times"
     ],
+    "medexport": [
+      "China reportedly weighs a rare earth export ban if US chip bill becomes law - MLQ.ai"
+    ],
     "medicine_shortage": [
       "CF drug shortage flagged - Australian Journal of Pharmacy",
-      "Australian government bodies shut down online services over Christmas break amid cyber-attack crisis - The Guardian",
-      "‘It’s not about being overmedicated’ - Australian Journal of Pharmacy"
+      "Minimum Salary Changes Announced - Fragomen"
     ],
     "medshort": [
       "CF drug shortage flagged - Australian Journal of Pharmacy"
@@ -882,11 +888,11 @@
       "Oil tanker hits naval mine east of Hormuz Strait, Iranian military says - AzerNews"
     ],
     "strikes": [
+      "U.S. Chips Powered Iranian Drones That Attacked American Forces - The New York Times",
       "Nvidia chips 'found in Iranian drones' used to attack US troops - The National",
       "Nvidia chips found in Iranian drones that attacked US troops — NYT - The Times of Israel",
       "Nvidia chips found in Iranian drones used to target US forces: reports - AeroTime",
-      "Nvidia Chips Reportedly Found in Iranian Drones Used Against US Forces - WIRED Middle East",
-      "Nvidia chips found in Iranian drones used against US forces – report - TVP World"
+      "Nvidia chips found in Iranian drones attacking US forces: report - The New Arab"
     ]
   },
   "prediction_markets": [
@@ -906,9 +912,9 @@
       "yes": 0.4
     },
     {
-      "d24h": -0.6,
+      "d24h": -0.5,
       "q": "NATO x Russia military clash by December 31, 2026?",
-      "yes": 2.0
+      "yes": 2.1
     },
     {
       "d24h": 0.0,
@@ -1003,7 +1009,7 @@
     {
       "d24h": null,
       "q": "NATO downs another Russian drone by December 31?",
-      "yes": 45.0
+      "yes": 44.5
     },
     {
       "d24h": null,
@@ -1033,6 +1039,16 @@
   ],
   "quakes_m6_24h": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-23T23:44:00Z",
+      "channels": [
+        "proactive",
+        "wa"
+      ],
+      "confirmed": false,
+      "message": "4 automatic warning signs showing. None confirmed:\n• NEW Medical export curbs: China reportedly weighs a rare ",
+      "title": "Warning signs building: Pandemic, biological or chemical emergency"
+    },
     {
       "at": "2026-12-23T22:31:00Z",
       "channels": [
@@ -1214,15 +1230,6 @@
       "confirmed": false,
       "message": "2 different kinds of sign in the last 6 hours: GPS jamming over Persian Gulf: 54% of 26 aircraft affected for ",
       "title": "Early signs lining up: the Middle East"
-    },
-    {
-      "at": "2026-12-22T02:52:00Z",
-      "channels": [
-        "proactive"
-      ],
-      "confirmed": null,
-      "message": "Emergency Warning:Bushfire PATA - Take Shelter Now. Check alert.sa.gov.au and ABC Radio Adelaide 891 AM and fo",
-      "title": "REPEAT 2: CFS Emergency Warning"
     }
   ],
   "scenarios": [
@@ -1234,9 +1241,19 @@
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "domains": [
+        "Electronic warfare"
+      ],
       "key": "mideast",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "gps_gulf 28 vs usual 6",
+          "name": "GPS jamming spike (Gulf / Israel)"
+        }
+      ],
+      "score": 10,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1247,7 +1264,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +15.1% vs market over 5 days",
+          "detail": "Australian defence stocks +15.4% vs market over 5 days",
           "name": "Defence stocks outperforming (US / Australia)"
         }
       ],
@@ -1274,7 +1291,7 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~97 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~103 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
@@ -1314,7 +1331,7 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
+      "band": "High",
       "convergence": "Signs are converging across 3 separate areas (chemical weapons, health and trade). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers",
       "domains": [
         "Chemical weapons",
@@ -1328,6 +1345,10 @@
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)"
         },
         {
+          "detail": "China reportedly weighs a rare earth export ban if US chip bill becomes law",
+          "name": "Countries restricting medical supply exports"
+        },
+        {
           "detail": "CF drug shortage flagged",
           "name": "Australian medicine or PPE shortage reports"
         },
@@ -1336,8 +1357,8 @@
           "name": "Chemical / nerve-agent attack or mass poisoning reported"
         }
       ],
-      "score": 40,
-      "trend": "down"
+      "score": 60,
+      "trend": "up"
     },
     {
       "band": "Elevated",
@@ -1393,7 +1414,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": 15.07,
+    "defence_au": 15.42,
     "defence_eu": 4.47,
     "defence_us": -2.0,
     "pandemic": 2.6
@@ -1405,7 +1426,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-23 23:41:00"
+    "stamp": "2026-12-23 23:47:00"
   },
   "status_pages": [
     {
@@ -1428,7 +1449,7 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
-    "Optus": 2.0,
+    "Optus": 5.1,
     "TPG": 0.0,
     "Telstra": 0.0,
     "Vodafone": 0.0

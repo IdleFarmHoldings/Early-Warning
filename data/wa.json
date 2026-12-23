@@ -2,13 +2,15 @@
   "bom": [
     "Extreme Fire Weather Warning for Swan Inland North fire district for 24 December"
   ],
-  "errors": {},
+  "errors": {
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +30,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-23T23:38:00Z",
+  "generated_at": "2026-12-23T23:44:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -85,30 +87,20 @@
     ],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2026-12-24",
-      "gust": 38,
-      "rain": 0,
-      "tmax": 31,
-      "tmin": 15
-    },
-    {
-      "date": "2026-12-25",
-      "gust": 36,
-      "rain": 0,
-      "tmax": 38,
-      "tmin": 19
-    },
-    {
-      "date": "2026-12-26",
-      "gust": 53,
-      "rain": 0,
-      "tmax": 40,
-      "tmin": 22
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-23T23:44:00Z",
+      "confirmed": false,
+      "id": "20261223T2350-esc-bio",
+      "message": "4 automatic warning signs showing. None confirmed:\n• NEW Medical export curbs: China reportedly weighs a rare earth export ban if US chip bill becomes law\n• NEW Chemical attack: Syria’s chemical weapons attacks: A breakthrough for justice in France\n• NEW Medicine or PPE shortage: CF drug shortage flagged\n• WHO outbreak report: Middle East respiratory syndrome (MERS) - China\nThese are keyword and data matches, not checked facts. The next analysis will check them.",
+      "priority": 4,
+      "sent_at": "2026-12-23T23:44:00Z",
+      "tags": [
+        "warning"
+      ],
+      "title": "Warning signs building: Pandemic, biological or chemical emergency"
+    },
     {
       "at": "2026-12-23T22:31:00Z",
       "confirmed": true,
@@ -404,18 +396,6 @@
         "cloud_with_lightning"
       ],
       "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-20T04:04:00Z",
-      "confirmed": false,
-      "id": "20261220T0409-watch-mideast",
-      "message": "2 different kinds of sign in the last 6 hours: GPS jamming over Israel & Eastern Mediterranean: 56% of 27 aircraft affected for 45+ min (usual ~3.0%); 6 long-range private jets at NZ / Hawaii / Patagonia (usual ~0). Signs lining up like this have come before military action, but nothing is confirmed. Check the board.",
-      "priority": 4,
-      "sent_at": "2026-12-20T04:04:00Z",
-      "tags": [
-        "eyes"
-      ],
-      "title": "Early signs lining up: the Middle East"
     }
   ],
   "warnings_near": [],
