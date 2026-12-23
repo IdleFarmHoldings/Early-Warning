@@ -1,12 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Get cyber ready before Christmas | cyber.gov.au - Cyber.gov.au",
-    "Practical cyber security advice - Cyber.gov.au",
-    "Cyber preparedness checklists for organisations | cyber.gov.au - Cyber.gov.au",
-    "Multiple vulnerabilities in Cisco Secure Firewall ASA and FTD - Cyber.gov.au",
-    "ISM OSCAL v2026.12.18 - Cyber.gov.au"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -34,7 +28,7 @@
       "confirmed": false,
       "first_seen": "2026-12-22T23:48:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T19:20:00Z",
+      "last_seen": "2026-12-23T19:35:00Z",
       "name": "360m",
       "title": "$360m sales bonanza for Coles after Woolworths cyber attack"
     },
@@ -42,7 +36,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T00:18:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T19:20:00Z",
+      "last_seen": "2026-12-23T19:35:00Z",
       "name": "4k Aussie",
       "title": "4k Aussie golfers hit in latest hack"
     },
@@ -50,7 +44,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T08:09:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T19:20:00Z",
+      "last_seen": "2026-12-23T19:35:00Z",
       "name": "Australia Post",
       "title": "Australia Post Data Breach Exposes 5 Million Customers and 335,000 Staff"
     },
@@ -58,7 +52,7 @@
       "confirmed": false,
       "first_seen": "2026-12-23T05:13:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T19:20:00Z",
+      "last_seen": "2026-12-23T19:35:00Z",
       "name": "Australian Petbarn",
       "title": "Australian Petbarn customers sent warning after data breach involving PayPal and IP addresses"
     },
@@ -66,7 +60,7 @@
       "confirmed": true,
       "first_seen": "2026-12-23T08:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T19:20:00Z",
+      "last_seen": "2026-12-23T19:35:00Z",
       "name": "Dicker",
       "title": "Dicker Data's (ASX:DDR) Cyber Incident Touched 57 Microsoft Tenancies: What Partners and Shareholders Know So Far"
     },
@@ -74,7 +68,7 @@
       "confirmed": true,
       "first_seen": "2026-12-16T10:13:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-23T19:20:00Z",
+      "last_seen": "2026-12-23T19:35:00Z",
       "name": "Origin Energy",
       "title": "Origin Energy (ASX:ORG) Shares May Be A Bargain On Cyberattack Concerns"
     },
@@ -82,7 +76,7 @@
       "confirmed": true,
       "first_seen": "2026-12-22T11:27:00Z",
       "kind": "news",
-      "last_seen": "2026-12-23T19:20:00Z",
+      "last_seen": "2026-12-23T19:35:00Z",
       "name": "Universal Store Holdings Limited",
       "title": "Universal Store Holdings Limited (ASX:UNI) Balances Store Expansion With a December Data-Breach Response"
     },
@@ -309,12 +303,12 @@
         "water supply"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -404,34 +398,24 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "acsc": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
   "gdacs_orange_red": [
     "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI>=VII)."
   ],
-  "generated_at": "2026-12-23T19:20:00Z",
+  "generated_at": "2026-12-23T19:35:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 18,
-    "Black Sea": 32,
-    "Israel & Eastern Mediterranean": 2,
+    "Baltic / Kaliningrad": 24,
+    "Black Sea": 29,
+    "Israel & Eastern Mediterranean": 5,
     "Korea": 0,
     "Persian Gulf": 17,
     "South Australia": 0,
     "Sydney / NSW": 0,
-    "Taiwan Strait": 2
+    "Taiwan Strait": 0
   },
   "incidents": [
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Okta says China-aligned hackers used AI agents on chipmakers and media",
-        "Hackers Exploit Critical ServiceNow AI Platform Zero-Day to Execute Arbitrary Code",
-        "Hackers Exploit ServiceNow AI 0-Day to Execute Malicious Code Without Login"
-      ],
-      "needs_confirming": false,
-      "severity": "Warning",
-      "target": "Identity & SaaS"
-    },
     {
       "attack_reported": true,
       "confirmed": true,
@@ -457,11 +441,12 @@
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
-        "Swiss insurer Vaudoise says hackers used AI agents to steal customer data, including bank details"
+        "Hackers Exploit Critical ServiceNow AI Platform Zero-Day to Execute Arbitrary Code",
+        "Hackers Exploit ServiceNow AI 0-Day to Execute Malicious Code Without Login"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Banking & payments"
+      "target": "Identity & SaaS"
     },
     {
       "attack_reported": true,
@@ -507,6 +492,16 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "Ivanti Shuts Down All ITSM Cloud Services Following AI-Powered Cyberattack and Credential Theft"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Ivanti Shuts"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "Xerox shares nearly double in three days as AI-driven cyberattack fears boost demand for paper records"
       ],
       "needs_confirming": false,
@@ -522,6 +517,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Kansas"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Why card payments and bank transfers can fail at the same time"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Banking & payments"
     },
     {
       "attack_reported": false,
@@ -587,10 +592,10 @@
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.2,
-    "Israel": 0.3,
+    "Israel": 0.2,
     "Russia": 0.0,
-    "South Korea": 0.2,
-    "Taiwan": 0.9
+    "South Korea": 0.3,
+    "Taiwan": 1.2
   },
   "local_sa": {
     "ambulance": {
@@ -625,9 +630,9 @@
       "pump_cents": 2,
       "week_ago_aud": 132.7
     },
-    "grid_demand_fall_pct": -1.9,
-    "grid_demand_mw": 1251,
-    "grid_demand_usual_mw": 1425,
+    "grid_demand_fall_pct": -0.0,
+    "grid_demand_mw": 1252,
+    "grid_demand_usual_mw": 1438,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -671,23 +676,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.13,
-      "price": 0.6502
+      "change_pct": 0.14,
+      "price": 0.6503
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -6.08,
-      "price": 88.19
+      "change_pct": -5.96,
+      "price": 88.3
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 0.4,
-      "price": 3621.8
+      "change_pct": 0.39,
+      "price": 3621.4
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -6.94,
-      "price": 15.82
+      "change_pct": -6.71,
+      "price": 15.86
     }
   },
   "national_shocks": {
@@ -715,7 +720,7 @@
   "news_watch": {
     "ai_hack": [
       "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off - TechCrunch",
-      "AI-powered hacking kits supercharge cyber criminals - Japan Today",
+      "Cloudflare Sees 3,000% Surge in Attack Response Calls as AI Hacking Takes Off - Arageek",
       "Swiss insurer Vaudoise says hackers used AI agents to steal customer data, including bank details - Hacked.com"
     ],
     "au_hack_feeds": [
@@ -726,7 +731,7 @@
     "avian_au": [
       "WA Poultry Industry Expands Training to Prepare for H5 Bird Flu - Mirage News",
       "State Government of Western Australia-Expanded Training to Prepare WA Poultry Industry for Bird Flu - Foodmarket",
-      "UK Advances Toward Preventive HPAI Vaccination - PoultryMed"
+      "Keep your poultry protected this summer - West Vic News"
     ],
     "aviation_halt": [
       "Cyberattacks are getting faster, and the cost is spreading to consumers - CTech",
@@ -751,10 +756,15 @@
       "Fidelity becomes latest UK firm hit by data breach as customer information accessed - Yahoo Finance Australia",
       "Australian Petbarn customers sent warning after data breach involving PayPal and IP addresses - 7NEWS"
     ],
+    "cables": [
+      "Cyberattacks increase threat to vital subsea cables, which relay most internet traffic - AFR",
+      "Orange upgrades West African terrestrial network capacity to 2.4 Tbps - W.Media",
+      "US FCC clears sale of TIM's Sparkle unit - Telecompaper"
+    ],
     "chem": [
       "First came unnamed sources. Now comes Eisenkot's threat against Iran's alleged chemical weapons - TRT World",
-      "Iran Rejects Chemical Weapons Allegations - WANA News Agency",
-      "Eisenkot warns of Iran’s chemical weapons ambitions after Trump meeting - JNS"
+      "Eisenkot warns of Iran’s chemical weapons ambitions after Trump meeting - JNS",
+      "Iran Rejects Chemical Weapons Allegations - WANA News Agency"
     ],
     "cloud": [
       "Microsoft 365 Outage Planning: How to Test Business Continuity - Windows Forum",
@@ -789,7 +799,7 @@
     "deepfake": [
       "Judge says most employment appeal filings are probably AI-generated - Resultsense",
       "Deepfakes: When proving the truth becomes harder than creating a lie - Digital Information World",
-      "Fact check: Viral video of tsunami hitting UAE is AI-generated - The Express Tribune"
+      "A year of deception: The AI fakes that shaped 2026 - Yahoo"
     ],
     "dieoff": [
       "Cantabria Bird Flu Confirmed in Wild Goose at Santoña as Region Warns Poultry Owners - Nature World News",
@@ -843,8 +853,8 @@
       "US strike on Cuba: four scenarios that experts are discussing - Around Prague"
     ],
     "national_outage": [
-      "South America battles deadly floods as El Niño threatens more heavy rain - The Straits Times",
       "South America battles deadly floods as El Niño threatens more heavy rain - Internazionale",
+      "South America battles deadly floods as El Niño threatens more heavy rain - WTVB",
       "Death toll from landslide in southern Peru climbs to 34 - The Detroit News"
     ],
     "outage_au": [
@@ -876,8 +886,8 @@
       "Deep Australian Open run could keep Alex Eala out of Manila tournament - Howl.link"
     ],
     "scams_au": [
-      "East coast wholesale gas prices fall despite rising global LNG prices - ACCC",
       "Australian Government has a 'Scam Alert' for citizens after country's biggest retail store remains offlin - The Times of India",
+      "East coast wholesale gas prices fall despite rising global LNG prices - ACCC",
       "Sheriff’s office issues scam alert for residents - cbs19news.com"
     ],
     "shipping_attacks": [
@@ -886,6 +896,13 @@
       "Three more tankers explode after trying to use unauthorized routes in Strait of Hormuz - PressTV",
       "The US got oil flowing through Hormuz again. Then Iran changed tactics - Ynetnews",
       "Oil tanker hits naval mine east of Hormuz Strait, Iranian military says - AzerNews"
+    ],
+    "strikes": [
+      "Nvidia chips found in Iranian drones used to target US forces: reports - AeroTime",
+      "Nvidia chips 'found in Iranian drones' used to attack US troops - The National",
+      "Nvidia chips found in Iranian drones attacking US forces: report - The New Arab",
+      "Nvidia chips found in Iranian drones that attacked US troops — NYT - The Times of Israel",
+      "Nvidia Chips Reportedly Found in Iranian Drones Used Against US Forces - WIRED Middle East"
     ]
   },
   "prediction_markets": [
@@ -915,7 +932,7 @@
       "yes": 7.5
     },
     {
-      "d24h": 0.0,
+      "d24h": 0.1,
       "q": "China x Taiwan military clash before 2027?",
       "yes": 0.7
     },
@@ -955,9 +972,9 @@
       "yes": 20.5
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.3,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
-      "yes": 0.2
+      "yes": 0.1
     },
     {
       "d24h": 0.0,
@@ -1012,7 +1029,7 @@
     {
       "d24h": null,
       "q": "NATO downs another Russian drone by December 31?",
-      "yes": 48.0
+      "yes": 49.0
     },
     {
       "d24h": -0.1,
@@ -1261,7 +1278,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~367 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~382 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
@@ -1275,20 +1292,10 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Practical cyber security advice - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1317,11 +1324,10 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (australian incidents, exploited vulnerabilities, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited",
+      "convergence": "Signs are converging across 3 separate areas (australian incidents, exploited vulnerabilities and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs an",
       "domains": [
         "Australian incidents",
         "Exploited vulnerabilities",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -1331,20 +1337,16 @@
           "name": "Surge in newly exploited vulnerabilities (2x normal week)"
         },
         {
-          "detail": "ransom au ratio = 4.0",
+          "detail": "ransom au ratio = 3.33",
           "name": "Australian ransomware victims above normal"
-        },
-        {
-          "detail": "Practical cyber security advice - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
         },
         {
           "detail": "4k Aussie golfers hit in latest hack",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 40,
-      "trend": "steady"
+      "score": 30,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1356,7 +1358,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "AI-powered hacking kits supercharge cyber criminals",
+          "detail": "Swiss insurer Vaudoise says hackers used AI agents to steal customer data, including bank details",
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
@@ -1371,8 +1373,8 @@
   "sectors_relative_5d": {
     "defence_au": 17.47,
     "defence_eu": 3.56,
-    "defence_us": -1.72,
-    "pandemic": 3.42
+    "defence_us": -1.79,
+    "pandemic": 1.93
   },
   "space_weather": {
     "g_forecast": 1,
@@ -1381,7 +1383,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-23 19:24:00"
+    "stamp": "2026-12-23 19:38:00"
   },
   "status_pages": [
     {
@@ -1404,9 +1406,9 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.6,
-    "Optus": 0.0,
-    "TPG": 0.0,
-    "Telstra": 0.3,
+    "Optus": 5.1,
+    "TPG": 0.2,
+    "Telstra": 0.0,
     "Vodafone": 5.0
   },
   "us_departure_orders": [
