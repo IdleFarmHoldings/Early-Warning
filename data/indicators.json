@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:09:00Z",
+  "generated_at": "2026-12-23T18:23:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -389,7 +389,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~295 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~310 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
@@ -571,7 +571,7 @@
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
       "score": 15,
-      "trend": "up",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Communications",
@@ -716,14 +716,23 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (australian incidents, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "convergence": "Signs are converging across 4 separate areas (australian incidents, exploited vulnerabilities, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
         "Australian incidents",
+        "Exploited vulnerabilities",
         "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
       "lit": [
+        {
+          "detail": "kev ratio = 2.11",
+          "domain": "Exploited vulnerabilities",
+          "id": "kev",
+          "name": "Surge in newly exploited vulnerabilities (2x normal week)",
+          "short": "Surge in newly exploited vulnerabilities",
+          "weight": 10
+        },
         {
           "detail": "ransom au ratio = 4.0",
           "domain": "Ransomware",
@@ -751,7 +760,7 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 30,
+      "score": 40,
       "trend": "up",
       "unlit": [
         {
@@ -759,12 +768,6 @@
           "id": "infocon",
           "name": "Global cyber threat level raised (SANS Infocon not green)",
           "weight": 20
-        },
-        {
-          "domain": "Exploited vulnerabilities",
-          "id": "kev",
-          "name": "Surge in newly exploited vulnerabilities (2x normal week)",
-          "weight": 10
         },
         {
           "domain": "Edge-device exploitation",
