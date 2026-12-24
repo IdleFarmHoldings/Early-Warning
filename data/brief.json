@@ -1,12 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Practical cyber security advice - Cyber.gov.au",
-    "Cyber preparedness checklists for organisations | cyber.gov.au - Cyber.gov.au",
-    "ISM OSCAL v2026.12.18 - Cyber.gov.au",
-    "Cyber preparedness checklists - Cyber.gov.au",
-    "Australian Government Practical cyber security advice - Cyber.gov.au"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -44,7 +38,7 @@
       "confirmed": false,
       "first_seen": "2026-12-24T07:06:00Z",
       "kind": "news",
-      "last_seen": "2026-12-24T15:25:00Z",
+      "last_seen": "2026-12-24T15:40:00Z",
       "name": "Australia’s ACCC",
       "title": "Australia’s ACCC grants antitrust exemption for joint cyberattack response"
     },
@@ -52,7 +46,7 @@
       "confirmed": true,
       "first_seen": "2026-12-23T08:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-24T15:25:00Z",
+      "last_seen": "2026-12-24T15:40:00Z",
       "name": "Dicker",
       "title": "Dicker Data's (ASX:DDR) Cyber Incident Touched 57 Microsoft Tenancies: What Partners and Shareholders Know So Far"
     },
@@ -60,7 +54,7 @@
       "confirmed": true,
       "first_seen": "2026-12-23T22:31:00Z",
       "kind": "asx",
-      "last_seen": "2026-12-24T15:25:00Z",
+      "last_seen": "2026-12-24T15:40:00Z",
       "name": "Praemium",
       "title": "Praemium data breach: Australian wealth firm warns customer names, account details may be exposed"
     },
@@ -68,7 +62,7 @@
       "confirmed": true,
       "first_seen": "2026-12-22T11:27:00Z",
       "kind": "news",
-      "last_seen": "2026-12-24T15:25:00Z",
+      "last_seen": "2026-12-24T15:40:00Z",
       "name": "Universal Store Holdings Limited",
       "title": "Universal Store Holdings Limited (ASX:UNI) Balances Store Expansion With a December Data-Breach Response"
     },
@@ -76,7 +70,7 @@
       "confirmed": true,
       "first_seen": "2026-12-24T12:00:00Z",
       "kind": "news",
-      "last_seen": "2026-12-24T15:25:00Z",
+      "last_seen": "2026-12-24T15:40:00Z",
       "name": "Wesfarmers",
       "title": "Wesfarmers (ASX:WES): FY26 Earnings, Trading Update and Cyber Incident"
     },
@@ -298,12 +292,12 @@
       },
       "incidents": [
         "2026-12-24 Europe: Finland thwarted a suspected act of sabotage by Russia’s “shadow fleet” in the Baltic Sea (same pattern)",
+        "2026-12-24 ?: ScyllaDB Cloud Breach Exposes Customer Data and Source Code (same pattern)",
         "2026-12-24 ?: Portugal’s largest bank hit by cyberattack, disrupting digital banking for 2.6 million customers (same pattern)",
         "2026-12-22 Europe: European Central Bank recommends keeping cash at home in case of a banking outage, as cyberattacks mount (same pattern)",
-        "2026-12-22 ?: PyMilvus Supply-Chain Attack Pushed Rogue 3.0.6 to PyPI, Targeted Claude Code, Gemini CLI and OpenCode Tokens (same pattern)",
-        "2026-12-22 ?: Kansas unemployment cyberattack exposed 8 years of claimant data - The Topeka Capital-Journal (same pattern)"
+        "2026-12-22 ?: PyMilvus Supply-Chain Attack Pushed Rogue 3.0.6 to PyPI, Targeted Claude Code, Gemini CLI and OpenCode Tokens (same pattern)"
       ],
-      "incidents_7d": 34,
+      "incidents_7d": 35,
       "official_warning": true,
       "score": 100,
       "sectors": [
@@ -319,12 +313,12 @@
         "water supply"
       ],
       "techniques": [
-        "tampering with physical equipment",
         "destructive (wiper) attacks",
+        "tampering with physical equipment",
         "hacking a supplier to reach many victims",
         "ransomware",
-        "overloading websites (DDoS)",
         "AI-driven hacking",
+        "overloading websites (DDoS)",
         "tricking staff (phishing and fake calls)",
         "stealing data",
         "breaking in (method not reported)",
@@ -418,15 +412,17 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "acsc": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-24T15:25:00Z",
+  "generated_at": "2026-12-24T15:40:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 25,
-    "Black Sea": 27,
+    "Baltic / Kaliningrad": 28,
+    "Black Sea": null,
     "Israel & Eastern Mediterranean": 4,
     "Korea": 0,
-    "Persian Gulf": 8,
+    "Persian Gulf": 1,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -449,18 +445,17 @@
       "confirmed": true,
       "headlines": [
         "AI-driven cyberattacks pound digital banking",
-        "Card Payments 'Go Down' at Lunchtime... NICE Information & Telecommunication Hit by 30-Minute System Outage",
         "Punjab & Sind Bank reports attempted cyberattack with no financial loss"
       ],
       "needs_confirming": false,
-      "severity": "Warning",
+      "severity": "Info",
       "target": "Banking & payments"
     },
     {
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "How are hackers using AI agents? Microsoft reveals behind the prompts of a cyberattack"
+        "Microsoft Finds ARTEX Hackers Exfiltrated 19.25 Million Financial Records Using AI Agents"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -500,16 +495,6 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Cyber breach of Australian employment services provider includes jobseekers’ medical data"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Cyber"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "Praemium data breach: Australian wealth firm warns customer names, account details may be exposed"
       ],
       "needs_confirming": false,
@@ -518,43 +503,44 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
-        "Dental clinic rocked by internal data breach"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Dental"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Australia's Prime Minister Vows To Protect Supply Chains Amid Wave Of Cyberattacks"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Australia's Prime Minister"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "New push to overhaul Australia’s privacy laws amid wave of cyberattacks"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "New"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
+        "A Christmas Eve Without Emails? Yahoo Mail Outage Triggers Thousands Of Complaints",
         "AI is accelerating cyberattacks — experts warn of even more damage in 2027"
       ],
       "needs_confirming": false,
       "severity": "Info",
       "target": "Other services"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Matchworks reports data breach, hackers accessed jobseeker medical data"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Matchworks"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Fidelity Data Breach: Who Is Affected and What Hackers Took From Customers"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Fidelity Data"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "MatchWorks alerts 25,000 clients after cyber attack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "MatchWorks"
     },
     {
       "attack_reported": true,
@@ -587,26 +573,6 @@
       "target": "Satya Nadella"
     },
     {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Governor Kelly Declares Emergency Following KDOL Cyberattack"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Governor Kelly Declares"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "Australia’s Coles expects higher earnings after Woolworths cyber disruption"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Supermarkets & food"
-    },
-    {
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
@@ -615,16 +581,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "The"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "Ensuring Businesses Are Prepared for the Risks of Technology Disruption"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Ensuring Businesses Are"
     },
     {
       "attack_reported": false,
@@ -691,10 +647,10 @@
   "internet_drop_pct": {
     "China": 1.7,
     "Iran": 0.0,
-    "Israel": 0.6,
-    "Russia": 0.2,
+    "Israel": 0.1,
+    "Russia": 0.0,
     "South Korea": 0.0,
-    "Taiwan": 0.2
+    "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
@@ -719,18 +675,28 @@
       "Mount Lofty Ranges": "High / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 9,
+    "fires_active": 10,
     "fuel": {
       "brent_aud": 134.7,
       "change_pct": -0.1,
       "pump_cents": 0,
       "week_ago_aud": 134.9
     },
-    "grid_demand_fall_pct": 4.8,
-    "grid_demand_mw": 1316,
-    "grid_demand_usual_mw": 1477,
+    "grid_demand_fall_pct": 5.2,
+    "grid_demand_mw": 1287,
+    "grid_demand_usual_mw": 1462,
     "grid_lor_level": 0,
-    "nearby_incidents": [],
+    "nearby_incidents": [
+      {
+        "area": "28 MEADOWVALE RD MODBURY",
+        "dist": "25-60 km",
+        "event": "Grass Fire",
+        "headline": "MODBURY : GRASS FIRE",
+        "id": "F-261225-0003 MODBURY, MEADOWVALE RD (GRASS FIRE)",
+        "level": null,
+        "notify": false
+      }
+    ],
     "outlook": {
       "air": {
         "aqi": 51,
@@ -772,23 +738,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": 0.43,
-      "price": 0.6533
+      "change_pct": 0.38,
+      "price": 0.653
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -3.13,
-      "price": 87.81
+      "change_pct": -2.93,
+      "price": 87.99
     },
     "Gold": {
       "big_move": false,
-      "change_pct": 1.23,
-      "price": 3663.2
+      "change_pct": 1.02,
+      "price": 3655.4
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -3.06,
-      "price": 15.2
+      "change_pct": -3.57,
+      "price": 15.12
     }
   },
   "national_shocks": {
@@ -845,9 +811,9 @@
       "A year that proved one thing: NO ONE IS SPARED 2026 was a stark reminder that in aviation, size is no shield against turbulence. When fuel prices pinched so hard and airspace closed, several airlines worried about their survival. Madeeha Mujawar recaps th - LinkedIn"
     ],
     "bank_outage": [
+      "Chip stocks rebound to lift Wall Street before Christmas - CommBank",
       "Westpac (ASX:WBC): It Is Structurally Disadvantaged And Any Difference Its UNITE Program Will Make Will Take Time To Manifest (SELL) - Stocks Down Under",
-      "ATM Rules Change as Revolut Prepares to Enter the Market - Hungary Today",
-      "Sri Lanka to crack down on visa overstays, illegal tourism business - ET TravelWorld"
+      "ATM Rules Change as Revolut Prepares to Enter the Market - Hungary Today"
     ],
     "blood": [
       "Netherlands, France Develop Digital System to Track Wounded Troops - The Defense Post",
@@ -878,6 +844,11 @@
       "Microsoft Offers Some Buyers M365 E7 at E5 Renewal Prices - UC Today",
       "Why Did Anthropic Shed $236 Billion in Two Days? - Disruption Banking",
       "The year screens went blank: Geopolitics of digital disruption in 2026 - The Times of India"
+    ],
+    "cyber_attrib": [
+      "Hackers are coming for quantum computers, warns the FBI - New Scientist",
+      "'Machine-speed’ defense: FBI warns hackers can strike in under three hours as AI speeds up attacks - CNBC",
+      "FBI warns hackers weaponizing ARTEX AI framework to automate attacks on energy, manufacturing, telecom - Industrial Cyber"
     ],
     "cyber_au": [
       "Job provider MatchWorks hit by cyber attack affecting 25,000 clients - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -910,19 +881,31 @@
       "Major update in execution-style murders of California chocolatier and friend on Panama farm - AOL.com"
     ],
     "flash": [
-      "US, China trade truce lends Christmas lift to stocks - Reuters",
       "Circuit Breaker Analyzers Market in Indonesia: Size, Trends and Forecast to 2035 - IndexBox",
-      "Canadian Investment Regulatory Organization Trading Halt - CPH - The Manila Times"
+      "Canadian Investment Regulatory Organization Trading Halt - CPH - The Manila Times",
+      "Dateline Resources (ASX:DTR): ASX Listed Gold and Rare Earths Group Secures a Loan Commitment - Kalkine Media"
     ],
     "food_recall": [
       "Product recall for coffee item sold at IGA over undeclared milk allergen - Yahoo Lifestyle Australia",
       "Food Standards Agency urges recall of Bad Manners Vodka after isopropyl found in bottles - BBC",
       "Product recall for popular David Jones biscuit over undeclared nut allergen - Yahoo Lifestyle Australia"
     ],
+    "gulf_strikes": [
+      "Yemen's Houthis claim attack on Aramco gas plant - chinadailyhk",
+      "Houthis Claim Strikes on Saudi Refineries, Riyadh Power Station - The Defense Post",
+      "Saudi defence minister arrives in Beijing as Houthis continue onslaught on kingdom - The Arab Weekly",
+      "Saudi-led coalition says it downed 4 Houthi drones headed for Riyadh region - Anadolu Ajansı",
+      "Yemen’s Houthis say Saudi strike kills at least 19 at civilian camp - The Guardian"
+    ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
       "The 'mystery illness of 2026' has the internet stumped. The cause may surprise you. - Yahoo Health",
       "Zayn Malik hospitalised with mystery illness, forced to cancel upcoming appearances on album release week - Nine.com.au"
+    ],
+    "masscas": [
+      "Lao Cai learns from Israel's experience in managing incidents with multiple casualties. - Vietnam.vn",
+      "Santa Rosa, CA – Minor Injuries Reported in Car Crash on SR-12According to the California Highway Patrol, the accident occurred around 2:21 p.m. on westbound State Route 12, just east of the Stony Point Road off-ramp.\n\nSanta Rosa, CA – At least one person was injured in a traffic collision that happened Tuesday afternoon in Santa Rosa.\n\nAccording to the California Highway Patrol, the accident occurred around 2:21 p.m. on westbound State Route 12, just east of the Stony Point Road off-ramp.\n\nThe collision was reported as a two-vehicle accident, but authorities responded to the scene and located a Nissan Frontier, a silver 2017 GMC Terrain SUV, and a silver Honda Accord. The Nissan ended up about 30 feet off the roadway.\n\nAt least one person sustained minor injuries in the accident.\n\nNo other details were given, but an investigation is ongoing.https://www.pacificattorneygroup.com/accident-news/santa-rosa-ca-minor-injuries-reported-in-car-crash-on-sr-12 - Facebook",
+      "MTFP Knudsen office.webp - Fairfield Sun Times"
     ],
     "medicine_shortage": [
       "What Does GapWatch Mean for Algorae (ASX:1AI)? - Kalkine",
@@ -934,8 +917,8 @@
     ],
     "mobilisation": [
       "Bee sting during a combat mission caused anaphylactic shock: military serviceman's parents sue for 15 million after being granted 2 million - Судово-юридична газета",
-      "Mobilisation of ethnic Romanian priest in Ukraine sparks concern over religious minority rights - Agerpres",
-      "Zakho name Mohammed al-Najjar basketball coach as Popular Mobilization Forces sign three pros - وكالة فيديو الإخبارية"
+      "Hezbollah Plans 2,000-Vehicle Convoy in Baghdad Amid Tensions: Report - باسنیوز",
+      "The Territorial Center of Recruitment and Social Support mobilized a man who was held captive by Russia four times and left the occupation — why the court did not cancel the draft - Судово-юридична газета"
     ],
     "national_outage": [
       "Cuba grid collapse: The situation is growing more dire, experts say - ABC News - Breaking News, Latest News and Videos",
@@ -972,6 +955,20 @@
       "Australia First Home Guarantee Explained: Buy With a 5% Deposit and No Lenders Mortgage Insurance — The Price Cap to Check First - www.mcgoo.com.au",
       "Sheriff’s office issues scam alert for residents - cbs19news.com",
       "Australia Paid Parental Leave Explained: 26 Weeks at $1,004.70 a Week From July 2026 — The Work Test New Parents Must Pass - www.mcgoo.com.au"
+    ],
+    "shipping_attacks": [
+      "Strait of Hormuz ship attacks reach new weekly record - BBC",
+      "Oil tanker catches fire after hitting mine in Strait of Hormuz - AzerNews",
+      "Oil tankers attacked in the Persian Gulf - VOV5.VN",
+      "Strait of Hormuz by the Numbers: Oil, Shipping, and Military Risk - The Defense Post",
+      "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz - CNBC"
+    ],
+    "strikes": [
+      "Nvidia chips 'found in Iranian drones' used to attack US troops - The National",
+      "Nvidia chips found in Iranian drones used to target US forces: reports - AeroTime",
+      "US forces strike drug trafficking boat in Eastern Pacific, three survive - Baird Maritime",
+      "Nvidia chips found in Iranian drones that attacked US troops — NYT - The Times of Israel",
+      "Nvidia chips found in Iranian drones used in attacks on US forces: Report - The Times of India"
     ]
   },
   "prediction_markets": [
@@ -1041,7 +1038,7 @@
       "yes": 20.5
     },
     {
-      "d24h": 0.1,
+      "d24h": 0.2,
       "q": "Ukraine agrees not to join NATO by December 31, 2026?",
       "yes": 0.3
     },
@@ -1086,7 +1083,7 @@
       "yes": 0.4
     },
     {
-      "d24h": -14.0,
+      "d24h": -15.0,
       "q": "NATO downs another Russian drone by December 31?",
       "yes": 34.0
     },
@@ -1353,7 +1350,7 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
+      "band": "Guarded",
       "convergence": "Two different kinds of sign are showing together (mobilisation and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) an",
       "domains": [
         "Mobilisation",
@@ -1366,16 +1363,12 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~1027 min",
-          "name": "Russian / Chinese vessels loitering over Baltic cables"
-        },
-        {
           "detail": "Foreign Policy: Finland prevented suspected cable sabotage in the Gulf of Finland",
           "name": "Baltic undersea cable damage reported"
         }
       ],
-      "score": 35,
-      "trend": "steady"
+      "score": 25,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1394,20 +1387,10 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Report Cyber - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1432,11 +1415,10 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (australian incidents, exploited vulnerabilities, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited",
+      "convergence": "Signs are converging across 3 separate areas (australian incidents, exploited vulnerabilities and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs an",
       "domains": [
         "Australian incidents",
         "Exploited vulnerabilities",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -1450,16 +1432,12 @@
           "name": "Australian ransomware victims above normal"
         },
         {
-          "detail": "Report Cyber - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        },
-        {
           "detail": "Australia’s ACCC grants antitrust exemption for joint cyberattack response",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 40,
-      "trend": "steady"
+      "score": 30,
+      "trend": "down"
     },
     {
       "band": "Elevated",
@@ -1496,8 +1474,8 @@
   "sectors_relative_5d": {
     "defence_au": 11.16,
     "defence_eu": 3.86,
-    "defence_us": 3.67,
-    "pandemic": 4.13
+    "defence_us": 3.42,
+    "pandemic": 4.51
   },
   "space_weather": {
     "g_forecast": 1,
@@ -1506,7 +1484,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-24 15:30:00"
+    "stamp": "2026-12-24 15:43:00"
   },
   "status_pages": [
     {
@@ -1528,7 +1506,7 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.6,
+    "Aussie Broadband": 0.0,
     "Optus": 0.0,
     "TPG": 0.1,
     "Telstra": 0.0,
