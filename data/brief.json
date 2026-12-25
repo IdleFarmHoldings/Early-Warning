@@ -1,12 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Practical cyber security advice - Cyber.gov.au",
-    "Partner Portal - Cyber.gov.au",
-    "ISM OSCAL v2026.12.18 - Cyber.gov.au",
-    "Australian Government Practical cyber security advice - Cyber.gov.au",
-    "Quantum technology primer: Sensing - Cyber.gov.au"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -34,23 +28,23 @@
       "confirmed": true,
       "first_seen": "2026-12-23T08:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-25T23:31:00Z",
+      "last_seen": "2026-12-25T23:45:00Z",
       "name": "Dicker",
       "title": "Dicker Data breach widens to 62 Microsoft cloud tenancies across 53 partners, company says"
     },
     {
-      "confirmed": false,
+      "confirmed": true,
       "first_seen": "2026-12-25T22:08:00Z",
       "kind": "news",
-      "last_seen": "2026-12-25T23:31:00Z",
+      "last_seen": "2026-12-25T23:45:00Z",
       "name": "Electrolux Australia",
-      "title": "Electrolux Australia Hit By Cyberattack, Five Appliance Websites Compromised As Earlier Ransomware Claims Emerge"
+      "title": "Electrolux Australia suspends online payments after potential breach detected on five websites"
     },
     {
       "confirmed": true,
       "first_seen": "2026-12-24T12:00:00Z",
       "kind": "news",
-      "last_seen": "2026-12-25T23:31:00Z",
+      "last_seen": "2026-12-25T23:45:00Z",
       "name": "Wesfarmers",
       "title": "Wesfarmers (ASX:WES): FY26 Earnings, Trading Update and Cyber Incident"
     },
@@ -362,8 +356,8 @@
         "water supply"
       ],
       "techniques": [
-        "tampering with physical equipment",
         "destructive (wiper) attacks",
+        "tampering with physical equipment",
         "ransomware",
         "AI-driven hacking",
         "stealing data",
@@ -471,8 +465,8 @@
         "software and online services"
       ],
       "techniques": [
-        "tampering with physical equipment",
         "destructive (wiper) attacks",
+        "tampering with physical equipment",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -485,18 +479,20 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "acsc": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-25T23:31:00Z",
+  "generated_at": "2026-12-25T23:45:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": null,
-    "Black Sea": 27,
+    "Black Sea": 23,
     "Israel & Eastern Mediterranean": 0,
-    "Korea": 0,
-    "Persian Gulf": 3,
-    "South Australia": 17,
-    "Sydney / NSW": 3,
-    "Taiwan Strait": 2
+    "Korea": 3,
+    "Persian Gulf": 5,
+    "South Australia": 7,
+    "Sydney / NSW": 2,
+    "Taiwan Strait": 0
   },
   "hack_forecast": {
     "big_name": {
@@ -684,7 +680,7 @@
         ]
       }
     ],
-    "until": "2027-01-01T23:31:00Z"
+    "until": "2027-01-01T23:45:00Z"
   },
   "incidents": [
     {
@@ -723,8 +719,9 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
+        "Electrolux Australia suspends online payments after potential breach detected on five websites",
         "Electrolux Australia Hit By Cyberattack, Five Appliance Websites Compromised As Earlier Ransomware Claims Emerge"
       ],
       "needs_confirming": false,
@@ -815,6 +812,16 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "AI-driven cyberattacks disrupt state unemployment systems; SSA cuts state data access"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "AI-driven"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "South Korea Customs Agency Suspects AI-Driven Hack Exposed Data Of 860,000 People"
       ],
       "needs_confirming": false,
@@ -855,16 +862,16 @@
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.5,
-    "Israel": 0.2,
+    "Israel": 0.3,
     "Russia": 0.0,
     "South Korea": 0.1,
-    "Taiwan": 0.3
+    "Taiwan": 0.1
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-26T10:00:00",
       "avg_handover_min": 53,
-      "cleared_3h": 36,
+      "cleared_3h": 39,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -888,8 +895,8 @@
       "pump_cents": 0,
       "week_ago_aud": 135.9
     },
-    "grid_demand_fall_pct": 36.1,
-    "grid_demand_mw": 289,
+    "grid_demand_fall_pct": 50.1,
+    "grid_demand_mw": 190,
     "grid_demand_usual_mw": 770,
     "grid_lor_level": 0,
     "nearby_incidents": [
@@ -898,7 +905,7 @@
         "dist": "25-60 km",
         "event": "Grass Fire",
         "headline": "ROCKLEIGH : GRASS FIRE",
-        "id": "F-261221-0134 ROCKLEIGH, BONDLEIGH RD (GRASS FIRE)",
+        "id": "F-261221-0134 Rockleigh, Bondleigh Rd (Grass Fire)",
         "level": null,
         "notify": false
       }
@@ -986,7 +993,6 @@
     ],
     "airspace": [
       "Air India turns to Mumbai with 18 new international routes - Aerospace Global News",
-      "Air India to more than double Mumbai overseas flights to counter Pakistan airspace curbs - The Straits Times",
       "27 killed, dozens injured in suicide blast at Khyber funeral: officials - GNN | Latest News"
     ],
     "au_hack_feeds": [
@@ -1019,10 +1025,15 @@
       "‘Not in the clear’: The biggest mistake Australians could make after being hacked - SMH.com.au",
       "KFC cyberattack: data of 17.45 million Japanese customers at risk - FrenchBreaches"
     ],
+    "breach_nz": [
+      "Card details stolen in major hack on popular Australian label - 1News",
+      "Dicker Data breach widens to 62 Microsoft cloud tenancies across 53 partners, company says - CEO Economy",
+      "Hack to the future: PM faces ‘Covid moment’ amid AI attacks - The Daily Telegraph"
+    ],
     "breach_public": [
       "‘Not in the clear’: The biggest mistake Australians could make after being hacked - SMH.com.au",
       "Why have Australian banks cancelled staff leave over Christmas? CBA recalled workers amid cyber attacks - Nacionale",
-      "Shoppers’ bank details exposed in major Christmas cyberattack - News24"
+      "The five big moments that defined Australian business in 2026 - The Australian"
     ],
     "cables": [
       "Why Taiwan Needs More Than Subsidies to Speed Up Subsea Cable Repairs - CircleID",
@@ -1123,12 +1134,16 @@
       "Putin orders 286,000 Russians called up for military service in 2027 - Operativ Məlumat Mərkəzi"
     ],
     "ru_signals": [
-      "When Russia Could Attack Ukraine Again: Chatbot Assessments - Коментарі"
+      "Zelenskyy Stated That China Can Stop the War: Why Xi Jinping Is Not Pressuring Moscow - Коментарі"
     ],
     "sahealth": [
       "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
       "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
+    ],
+    "scams": [
+      "Iran designates Australian navy as ‘terrorist organisation’ in reciprocal move - Bilyonaryo Business",
+      "Australia, Slovenia, Colombia celebrate Christmas with lights, traditions - Bilyonaryo Business"
     ],
     "scams_au": [
       "Banks warn of Boxing Day scams, just as Scamwatch's report form and IDCARE's support centre shut for the holidays - iTWire",
@@ -1217,9 +1232,9 @@
       "yes": 0.2
     },
     {
-      "d24h": 3.4,
+      "d24h": 3.6,
       "q": "NATO x Russia military clash by December 31, 2026?",
-      "yes": 5.6
+      "yes": 5.8
     },
     {
       "d24h": 1.0,
@@ -1297,9 +1312,9 @@
       "yes": 20.5
     },
     {
-      "d24h": -0.2,
+      "d24h": -0.4,
       "q": "Will Nick Stewart attend a US x Iran diplomatic meeting by December 31, 2026?",
-      "yes": 2.6
+      "yes": 2.5
     },
     {
       "d24h": -0.5,
@@ -1312,9 +1327,9 @@
       "yes": 5.5
     },
     {
-      "d24h": 13.5,
+      "d24h": 12.5,
       "q": "NATO downs another Russian drone by December 31?",
-      "yes": 38.5
+      "yes": 37.5
     },
     {
       "d24h": 0.1,
@@ -1612,11 +1627,11 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)"
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~331 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~361 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         },
         {
-          "detail": "NATO downs another Russian drone by December 31? 38% (+14 pts)",
+          "detail": "NATO downs another Russian drone by December 31? 38% (+12 pts)",
           "name": "Forecast markets jump on Russia-NATO conflict"
         }
       ],
@@ -1640,20 +1655,10 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Partner Portal - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1672,11 +1677,10 @@
       "trend": "steady"
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (australian incidents, official alerts and ransomware). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewall",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (australian incidents and ransomware). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat le",
       "domains": [
         "Australian incidents",
-        "Official alerts",
         "Ransomware"
       ],
       "key": "cyber",
@@ -1686,16 +1690,12 @@
           "name": "Australian ransomware victims above normal"
         },
         {
-          "detail": "Partner Portal - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        },
-        {
           "detail": "Electrolux Australia Hit By Cyberattack, Five Appliance Websites Compromised As Earlier Ransomware Claims Emerge",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 30,
-      "trend": "steady"
+      "score": 20,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1727,7 +1727,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-25 23:35:00"
+    "stamp": "2026-12-25 23:50:00"
   },
   "status_pages": [
     {
@@ -1749,10 +1749,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.8,
+    "Aussie Broadband": 0.7,
     "Optus": 0.0,
-    "TPG": 0.1,
-    "Telstra": 0.0,
+    "TPG": 0.0,
+    "Telstra": 0.4,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
