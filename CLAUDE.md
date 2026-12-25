@@ -128,6 +128,14 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   sure things is useless. Look at how past ones did (`predictions_record`) and correct for being too sure or not enough.
 - Never predict that a named company will be hacked. Predict a kind of organisation, or that more customers of a named,
   already hacked supplier will come forward. The page is public.
+- Coverage check, once a day (morning run): our news searches miss smaller hacks (26 Dec 2026: Canberra Health Services,
+  Queensland Health, Lorna Jane and others were missing). Read one public register with WebFetch (not a search):
+  https://dailybriefing.groundwiresecurity.com/register or https://cyberincidents.au/ . Anything confirmed that is not under
+  `hack_forecast` goes in the status as `hacked_orgs`: [{name, sector (a key from `hack_forecast.sectors`), date (first
+  reported, YYYY-MM-DD), via (hacked supplier, if any), note, url}]. Leave out precautionary shutdowns and "no breach found".
+  An organisation listed as hacked that turns out not to have been goes in `not_hacked`: [names]. The collector keeps both, so
+  send each only once. Only the usual alert rules decide whether a phone is told. Do not make the collector scrape these
+  registers: their terms for automatic use are not known.
 - `save_analysis.py` keeps the permanent record (`data/predictions.json`): a prediction cannot be edited, re-dated or
   dropped once saved, only marked. It adds `predictions` and `predictions_record` to the public status itself; copy them
   onto the board unchanged.

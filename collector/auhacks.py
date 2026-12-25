@@ -36,7 +36,7 @@ FEEDS = [("Cyber Daily", "https://www.cyberdaily.au/security?format=feed&type=rs
          ("iTnews", "https://www.itnews.com.au/rss/rss.ashx")]
 RANSOMWARE = "https://api.ransomware.live/v2/countryvictims/AU"
 HIBP = "https://haveibeenpwned.com/api/v3/latestbreach"
-NEWS_KEYS = ["au_hack_feeds", "breach_asx", "breach_au", "cyber_au"]
+NEWS_KEYS = ["au_hack_feeds", "breach_asx", "breach_public", "breach_au", "cyber_au"]
 FRESH_H = 72
 
 # The company itself speaks, or it went to the stock exchange: confirmed even from one outlet.

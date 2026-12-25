@@ -28,7 +28,7 @@ from pathlib import Path
 from common import iso
 
 PB = json.loads((Path(__file__).resolve().parent / "cyber_playbook.json").read_text())
-TOPICS = ["cyber_state", "cyber_ot", "cyber_attrib", "cyber_au", "breach_au", "breach_asx", "au_hack_feeds", "cyber_supply", "ai_hack", "cloud", "bank_outage",
+TOPICS = ["cyber_state", "cyber_ot", "cyber_attrib", "cyber_au", "breach_au", "breach_asx", "breach_public", "au_hack_feeds", "cyber_supply", "ai_hack", "cloud", "bank_outage",
           "outage_au", "national_outage", "cables", "scams", "deepfake"]
 FAMILY_ORDER = ["water", "food", "energy", "finance", "telecom", "fuel", "health", "transport", "it", "government"]
 CRITICAL_SECTORS = {"water", "energy", "finance", "telecom", "fuel", "transport", "health", "food"}

@@ -89,7 +89,7 @@ def build(latest, indicators, campaigns=None, forecast=None, predictions=None):
                           "record": (forecast or {}).get("record"),
                           "sectors": [{**{k: s.get(k) for k in ("key", "name", "chance_pct", "week_ago_pct", "why")},
                                        "recent": [f"{r['date']} {r['name']}" + (f" (via {r['via']})" if r.get("via") else "")
-                                                  for r in (s.get("recent") or [])[:6]]}
+                                                  for r in (s.get("recent") or [])[:8]]}
                                       for s in (forecast or {}).get("sectors") or []]},
         # The analysis's own predictions still waiting for an outcome. Mark each one (see CLAUDE.md, "Predictions").
         "open_predictions": [p for p in (predictions or []) if not p.get("outcome")],

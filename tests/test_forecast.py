@@ -123,3 +123,16 @@ def test_bad_predictions_are_skipped_not_fatal():
     assert store == [] and len(notes) == 5
     many, _ = keep_predictions([{**P, "id": f"p{i}"} for i in range(9)], [], TODAY)
     assert len(many) == 6
+
+
+def test_hacks_verified_by_the_analysis_are_added_and_cleared_ones_stay_out():
+    status = {"hacked_orgs": [{"name": "Canberra Health Services", "sector": "health", "date": "2026-12-24", "via": "Everlight Radiology", "url": "https://x"},
+                              {"name": "Bad Sector", "sector": "nope", "date": "2026-12-24"}, {"name": "Bad Date", "sector": "health", "date": "soon"}, "junk"],
+              "not_hacked": ["Australian Finance Group"]}
+    led = [rep("Australian Finance Group contains BrokerEngine cyber incident", 12), rep("Australian Finance Group cyber incident", 12)]
+    store, out = F.update({}, led, [], [], NOW, status)
+    assert [(x["name"], x["via"]) for x in store["victims"]] == [("Canberra Health Services", "Everlight Radiology")]
+    health = next(x for x in out["sectors"] if x["key"] == "health")
+    assert any("Everlight Radiology" in w for w in health["why"])
+    again, _ = F.update(store, led, [], [], NOW + timedelta(minutes=15), {})  # sent once is enough
+    assert again["victims"] == store["victims"] and again["cleared"] == ["Australian Finance Group"]

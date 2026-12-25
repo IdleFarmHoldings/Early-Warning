@@ -98,9 +98,11 @@ def _first(reports):
     return None
 
 
-def victims(store, ledger, events, hacks, now):
+def victims(store, ledger, events, hacks, now, checked=None, cleared=()):
     """Update the list of Australian organisations hacked. A listed organisation needs two reports (or one from the
-    analysis's own checked events, or a confirmed small hack); its date is that of the first report."""
+    analysis's own checked events, or a confirmed small hack); its date is that of the first report.
+    checked: hacks the analysis verified on a public register or official notice (status.json "hacked_orgs"), for the ones
+    our news searches miss. cleared: names found not to have been hacked after all; they are left out for good."""
     seen = {}
     def add(name, at, text, sure, sec=None, link=""):
         if at > iso(now):
@@ -122,6 +124,11 @@ def victims(store, ledger, events, hacks, now):
             n = canonical(h["name"])
             if n and n.split()[0].lower() not in auhacks.GENERIC and (n not in REG["suppliers"] or n in REG["orgs"]):
                 add(n, h["first_seen"], h.get("title", ""), True, link=h.get("link") or "")
+    for c in checked or []:
+        if isinstance(c, dict) and c.get("name") and c.get("sector") in SECTORS and re.match(r"2\d{3}-\d\d-\d\d$", str(c.get("date"))):
+            n = canonical(str(c["name"]))[:60]
+            add(n, c["date"] + "T00:00:00Z", str(c.get("note") or f"{n} hacked"), True, sec=c["sector"], link=str(c.get("url") or ""))
+            seen.get(n, {})["via"] = str(c["via"])[:40] if c.get("via") else seen.get(n, {}).get("via")
     rows = {v["name"]: v for v in store or []}
     for n, s in seen.items():
         first = _first(s["reports"])
@@ -136,7 +143,7 @@ def victims(store, ledger, events, hacks, now):
             continue
         rows[n] = {"name": n, "sector": s["sector"], "big": bool(REG["orgs"].get(n, [0, False])[1]), "at": s["at"],
                    "last_at": s["at"], "via": s["via"], "title": s["title"][:160], "link": s["link"]}
-    return sorted((v for v in rows.values() if _at(v["at"]) >= now - timedelta(days=400)), key=lambda v: v["at"])
+    return sorted((v for v in rows.values() if v["name"] not in cleared and _at(v["at"]) >= now - timedelta(days=400)), key=lambda v: v["at"])
 
 
 def _pace(dates, now, since, half_life):
@@ -254,10 +261,12 @@ def build(vs, track, now, since):
                     "tests on Nov-Dec 2026, kinds of organisation rated low were hit more often than the number said."}
 
 
-def update(store, ledger, events, hacks, now):
+def update(store, ledger, events, hacks, now, status=None):
     """One check: refresh the list of hacked organisations, mark old forecasts, write today's. Returns (store, forecast)."""
     store = store or {}
-    vs = victims(store.get("victims"), ledger, events, hacks, now)
+    status = status or {}
+    cleared = sorted({*(store.get("cleared") or []), *(canonical(str(n)) for n in status.get("not_hacked") or [])})
+    vs = victims(store.get("victims"), ledger, events, hacks, now, status.get("hacked_orgs"), cleared)
     track = store.get("track") or []
     out = build(vs, track, now, _at(SINCE))
-    return {"generated_at": iso(now), "victims": vs, "track": track[-400:]}, out
+    return {"generated_at": iso(now), "victims": vs, "cleared": cleared, "track": track[-400:]}, out

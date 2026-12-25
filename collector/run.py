@@ -888,7 +888,8 @@ def main():
     # What could be hacked next in Australia: a weekly forecast by kind of organisation, marked a week later (no push)
     try:
         store, fc = forecast.update(load_json("data/au_victims.json", {}), load_json("data/cyber_ledger.json", []),
-                                    load_jsonl("data/events.jsonl"), list(state.get("au_hacks", {}).values()), now)
+                                    load_jsonl("data/events.jsonl"), list(state.get("au_hacks", {}).values()), now,
+                                    load_json("data/status.json", {}))
         save_json("data/au_victims.json", store)
         save_json("data/forecast.json", fc)
         health["forecast"] = {"ok": True}
