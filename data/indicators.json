@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T08:01:00Z",
+  "generated_at": "2026-12-25T08:16:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -376,7 +376,7 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Guarded",
+      "band": "Low",
       "convergence": "Only one kind of sign is showing (undersea cables). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
         "Undersea cables"
@@ -384,26 +384,18 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~618 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~648 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
           "short": "Russian / Chinese vessels loitering…",
           "weight": 10
-        },
-        {
-          "detail": "Finland prevented cable cut attempt in Baltic Sea, magazine reports",
-          "domain": "Undersea cables",
-          "id": "cablenews",
-          "name": "Baltic undersea cable damage reported",
-          "short": "Baltic undersea cable damage reported",
-          "weight": 10
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 20,
-      "trend": "steady",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -475,6 +467,12 @@
           "domain": "Cyber",
           "id": "cyber",
           "name": "Russian wiper / Sandworm activity reports",
+          "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
+          "id": "cablenews",
+          "name": "Baltic undersea cable damage reported",
           "weight": 10
         },
         {
