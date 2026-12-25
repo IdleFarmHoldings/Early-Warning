@@ -34,7 +34,7 @@
       "confirmed": false,
       "first_seen": "2026-12-25T06:32:00Z",
       "kind": "news",
-      "last_seen": "2026-12-25T09:29:00Z",
+      "last_seen": "2026-12-25T09:43:00Z",
       "name": "Australian Government Services Go",
       "title": "Australian Government Services Go Dark on Holiday Cyberattack Fears"
     },
@@ -42,7 +42,7 @@
       "confirmed": true,
       "first_seen": "2026-12-23T08:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-25T09:29:00Z",
+      "last_seen": "2026-12-25T09:43:00Z",
       "name": "Dicker",
       "title": "Dicker Data's (ASX:DDR) Cyber Incident Touched 57 Microsoft Tenancies: What Partners and Shareholders Know So Far"
     },
@@ -50,9 +50,17 @@
       "confirmed": true,
       "first_seen": "2026-12-24T17:07:00Z",
       "kind": "news",
-      "last_seen": "2026-12-25T09:29:00Z",
+      "last_seen": "2026-12-25T09:43:00Z",
       "name": "MatchWorks",
       "title": "Australian job services provider MatchWorks confirms client data breach"
+    },
+    {
+      "confirmed": true,
+      "first_seen": "2026-12-24T12:00:00Z",
+      "kind": "news",
+      "last_seen": "2026-12-25T09:43:00Z",
+      "name": "Wesfarmers",
+      "title": "Wesfarmers (ASX:WES): FY26 Earnings, Trading Update and Cyber Incident"
     },
     {
       "confirmed": false,
@@ -61,14 +69,6 @@
       "last_seen": "2026-12-25T09:29:00Z",
       "name": "Unpreparedness Led",
       "title": "Unpreparedness Led to NSW Police Data Breach, Alongside Agentic AI Agents"
-    },
-    {
-      "confirmed": true,
-      "first_seen": "2026-12-24T12:00:00Z",
-      "kind": "news",
-      "last_seen": "2026-12-25T09:29:00Z",
-      "name": "Wesfarmers",
-      "title": "Wesfarmers (ASX:WES): FY26 Earnings, Trading Update and Cyber Incident"
     },
     {
       "confirmed": true,
@@ -289,11 +289,11 @@
       "incidents": [
         "2026-12-25 South Korea: Korea Customs Service says cyberattack may have exposed 860,000 users' data (same pattern)",
         "2026-12-24 United States: Exposed servers reveal how AI agents are going after the US government (same pattern)",
+        "2026-12-24 ?: DigiCert website hit in supply chain attack — hackers use credit card skimmer to plant malicious code which stole payment card data (same pattern)",
         "2026-12-24 Europe: Finland thwarted a suspected act of sabotage by Russia’s “shadow fleet” in the Baltic Sea (same pattern)",
-        "2026-12-24 ?: ScyllaDB Cloud Breach Exposes Customer Data and Source Code (same pattern)",
-        "2026-12-22 Europe: European Central Bank recommends keeping cash at home in case of a banking outage, as cyberattacks mount (same pattern)"
+        "2026-12-24 ?: ScyllaDB Cloud Breach Exposes Customer Data and Source Code (same pattern)"
       ],
-      "incidents_7d": 31,
+      "incidents_7d": 32,
       "official_warning": true,
       "score": 100,
       "sectors": [
@@ -410,16 +410,16 @@
   ],
   "failed_sources": {},
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-25T09:29:00Z",
+  "generated_at": "2026-12-25T09:43:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 17,
-    "Black Sea": 22,
-    "Israel & Eastern Mediterranean": 8,
+    "Baltic / Kaliningrad": 13,
+    "Black Sea": 40,
+    "Israel & Eastern Mediterranean": 12,
     "Korea": 0,
-    "Persian Gulf": 6,
+    "Persian Gulf": 14,
     "South Australia": 0,
     "Sydney / NSW": 0,
-    "Taiwan Strait": 0
+    "Taiwan Strait": 1
   },
   "incidents": [
     {
@@ -458,6 +458,16 @@
     },
     {
       "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Customer card details exposed in cyberattack on popular fashion label"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Customer"
+    },
+    {
+      "attack_reported": true,
       "confirmed": true,
       "headlines": [
         "Australian fashion retailer Supre hit by cyberattack affecting 32,000 customers",
@@ -471,11 +481,11 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Customer card details exposed in cyberattack on popular fashion label"
+        "Cyberattack fears take Australian govt services offline"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "Customer"
+      "target": "Cyberattack"
     },
     {
       "attack_reported": true,
@@ -498,6 +508,16 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "The"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "MatchWorks alerts 25,000 clients after cyber attack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "MatchWorks"
     },
     {
       "attack_reported": true,
@@ -582,7 +602,7 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.0,
+    "China": 0.1,
     "Iran": 0.0,
     "Israel": 0.0,
     "Russia": 0.0,
@@ -619,8 +639,8 @@
       "pump_cents": 0,
       "week_ago_aud": 135.5
     },
-    "grid_demand_fall_pct": -2.4,
-    "grid_demand_mw": 1317,
+    "grid_demand_fall_pct": -0.5,
+    "grid_demand_mw": 1324,
     "grid_demand_usual_mw": 1643,
     "grid_lor_level": 0,
     "nearby_incidents": [
@@ -708,7 +728,7 @@
         "level": "Possible",
         "sector": "aviation",
         "signals": {
-          "traffic": "airborne traffic near London about 45% of normal"
+          "traffic": "airborne traffic near London about 44% of normal"
         }
       }
     ],
@@ -726,8 +746,8 @@
     ],
     "airspace": [
       "Air India turns to Mumbai with 18 new international routes - Aerospace Global News",
-      "Air India to expand Mumbai international flights to offset Pakistan airspace closure impact - ThePrint",
-      "Air India plans Mumbai hub expansion to mitigate Pakistan airspace restrictions - FlightGlobal"
+      "Air India plans Mumbai hub expansion to mitigate Pakistan airspace restrictions - FlightGlobal",
+      "Air India to expand Mumbai international flights to offset Pakistan airspace closure impact - ThePrint"
     ],
     "au_hack_feeds": [
       "Industry predictions 2027 edition: Cyber security trends to watch for, part 2 - Cyber Daily",
@@ -758,9 +778,9 @@
       "Bunnings reveals cyber attack to ASX in latest Aussie company targeted: 'Remain alert' - Yahoo Finance Australia"
     ],
     "breach_au": [
-      "Customer card details exposed in cyberattack on popular fashion label - SMH.com.au",
       "Thousands of customers’ payment details stolen in cyberattack on Aussie clothing brand - Nine.com.au",
-      "Australian fashion retailer Supre hit by cyberattack affecting 32,000 customers - Türkiye Today"
+      "Australian fashion retailer Supre hit by cyberattack affecting 32,000 customers - Türkiye Today",
+      "Customer card details exposed in cyberattack on popular fashion label - SMH.com.au"
     ],
     "cables": [
       "Finland thwarted a suspected act of sabotage by Russia’s “shadow fleet” in the Baltic Sea - Українські Національні Новини (УНН)",
@@ -785,7 +805,7 @@
     "cyber_au": [
       "Thousands of customers’ payment details stolen in cyberattack on Aussie clothing brand - Nine.com.au",
       "Shoppers’ bank details exposed in major Christmas cyberattack - News24",
-      "32,000 Supré shoppers hit in Christmas cyber attack - Herald Sun"
+      "Customer card details exposed in cyberattack on popular fashion label - SMH.com.au"
     ],
     "cyber_ot": [
       "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials - The Hacker News",
@@ -800,7 +820,7 @@
     "cyber_supply": [
       "Critical vulnerability in ServiceNow’s AI platform actively exploited - Techzine Global",
       "PaperCut NG and MF AI-Assisted Zero-Day Exploit Chains Under Targeted Attack: Block Internet Access Now - Rescana",
-      "Three Movable Type Vulnerabilities Exploited in Attacks - SecurityWeek"
+      "Apple Patches Exploited iOS MobileBackup Zero-Day in 27.3.1 - AI Weekly"
     ],
     "deepfake": [
       "Switzerland’s Zurich considers measures to curb AI-generated legal submissions - Anadolu Ajansı",
@@ -853,8 +873,8 @@
     ],
     "national_outage": [
       "Cuba’s National Electric Grid Collapses, Reason Unknown - EnergyNow.com",
-      "Trump Doesn't Rule Out US Military Action Against Cuba - Tempo.co English",
-      "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state' - bdnews24.com"
+      "Wizkid's Nairobi concert plunged into darkness before Nigerian star takes the stage - www.standardmedia.co.ke",
+      "Trump Doesn't Rule Out US Military Action Against Cuba - Tempo.co English"
     ],
     "outage_au": [
       "Big call after major Aus bank outage - Yahoo News Australia",
@@ -879,7 +899,9 @@
       "Crete Christmas Blackout Disrupts Heraklion and Chania Homes - Greek City Times"
     ],
     "scams": [
-      "Bank Al-Maghrib says it maintains permanent cyber vigilance as threats mount in Europe - HESPRESS English - Morocco News"
+      "McAfee launches new privacy-first web browser - Mashable",
+      "Bank Al-Maghrib says it maintains permanent cyber vigilance as threats mount in Europe - HESPRESS English - Morocco News",
+      "AI-Powered Scam Hub Targeting American Citizens Busted in Philippines - The 420.in"
     ],
     "scams_au": [
       "Six ways Territorians can avoid online scams on Boxing Day - NT News"
@@ -896,7 +918,7 @@
       "Nvidia chips found in Iranian drones used to target US forces: reports - AeroTime",
       "Nvidia chips 'found in Iranian drones' used to attack US troops - The National",
       "US forces strike drug trafficking boat in Eastern Pacific, three survive - Baird Maritime",
-      "Nvidia AI Chips Found in Iranian Drones Used Against U.S. Forces During Ten Months of War - Military Watch Magazine"
+      "Nvidia Chips Reportedly Found in Iranian Drones Used Against US Forces - WIRED Middle East"
     ]
   },
   "prediction_markets": [
@@ -1011,14 +1033,14 @@
       "yes": 10.0
     },
     {
-      "d24h": 0.5,
+      "d24h": 0.0,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
-      "yes": 5.5
+      "yes": 5.0
     },
     {
-      "d24h": -12.0,
+      "d24h": -14.0,
       "q": "NATO downs another Russian drone by December 31?",
-      "yes": 21.0
+      "yes": 19.0
     },
     {
       "d24h": -1.0,
@@ -1291,7 +1313,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~723 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~738 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
@@ -1339,7 +1361,7 @@
         }
       ],
       "score": 30,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Elevated",
@@ -1397,7 +1419,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-25 09:32:00"
+    "stamp": "2026-12-25 09:47:00"
   },
   "status_pages": [
     {
@@ -1420,10 +1442,10 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
-    "Optus": 0.0,
+    "Optus": 3.2,
     "TPG": 0.1,
-    "Telstra": 0.4,
-    "Vodafone": 10.5
+    "Telstra": 0.0,
+    "Vodafone": 0.0
   },
   "us_departure_orders": [
     "Belarus"
