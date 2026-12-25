@@ -136,6 +136,9 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   An organisation listed as hacked that turns out not to have been goes in `not_hacked`: [names]. The collector keeps both, so
   send each only once. Only the usual alert rules decide whether a phone is told. Do not make the collector scrape these
   registers: their terms for automatic use are not known.
+- Read the `breach_nz` headlines too: New Zealand shares suppliers and attackers with us (24 Dec 2026: the hack that took New
+  World and Pak'nSave websites offline was missed by that night's run). A big one there goes in `events_observed` and
+  counts as evidence for the same kind of organisation here.
 - `save_analysis.py` keeps the permanent record (`data/predictions.json`): a prediction cannot be edited, re-dated or
   dropped once saved, only marked. It adds `predictions` and `predictions_record` to the public status itself; copy them
   onto the board unchanged.
