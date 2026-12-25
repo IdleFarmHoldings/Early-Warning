@@ -33,7 +33,7 @@ def _chan(c):
     return {"boards": c.get("boards"), "bursts": bursts}
 
 
-def build(latest, indicators, campaigns=None):
+def build(latest, indicators, campaigns=None, forecast=None, predictions=None):
     L = latest or {}
     loc = L.get("local_sa") or {}
     ls = loc.get("summary") or {}
@@ -82,6 +82,17 @@ def build(latest, indicators, campaigns=None):
                              "hypothesis": {k: (c.get("hypothesis") or {}).get(k) for k in ("if_deliberate", "next_targets",
                                                                                             "confirm_if", "other_explanations")}}
                             for c in ((campaigns or {}).get("campaigns") or [])[:4]],
+        # Who Australia's own government says is behind the attacks here (2+ headlines). It outranks the campaign tracker.
+        "australia_says": (campaigns or {}).get("australia_says"),
+        # What could be hacked next (forecast.py): chance of 1+ more Australian organisation of each kind in 7 days.
+        "hack_forecast": {"until": (forecast or {}).get("until"), "big_name": (forecast or {}).get("big_name"),
+                          "record": (forecast or {}).get("record"),
+                          "sectors": [{**{k: s.get(k) for k in ("key", "name", "chance_pct", "week_ago_pct", "why")},
+                                       "recent": [f"{r['date']} {r['name']}" + (f" (via {r['via']})" if r.get("via") else "")
+                                                  for r in (s.get("recent") or [])[:6]]}
+                                      for s in (forecast or {}).get("sectors") or []]},
+        # The analysis's own predictions still waiting for an outcome. Mark each one (see CLAUDE.md, "Predictions").
+        "open_predictions": [p for p in (predictions or []) if not p.get("outcome")],
         "us_levels_au_relevant": L.get("us_levels_au_relevant"),
         "us_departure_orders": L.get("us_departure_orders"),
         "gdacs_orange_red": _titles(L.get("gdacs_current_orange_red"), 5),

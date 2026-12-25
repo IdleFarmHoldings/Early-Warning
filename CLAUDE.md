@@ -12,7 +12,8 @@ This repo is public: never put the family's town, suburb, home coordinates or nt
 | Watchdog | `collector/watchdog.py`, `watchdog.yml` | Every 30 min: restarts a stalled collector, alerts every channel (proactive, reactive, wa) if data is over 2 h old, and on recovery. |
 | Outside restarter | `tools/cloudflare_restarter.js`, a Cloudflare Worker (pasted into Cloudflare by hand; a push does not update it) | Every 15 min: starts the collector if data is over 45 min old and no run is going. |
 | Analysis | Scheduled Claude task "Early warning analysis" (04:39 and 16:39 Adelaide, Opus 5.5) | Reads `data/brief.json`, searches the news, updates the board and `data/status.json`, writes alerts to `alerts/outbox/`. |
-| Save analysis | `tools/save_analysis.py`, `analysis-save.yml` (manual dispatch) | The analysis can't write to GitHub itself: it dispatches this workflow with `status` and `alerts` (gzip + base64) and a `run_id`; it checks them, writes `data/status.json` and `alerts/outbox/*.json` on live-data, and starts the collector if there are alerts. |
+| Hack forecast | `collector/forecast.py`, `collector/au_orgs.json` | Every check: which kinds of Australian organisation are likely to be reported hacked in the next 7 days (`data/forecast.json`), marked a week later (`data/au_victims.json`). |
+| Save analysis | `tools/save_analysis.py`, `analysis-save.yml` (manual dispatch) | The analysis can't write to GitHub itself: it dispatches this workflow with `status` and `alerts` (gzip + base64) and a `run_id`; it checks them, writes `data/status.json`, `data/predictions.json` and `alerts/outbox/*.json` on live-data, and starts the collector if there are alerts. |
 | Scorecard | Scheduled Claude task "Early warning monthly scorecard" | Judges last month's alerts into `data/scorecard.json`. |
 | Family page | `index.html` (+ `analytics.html`, `plan.html`) on GitHub Pages | Reads live data from the `live-data` branch via raw.githubusercontent.com. |
 | Phone alerts | ntfy.sh, topics in secrets `NTFY_PROACTIVE` / `NTFY_REACTIVE` / `NTFY_WA` | Proactive = "Early warning" channel; reactive = "Confirmed only"; wa = the WA family's channel. |
@@ -59,7 +60,9 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   Hacks at smaller Australian businesses (`collector/auhacks.py`, `small_hacks` in config; user's choice 11 Dec 2026, after
   Bunnings never pushed): a confirmed hack (2+ outlets, or the company itself speaks / tells the ASX) of any named
   Australian business gets one Early warning note at priority 3, at most 3 a day, until 31 Jan 2027; after that, board
-  only (`brief.json` `au_hacks`). Sources: Cyber Daily and iTnews feeds, an ASX-disclosure news search (`breach_asx`),
+  only (`brief.json` `au_hacks`). Since 26 Dec 2026: the same organisation is not told again for 30 days unless the headline
+  reports a further attack or it is the company's own ASX notice (7 days), share-market commentary is ignored, and news
+  notes wait until 7 am. Sources: Cyber Daily and iTnews feeds, an ASX-disclosure news search (`breach_asx`),
   ransomware.live (Australian victims; criminals' claims, never pushed unless the family uses that business) and
   Have I Been Pwned's latest breach. Big brands the triage pushes (tier 3+ target), family-list companies and anything in
   recent alerts are left alone; other big brands (Qantas, Australia Post) are told here (16 Dec 2026: both checks dropped them). "Told the ASX" no longer files a hack under "Banking & payments" (`incidents.ASX_DISCLOSURE`).
@@ -95,6 +98,41 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   family page under Near home and in `brief.json` `local_sa.ambulance`. They never push a phone alert.
 - News signs ignore stories older than 72 h; keyword matches are noisy, so test new keywords against real
   headlines (see `tests/test_signs.py`) before relying on them.
+
+## What could be hacked next (user's choice, 26 Dec 2026)
+
+- The user wants the system to predict, especially what may be hacked next. Two layers, both on the family page under
+  "What could be hacked next", neither ever pushes an alert of its own:
+  1. `forecast.py`: the chance, per kind of organisation, of at least one more reported hack in 7 days. Worked out from
+     the recent pace of hacks; a wave lifts every sector. One forecast a day is stored and marked a week later against a
+     simple guess. Tested on 22 Nov - 18 Dec 2026: error (Brier) 0.279, simple guess 0.294, coin toss 0.25, so it does
+     not beat a coin toss overall. When it said 60%+ it was right 30 times out of 30; its low numbers were far too low
+     (under 50%: hit 46% of the time), and nothing in it can see a wave start. Its settings were chosen on those same
+     weeks, so trust only the live record. Never present a low number as safe.
+  2. The analysis's own specific predictions (below).
+- New organisations: add them to `au_orgs.json` (name, sector, household name or not, pattern). The same list gives
+  `auhacks.py` one name per organisation, so "Dicker" and "Dicker Data" are not told as two hacks.
+
+### Predictions: what every analysis run must do
+
+- Read `australia_says`, `hack_forecast` and `open_predictions` in `brief.json`.
+- `australia_says` outranks the campaign tracker. While it says "criminals", do not describe the Australian hacks as part
+  of a China (or other state) campaign, or let such a campaign raise the cyber score because it "touches Australia".
+  (22 Dec 2026: the Signals Directorate said criminals, not states; the board went on suggesting China until 26 Dec.)
+- Status has a `predictions` list. Mark open ones: send {id, outcome: "yes" | "no", outcome_note, outcome_url} when the
+  news settles it ("no" only after its date). Do not guess an outcome: if it cannot be checked, leave it open.
+- Make new ones so that 3-6 are open: {id (slug), text, why, chance_pct (whole number 1-95), by (YYYY-MM-DD, 7-30 days
+  ahead), kind}. Each must be specific enough that a stranger could mark it right or wrong from the news, and rest on
+  evidence: a hacked supplier whose other customers have not come forward, a sector's pace, a method spreading, a
+  hack overseas at a firm that also operates here, an official warning. Mix likely and unlikely ones; a list of only
+  sure things is useless. Look at how past ones did (`predictions_record`) and correct for being too sure or not enough.
+- Never predict that a named company will be hacked. Predict a kind of organisation, or that more customers of a named,
+  already hacked supplier will come forward. The page is public.
+- `save_analysis.py` keeps the permanent record (`data/predictions.json`): a prediction cannot be edited, re-dated or
+  dropped once saved, only marked. It adds `predictions` and `predictions_record` to the public status itself; copy them
+  onto the board unchanged.
+- Shape the cyber concern's drivers and "What to do now" around the likeliest kinds of target. In Monday's morning digest,
+  add one short sentence naming the two likeliest kinds and the one thing to do about them.
 
 ## WA family channel
 
@@ -133,6 +171,13 @@ file format or alert rule they depend on, update the prompts too (or tell the us
 - Do not use the `cdn-api.markitdigital.com ... ?access_token=` file address seen on asx.com.au: that key is not ours.
 - Matcher wording is tested against real ASX headlines in `tests/test_asx.py`; cyber security companies' business
   news ("contract win", "placement") is excluded.
+
+## Cyber campaign tracker
+
+- `campaigns.py` groups incidents worldwide by named attacker. No chaining: an unnamed incident joins an attacker only by
+  matching that attacker's own named incidents, and only if no other attacker matches. Until 26 Dec 2026 chained links had
+  joined China, Russia, Iran and criminal gangs into one "Suspected China campaign" of 170 incidents.
+- `australia_says` (2+ headlines) records who Australia's government blames for the attacks here.
 
 ## First-hand sources
 

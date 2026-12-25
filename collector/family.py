@@ -58,7 +58,7 @@ OLD = re.compile(r"\b(years? ago|last year|anniversary|in 20(1\d|2[0-5])|class a
 
 
 # ---------- 1. Hacks at companies the family uses; scams ----------
-HACK = re.compile(r"\b(data breach|breach(ed)?|hack(ed|ers?)?|cyber ?attack|cyber(security)? incident|ransomware|"
+HACK = re.compile(r"\b(data breach|breach(ed)?|hack(ed|ers?)?|cyber ?attack|cyber(security)? incidents?|cyber security incidents?|ransomware|"
                   r"customer (data|details|information) (stolen|exposed|leaked|accessed)|stolen data|leaked)\b", re.I)
 
 

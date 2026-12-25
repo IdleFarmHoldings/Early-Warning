@@ -9,7 +9,7 @@ import incidents  # noqa: E402
 from common import iso  # noqa: E402
 from datetime import datetime, timezone  # noqa: E402
 
-NOW = datetime(2026, 12, 10, 20, 0, tzinfo=timezone.utc)  # Fri 11 Dec 2026, 6:30 am in Adelaide
+NOW = datetime(2026, 12, 10, 21, 0, tzinfo=timezone.utc)  # Fri 11 Dec 2026, 7:30 am in Adelaide (notes wait until 7)
 
 
 def item(title, hours_ago=2, desc=""):

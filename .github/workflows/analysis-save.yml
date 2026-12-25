@@ -3,7 +3,7 @@ run-name: Save analysis ${{ inputs.run_id }}
 
 # Started by the scheduled Claude analysis (it cannot write files to GitHub itself). It hands over the board's
 # status object and any phone alerts, gzipped and base64-encoded; tools/save_analysis.py checks them and writes
-# data/status.json and alerts/outbox/*.json on the live-data branch. If there are alerts, the collector is
+# data/status.json, data/predictions.json and alerts/outbox/*.json on the live-data branch. If there are alerts, the collector is
 # started so it delivers them within a minute or two (a running collector also picks them up on its own).
 
 on:
@@ -62,6 +62,7 @@ jobs:
           git config user.name "early-warning-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/status.json alerts/outbox 2>/dev/null || true
+          git add data/predictions.json 2>/dev/null || true  # on its own line: git add stops if any path is missing
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -q -m "analysis: $RUN_ID"
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done

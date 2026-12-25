@@ -439,6 +439,20 @@ th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
     <div class="list" id="watching"><p class="empty">Loading…</p></div>
   </details>
 
+  <details class="panel drop" id="hack-next-sec">
+    <summary>
+      <h2>What could be hacked next</h2>
+      <span class="chev" aria-hidden="true">›</span>
+      <span class="drop-sub"><span class="why" id="sub-hack-next-sec"></span></span>
+    </summary>
+    <p class="sec-note">The chance that at least one more Australian organisation of each kind is reported hacked in the next 7 days. It can't say which one, and a low number is not an all-clear.</p>
+    <div class="events" id="hackNext"><p class="empty">Loading…</p></div>
+    <div id="predBox" hidden><h3 style="margin:14px 0 4px">Specific predictions</h3>
+      <p class="sec-note">Written down in advance and marked right or wrong when the date comes. They can't be changed afterwards.</p>
+      <div class="list" id="preds"></div></div>
+    <p class="why" id="hackRecord" style="margin:10px 0 0"></p>
+  </details>
+
   <details class="panel drop" id="cyber-sec">
     <summary>
       <h2>Cyber attacks: joining the dots</h2>
@@ -446,6 +460,7 @@ th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
       <span class="drop-sub"><span class="why" id="sub-cyber-sec"></span></span>
     </summary>
     <p class="sec-note">Small attacks around the world, linked into possible campaigns. Ideas to test, not proven facts. Tap one for the detail.</p>
+    <p id="auSays" style="margin:0 0 10px" hidden></p>
     <div class="events" id="campaigns"><p class="empty">Loading…</p></div>
   </details>
 
@@ -665,8 +680,35 @@ function renderWatching(l){
     : `<p class="empty">Nothing unusual right now.</p>`;
 }
 
+function renderForecast(f, st){
+  const list = (f && f.sectors) || [], big = (f && f.big_name) || {};
+  const col = p => p>=80?lc(4):p>=55?lc(3):lc(2);
+  const day = d => new Date(d+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short"});
+  tone("hack-next-sec", list.length ? col(list[0].chance_pct) : "var(--l2)");
+  sub("hack-next-sec", list.length ? `Next 7 days, most likely: ${list.slice(0,2).map(x=>`${x.name} (${x.chance_pct}%)`).join(", ")}` : "No forecast yet");
+  const open = new Set([...document.querySelectorAll("#hackNext details[open]")].map(d=>d.dataset.key));
+  const mv = x => { if(x.week_ago_pct==null) return ""; const d = x.chance_pct-x.week_ago_pct; return Math.abs(d)<3?"":d>0?` · up from ${x.week_ago_pct}% a week ago`:` · down from ${x.week_ago_pct}% a week ago`; };
+  $("hackNext").innerHTML = list.length ? (big.chance_pct!=null?`<p style="margin:0 0 8px">Chance a <b>big household name</b> is next: <b style="color:${col(big.chance_pct)}">${esc(big.chance_pct)}%</b> <span class="why">(last: ${(big.recent||[]).slice(0,3).map(r=>esc(r.name)).join(", ")})</span></p>`:"")
+    + list.map(x=>`<details class="ev" data-key="${esc(x.key)}" style="border-left-color:${col(x.chance_pct)}"${open.has(x.key)?" open":""}>
+      <summary><span class="t">${esc(x.name)}</span><span class="badge2" style="color:${col(x.chance_pct)}">${esc(x.chance_pct)}%<small>${esc(x.word)}</small></span><span class="chev" aria-hidden="true">›</span><span class="one">${esc((x.recent||[]).length?`Lately: ${x.recent.slice(0,3).map(r=>r.name).join(", ")}`:"None hacked lately that we know of")}${esc(mv(x))}</span></summary>
+      <div class="body"><h4>Why</h4><ul>${(x.why||[]).map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+        <h4>What to do now</h4><p style="margin:0">${esc(x.action)}</p>
+        ${(x.recent||[]).length?`<h4>Hacked lately</h4><div class="list">${x.recent.map(r=>{ const u=safeUrl(r.link); return `<div class="item" style="padding:6px 0"><p>${u?`<a href="${esc(u)}" rel="noopener" target="_blank">${esc(r.name)}</a>`:esc(r.name)} <span class="w">${esc(day(r.date))}${r.via?` · through ${esc(r.via)}`:""}</span></p></div>`; }).join("")}</div>`:""}
+      </div></details>`).join("") : `<p class="empty">No forecast yet.</p>`;
+  const preds = (st && st.predictions) || [], today = new Date().toISOString().slice(0,10);
+  $("predBox").hidden = !preds.length;
+  $("preds").innerHTML = [...preds].sort((a,b)=>(a.outcome?1:0)-(b.outcome?1:0)||(a.by<b.by?-1:1)).map(p=>{ const u = safeUrl(p.outcome_url);
+    const tag = p.outcome==="yes"?"happened":p.outcome==="no"?"did not happen":p.by<today?"being checked":`${p.chance_pct}% chance`;
+    return `<div class="item"><span class="t">${esc(p.text)} <span class="tag">${esc(tag)}</span></span><p>${esc(p.outcome?(p.outcome_note||""):p.why)}${u?` <a href="${esc(u)}" rel="noopener" target="_blank">Source</a>`:""}</p><span class="w">by ${esc(day(p.by))} · made ${esc(day(p.made))}${p.outcome?` · we said ${esc(p.chance_pct)}%`:""}</span></div>`; }).join("");
+  const r = (f && f.record) || {}, pr = (st && st.predictions_record) || {};
+  $("hackRecord").textContent = "How good is it? " + (r.marked ? `${r.days} days of forecasts marked so far. ${r.brier<r.simple_guess_brier?"Better":"No better"} than a simple guess${r.bands&&r.bands.high?`; when it said 60% or more, it came true ${r.bands.high.came_true_pct}% of the time`:""}.` : "The first forecasts are marked after a week.")
+    + (pr.marked ? ` Specific predictions: ${pr.came_true} of ${pr.marked} came true (we expected about ${pr.expected_true}).` : "");
+}
+
 function renderCampaigns(cj){
   const box = $("campaigns"); if(!box) return;
+  const says = cj && cj.australia_says; $("auSays").hidden = !says;
+  if(says){ const u = safeUrl(says.link); $("auSays").innerHTML = `<b>What Australia's government says:</b> ${says.who==="criminals"?"criminals after money are behind the attacks here, not another country":`${esc(says.who)} is behind attacks here`}. ${u?`<a href="${esc(u)}" rel="noopener" target="_blank">Source</a>`:""} The groups below are our own guesses about attacks around the world.`; }
   const list = (cj && cj.campaigns) || [];
   tone("cyber-sec", list.length ? (list[0].band==="Strong"?lc(4):list[0].band==="Likely"?lc(3):lc(2)) : "var(--l2)");
   sub("cyber-sec", list.length ? `${list.length} linked campaign${list.length>1?"s":""} · strongest: ${list[0].title} (${list[0].band})${list.some(c=>c.touches_australia)?" · touches Australia":""}` : "No linked campaigns right now");
@@ -848,7 +890,7 @@ const FEED_NAMES = {acsc:"Australian cyber alerts (ACSC)", navwarn:"military nav
   aircraft:"aircraft tracking", gps:"GPS interference", telecom:"phone network monitor", internet:"country internet monitor", news_watch:"news watch",
   analysts:"analyst headlines", cyber:"cyber threat feeds", satellites:"satellite tracking", maritime:"ship tracking", local_sa:"local SA feeds",
   chokepoints:"shipping chokepoints", prediction_markets:"forecast markets",
-  incidents:"outage and cyber incident check", campaigns:"cyber campaign tracker", outlook:"weather outlook", faa:"FAA airport status (US flights)", shocks:"nationwide shutdown check", chan:"online chatter (4chan)"};
+  incidents:"outage and cyber incident check", campaigns:"cyber campaign tracker", forecast:"what could be hacked next", outlook:"weather outlook", faa:"FAA airport status (US flights)", shocks:"nationwide shutdown check", chan:"online chatter (4chan)"};
 const QS = new URLSearchParams(location.search);
 const LINKED = QS.get("alert") ? {id:QS.get("alert"), title:QS.get("t")||"Alert", message:QS.get("m")||"", priority:Number(QS.get("p"))||3,
   ...(QS.get("lat") && QS.get("lon") ? {map:{lat:Number(QS.get("lat")), lon:Number(QS.get("lon"))}} : {})} : null;
@@ -1068,6 +1110,7 @@ async function load(){
   l = await pull("latest", LIVE+"data/latest.json");
   ind = DEMO_OK ? null : await pull("indicators", LIVE+"data/indicators.json");
   if(!DEMO_OK) renderCampaigns(await pull("campaigns", LIVE+"data/campaigns.json"));
+  if(DEMO_OK) $("hack-next-sec").hidden = true; else renderForecast(await pull("forecast", LIVE+"data/forecast.json"), st);
   LAST_ST=st; LAST_L=l;
   if(st) renderStatus(st); else drawGauge(0);
   renderConcerns(st, ind);

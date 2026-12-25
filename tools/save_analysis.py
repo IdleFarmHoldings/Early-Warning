@@ -17,12 +17,15 @@ import json
 import os
 import re
 import sys
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 RUN_ID = re.compile(r"^\d{8}T\d{4}Z$")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 CHANNELS = ("proactive", "reactive", "both", "wa")
 MAX_ALERTS = 10
+MAX_OPEN = 6  # predictions waiting for an outcome
 STATUS_KEYS = ("updatedAt", "level", "levelName", "headline", "summary", "categories")
 
 
@@ -89,6 +92,54 @@ def check_alerts(alerts):
     return out
 
 
+def keep_predictions(new, store, today):
+    """Merge the analysis's predictions into the permanent list (data/predictions.json).
+    A prediction cannot be edited, re-dated or dropped once made: only its outcome can be added ("yes" at any time, "no"
+    only once its date has passed). A bad prediction is skipped with a note; it never blocks the status or the alerts."""
+    store, notes = [dict(p) for p in store or []], []
+    by_id = {p["id"]: p for p in store}
+    for p in new if isinstance(new, list) else []:
+        pid = str(p.get("id") or "") if isinstance(p, dict) else ""
+        if not SLUG.match(pid):
+            notes.append(f"skipped a prediction with a bad id {pid!r}")
+            continue
+        old = by_id.get(pid)
+        if old is None:
+            text, why, pct = str(p.get("text") or "").strip(), str(p.get("why") or "").strip(), p.get("chance_pct")
+            try:
+                by = date.fromisoformat(str(p.get("by")))
+            except ValueError:
+                by = None
+            if not text or not why or type(pct) is not int or not 1 <= pct <= 95 or not by \
+                    or not today < by <= today + timedelta(days=45):
+                notes.append(f"skipped {pid}: needs text, why, chance_pct 1-95 and a date (by) in the next 45 days")
+                continue
+            if sum(1 for q in store if not q.get("outcome")) >= MAX_OPEN:
+                notes.append(f"skipped {pid}: {MAX_OPEN} predictions are already open")
+                continue
+            old = {"id": pid, "text": text[:240], "why": why[:400], "chance_pct": pct, "by": by.isoformat(),
+                   "made": today.isoformat(), "kind": str(p.get("kind") or "")[:40]}
+            store.append(old)
+            by_id[pid] = old
+        elif p.get("outcome") in ("yes", "no") and not old.get("outcome"):
+            if p["outcome"] == "no" and today <= date.fromisoformat(old["by"]):
+                notes.append(f"{pid}: cannot be marked 'no' before {old['by']}")
+                continue
+            old.update(outcome=p["outcome"], marked=today.isoformat(), outcome_note=str(p.get("outcome_note") or "")[:240],
+                       outcome_url=str(p.get("outcome_url") or "")[:400])
+    return store, notes
+
+
+def prediction_record(store):
+    """How the marked predictions did. brier: 0 is perfect, 0.25 is a coin toss."""
+    done = [p for p in store if p.get("outcome")]
+    if not done:
+        return {"marked": 0}
+    return {"marked": len(done), "came_true": sum(p["outcome"] == "yes" for p in done),
+            "expected_true": round(sum(p["chance_pct"] for p in done) / 100, 1),
+            "brier": round(sum((p["chance_pct"] / 100 - (p["outcome"] == "yes")) ** 2 for p in done) / len(done), 3)}
+
+
 def private_words():
     """The ntfy topic names (from the workflow's secrets): these must never reach the public repo."""
     words = []
@@ -121,6 +172,19 @@ def save(data_root, status_blob, alerts_blob, run_id):
     written = []
     if status is not None:
         (root / "data").mkdir(parents=True, exist_ok=True)
+        pred = root / "data" / "predictions.json"
+        if status.get("predictions") or pred.exists():
+            today = datetime.strptime(run_id, "%Y%m%dT%H%MZ").replace(tzinfo=timezone.utc).astimezone(
+                ZoneInfo("Australia/Adelaide")).date()
+            store, notes = keep_predictions(status.get("predictions"),
+                                            json.loads(pred.read_text()) if pred.exists() else [], today)
+            for n in notes:
+                print(f"save_analysis: predictions: {n}")
+            month_ago = (today - timedelta(days=30)).isoformat()
+            status["predictions"] = [p for p in store if not p.get("outcome") or p["marked"] >= month_ago]
+            status["predictions_record"] = prediction_record(store)
+            pred.write_text(json.dumps(store, indent=2, ensure_ascii=False) + "\n")
+            written.append("data/predictions.json")
         (root / "data" / "status.json").write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n")
         written.append("data/status.json")
     if checked:

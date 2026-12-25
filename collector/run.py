@@ -28,6 +28,7 @@ import family  # noqa: E402
 import localsa  # noqa: E402
 import foresight  # noqa: E402
 import campaigns  # noqa: E402
+import forecast  # noqa: E402
 import satellites  # noqa: E402
 import incidents  # noqa: E402
 import auhacks  # noqa: E402
@@ -657,7 +658,8 @@ def save_brief():
     try:
         import brief
         save_json("data/brief.json", brief.build(load_json("data/latest.json", {}), load_json("data/indicators.json", {}),
-                                                   load_json("data/campaigns.json", {})))
+                                                   load_json("data/campaigns.json", {}),
+                                                   load_json("data/forecast.json", {}), load_json("data/predictions.json", [])))
     except Exception as e:  # noqa: BLE001 - the brief must never stop the check
         print(f"brief failed: {type(e).__name__}: {e}")
 
@@ -882,6 +884,16 @@ def main():
         health["campaigns"] = {"ok": True}
     except Exception as e:  # noqa: BLE001 - the tracker must never stop the rest of the check
         health["campaigns"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+
+    # What could be hacked next in Australia: a weekly forecast by kind of organisation, marked a week later (no push)
+    try:
+        store, fc = forecast.update(load_json("data/au_victims.json", {}), load_json("data/cyber_ledger.json", []),
+                                    load_jsonl("data/events.jsonl"), list(state.get("au_hacks", {}).values()), now)
+        save_json("data/au_victims.json", store)
+        save_json("data/forecast.json", fc)
+        health["forecast"] = {"ok": True}
+    except Exception as e:  # noqa: BLE001 - the forecast must never stop the rest of the check
+        health["forecast"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
 
     # Event journal and learned patterns
     journal = load_jsonl("data/events.jsonl")

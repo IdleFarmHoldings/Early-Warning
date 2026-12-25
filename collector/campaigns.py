@@ -28,7 +28,7 @@ from pathlib import Path
 from common import iso
 
 PB = json.loads((Path(__file__).resolve().parent / "cyber_playbook.json").read_text())
-TOPICS = ["cyber_state", "cyber_ot", "cyber_attrib", "cyber_au", "cyber_supply", "ai_hack", "cloud", "bank_outage",
+TOPICS = ["cyber_state", "cyber_ot", "cyber_attrib", "cyber_au", "breach_au", "breach_asx", "au_hack_feeds", "cyber_supply", "ai_hack", "cloud", "bank_outage",
           "outage_au", "national_outage", "cables", "scams", "deepfake"]
 FAMILY_ORDER = ["water", "food", "energy", "finance", "telecom", "fuel", "health", "transport", "it", "government"]
 CRITICAL_SECTORS = {"water", "energy", "finance", "telecom", "fuel", "transport", "health", "food"}
@@ -183,39 +183,80 @@ def incidents(ledger, now):
 
 def _signature(inc):
     """(technique, sector) pairs that describe how and what was hit. Only distinctive techniques count: outages,
-    vague break-ins, phishing and data theft are too common to link incidents on their own."""
-    techs = [t for t in inc["techniques"] if PB["techniques"][t]["weight"] >= 8]  # phishing, data theft etc. are too common to link on
+    vague break-ins, phishing and data theft are too common to link incidents on their own, and since late 2026 so
+    is "AI-driven" (nearly every report says it)."""
+    techs = [t for t in inc["techniques"] if PB["techniques"][t]["weight"] >= 8 and t != "ai"]
     sig = {(t, s) for t in techs for s in inc["sectors"] if s != "other"}
     # Tampering with equipment and destructive attacks are rare enough that the method alone links incidents
     return sig | {(t, "*") for t in techs if PB["techniques"][t]["weight"] >= 20}
 
 
-def link(incs):
-    """Union-find over incidents: same named attacker, or same technique against the same sector within link_days."""
-    parent = list(range(len(incs)))
+# Who Australia's own government says is behind the attacks here. On 22 Dec 2026 the Signals Directorate said criminals,
+# not states, while this tracker was still showing the wave as part of a "Suspected China campaign".
+_AU_VOICE = re.compile(r"\b(Australia(['’]s| says| blames| rules)|Australian (government|spy|officials|cyber|PM|minister)|ASD|ACSC|"
+                       r"Signals Directorate|spy agency|Bradshaw|Burke|Albanese)\b", re.I)
+_AU_SAYS = re.compile(r"\b(says?|said|blames?|believes?|attributes?|names?|accuses?|rules? out|behind)\b", re.I)
+_CRIMINALS = re.compile(r"\b(cyber ?criminals?|criminal (gangs?|groups?|syndicates?)|criminals)\b", re.I)
 
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
 
-    def join(a, b):
-        parent[find(a)] = find(b)
+def official_view(ledger, now, days=45):
+    """{"who": "criminals" or a state, "title", "link", "at"} from the newest official statement carried by 2+
+    headlines within 3 days, or None."""
+    rows = []
+    for r in ledger:
+        t = r["title"]
+        if now - _when(r["at"], now) > timedelta(days=days) or not (_AU_VOICE.search(t) and _AU_SAYS.search(t)):
+            continue
+        if _CRIMINALS.search(t):
+            who = "criminals"
+        elif r.get("actor") and PB["actors"][r["actor"]]["kind"] == "state" and re.search(
+                r"\b(blames?|attributes?|accuses?|behind)\b", t, re.I):
+            who = r["actor"]
+        else:
+            continue
+        rows.append((r["at"], who, t, r.get("link") or ""))
+    for at, who, t, link in sorted(rows, reverse=True):
+        near = [x for x in rows if x[1] == who and abs(_when(x[0], now) - _when(at, now)) <= timedelta(days=3)]
+        if len(near) >= 2:
+            first = min(near)
+            return {"who": who, "title": t, "link": link, "at": first[0]}
+    return None
 
+
+def link(incs, view=None):
+    """Group incidents into possible campaigns. No chaining: an incident with no named attacker joins a named
+    attacker only by matching one of that attacker's OWN named incidents, and only if no other attacker matches too.
+    (Until 26 Dec 2026 links were chained, which joined China, Russia, Iran and criminal gangs into one "campaign" of
+    170 incidents.) If Australia says criminals are behind the attacks here, an unattributed Australian incident never
+    joins a state's campaign."""
     days = timedelta(days=PB["link_days"])
-    for a in incs:
-        for b in incs[:a["n"]]:
-            if a["actor"] and a["actor"] == b["actor"]:
-                join(a["n"], b["n"])
-            elif abs(a["_first"] - b["_first"]) <= days and _signature(a) & _signature(b):
-                if a["actor"] and b["actor"] and a["actor"] != b["actor"]:
-                    continue  # two different named attackers stay apart
-                join(a["n"], b["n"])
-    groups = {}
+    groups, named, loose = {}, {}, []
     for inc in incs:
-        groups.setdefault(find(inc["n"]), []).append(inc)
-    return list(groups.values())
+        if inc["actor"]:
+            named.setdefault(inc["actor"], []).append(inc)
+            groups.setdefault(inc["actor"], []).append(inc)
+    for inc in incs:
+        if inc["actor"]:
+            continue
+        sig = _signature(inc)
+        match = [a for a, own in named.items()
+                 if any(abs(inc["_first"] - o["_first"]) <= days and sig & _signature(o) for o in own)
+                 and not (view and view["who"] != a and PB["actors"][a]["kind"] == "state" and "Australia" in inc["countries"])]
+        if len(match) == 1:
+            groups[match[0]].append(inc)
+        else:
+            loose.append((inc, sig))
+    # The rest: the same method against the same kind of target, with no gap longer than link_days
+    last = {}
+    for inc, sig in sorted(loose, key=lambda x: x[0]["_first"]):
+        pairs = sorted((s for s in sig if s[1] != "*"), key=lambda s: (-PB["techniques"][s[0]]["weight"], s))
+        key = pairs[0] if pairs else ("solo", inc["n"])
+        if key in last and inc["_first"] - last[key][1] > days:
+            last.pop(key)
+        gid = last[key][0] if key in last else (key, inc["n"])
+        last[key] = (gid, inc["_last"])
+        groups.setdefault(gid, []).append(inc)
+    return [sorted(g, key=lambda i: i["n"]) for g in groups.values()]
 
 
 def _band(score):
@@ -297,8 +338,9 @@ def build(ledger, now, prev=None):
     """Campaigns from the ledger, strongest first."""
     prev_scores = {c["key"]: c["score"] for c in (prev or {}).get("campaigns", [])}
     incs = incidents(ledger, now)
+    view = official_view(ledger, now)
     out = []
-    for group in link(incs):
+    for group in link(incs, view):
         sc, actor, countries, sectors, techs, last7, prev7 = score(group, now)
         if sc < 30:
             continue
@@ -328,6 +370,6 @@ def build(ledger, now, prev=None):
                           for i in sorted(group, key=lambda i: i["_first"], reverse=True)][:12],
             "hypothesis": hypothesis(actor, countries, sectors, techs, group, attributed)})
     out.sort(key=lambda c: -c["score"])
-    return {"generated_at": iso(now), "campaigns": out[:8], "reports_in_ledger": len(ledger),
+    return {"generated_at": iso(now), "campaigns": out[:8], "australia_says": view, "reports_in_ledger": len(ledger),
             "note": "Small cyber incidents linked into suspected campaigns and read as if deliberate. Scores (0-100) "
                     "show how much a cluster looks like a deliberate campaign, not a probability or a confirmed finding."}

@@ -49,7 +49,8 @@ GENERIC = {"a", "an", "the", "as", "after", "your", "how", "what", "why", "when"
            "ai-powered", "massive", "second", "third", "inside", "experts", "government", "police", "state", "federal",
            "former", "top", "big", "small", "popular", "leading", "ransomware", "breach", "update", "live", "watch",
            "explainer", "opinion", "analysis", "scam", "scams", "scammers", "this", "these", "more", "over", "millions",
-           "thousands", "customers", "victims", "us", "uk", "nz", "asx", "oaic", "acsc", "asd", "fbi", "cisa"}
+           "thousands", "christmas", "weekend", "supermarket", "supermarkets", "giant", "retail", "retailer", "retailers", "company", "banks",
+           "shoppers", "farmers", "stolen", "signs", "real", "full", "customers", "victims", "us", "uk", "nz", "asx", "oaic", "acsc", "asd", "fbi", "cisa"}
 # A place on its own is not a business, but it can start one's name ("Adelaide Dental Group").
 PLACES = {"australia", "australian", "aussie", "south", "sa", "nsw", "victoria", "queensland", "sydney", "melbourne", "brisbane", "perth", "adelaide",
           "canberra", "tasmania", "darwin", "hobart"}
@@ -79,6 +80,18 @@ def _when(s):
         except ValueError:
             return None
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+# Share-market commentary and aftermath: about an old hack, not news of a new one (24-25 Dec 2026: "Origin Energy Shares
+# May Be A Bargain On Cyberattack Concerns" and "Universal Store Balances Store Expansion..." went to phones as new hacks).
+INVESTOR = re.compile(r"\b(shares? (may|might|could|price|look|are|is)|shareholders?|bargain|valuation|earnings|trading update|"
+                      r"store expansion|dividends?|price target|buy or sell|undervalued|investors? (should|need)|closing bell)\b", re.I)
+UNTOUCHED = re.compile(r"\bnot (been )?(affected|impacted|hacked|compromised)\b|\bunaffected\b|\brul(es?|ed) out\b", re.I)
+FURTHER = re.compile(r"\b(second|third|another|new|more|further|again|fresh|widens?|wider|worse)\b", re.I)
+
+
+def not_a_new_hack(title):
+    return bool(INVESTOR.search(title) or UNTOUCHED.search(title))
 
 
 MEDIA = re.compile(r"^\W*(Watch|Video|Live|Listen|Podcast|Photos?|Opinion)\b|Latest Stories", re.I)
@@ -258,11 +271,17 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
         row.update({"title": title[:160], "link": link, "last_seen": iso(now),
                     "confirmed": bool(confirmed or row.get("confirmed"))})
 
-    def push(name, title, message):
+    hour = now.astimezone(ADL).hour
+    quiet = hour >= 22 or hour < 7  # a priority 3 note can wait for the morning (it is still fresh then)
+    import forecast  # here, not at the top: forecast imports this module
+
+    def push(name, title, message, again=False):
+        """again: news of a further attack, so the 30 days in which the same organisation is not told twice is 7."""
         nonlocal sent_today
-        if not on or sent_today >= cap:
+        if not on or quiet or sent_today >= cap:
             return False
-        if a.add(f"auhack-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}", 24 * 7, title, message,
+        name = forecast.canonical(name)
+        if a.add(f"auhack-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}", 24 * (7 if again else 30), title, message,
                  int(CFG.get("priority", 3)), "lock", category="cyber", confirmed=True):
             sent_today += 0 if first_run else 1
             return True
@@ -274,9 +293,8 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
         name = d["name"]
         note(name, "asx", asx.title(d), d.get("link", ""), True)
         k = name.lower()
-        hour = now.astimezone(ADL).hour
-        if hour >= 22 or hour < 7:
-            continue  # a priority 3 note can wait for the morning (still fresh then: notices alert for 24 h)
+        if quiet:
+            continue
         if (_triaged(name) or not d.get("named") or incidents._orgs(name) & _recent_orgs
                 or re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", pushed_inc)
                 or any(re.search(r"(?<!\w)" + re.escape(b.strip().lower()) + r"(?!\w)", pushed_inc)
@@ -290,7 +308,7 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
             private.add(f"breach-{family._hid(s)}", 24 * 7, f"Hack at {s}, which you use"[:90], msg[:400], 3, "lock",
                         category="cyber", confirmed=True)
             continue
-        push(name, f"Hack at {name} (Australia)", msg[:400])
+        push(name, f"Hack at {name} (Australia)", msg[:400], again=True)
 
     # 1. News: confirmed hacks of named Australian businesses
     for g in sorted(news_hacks(news, now).values(), key=lambda g: g["at"]):
@@ -298,14 +316,15 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
         if not g["au"] or g["foreign"]:
             continue
         note(g["name"], "news", top["head"], top["link"], g["confirmed"])
-        if (not g["confirmed"] or not g.get("live", True) or _triaged(g["name"]) or _triaged(top["head"])
+        if (not g["confirmed"] or not g.get("live", True) or not_a_new_hack(top["head"]) or _triaged(g["name"]) or _triaged(top["head"])
                 or incidents._orgs(top["head"]) & _recent_orgs
                 or re.search(r"(?<!\w)" + re.escape(g["name"].lower()) + r"(?!\w)", pushed_inc)
                 or _family_match(g["name"], None, services)):
             continue  # unconfirmed, a big brand the triage pushes, already pushed, or the family's own list
         push(g["name"], f"Hack at {g['name']} (Australia)",
              f"{top['head'][:180]}. If you have an account or shop there, ignore texts, emails or calls about it or "
-             "about a refund, and log in only through its own app or website.")
+             "about a refund, and log in only through its own app or website.",
+             again=bool(FURTHER.search(top["head"])))
 
     # 2. Ransomware gangs' own claims (Australia): board only, unless the family uses that business
     for r in fetched.get("ransomware") or []:
