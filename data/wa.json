@@ -2,15 +2,13 @@
   "bom": [
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-  },
+  "errors": {},
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -30,7 +28,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-26T22:28:00Z",
+  "generated_at": "2026-12-26T22:42:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [
@@ -51,8 +49,42 @@
     "roads": [],
     "water": []
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2026-12-27",
+      "gust": 45,
+      "rain": 0,
+      "tmax": 39,
+      "tmin": 18
+    },
+    {
+      "date": "2026-12-28",
+      "gust": 61,
+      "rain": 4,
+      "tmax": 34,
+      "tmin": 17
+    },
+    {
+      "date": "2026-12-29",
+      "gust": 48,
+      "rain": 0,
+      "tmax": 26,
+      "tmin": 13
+    }
+  ],
   "recent_alerts": [
+    {
+      "at": "2026-12-26T22:42:00Z",
+      "confirmed": true,
+      "id": "20261226T2248-weekly-ok",
+      "message": "Early Warning is running. 27 of 27 data feeds working. 72 alerts sent in the last 7 days. If you ever stop getting this on Sunday mornings, the system has stopped.",
+      "priority": 2,
+      "sent_at": "2026-12-26T22:42:00Z",
+      "tags": [
+        "white_check_mark"
+      ],
+      "title": "System OK: weekly check"
+    },
     {
       "at": "2026-12-26T21:21:00Z",
       "confirmed": true,
@@ -347,19 +379,6 @@
       "priority": 4,
       "region": "wa",
       "sent_at": "2026-12-23T11:14:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-22T17:08:00Z",
-      "confirmed": true,
-      "id": "20261222T1714-wa-bom-extremefireweatherwarningforswaninlandnorth",
-      "message": "Extreme Fire Weather Warning for Swan Inland North fire district for 23 December. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-22T17:08:00Z",
       "tags": [
         "cloud_with_lightning"
       ],
