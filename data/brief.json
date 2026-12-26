@@ -7,7 +7,13 @@
     "Quantum technology primer: Sensing - Cyber.gov.au",
     "- Cyber.gov.au"
   ],
-  "aircraft_flags": {},
+  "aircraft_flags": {
+    "gps_gulf": {
+      "median": 8.0,
+      "status": "ANOMALY",
+      "value": 32
+    }
+  },
   "analyst": {
     "ASPI Strategist": [
       "Editors’ picks for 2026: ‘Australia’s reserves are growing – but not where the strategy needs them’",
@@ -34,7 +40,7 @@
       "confirmed": false,
       "first_seen": "2026-12-26T03:49:00Z",
       "kind": "news",
-      "last_seen": "2026-12-26T16:42:00Z",
+      "last_seen": "2026-12-26T16:56:00Z",
       "name": "ACCC Clears Way For",
       "title": "ACCC Clears Way For Joint Cyber Attack Responses"
     },
@@ -42,7 +48,7 @@
       "confirmed": true,
       "first_seen": "2026-12-25T22:08:00Z",
       "kind": "news",
-      "last_seen": "2026-12-26T16:42:00Z",
+      "last_seen": "2026-12-26T16:56:00Z",
       "name": "Electrolux Australia",
       "title": "Electrolux Australia Hit By Cyberattack, Five Appliance Websites Compromised As Earlier Ransomware Claims Emerge"
     },
@@ -50,7 +56,7 @@
       "confirmed": true,
       "first_seen": "2026-12-24T12:00:00Z",
       "kind": "news",
-      "last_seen": "2026-12-26T16:42:00Z",
+      "last_seen": "2026-12-26T16:56:00Z",
       "name": "Wesfarmers",
       "title": "Wesfarmers (ASX:WES): FY26 Earnings, Trading Update and Cyber Incident"
     },
@@ -362,8 +368,8 @@
         "water supply"
       ],
       "techniques": [
-        "tampering with physical equipment",
         "destructive (wiper) attacks",
+        "tampering with physical equipment",
         "ransomware",
         "AI-driven hacking",
         "stealing data",
@@ -471,8 +477,8 @@
         "software and online services"
       ],
       "techniques": [
-        "tampering with physical equipment",
         "destructive (wiper) attacks",
+        "tampering with physical equipment",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -489,13 +495,13 @@
   "gdacs_orange_red": [
     "Orange earthquake (Magnitude 5.1M, Depth:10km) in China 26/12/2026 08:58 UTC, 20 million in 100km."
   ],
-  "generated_at": "2026-12-26T16:42:00Z",
+  "generated_at": "2026-12-26T16:56:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 23,
-    "Black Sea": 41,
-    "Israel & Eastern Mediterranean": 2,
+    "Baltic / Kaliningrad": 28,
+    "Black Sea": 18,
+    "Israel & Eastern Mediterranean": 4,
     "Korea": 0,
-    "Persian Gulf": 33,
+    "Persian Gulf": 32,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -606,7 +612,7 @@
         ]
       },
       {
-        "chance_pct": 64,
+        "chance_pct": 63,
         "key": "tech",
         "name": "Phones, internet & IT suppliers",
         "recent": [
@@ -663,18 +669,6 @@
       },
       {
         "chance_pct": 47,
-        "key": "utilities",
-        "name": "Power, water & fuel",
-        "recent": [
-          "2026-12-13 Origin Energy"
-        ],
-        "week_ago_pct": 51,
-        "why": [
-          "1 hacked in the last 3 weeks, 0 of them in the last 7 days."
-        ]
-      },
-      {
-        "chance_pct": 47,
         "key": "education",
         "name": "Schools, TAFE & universities",
         "recent": [
@@ -684,9 +678,21 @@
         "why": [
           "1 hacked in the last 3 weeks, 0 of them in the last 7 days."
         ]
+      },
+      {
+        "chance_pct": 46,
+        "key": "utilities",
+        "name": "Power, water & fuel",
+        "recent": [
+          "2026-12-13 Origin Energy"
+        ],
+        "week_ago_pct": 51,
+        "why": [
+          "1 hacked in the last 3 weeks, 0 of them in the last 7 days."
+        ]
       }
     ],
-    "until": "2027-01-02T16:42:00Z"
+    "until": "2027-01-02T16:56:00Z"
   },
   "incidents": [
     {
@@ -711,16 +717,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Microsoft"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "North Korean hackers reportedly used ChatGPT, Claude, Gemini and Grok in $400m crypto heist"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "AI platforms"
     },
     {
       "attack_reported": true,
@@ -764,13 +760,13 @@
     },
     {
       "attack_reported": true,
-      "confirmed": false,
+      "confirmed": true,
       "headlines": [
-        "HelloFresh Joins Growing List of Brands Hit by Hackers"
+        "Orlando Health confirms AI-powered ARTEX cyberattack"
       ],
       "needs_confirming": false,
       "severity": "Info",
-      "target": "HelloFresh Joins Growing"
+      "target": "Orlando Health"
     },
     {
       "attack_reported": true,
@@ -871,12 +867,22 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Would Cardinals"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Interchange Plus vs Flat Rate Pricing for SaaS Comes Down to Your Cards"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Interchange Plus"
     }
   ],
   "internet_drop_pct": {
     "China": 0.0,
     "Iran": 0.0,
-    "Israel": 0.0,
+    "Israel": 0.5,
     "Russia": 0.0,
     "South Korea": 0.1,
     "Taiwan": 0.9
@@ -885,7 +891,7 @@
     "ambulance": {
       "as_of": "2026-12-27T03:00:00",
       "avg_handover_min": 76,
-      "cleared_3h": 41,
+      "cleared_3h": 39,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -909,9 +915,9 @@
       "pump_cents": 0,
       "week_ago_aud": 135.9
     },
-    "grid_demand_fall_pct": 2.0,
-    "grid_demand_mw": 1244,
-    "grid_demand_usual_mw": 1400,
+    "grid_demand_fall_pct": 0.1,
+    "grid_demand_mw": 1268,
+    "grid_demand_usual_mw": 1381,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -926,7 +932,7 @@
     ],
     "outlook": {
       "air": {
-        "aqi": 42,
+        "aqi": 43,
         "peak_pm25_48h": 12,
         "pm25": 12
       },
@@ -992,16 +998,17 @@
     },
     "shocks": [],
     "tracking_glitch": false,
-    "traffic_not_normal": {
-      "AE": "DOWN"
-    }
+    "traffic_not_normal": {}
   },
   "nc3": "normal",
   "news_watch": {
     "ai_hack": [
+      "Orlando Health confirms AI-powered ARTEX cyberattack - BleepingComputer",
       "South Korea Probes Suspected AI-Powered Cyberattack Exposing Data of 860,000 Travellers - The Diplomatic Insight",
-      "AI-powered cyberattacks put global banks on high alert as hackers strike faster - Newswav",
-      "Microsoft caught hackers ‘arguing’ with their AI agents, chats pulled from hundreds of servers that hacke - The Times of India"
+      "AI-powered cyberattacks put global banks on high alert as hackers strike faster - Newswav"
+    ],
+    "airspace": [
+      "Qatar Airways Runs Limited Flight Schedule to and from Doha - https://safariindia.com/"
     ],
     "au_hack_feeds": [
       "Industry predictions 2027 edition: Cyber security trends to watch for, part 2 - Cyber Daily",
@@ -1030,8 +1037,8 @@
     ],
     "breach_au": [
       "More Bunnings customers warned they may have been caught up in cyberattack - Nine.com.au",
-      "Cyberattack on Greek digital bank Snappi may affect over 20,700 customers - Anadolu Ajansı",
-      "Hidden scam hit 5 Aussie sites for months - News.com.au"
+      "Data breach at La Poste Mobile: customers' personal information compromised - French Breaches",
+      "Cyberattack on Greek digital bank Snappi may affect over 20,700 customers - Anadolu Ajansı"
     ],
     "breach_nz": [
       "More Bunnings customers warned they may have been caught up in cyberattack - Nine.com.au",
@@ -1073,8 +1080,8 @@
     ],
     "cyber_ot": [
       "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials - The Hacker News",
-      "Shop fridges and freezers across Europe hit by fresh suspected cyber-attack - The Guardian",
-      "Shop freezers in seven European countries hit by cyber-attack - BBC"
+      "Hackers behind summer water utility intrusions used automated, low-sophistication malware, cybersecurity firm says - Reuters",
+      "Water system cyberattacks: - globaloilshock.com"
     ],
     "cyber_state": [
       "Iran-Linked Hackers Target Israel With UEFI Wiper - BankInfoSecurity",
@@ -1089,7 +1096,7 @@
     "deepfake": [
       "Kazakh President tops AI-Generated Ranking of World Leaders - Qazinform",
       "The Blogs: Zionists Without Luggage - The Times of Israel",
-      "DW Fact check: Did you fall for these viral fakes in 2026? - DW.com"
+      "DW News. . More than 200,000 people have been displaced after record-breaking floods swept through Paraguay. The capital Asuncion was especially hard hit. #dwnews - Facebook"
     ],
     "dieoff": [
       "More than half of Mongolia’s aimags are facing severe winter conditions. - open.kg"
@@ -1117,7 +1124,7 @@
       "Falling debris from intercepted Houthi missile kills 2, injures 24 in Riyadh - Türkiye Today",
       "2 women killed, 24 people injured by debris from intercepted Houthi missile in Riyadh - Anadolu Ajansı",
       "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region - ASHARQ AL-AWSAT English",
-      "Coalition: Air defenses down Houthi cruise missile targeting Riyadh - Arab News"
+      "Two women killed from intercepted Houthi missile over Riyadh region, Saudi Arabia says - CNN"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -1140,8 +1147,8 @@
     ],
     "outage_au": [
       "‘We apologise’: Telstra investigating mobile data outage - News24",
-      "Telstra outage: 4G and 5G mobile data restored in Australia - KarloBag.eu",
-      "NAB says cyberattack behind outage that affected thousands of customers - SMH.com.au"
+      "Telstra customers report issues in NSW and ACT - Nine.com.au",
+      "Australian telco Telstra investigates mobile data outage - chinadailyhk"
     ],
     "reservists": [
       "Call of duty, cost of living: Taiwan’s reservist overhaul hits a nerve - South China Morning Post",
@@ -1151,7 +1158,7 @@
     "ru_signals": [
       "A hobbyist says he has unlocked the mysteries of Russia’s ‘Doomsday Radio’ - The Washington Post",
       "Conscription of 286,000 in 2027: Kremlin's Plans - Коментарі",
-      "A South Sudan military helicopter crashes on Christmas Day, killing all 15 aboard - The Washington Post"
+      "South Korean president says nuclear submarine plan is advancing, but US fuel deal unresolved - The Washington Post"
     ],
     "sahealth": [
       "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -1172,9 +1179,9 @@
     "shipping_attacks": [
       "Iranian navy: oil tanker hits mine near Strait of Hormuz | Middle East News - Yeni Safak English",
       "Strait of Hormuz ship attacks reach new weekly record - BBC",
+      "At Least 32 Attacks on Ships Around Hormuz in 22 Days - Xinde Marine News",
       "Oil tanker catches fire after hitting mine in Strait of Hormuz - AzerNews",
-      "Oil tankers attacked in the Persian Gulf - VOV5.VN",
-      "Strait of Hormuz by the Numbers: Oil, Shipping, and Military Risk - The Defense Post"
+      "Oil tankers attacked in the Persian Gulf - VOV5.VN"
     ],
     "strikes": [
       "US warship seen off Cuba as fears of strike mount - The Canberra Times",
@@ -1257,7 +1264,7 @@
       "yes": 0.2
     },
     {
-      "d24h": 0.0,
+      "d24h": -1.7,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 4.5
     },
@@ -1342,12 +1349,12 @@
       "yes": 9.5
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.5,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
       "yes": 5.0
     },
     {
-      "d24h": 6.0,
+      "d24h": 7.0,
       "q": "NATO downs another Russian drone by December 31?",
       "yes": 38.0
     },
@@ -1372,24 +1379,24 @@
       "yes": 3.0
     },
     {
-      "d24h": -0.5,
+      "d24h": 0.0,
       "q": "Will China blockade Taiwan by June 30, 2027?",
       "yes": 4.5
     },
     {
-      "d24h": 0.5,
+      "d24h": 0.0,
       "q": "US-Iran Nuclear Deal by December 31, 2027?",
       "yes": 28.5
+    },
+    {
+      "d24h": -2.5,
+      "q": "US-Iran Hormuz Agreement by December 31, 2027?",
+      "yes": 41.5
     },
     {
       "d24h": -0.5,
       "q": "US-Iran Hormuz Agreement by March 31, 2027?",
       "yes": 14.5
-    },
-    {
-      "d24h": -1.0,
-      "q": "US-Iran Hormuz Agreement by December 31, 2027?",
-      "yes": 43.0
     }
   ],
   "quakes_m6_24h": [],
@@ -1595,9 +1602,19 @@
     },
     {
       "band": "Low",
+      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "domains": [
+        "Electronic warfare"
+      ],
       "key": "mideast",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "gps_gulf 32 vs usual 8.0",
+          "name": "GPS jamming spike (Gulf / Israel)"
+        }
+      ],
+      "score": 10,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1645,12 +1662,12 @@
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)"
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~654 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~669 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
       "score": 30,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1736,7 +1753,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "South Korea Probes Suspected AI-Powered Cyberattack Exposing Data of 860,000 Travellers",
+          "detail": "Orlando Health confirms AI-powered ARTEX cyberattack",
           "name": "Reports of AI-driven hacking campaigns"
         },
         {
@@ -1761,7 +1778,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-26 16:46:00"
+    "stamp": "2026-12-26 17:00:00"
   },
   "status_pages": [
     {
@@ -1783,10 +1800,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.1,
     "Optus": 0.0,
-    "TPG": 0.3,
-    "Telstra": 0.5,
+    "TPG": 0.0,
+    "Telstra": 0.1,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
