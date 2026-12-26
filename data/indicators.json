@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:26:00Z",
+  "generated_at": "2026-12-26T16:42:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -96,25 +96,14 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
-      "domains": [
-        "Electronic warfare"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "domains": [],
       "key": "mideast",
-      "lit": [
-        {
-          "detail": "gps_gulf 41 vs usual 7",
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Gulf / Israel)",
-          "short": "GPS jamming spike",
-          "weight": 10
-        }
-      ],
+      "lit": [],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 10,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Military air",
@@ -127,6 +116,12 @@
           "id": "air",
           "name": "Unusual military air activity over the region",
           "weight": 15
+        },
+        {
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Gulf / Israel)",
+          "weight": 10
         },
         {
           "domain": "Communications",
@@ -385,10 +380,9 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (mobilisation, prediction markets, state signalling and undersea cables). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "convergence": "Signs are converging across 3 separate areas (mobilisation, state signalling and undersea cables). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
       "domains": [
         "Mobilisation",
-        "Prediction markets",
         "State signalling",
         "Undersea cables"
       ],
@@ -411,26 +405,18 @@
           "weight": 5
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~639 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~654 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
           "short": "Russian / Chinese vessels loitering…",
           "weight": 10
-        },
-        {
-          "detail": "NATO downs another Russian drone by December 31? 39% (+10 pts)",
-          "domain": "Prediction markets",
-          "id": "pm",
-          "name": "Forecast markets jump on Russia-NATO conflict",
-          "short": "Forecast markets jump on Russia-NATO…",
-          "weight": 10
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 40,
-      "trend": "steady",
+      "score": 30,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -496,6 +482,12 @@
           "domain": "Undersea cables",
           "id": "cablenews",
           "name": "Baltic undersea cable damage reported",
+          "weight": 10
+        },
+        {
+          "domain": "Prediction markets",
+          "id": "pm",
+          "name": "Forecast markets jump on Russia-NATO conflict",
           "weight": 10
         }
       ],
