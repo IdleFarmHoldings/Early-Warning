@@ -20,6 +20,10 @@ on:
         description: "JSON list of alerts, gzip + base64 (optional)"
         required: false
         default: ""
+      scorecard:
+        description: "scorecard.json from the monthly scorecard, gzip + base64 (optional)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -50,6 +54,7 @@ jobs:
           RUN_ID: ${{ inputs.run_id }}
           STATUS_GZ: ${{ inputs.status }}
           ALERTS_GZ: ${{ inputs.alerts }}
+          SCORECARD_GZ: ${{ inputs.scorecard }}
           NTFY_PROACTIVE: ${{ secrets.NTFY_PROACTIVE }}
           NTFY_REACTIVE: ${{ secrets.NTFY_REACTIVE }}
           NTFY_WA: ${{ secrets.NTFY_WA }}
@@ -63,6 +68,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/status.json alerts/outbox 2>/dev/null || true
           git add data/predictions.json 2>/dev/null || true  # on its own line: git add stops if any path is missing
+          git add data/scorecard.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -q -m "analysis: $RUN_ID"
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done

@@ -70,3 +70,13 @@ def test_refuses_private_topic_names(tmp_path, monkeypatch):
     with pytest.raises(Invalid):
         save(tmp_path, pack({**STATUS, "summary": "see secret-topic-123"}), "", "20261203T0615Z")
     assert not (tmp_path / "data/status.json").exists()
+
+
+def test_scorecard_is_checked_and_saved(tmp_path):
+    card = {"month": "December 2026", "sent": 10, "useful": 7, "noise": 3, "summary": "s", "best": [], "worst": [], "misses": [], "changes": []}
+    written = save(tmp_path, "", pack([ALERT]), "20270101T0245Z", pack(card))
+    assert written == ["data/scorecard.json", "alerts/outbox/20270101T0245Z-daily-digest.json"]
+    assert json.loads((tmp_path / "data/scorecard.json").read_text()) == card
+    for bad in ({**card, "useful": 9}, {**card, "month": ""}, {**card, "sent": "10"}, {**card, "misses": "none"}):
+        with pytest.raises(Invalid):
+            save(tmp_path, "", "", "20270101T0246Z", pack(bad))

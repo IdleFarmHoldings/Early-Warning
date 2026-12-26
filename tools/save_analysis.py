@@ -6,6 +6,7 @@ The scheduled analysis cannot write files to GitHub directly, so it starts the "
   ALERTS_GZ  a JSON list of phone alerts, gzipped then base64-encoded (may be empty); each one is
              {"slug", "channel", "title", "message", "priority", "tags"}, optionally "wa" (true: also send to the
              WA family's channel; false: never) and "sa_only" (true: about SA alone, never to the WA channel)
+  SCORECARD_GZ  the monthly scorecard (data/scorecard.json), gzipped then base64-encoded (may be empty)
   RUN_ID     the run's UTC id, like 20261203T0615Z (alert files are named alerts/outbox/<RUN_ID>-<slug>.json)
 
 Everything is checked before anything is written, so a bad payload writes nothing and fails the workflow
@@ -55,6 +56,20 @@ def check_status(s):
     if not isinstance(s["categories"], list) or not s["categories"]:
         raise Invalid("status categories must be a non-empty list")
     return s
+
+
+def check_scorecard(c):
+    if not isinstance(c, dict) or not str(c.get("month") or "").strip():
+        raise Invalid("scorecard must be a JSON object with a month")
+    for k in ("sent", "useful", "noise"):
+        if type(c.get(k)) is not int or c[k] < 0:
+            raise Invalid(f"scorecard {k} must be a whole number")
+    if c["useful"] + c["noise"] != c["sent"]:
+        raise Invalid("scorecard useful + noise must equal sent")
+    for k in ("best", "worst", "misses", "changes"):
+        if not isinstance(c.get(k, []), list):
+            raise Invalid(f"scorecard {k} must be a list")
+    return c
 
 
 def check_alerts(alerts):
@@ -150,18 +165,20 @@ def private_words():
     return [w for w in words if len(w) >= 6]
 
 
-def save(data_root, status_blob, alerts_blob, run_id):
+def save(data_root, status_blob, alerts_blob, run_id, scorecard_blob=None):
     """Check everything, then write. Returns the list of paths written (relative to data_root)."""
-    status, alerts = decode(status_blob), decode(alerts_blob)
-    if status is None and alerts is None:
-        raise Invalid("nothing to save: both status and alerts are empty")
+    status, alerts, card = decode(status_blob), decode(alerts_blob), decode(scorecard_blob)
+    if status is None and alerts is None and card is None:
+        raise Invalid("nothing to save: status, alerts and scorecard are all empty")
     if not RUN_ID.match(run_id or ""):
         raise Invalid(f"run id must look like 20261203T0615Z (got {run_id!r})")
     if status is not None:
         check_status(status)
+    if card is not None:
+        check_scorecard(card)
     checked = check_alerts(alerts) if alerts is not None else []
     for w in private_words():
-        if w in json.dumps(status) or w in json.dumps(alerts):
+        if any(w in json.dumps(x) for x in (status, alerts, card)):
             raise Invalid("payload contains a private ntfy topic name; refusing to write it to the public repo")
     root = Path(data_root)
     outbox = root / "alerts" / "outbox"
@@ -170,6 +187,10 @@ def save(data_root, status_blob, alerts_blob, run_id):
         if (root / rel).exists() or (root / "alerts" / "sent" / f"{run_id}-{slug}.json").exists():
             raise Invalid(f"{rel} already exists (alert already saved)")
     written = []
+    if card is not None:
+        (root / "data").mkdir(parents=True, exist_ok=True)
+        (root / "data" / "scorecard.json").write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n")
+        written.append("data/scorecard.json")
     if status is not None:
         (root / "data").mkdir(parents=True, exist_ok=True)
         pred = root / "data" / "predictions.json"
@@ -198,7 +219,7 @@ def save(data_root, status_blob, alerts_blob, run_id):
 def main():
     try:
         written = save(os.environ.get("EW_DATA", "."), os.environ.get("STATUS_GZ"), os.environ.get("ALERTS_GZ"),
-                       os.environ.get("RUN_ID"))
+                       os.environ.get("RUN_ID"), os.environ.get("SCORECARD_GZ"))
     except Invalid as e:
         print(f"save_analysis: NOT SAVED: {e}")
         return 1
