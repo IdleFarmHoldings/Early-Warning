@@ -488,7 +488,7 @@
           "Not hit yet in this campaign but typical for Criminal gangs: food and cold storage"
         ],
         "other_explanations": "These may not be connected: criminal gangs, faulty systems, or reporters linking separate events can look the same. No government has confirmed this as one campaign.",
-        "pattern": "13 incidents over 40 days: hacking a supplier to reach many victims, ransomware and AI-driven hacking against banks and payments, government and defence, hospitals and health and software and online services in Australia, Europe, United Kingdom and United States."
+        "pattern": "12 incidents over 40 days: hacking a supplier to reach many victims, ransomware and AI-driven hacking against banks and payments, government and defence, hospitals and health and software and online services in Australia, Europe, United Kingdom and United States."
       },
       "incidents": [
         {
@@ -567,17 +567,6 @@
         },
         {
           "countries": [],
-          "date": "2026-12-10",
-          "how": "ransomware",
-          "kind": "attack",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNd1BoSlFlT3dQV0x1YS1BeERwaTMyaWhlaU5ObC1EclhFSVo5MmxSQ1ktMHBxWjEtSEk3WURWNW5zNUdzNm90QU05dDJqU3JteF9QVFZ5Vm1Qb3ZuVm1iYjFXVjFna3Bfc1JyLVFxTXBKUGl4SFdaWGltWHFDR3lXUkpqSUxjTmJncDZmSW9zTDdhU2s?oc=5",
-          "linked_by": "same pattern",
-          "reports": 4,
-          "sector": "hospitals and health",
-          "title": "Hackers demand Monash IVF pay ransom by Sunday or patient data will be released - ABC News & Headlines"
-        },
-        {
-          "countries": [],
           "date": "2026-12-07",
           "how": "breaking in (method not reported)",
           "kind": "attack",
@@ -632,6 +621,20 @@
           "reports": 2,
           "sector": "banks and payments",
           "title": "Visa Confirms Third-Party Cyberattack as Ransomware Gang \"n0n\" Targets Financial Giants"
+        },
+        {
+          "countries": [
+            "United States",
+            "Europe"
+          ],
+          "date": "2026-11-16",
+          "how": "hacking a supplier to reach many victims",
+          "kind": "attack",
+          "link": "https://www.securityweek.com/ad-tech-company-optimizely-confirms-cyberattack/amp/",
+          "linked_by": "named attacker",
+          "reports": 1,
+          "sector": "software and online services",
+          "title": "Ad-tech firm Optimizely confirms breach after fake phone call; big-brand websites affected"
         }
       ],
       "incidents_7d": 5,
@@ -979,7 +982,7 @@
           "kind": "attack",
           "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOc3BRVXRxak04SHg0WURQOXJqSElZekxtZUFaLVNTUnkwb0lmSEwxbmczazIwR0k0ekdYS0lsWWppOWEzV3BPRk4xOUl1aEZUMk5ha0RWUjJreW9IdVczclV3Y2FuaGxQbFRGUFRZLXU0NFZZcGQxcTJWWmhuVU4yQVY2Nk9rdDhRV3BiQV9nbnJvVkdoUV9YSmRrMHpyRXRZdUlmOUwxdlJrbGhmTzROV2RocEQzU09rc2dydDdvV3VEa0pJM2I1b0dwU05zSzBNM2dKWjdDLWk4bGcybUU5VEszLVVXeE9mLWNfdDhYU1J3cXlrLUNJM3FfSEthRDhJTzI1Q0l2bW12dTNSaTZIVmN6WkxYeGPSAZwCQVVfeXFMTktEY3VhdS15Uld3QmsxRkw2a25IcGkyNEc0aks3bW5JVGZiazJjeng0ZDVySzAtazdvcG8zMURXb0lZcUQwRFFTYVJpNW1rN0lvSXdwZlZpWUxMS3NiR21ZVzdUZTYxaF9nREVDbEk2SVhhb0E2TWxGVEE3c2tuZ3FlWnMyQ1RXR2NFcVF2SE45eWNWVnBJdmRqTDcxcWhaYnV3a1RIUlJMMFVYTWIzaGJEc3FGME10UE00MW9kWFZGcjdoTHVSbGZYQkd5MFF4bzdmamRCeHJSblQ0ekhqTGp6Y2t4WXQ5MkdkTTNOWllpcFJROGF3MDJzd2lqRENObklwM01pQzFTVUI4eFRHSE1kZG0wVThmcmZPOWQ?oc=5",
           "linked_by": "same pattern",
-          "reports": 148,
+          "reports": 149,
           "sector": "other",
           "title": "Update on Woolworths cyber attack"
         },
@@ -1210,6 +1213,113 @@
       "band": "Likely",
       "countries": [
         "Australia",
+        "United Kingdom"
+      ],
+      "first_seen": "2026-11-19T08:00:00Z",
+      "hypothesis": {
+        "actions": [
+          {
+            "action": "Keep some cash at home.",
+            "reason": "Cash still buys fuel and food when cards and banking apps are down."
+          },
+          {
+            "action": "Keep a few weeks of regular medicines.",
+            "reason": "Pharmacy and hospital systems can be slow to recover after an attack."
+          }
+        ],
+        "australia": "Australia uses the same software and equipment as other allied countries, so a technique that works overseas often works here.",
+        "confirm_if": [
+          "the same pattern showing up in Australia",
+          "a government naming who is behind it",
+          "attacks becoming destructive"
+        ],
+        "for_us": [
+          "Card payments, EFTPOS or online banking can be down for hours.",
+          "Delays at hospitals, cancelled appointments and pharmacy problems."
+        ],
+        "if_deliberate": "If this is a deliberate campaign by an unknown attacker, the likely aim is: If this is deliberate, an attacker may be testing defences in one sector across several countries before a bigger strike, or wearing it down in the background of a wider conflict.",
+        "next_targets": [
+          "The same kind of target in more allied countries",
+          "A bigger attack on the same sector"
+        ],
+        "other_explanations": "These may not be connected: criminal gangs, faulty systems, or reporters linking separate events can look the same. No government has confirmed this as one campaign.",
+        "pattern": "4 incidents over 21 days: ransomware, stealing data and breaking in (method not reported) against banks and payments and hospitals and health in Australia and United Kingdom."
+      },
+      "incidents": [
+        {
+          "countries": [
+            "United Kingdom"
+          ],
+          "date": "2026-12-07",
+          "how": "ransomware",
+          "kind": "attack",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPNG0yMHZVbGtoZFlGT2p4c2VFSHh2WXRpNE1xYS1QV01MUTIwTmlhMVV0RktHcUxvMHZ4Ukw5aFpTSlBqeGVnVzVnXzJfcVF5WjZiS2xmWXlYTUZkTWZLcHBZWmwzVi1ldkhGTlJyRVNXZnNmSGM5dUN2ZUcxUVB6Vnp6MVNUY3V2SnNBYdIBkgFBVV95cUxNU09VZ2ZvZ0NhSU1PRW9KQUlMNVBld2ptNy1MekRCbkJaVEhwWjcxTGdWb25TM0Uya3pnenJJYTRlWGFBc1I5dzdQbVJOeU92YU5kZDhkMWRsX25xSGtZT0tnb0Jtdld2RS0xX0NkTnFCM3pKOV96VGZSMzVQeW5zaUY5RW1ua1gyTDlRUkthRllhdw?oc=5",
+          "linked_by": "same pattern",
+          "reports": 1,
+          "sector": "banks and payments",
+          "title": "The UK Bans Ransomware Payments for Public Entities"
+        },
+        {
+          "countries": [
+            "Australia"
+          ],
+          "date": "2026-12-03",
+          "how": "ransomware",
+          "kind": "attack",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxObUhYdzJoLTVDeGdoVXN6c3gzbjItZGxmbVJYUkIzVzdoMXROei1yWTlvenYzSV9oeEF3Y0c2NlRMRldBeFpYMS1rYk9JWlZtQkZINk9lVTNrRU5aQW9GZFpBZVA2bFp5aGFqbUh5NWtZVU1ZUjJTNjU2bXJNTFhLM1k4Zw?oc=5",
+          "linked_by": "same pattern",
+          "reports": 32,
+          "sector": "other",
+          "title": "Monash IVF Halts Shares After Cyberattack"
+        },
+        {
+          "countries": [],
+          "date": "2026-11-19",
+          "how": "ransomware",
+          "kind": "attack",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMTN5d3lkaXVOSkhXN3NTbVQwSERvb0VZeHlLQ19oY19kZ3gwS0NUOVo3SkMyQVh4Nk9fa1l2V0dLVVF5LUNabm1vcVJmaG5oWlhQMFg1WFNHdVQwdWxJQks0bnplLWJRSm54c3pjcDl4UzRIcXFNek1OWmRndGFhN2RhLVF5SEFsaW1qR3RPRWpPYzdaTDkyc0ZhVnBod2s4RU9uRW4yVWZlRXVGYS11ckJBZHlQWkl5MnN6OHlZbzNBbzlk?oc=5",
+          "linked_by": "same pattern",
+          "reports": 5,
+          "sector": "other",
+          "title": "A cyberattack leaks thousands of Chase customer emails and some phone numbers"
+        },
+        {
+          "countries": [],
+          "date": "2026-11-19",
+          "how": "ransomware",
+          "kind": "attack",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQb2oyeXRPU2JHWlhldk1wMEppd0k4bUliNFFvTkVFZ3RmS2pQbXQzRXpBQ1pGRXN4UFJ4UnVaYm1FVmQ2OGZpUXlCVS1Ba0daQ01xQ2dRWVM5azhCcXdUZFIybmJnT2s4UnRFbmhabTRkOFdXc21YUVNZTHNlQ2ZBS0xSVQ?oc=5",
+          "linked_by": "same pattern",
+          "reports": 1,
+          "sector": "banks and payments",
+          "title": "CISA Warns of 4 Exploited Flaws Linked to Ransomware, Cryptomining, and LLMjacking Attacks"
+        }
+      ],
+      "incidents_7d": 0,
+      "key": "unattributed-finance-health",
+      "last_seen": "2026-12-10T06:15:18Z",
+      "official_warning": true,
+      "score": 52,
+      "sectors": [
+        "banks and payments",
+        "hospitals and health"
+      ],
+      "techniques": [
+        "ransomware",
+        "stealing data",
+        "breaking in (method not reported)"
+      ],
+      "title": "Unattributed attacks on banks and payments and hospitals and health",
+      "touches_australia": true,
+      "trend": "steady"
+    },
+    {
+      "actor": null,
+      "actor_kind": null,
+      "attributed_officially": false,
+      "band": "Likely",
+      "countries": [
+        "Australia",
         "United States"
       ],
       "first_seen": "2026-12-09T07:13:10Z",
@@ -1298,98 +1408,9 @@
       "title": "Unattributed attacks on banks and payments and government and defence",
       "touches_australia": true,
       "trend": "steady"
-    },
-    {
-      "actor": null,
-      "actor_kind": null,
-      "attributed_officially": false,
-      "band": "Possible",
-      "countries": [
-        "Australia"
-      ],
-      "first_seen": "2026-11-30T18:00:39Z",
-      "hypothesis": {
-        "actions": [
-          {
-            "action": "Keep the car at least half full.",
-            "reason": "Fuel deliveries are the first thing to slip when ports or ships are disrupted."
-          }
-        ],
-        "australia": "Australia uses the same software and equipment as other allied countries, so a technique that works overseas often works here.",
-        "confirm_if": [
-          "the same pattern showing up in Australia",
-          "a government naming who is behind it",
-          "attacks becoming destructive"
-        ],
-        "for_us": [
-          "Delays in fuel deliveries and higher prices at the bowser."
-        ],
-        "if_deliberate": "If this is a deliberate campaign by an unknown attacker, the likely aim is: If this is deliberate, an attacker may be testing defences in one sector across several countries before a bigger strike, or wearing it down in the background of a wider conflict.",
-        "next_targets": [
-          "The same kind of target in more allied countries",
-          "A bigger attack on the same sector"
-        ],
-        "other_explanations": "These may not be connected: criminal gangs, faulty systems, or reporters linking separate events can look the same. No government has confirmed this as one campaign.",
-        "pattern": "3 incidents over 24 days: ransomware, AI-driven hacking and tricking staff (phishing and fake calls) against fuel and shipping in Australia."
-      },
-      "incidents": [
-        {
-          "countries": [],
-          "date": "2026-12-23",
-          "how": "ransomware",
-          "kind": "attack",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOckhPcUFRNUprcERFWTUzUkE4OE96Q0c3cGlVbzdYMHVmdjQ3OEkwYk9BaGJKcWRCWFpHMVRVbnpNQllwdE1hVlNMenVHVUtjbldTVDg2Z3pkU1ljUUNaY052eWlMRTlxdkNoY2J4cGZYVi1rbjBLLW5FR0UySkZmS2hEcHNlcjhjeGlv?oc=5",
-          "linked_by": "same pattern",
-          "reports": 6,
-          "sector": "other",
-          "title": "A New Era of Automated Threats: How Artex AI Hacking Tool Fuels Global Cyberattacks"
-        },
-        {
-          "countries": [
-            "Australia"
-          ],
-          "date": "2026-12-10",
-          "how": "ransomware",
-          "kind": "attack",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTmhVOFBCZ3VQVnJmRzlVTmtfQVBON2cwZGNGMlk2QmhJNElRSzlQTjJOM1IzRl8yLS1JT1B4TXhrY056V3Nyd19vQzFzSVROdThPMDNYYWI3MzRla2lvUEpyM09KcWl4bVhJOFpLVTFfYmh1MWlDZGlmdkVRb3JIT0VxcFZwY0dRVE1zOGJPakRSN1B2NFRUQlBad2hhM25EWWJ1UE5oS0ZSNlZXTG1rckVR0gGyAUFVX3lxTE5OaFU4UEJndVBWcmZHOVVOa19BUE43ZzBkY0YyWTZCaEk0SVFLOVBOMk4zUjNGXzItLUlPUHhNeGtjTnpXc3J3X29DMXNJVE51OE8wM1hhYjczNGVraW9QSnIzT0pxaXhtWEk4WktVMV9iaHUxaUNkaWZ2RVFvckhPRXFwVnBjR1FUTXM4Yk9qRFI3UHY0VFRCUFp3aGEzbkRZYnVQTmhLRlI2VldMbWtyRVE?oc=5",
-          "linked_by": "same pattern",
-          "reports": 1,
-          "sector": "fuel and shipping",
-          "title": "Global maritime ransomware surge prompts concern for Australian ports"
-        },
-        {
-          "countries": [],
-          "date": "2026-11-30",
-          "how": "ransomware",
-          "kind": "attack",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOT25nR2E1eUJLd2dYbURHSU0zTkQ0dTZEYUdGNGw5REhDdHBJZ2Y3d1NtYlZGNE5MRTVUVkJhV3pQMWxCWlRJR3gyQWVNOVc4VHRtZjhzR19VUV9rTXpxNm5xXzhPVlFMY2pIUTlIa3pCOE00OUJCMTVBWmpyYjlUeWdpcEx6dWlsUlhtQkZObG8yS1FDdFJsZWRBZkk3QWs?oc=5",
-          "linked_by": "same pattern",
-          "reports": 18,
-          "sector": "other",
-          "title": "Wolters Kluwer investigates ‘potential’ cyber incident"
-        }
-      ],
-      "incidents_7d": 1,
-      "key": "unattributed-fuel",
-      "last_seen": "2026-12-25T01:46:24Z",
-      "official_warning": false,
-      "score": 36,
-      "sectors": [
-        "fuel and shipping"
-      ],
-      "techniques": [
-        "ransomware",
-        "AI-driven hacking",
-        "tricking staff (phishing and fake calls)",
-        "stealing data",
-        "breaking in (method not reported)"
-      ],
-      "title": "Unattributed attacks on fuel and shipping",
-      "touches_australia": true,
-      "trend": "steady"
     }
   ],
-  "generated_at": "2026-12-27T19:06:00Z",
+  "generated_at": "2026-12-27T19:20:00Z",
   "note": "Small cyber incidents linked into suspected campaigns and read as if deliberate. Scores (0-100) show how much a cluster looks like a deliberate campaign, not a probability or a confirmed finding.",
-  "reports_in_ledger": 3217
+  "reports_in_ledger": 3221
 }
