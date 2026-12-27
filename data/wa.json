@@ -3,13 +3,15 @@
     "Severe heatwave warning for Western Australia",
     "Severe Weather Warning for Goldfields, Eucla and South Interior forecast districts"
   ],
-  "errors": {},
+  "errors": {
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -29,8 +31,22 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-27T11:59:00Z",
-  "incidents_near": [],
+  "generated_at": "2026-12-27T12:15:00Z",
+  "incidents_near": [
+    {
+      "dist": "under 5 km",
+      "id": "6b31021f725b59469372b4a5",
+      "magnitude": null,
+      "map": {
+        "lat": -30.77124,
+        "lon": 121.47129
+      },
+      "status": "Responding",
+      "type": "Other Incident",
+      "updated": "2026-12-27T12:19:01.377Z",
+      "where": "South Kalgoorlie"
+    }
+  ],
   "news": {
     "emergency": [],
     "hospital": [],
@@ -38,29 +54,7 @@
     "roads": [],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2026-12-27",
-      "gust": 45,
-      "rain": 1,
-      "tmax": 38,
-      "tmin": 18
-    },
-    {
-      "date": "2026-12-28",
-      "gust": 60,
-      "rain": 0,
-      "tmax": 33,
-      "tmin": 17
-    },
-    {
-      "date": "2026-12-29",
-      "gust": 47,
-      "rain": 0,
-      "tmax": 27,
-      "tmin": 13
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
     {
       "at": "2026-12-27T09:57:00Z",
