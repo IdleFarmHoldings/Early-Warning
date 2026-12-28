@@ -34,7 +34,7 @@
       "confirmed": false,
       "first_seen": "2026-12-27T12:45:00Z",
       "kind": "news",
-      "last_seen": "2026-12-28T10:19:00Z",
+      "last_seen": "2026-12-28T10:25:00Z",
       "name": "18k Aussie",
       "title": "18k Aussie shoppers caught in card hack"
     },
@@ -42,7 +42,7 @@
       "confirmed": true,
       "first_seen": "2026-12-27T01:55:00Z",
       "kind": "news",
-      "last_seen": "2026-12-28T10:19:00Z",
+      "last_seen": "2026-12-28T10:25:00Z",
       "name": "Bunnings",
       "title": "Bunnings can’t confirm full scale of hack weeks after 70,000 customer records were stolen"
     },
@@ -50,7 +50,7 @@
       "confirmed": true,
       "first_seen": "2026-12-25T14:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-28T10:19:00Z",
+      "last_seen": "2026-12-28T10:25:00Z",
       "name": "Electrolux",
       "title": "Electrolux Says Cyberattack On Australian Online Stores Likely Affected 18,000 Customers"
     },
@@ -165,62 +165,7 @@
     ],
     "bursts": []
   },
-  "chokepoints": {
-    "Bab el-Mandeb Strait": {
-      "avg_7d": 28.6,
-      "change_pct": 5.8,
-      "last_date": "2026-12-20",
-      "usual_7d": 27.0
-    },
-    "Lombok Strait": {
-      "avg_7d": 36.9,
-      "change_pct": -5.5,
-      "last_date": "2026-12-20",
-      "usual_7d": 39.0
-    },
-    "Luzon Strait": {
-      "avg_7d": 98.6,
-      "change_pct": -5.5,
-      "last_date": "2026-12-20",
-      "usual_7d": 104.3
-    },
-    "Malacca Strait": {
-      "avg_7d": 213.1,
-      "change_pct": -6.5,
-      "last_date": "2026-12-20",
-      "usual_7d": 228.0
-    },
-    "Strait of Hormuz": {
-      "avg_7d": 3.7,
-      "change_pct": 13.0,
-      "last_date": "2026-12-20",
-      "usual_7d": 3.3
-    },
-    "Suez Canal": {
-      "avg_7d": 43.0,
-      "change_pct": -3.2,
-      "last_date": "2026-12-20",
-      "usual_7d": 44.4
-    },
-    "Sunda Strait": {
-      "avg_7d": 33.9,
-      "change_pct": 7.7,
-      "last_date": "2026-12-20",
-      "usual_7d": 31.4
-    },
-    "Taiwan Strait": {
-      "avg_7d": 205.4,
-      "change_pct": -8.1,
-      "last_date": "2026-12-20",
-      "usual_7d": 223.4
-    },
-    "Torres Strait": {
-      "avg_7d": 6.6,
-      "change_pct": -24.6,
-      "last_date": "2026-12-20",
-      "usual_7d": 8.7
-    }
-  },
+  "chokepoints": {},
   "cisa": [
     "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
     "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
@@ -486,17 +431,19 @@
       "trend": "steady"
     }
   ],
-  "failed_sources": {},
+  "failed_sources": {
+    "chokepoints": "RuntimeError: PortWatch returned no rows: {\"error\": {\"code\": 429, \"message\": \"Unable to perform query. Too many requests"
+  },
   "gdacs_orange_red": [
     "Orange earthquake (Magnitude 5.1M, Depth:10km) in China 26/12/2026 08:58 UTC, 20 million in 100km."
   ],
-  "generated_at": "2026-12-28T10:19:00Z",
+  "generated_at": "2026-12-28T10:25:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 19,
-    "Black Sea": 12,
-    "Israel & Eastern Mediterranean": 2,
+    "Baltic / Kaliningrad": 20,
+    "Black Sea": 13,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 1,
-    "Persian Gulf": 4,
+    "Persian Gulf": 10,
     "South Australia": 0,
     "Sydney / NSW": 0,
     "Taiwan Strait": 0
@@ -690,7 +637,7 @@
         ]
       }
     ],
-    "until": "2027-01-04T10:19:00Z"
+    "until": "2027-01-04T10:25:00Z"
   },
   "incidents": [
     {
@@ -765,6 +712,26 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "The"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Popular mortgage platform struggles to return days after cyberattack"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Popular"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Blackboard Breach Triggers Global Learning Platform Outage"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Blackboard"
     },
     {
       "attack_reported": true,
@@ -899,7 +866,7 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 2.0,
+    "Iran": 1.7,
     "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
@@ -936,7 +903,7 @@
       "Mount Lofty Ranges": "High / Extreme"
     },
     "fire_danger_ok": true,
-    "fires_active": 10,
+    "fires_active": 11,
     "fuel": {
       "brent_aud": 135.8,
       "change_pct": -0.2,
@@ -945,7 +912,7 @@
     },
     "grid_demand_fall_pct": 4.0,
     "grid_demand_mw": 1974,
-    "grid_demand_usual_mw": 1525,
+    "grid_demand_usual_mw": 1512,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -953,7 +920,7 @@
         "dist": "10-25 km",
         "event": "Grass Fire",
         "headline": "GREENWITH : GRASS FIRE",
-        "id": "F-261228-0058 GREENWITH, RIFLE RANGE RD (GRASS FIRE)",
+        "id": "F-261228-0058 Greenwith, Rifle Range Rd (Grass Fire)",
         "level": null,
         "notify": false
       }
@@ -999,23 +966,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.09,
-      "price": 0.6497
+      "change_pct": -0.08,
+      "price": 0.6498
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.51,
-      "price": 88.52
+      "change_pct": -2.46,
+      "price": 88.57
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.84,
-      "price": 3616.1
+      "change_pct": -0.9,
+      "price": 3613.8
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 15.18,
-      "price": 17.07
+      "change_pct": 15.32,
+      "price": 17.09
     }
   },
   "national_shocks": {
@@ -1038,7 +1005,7 @@
     "airspace": [
       "US airlines told to avoid Cuba after attack - Travelling for Business",
       "US activates air warning area between Key West and Havana for third night - MercoPress",
-      "Travel+plans+affected+by+middle+east+tensions - ET Infra"
+      "Moldova closes its airspace after three drones, one of which crashes near the Ukrainian border. - Notizie.it"
     ],
     "au_hack_feeds": [
       "Industry predictions 2027 edition: Cyber security trends to watch for, part 2 - Cyber Daily",
@@ -1057,7 +1024,7 @@
     "bank_outage": [
       "Brussels cracks down on Serbia’s Russian shortcut into Schengen and tightens visa rules for Georgia - EU Perspectives",
       "The card or cash dilemma in the cyber attack world - ABC News & Headlines – Australian Broadcasting Corporation",
-      "El Salvador Plans to Shut Down $1 Million Bitcoin Citizenship Program, Visa-Free Status Becomes Key Variable - BigGo Finance"
+      "Popular mortgage platform struggles to return days after cyberattack - AFR"
     ],
     "blood": [
       "Taipei and Kaohsiung blood supplies fall to 5.1 days - Taipei Times",
@@ -1094,8 +1061,8 @@
       "Augmented reality in combat, the depths of U.S.-China defense competition, and Russian chemical weapons in Ukraine - Washington Times"
     ],
     "cloud": [
-      "Claude is back up: Anthropic confirms outage over after 1 hour and 55 minutes - PC Guide",
       "2026 Microsoft Outage Lessons: Offline Backups, Recovery Codes and Authenticator Changes - Windows Forum",
+      "Claude is back up: Anthropic confirms outage over after 1 hour and 55 minutes - PC Guide",
       "Anthropic Admits Running a Device Check Inside Claude Desktop - Startup Fortune"
     ],
     "cn_signals": [
@@ -1123,9 +1090,9 @@
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber"
     ],
     "cyber_supply": [
-      "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks - SecurityWeek",
-      "Halo2Shell Zero-Day Exploit Allows Unauthenticated SYSTEM Access to HaloPSA Servers - CyberSecurityNews",
-      "Zero-day - PPC Land"
+      "Blackboard Breach Triggers Global Learning Platform Outage - SecurityWeek",
+      "Apple flaw being actively exploited, says CERT-In; second high-severity alert in a week - ET Manufacturing",
+      "Halo2Shell Zero-Day Exploit Allows Unauthenticated SYSTEM Access to HaloPSA Servers - CyberSecurityNews"
     ],
     "deepfake": [
       "Malaysia’s King moves to end political crisis, orders status quo after audience with Anwar - The Straits Times",
@@ -1182,7 +1149,7 @@
     "national_outage": [
       "Properties in eight suburbs plunged into darkness as power is lost - Bendigo Advertiser",
       "Cuba’s power struggle: Blackouts plague Havana as economic crisis deepens - December 27, 2026 | رويترز - Reuters",
-      "Grid collapse: Nigeria urged to rethink electricity architecture - The Nation Newspaper"
+      "Inside the ‘Black Sky’ plans for a nationwide blackout - Herald.Wales"
     ],
     "outage_au": [
       "‘We apologise’: Telstra investigating mobile data outage - News24",
@@ -1191,13 +1158,13 @@
     ],
     "reservists": [
       "'We are all collapsing': Reservists slam government over call-up extension, haredi draft exemptions - The Jerusalem Post",
-      "IDF officers warn bureaucracy is undermining security on Syrian border - Ynetnews",
+      "Israel extends reserve mobilization for up to 152,000 troops; Eisenkot says it's the last time - Ynetnews",
       "Cabinet extends reservist call-up order until February; PM: This is last time I'll approve it this way - The Times of Israel"
     ],
     "ru_signals": [
       "Estonian Expert Claims to Crack Russia’s UVB-76 Mystery - Военное дело",
-      "Russian strikes on Ukraine kill 4 and bring new blackouts in the capital, Kyiv - The Washington Post",
-      "Russia returns jailed beach soccer player to Brazil in exchange for Russian agent - The Washington Post"
+      "Putin hosts Slovakian prime minister Fico, a rare visit to Moscow by an EU leader - The Washington Post",
+      "Russian strikes on Ukraine kill 4 and bring new blackouts in the capital, Kyiv - The Washington Post"
     ],
     "sahealth": [
       "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -1647,7 +1614,7 @@
       "band": "Low",
       "key": "mideast",
       "score": 0,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1690,7 +1657,7 @@
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)"
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~168 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~174 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
@@ -1800,7 +1767,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": 6.54,
-    "defence_eu": 4.4,
+    "defence_eu": 4.43,
     "defence_us": 3.57,
     "pandemic": 2.94
   },
@@ -1811,7 +1778,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-28 10:22:00"
+    "stamp": "2026-12-28 10:28:00"
   },
   "status_pages": [
     {
@@ -1834,9 +1801,9 @@
   "tankers": "normal",
   "telecom_drop_pct": {
     "Aussie Broadband": 0.0,
-    "Optus": 4.2,
+    "Optus": 3.2,
     "TPG": 0.0,
-    "Telstra": 0.4,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
