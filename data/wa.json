@@ -2,9 +2,7 @@
   "bom": [
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {
-    "news_emergency": "HTTPError: HTTP Error 429: Too Many Requests"
-  },
+  "errors": {},
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
@@ -30,9 +28,10 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-28T14:04:00Z",
+  "generated_at": "2026-12-28T14:20:00Z",
   "incidents_near": [],
   "news": {
+    "emergency": [],
     "hospital": [],
     "power": [],
     "roads": [],
@@ -62,6 +61,18 @@
     }
   ],
   "recent_alerts": [
+    {
+      "at": "2026-12-28T14:20:00Z",
+      "confirmed": true,
+      "id": "20261228T1425-inc-amazon-web-services",
+      "message": "AWS status page: AWS: Amazon Connect Real-Time Metrics Issue in EU-CENTRAL-1 Region. The company has declared a major incident on its own status page, so websites and apps that rely on it may not work for a while. No sign yet that it is an attack. Check the board.",
+      "priority": 4,
+      "sent_at": "2026-12-28T14:20:00Z",
+      "tags": [
+        "warning"
+      ],
+      "title": "Amazon Web Services: outage worldwide"
+    },
     {
       "at": "2026-12-28T08:05:00Z",
       "confirmed": true,
@@ -363,16 +374,6 @@
         "lock"
       ],
       "title": "Hack at Wesfarmers (Australia)"
-    },
-    {
-      "id": "20261224T0611Z-origin-alert-old-breach",
-      "message": "This morning's 'Hack at Origin Energy' alert came from an investment article about Origin's 1Bill breach from mid-December, not a new attack. Nothing new to do: just keep ignoring unexpected messages about your account.",
-      "priority": 3,
-      "sent_at": "2026-12-24T06:11:00Z",
-      "tags": [
-        "information_source"
-      ],
-      "title": "Origin Energy: no new hack"
     }
   ],
   "warnings_near": [],
