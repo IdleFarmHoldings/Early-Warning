@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:40:00Z",
+  "generated_at": "2026-12-28T14:55:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -387,9 +387,8 @@
     },
     {
       "band": "Low",
-      "convergence": "Two different kinds of sign are showing together (markets and state signalling). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Markets",
         "State signalling"
       ],
       "key": "russia",
@@ -401,20 +400,12 @@
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
           "short": "Russian signalling",
           "weight": 5
-        },
-        {
-          "detail": "European defence stocks +5.1% vs market over 5 days",
-          "domain": "Markets",
-          "id": "def",
-          "name": "European defence stocks outperforming (5 days)",
-          "short": "European defence stocks outperforming",
-          "weight": 5
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 10,
-      "trend": "steady",
+      "score": 5,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -469,6 +460,12 @@
           "id": "blood",
           "name": "Military blood supplies / field hospitals (Russia)",
           "weight": 10
+        },
+        {
+          "domain": "Markets",
+          "id": "def",
+          "name": "European defence stocks outperforming (5 days)",
+          "weight": 5
         },
         {
           "domain": "Cyber",
@@ -646,21 +643,12 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (chemical weapons and health). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "convergence": "Only one kind of sign is showing (chemical weapons). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
       "domains": [
-        "Chemical weapons",
-        "Health"
+        "Chemical weapons"
       ],
       "key": "bio",
       "lit": [
-        {
-          "detail": "Middle East respiratory syndrome (MERS) - China",
-          "domain": "Health",
-          "id": "who",
-          "name": "WHO outbreak report with a high-concern pathogen (last 14 days)",
-          "short": "WHO outbreak report",
-          "weight": 15
-        },
         {
           "detail": "Egypt: Six dead, 14 injured in mass poisoning at Cairo wedding",
           "domain": "Chemical weapons",
@@ -672,9 +660,15 @@
       ],
       "name": "Pandemic, biological or chemical emergency",
       "sa_impact": "Health system strain, possible lockdowns and border closures, and shortages of medicines and protective equipment, which Australia mostly imports.",
-      "score": 30,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
+        {
+          "domain": "Health",
+          "id": "who",
+          "name": "WHO outbreak report with a high-concern pathogen (last 14 days)",
+          "weight": 15
+        },
         {
           "domain": "Health",
           "id": "illness",
@@ -812,13 +806,22 @@
       "why": "Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (fraud waves). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, reports of ai-driven hacking campaigns and deepfakes of leaders or fake official alerts.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and fraud waves). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
       "domains": [
+        "AI-enabled hacking",
         "Fraud waves"
       ],
       "key": "ai",
       "lit": [
+        {
+          "detail": "AI-powered hacking fuels Korea’s war for cybersecurity talent",
+          "domain": "AI-enabled hacking",
+          "id": "aihack",
+          "name": "Reports of AI-driven hacking campaigns",
+          "short": "Reports of AI-driven hacking campaigns",
+          "weight": 15
+        },
         {
           "detail": "'This is not me': The deepfake at the centre of a demerit points racket",
           "domain": "Fraud waves",
@@ -830,19 +833,13 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 5,
-      "trend": "down",
+      "score": 20,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Mass exploitation",
           "id": "breadth",
           "name": "Exploited flaws across unusually many vendors at once",
-          "weight": 15
-        },
-        {
-          "domain": "AI-enabled hacking",
-          "id": "aihack",
-          "name": "Reports of AI-driven hacking campaigns",
           "weight": 15
         },
         {
