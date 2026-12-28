@@ -34,7 +34,7 @@
       "confirmed": false,
       "first_seen": "2026-12-27T12:45:00Z",
       "kind": "news",
-      "last_seen": "2026-12-28T11:46:00Z",
+      "last_seen": "2026-12-28T12:01:00Z",
       "name": "18k Aussie",
       "title": "18k Aussie shoppers caught in card hack"
     },
@@ -42,7 +42,7 @@
       "confirmed": true,
       "first_seen": "2026-12-27T01:55:00Z",
       "kind": "news",
-      "last_seen": "2026-12-28T11:46:00Z",
+      "last_seen": "2026-12-28T12:01:00Z",
       "name": "Bunnings",
       "title": "Bunnings can’t confirm full scale of hack weeks after 70,000 customer records were stolen"
     },
@@ -50,7 +50,7 @@
       "confirmed": true,
       "first_seen": "2026-12-25T14:54:00Z",
       "kind": "news",
-      "last_seen": "2026-12-28T11:46:00Z",
+      "last_seen": "2026-12-28T12:01:00Z",
       "name": "Electrolux",
       "title": "Electrolux Says Cyberattack On Australian Online Stores Likely Affected 18,000 Customers"
     },
@@ -165,14 +165,15 @@
     ],
     "bursts": [
       {
-        "new_threads": 3,
+        "new_threads": 4,
         "threads": [
-          "/pol/ TRUMP CALLS FOR REGIME CHANGE IN CUBA LIKE IRAN (51 replies in 1.4 h) https://boards.4chan.org/pol/thread/548436685",
-          "/pol/ The Cuba war is the most retarded shit ever, and you can tell it's to obscure the Epstein Files, AGA (15 replies in 0.6 h) https://boards.4chan.org/pol/thread/548438249",
-          "/pol/ The Cuban war makes total sense, Iran did not (22 replies in 2.4 h) https://boards.4chan.org/pol/thread/548433488"
+          "/pol/ MEXICO ALSO HAS IRANIAN DRONES!!! (16 replies in 0.4 h) https://boards.4chan.org/pol/thread/548439367",
+          "/pol/ The Cuba war is the most retarded shit ever, and you can tell it's to obscure the Epstein Files, AGA (28 replies in 0.8 h) https://boards.4chan.org/pol/thread/548438249",
+          "/pol/ TRUMP CALLS FOR REGIME CHANGE IN CUBA LIKE IRAN (51 replies in 1.6 h) https://boards.4chan.org/pol/thread/548436685",
+          "/pol/ The Cuban war makes total sense, Iran did not (22 replies in 2.6 h) https://boards.4chan.org/pol/thread/548433488"
         ],
         "topic": "Middle East",
-        "usual": 0.0,
+        "usual": 0,
         "why": "well above usual for this hour"
       }
     ]
@@ -330,62 +331,6 @@
       "trend": "steady"
     },
     {
-      "actor": "Iran",
-      "attributed_officially": false,
-      "band": "Strong",
-      "countries": [
-        "Europe",
-        "Israel",
-        "United Kingdom",
-        "United States"
-      ],
-      "hypothesis": {
-        "confirm_if": [
-          "the same kind of attack reported in Australia or New Zealand",
-          "attacks that destroy data or damage equipment rather than just disrupt",
-          "an official warning from the Australian Cyber Security Centre naming Iran",
-          "new US or Israeli strikes on Iran"
-        ],
-        "if_deliberate": "If this is a deliberate campaign by Iran, the likely aim is: Hit back over the Gulf war and the US blockade by showing it can reach into allies' everyday services, without starting a shooting war with them.",
-        "next_targets": [
-          "Water and cold-storage systems in other allied countries, including Australia",
-          "Fuel shipping and ports",
-          "Overloading bank and government websites",
-          "Destructive wiper attacks if US or Israeli strikes resume",
-          "Not hit yet in this campaign but typical for Iran: power and gas; banks and payments; hospitals and health"
-        ],
-        "other_explanations": "These may not be connected: criminal gangs, faulty systems, or reporters linking separate events can look the same. No government has confirmed this as one campaign."
-      },
-      "incidents": [
-        "2026-12-25 Europe: Iran Rejects French Cyberattack Accusations (named attacker)",
-        "2026-12-16 Israel: Iran-Linked Hackers Target Israeli Defense-Linked Firm With RandReaper UEFI Wiper (named attacker)",
-        "2026-12-14 Europe: EU Sanctions Iranian Hackers Over Cyberattacks on Supermarket Refrigeration Systems (named attacker)",
-        "2026-12-09 ?: Photo of Kenya’s Wiper spokesperson Ndegwa Njiru flashing pro-government ‘Tutam’ salute is doctored (same pattern)",
-        "2026-12-09 United Kingdom: UK security minister says Iran ‘highly likely’ behind a cyberattack in July (named attacker)"
-      ],
-      "incidents_7d": 1,
-      "official_warning": true,
-      "score": 85,
-      "sectors": [
-        "food and cold storage",
-        "fuel and shipping",
-        "government and defence",
-        "water supply"
-      ],
-      "techniques": [
-        "destructive (wiper) attacks",
-        "tampering with physical equipment",
-        "ransomware",
-        "AI-driven hacking",
-        "stealing data",
-        "breaking in (method not reported)",
-        "unexplained outage"
-      ],
-      "title": "Suspected Iran campaign",
-      "touches_australia": false,
-      "trend": "steady"
-    },
-    {
       "actor": "Criminal gangs",
       "attributed_officially": false,
       "band": "Strong",
@@ -496,22 +441,73 @@
       "title": "Suspected Russia campaign",
       "touches_australia": true,
       "trend": "steady"
+    },
+    {
+      "actor": "Iran",
+      "attributed_officially": false,
+      "band": "Strong",
+      "countries": [
+        "Europe",
+        "Israel",
+        "United Kingdom",
+        "United States"
+      ],
+      "hypothesis": {
+        "confirm_if": [
+          "the same kind of attack reported in Australia or New Zealand",
+          "attacks that destroy data or damage equipment rather than just disrupt",
+          "an official warning from the Australian Cyber Security Centre naming Iran",
+          "new US or Israeli strikes on Iran"
+        ],
+        "if_deliberate": "If this is a deliberate campaign by Iran, the likely aim is: Hit back over the Gulf war and the US blockade by showing it can reach into allies' everyday services, without starting a shooting war with them.",
+        "next_targets": [
+          "Water and cold-storage systems in other allied countries, including Australia",
+          "Fuel shipping and ports",
+          "Overloading bank and government websites",
+          "Destructive wiper attacks if US or Israeli strikes resume",
+          "Not hit yet in this campaign but typical for Iran: fuel and shipping; power and gas; banks and payments"
+        ],
+        "other_explanations": "These may not be connected: criminal gangs, faulty systems, or reporters linking separate events can look the same. No government has confirmed this as one campaign."
+      },
+      "incidents": [
+        "2026-12-25 Europe: Iran Rejects French Cyberattack Accusations (named attacker)",
+        "2026-12-16 Israel: Iran-Linked Hackers Target Israeli Defense-Linked Firm With RandReaper UEFI Wiper (named attacker)",
+        "2026-12-14 Europe: EU Sanctions Iranian Hackers Over Cyberattacks on Supermarket Refrigeration Systems (named attacker)",
+        "2026-12-09 ?: Photo of Kenya’s Wiper spokesperson Ndegwa Njiru flashing pro-government ‘Tutam’ salute is doctored (same pattern)",
+        "2026-12-09 United Kingdom: UK security minister says Iran ‘highly likely’ behind a cyberattack in July (named attacker)"
+      ],
+      "incidents_7d": 1,
+      "official_warning": true,
+      "score": 85,
+      "sectors": [
+        "food and cold storage",
+        "government and defence",
+        "water supply"
+      ],
+      "techniques": [
+        "destructive (wiper) attacks",
+        "AI-driven hacking",
+        "breaking in (method not reported)"
+      ],
+      "title": "Suspected Iran campaign",
+      "touches_australia": false,
+      "trend": "steady"
     }
   ],
   "failed_sources": {},
   "gdacs_orange_red": [
     "Orange earthquake (Magnitude 5.1M, Depth:10km) in China 26/12/2026 08:58 UTC, 20 million in 100km."
   ],
-  "generated_at": "2026-12-28T11:46:00Z",
+  "generated_at": "2026-12-28T12:01:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 18,
-    "Black Sea": 25,
-    "Israel & Eastern Mediterranean": 3,
+    "Baltic / Kaliningrad": 25,
+    "Black Sea": 23,
+    "Israel & Eastern Mediterranean": 2,
     "Korea": 0,
     "Persian Gulf": 4,
     "South Australia": 0,
     "Sydney / NSW": 0,
-    "Taiwan Strait": 2
+    "Taiwan Strait": 1
   },
   "hack_forecast": {
     "big_name": {
@@ -643,7 +639,7 @@
           "2026-12-24 Canberra Health Services (via Everlight Radiology)",
           "2026-12-10 Queensland Health"
         ],
-        "week_ago_pct": 50,
+        "week_ago_pct": 49,
         "why": [
           "3 hacked in the last 3 weeks, 2 of them in the last 7 days.",
           "Everlight Radiology (reading X-rays and scans for hospitals) was hacked and exposed Canberra Health Services. Other businesses using it may still come forward."
@@ -684,7 +680,7 @@
         "recent": [
           "2026-12-13 Origin Energy"
         ],
-        "week_ago_pct": 51,
+        "week_ago_pct": 50,
         "why": [
           "1 hacked in the last 3 weeks, 0 of them in the last 7 days."
         ]
@@ -702,7 +698,7 @@
         ]
       }
     ],
-    "until": "2027-01-04T11:46:00Z"
+    "until": "2027-01-04T12:01:00Z"
   },
   "incidents": [
     {
@@ -803,6 +799,16 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
+        "Cybersecurity News: Orlando Health cyberattack, Pentagon’s corporate offensive, government servers exposed"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Cybersecurity News"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
         "Dan Murphy’s, BWS face sales hit from cyberattack: Expert"
       ],
       "needs_confirming": false,
@@ -828,16 +834,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Canadian Telecom Giant"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Major Cyberattacks in 2026: Binance, Stryker and More"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Major"
     },
     {
       "attack_reported": true,
@@ -932,9 +928,9 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.5,
-    "Iran": 1.8,
-    "Israel": 0.3,
+    "China": 0.8,
+    "Iran": 1.6,
+    "Israel": 0.0,
     "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
@@ -955,7 +951,7 @@
       "Strong Wind Warning for coastal waters between WA-SA Border and Cape Carnot, between Murray Mouth and Cape Jaffa and between St Kilda and Sellicks Beach and for",
       "Catastrophic Fire Weather Warning for Riverland, Murraylands, Upper South East and Lower South East fire districts for 29 December",
       "Extreme Fire Weather Warning for North East Pastoral, Flinders, Mid North and Mount Lofty Ranges fire districts for 29 December",
-      "Severe Weather Warning for North West Pastoral and West Coast forecast districts",
+      "Cancellation of Severe Weather Warning for North West Pastoral and West Coast forecast districts",
       "Severe Weather Warning for Mid North, Mount Lofty Ranges, Riverland, Murraylands, Upper South East and Lower South East forecast districts"
     ],
     "cable_watch": [],
@@ -975,11 +971,11 @@
       "brent_aud": 135.9,
       "change_pct": -0.1,
       "pump_cents": 0,
-      "week_ago_aud": 136.0
+      "week_ago_aud": 136.1
     },
-    "grid_demand_fall_pct": 4.9,
-    "grid_demand_mw": 1775,
-    "grid_demand_usual_mw": 1465,
+    "grid_demand_fall_pct": 7.0,
+    "grid_demand_mw": 1716,
+    "grid_demand_usual_mw": 1435,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -994,9 +990,9 @@
     ],
     "outlook": {
       "air": {
-        "aqi": 44,
+        "aqi": 42,
         "peak_pm25_48h": 10,
-        "pm25": 8
+        "pm25": 9
       },
       "air_word": "Good",
       "days": [
@@ -1038,18 +1034,18 @@
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -2.38,
-      "price": 88.64
+      "change_pct": -2.33,
+      "price": 88.68
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.94,
-      "price": 3612.5
+      "change_pct": -0.96,
+      "price": 3611.6
     },
     "VIX": {
       "big_move": false,
-      "change_pct": 15.65,
-      "price": 17.14
+      "change_pct": 15.99,
+      "price": 17.19
     }
   },
   "national_shocks": {
@@ -1163,9 +1159,9 @@
       "Halo2Shell Zero-Day Exploit Allows Unauthenticated SYSTEM Access to HaloPSA Servers - CyberSecurityNews"
     ],
     "deepfake": [
-      "AI Companies Must Take Responsibility for the Safety of Their Products: Shri Ashwini Vaishnaw - Press Information Bureau",
-      "Gadi Almighty: Israelis Troll the Cult of Bibi by Creating Their Own - Haaretz",
-      "Belgium’s French speaking region’s government hit by major cybersecurity incident - Cyprus Mail"
+      "Malaysia’s king moves to end political crisis, orders status quo after audience with Anwar - The Straits Times",
+      "Belgium’s French speaking region’s government hit by major cybersecurity incident - Cyprus Mail",
+      "Gadi Almighty: Israelis Troll the Cult of Bibi by Creating Their Own - Haaretz"
     ],
     "dieoff": [
       "Toll from mass die-off of sea turtles in Philippines reaches 272 - upi",
@@ -1230,7 +1226,7 @@
     "ru_signals": [
       "Estonian Expert Claims to Crack Russia’s UVB-76 Mystery - Военное дело",
       "Putin hosts Slovakian prime minister Fico, a rare visit to Moscow by an EU leader - The Washington Post",
-      "Russia returns jailed beach soccer player to Brazil in exchange for Russian agent - The Washington Post"
+      "Russian strikes on Ukraine kill 4 and bring new blackouts in the capital, Kyiv - The Washington Post"
     ],
     "sahealth": [
       "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -1238,9 +1234,9 @@
       "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
+      "Catastrophic fire conditions in four SA districts a 'different beast' to recent danger, CFS warns - ABC News & Headlines – Australian Broadcasting Corporation",
       "Watch 9News Latest Stories - Season 2026 - Christmas grinches leave Perth residents without power - 9Now",
-      "Power supply could be cut as Limestone Coast faces catastrophic fire danger - The SE Voice",
-      "Catastrophic fire conditions in four SA districts a 'different beast' to recent danger, CFS warns - ABC News & Headlines – Australian Broadcasting Corporation"
+      "Power supply could be cut as Limestone Coast faces catastrophic fire danger - The SE Voice"
     ],
     "scams": [
       "'This is not me': The deepfake at the centre of a demerit points racket - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -1251,14 +1247,14 @@
       "Iranian navy: oil tanker hits mine near Strait of Hormuz | Middle East News - Yeni Safak English",
       "UK maritime agency reports tanker attack in Strait of Hormuz - İlke Haber Ajansı",
       "Strait of Hormuz ship attacks reach new weekly record - BBC",
-      "ADNOC L&S says one missing, 11 injured in Strait of Hormuz ship attack - Baird Maritime"
+      "Strait of Hormuz by the Numbers: Oil, Shipping, and Military Risk - The Defense Post"
     ],
     "strikes": [
       "US warship seen off Cuba as fears of strike mount - The New Daily",
       "Cuba Joins List of Countries Struck by U.S. Forces Since January 2025 - ClashReport",
-      "NBC 6. . In a Truth Social post, President Donald Trump said US forces carried out a precision strike on Cuba, destroying a military facility and naval shipyard in Havana where he claims attack drones were being developed. - Facebook",
       "US warship seen off Cuba as fears of strike mount - The Canberra Times",
-      "US warship spotted off Cuba as fears of military strike mount - The Age"
+      "US warship spotted off Cuba as fears of military strike mount - The Age",
+      "NBC 6. . In a Truth Social post, President Donald Trump said US forces carried out a precision strike on Cuba, destroying a military facility and naval shipyard in Havana where he claims attack drones were being developed. - Facebook"
     ]
   },
   "open_predictions": [
@@ -1394,9 +1390,9 @@
       "yes": 0.1
     },
     {
-      "d24h": 0.0,
+      "d24h": -0.4,
       "q": "NATO/EU troops fighting in Ukraine by December 31, 2026?",
-      "yes": 1.6
+      "yes": 1.2
     },
     {
       "d24h": 0.0,
@@ -1434,9 +1430,9 @@
       "yes": 5.0
     },
     {
-      "d24h": 3.0,
+      "d24h": 3.5,
       "q": "Will China blockade Taiwan by June 30, 2027?",
-      "yes": 7.5
+      "yes": 8.0
     },
     {
       "d24h": -0.5,
@@ -1454,14 +1450,14 @@
       "yes": 2.6
     },
     {
-      "d24h": 3.5,
+      "d24h": 4.0,
       "q": "US-Iran Hormuz Agreement by December 31, 2027?",
-      "yes": 44.5
+      "yes": 45.0
     },
     {
-      "d24h": 0.5,
+      "d24h": 0.0,
       "q": "US-Iran Hormuz Agreement by March 31, 2027?",
-      "yes": 14.5
+      "yes": 14.0
     }
   ],
   "quakes_m6_24h": [],
@@ -1724,7 +1720,7 @@
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)"
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~255 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~270 min",
           "name": "Russian / Chinese vessels loitering over Baltic cables"
         }
       ],
@@ -1761,7 +1757,7 @@
         }
       ],
       "score": 15,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1808,7 +1804,7 @@
         }
       ],
       "score": 30,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1834,7 +1830,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": 6.54,
-    "defence_eu": 4.81,
+    "defence_eu": 4.84,
     "defence_us": 3.57,
     "pandemic": 2.94
   },
@@ -1845,7 +1841,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-28 11:49:00"
+    "stamp": "2026-12-28 12:05:00"
   },
   "status_pages": [
     {
@@ -1867,7 +1863,7 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.1,
+    "Aussie Broadband": 0.0,
     "Optus": 0.0,
     "TPG": 0.1,
     "Telstra": 0.0,
