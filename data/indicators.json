@@ -1,13 +1,14 @@
 {
-  "generated_at": "2026-12-29T01:46:00Z",
+  "generated_at": "2026-12-29T01:53:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "High",
-      "convergence": "Signs are converging across 3 separate areas (fire weather, power grid and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
+      "convergence": "Signs are converging across 4 separate areas (fire weather, power grid, roads and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
       "domains": [
         "Fire weather",
         "Power grid",
+        "Roads",
         "Weather"
       ],
       "key": "local",
@@ -37,6 +38,14 @@
           "weight": 15
         },
         {
+          "detail": "BARATTA ROAD: RD_CLOSURE; MORGAN VALE ROAD: RD_CLOSURE",
+          "domain": "Roads",
+          "id": "roads",
+          "name": "Fire, flood or storm road closures in SA",
+          "short": "Fire, flood or storm road closures in SA",
+          "weight": 10
+        },
+        {
           "detail": "Power cut warning as South Australia braces for catastrophic fire day",
           "domain": "Power grid",
           "id": "power",
@@ -47,8 +56,8 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 60,
-      "trend": "steady",
+      "score": 70,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -72,12 +81,6 @@
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
-          "weight": 10
-        },
-        {
-          "domain": "Roads",
-          "id": "roads",
-          "name": "Fire, flood or storm road closures in SA",
           "weight": 10
         },
         {
@@ -220,7 +223,7 @@
       "key": "taiwan",
       "lit": [
         {
-          "detail": "Australian defence stocks +7.5% vs market over 5 days",
+          "detail": "Australian defence stocks +8.0% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "Defence stocks outperforming (US / Australia)",
@@ -406,7 +409,7 @@
           "weight": 5
         },
         {
-          "detail": "NATO downs another Russian drone by December 31? 36% (+12 pts)",
+          "detail": "NATO downs another Russian drone by December 31? 40% (+16 pts)",
           "domain": "Prediction markets",
           "id": "pm",
           "name": "Forecast markets jump on Russia-NATO conflict",
@@ -568,15 +571,26 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [],
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "domains": [
+        "Cyber"
+      ],
       "key": "ausinfra",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "Critical infrastructure | cyber.gov.au - Cyber.gov.au",
+          "domain": "Cyber",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "short": "New Australian cyber alert",
+          "weight": 15
+        }
+      ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 0,
-      "trend": "down",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Communications",
@@ -595,12 +609,6 @@
           "id": "gps",
           "name": "GPS degradation over SA or NSW",
           "weight": 25
-        },
-        {
-          "domain": "Cyber",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "weight": 15
         },
         {
           "domain": "Mobilisation",
@@ -724,13 +732,22 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (australian incidents). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
-        "Australian incidents"
+        "Australian incidents",
+        "Official alerts"
       ],
       "key": "cyber",
       "lit": [
+        {
+          "detail": "Critical infrastructure | cyber.gov.au - Cyber.gov.au",
+          "domain": "Official alerts",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "short": "New Australian cyber alert",
+          "weight": 10
+        },
         {
           "detail": "Britain is facing a cyber attack on critical systems. Is Australia prepared?",
           "domain": "Australian incidents",
@@ -742,8 +759,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 10,
-      "trend": "down",
+      "score": 20,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -773,12 +790,6 @@
           "domain": "Ransomware",
           "id": "ransom",
           "name": "Australian ransomware victims above normal",
-          "weight": 10
-        },
-        {
-          "domain": "Official alerts",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
           "weight": 10
         },
         {
