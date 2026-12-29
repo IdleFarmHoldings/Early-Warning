@@ -2,13 +2,15 @@
   "bom": [
     "Severe heatwave warning for Western Australia"
   ],
-  "errors": {},
+  "errors": {
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +30,7 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-29T01:31:00Z",
+  "generated_at": "2026-12-29T01:46:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [],
@@ -37,30 +39,20 @@
     "roads": [],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2026-12-29",
-      "gust": 48,
-      "rain": 0,
-      "tmax": 26,
-      "tmin": 13
-    },
-    {
-      "date": "2026-12-30",
-      "gust": 40,
-      "rain": 0,
-      "tmax": 28,
-      "tmin": 13
-    },
-    {
-      "date": "2026-12-31",
-      "gust": 39,
-      "rain": 0,
-      "tmax": 30,
-      "tmin": 14
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-29T01:46:00Z",
+      "confirmed": true,
+      "id": "20261229T0153-inc-supermarkets-food",
+      "message": "IGA store's cheeky swipe at Woolworths after cyber attack: 'Refreshing'. 3 reports from 3 outlets. Be wary of emails or texts about it, and keep some cash handy in case payments are affected. Check the board.",
+      "priority": 4,
+      "sent_at": "2026-12-29T01:46:00Z",
+      "tags": [
+        "warning"
+      ],
+      "title": "Supermarkets & food: cyber attack in Australia"
+    },
     {
       "at": "2026-12-28T22:04:00Z",
       "confirmed": true,
@@ -358,27 +350,10 @@
         "lock"
       ],
       "title": "Hack at MatchWorks (Australia)"
-    },
-    {
-      "at": "2026-12-24T14:34:00Z",
-      "confirmed": true,
-      "id": "20261224T1440-wa-inc-6b2d2c4c5a3e5a2eb0ee6f49",
-      "map": {
-        "lat": -30.68769,
-        "lon": 121.47082
-      },
-      "message": "DFES is responding to a bushfire at Mullingar, 5-10 km from home. No warning has been issued. If you're nearby, check emergency.wa.gov.au and watch for smoke.",
-      "priority": 3,
-      "region": "wa",
-      "sent_at": "2026-12-24T14:34:00Z",
-      "tags": [
-        "fire_engine"
-      ],
-      "title": "DFES: Bushfire at Mullingar"
     }
   ],
   "warnings_near": [],
-  "warnings_state": 19,
+  "warnings_state": 18,
   "worst_fire_danger": {
     "North Goldfields": "High",
     "South Goldfields": "No Rating"
