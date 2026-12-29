@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T06:29:00Z",
+  "generated_at": "2026-12-29T06:43:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -392,31 +392,13 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (prediction markets, state signalling and undersea cables). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (prediction markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Prediction markets",
-        "State signalling",
-        "Undersea cables"
+        "Prediction markets"
       ],
       "key": "russia",
       "lit": [
-        {
-          "detail": "Estonian Expert Claims to Crack Russia’s UVB-76 Mystery",
-          "domain": "State signalling",
-          "id": "signals",
-          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "short": "Russian signalling",
-          "weight": 5
-        },
-        {
-          "detail": "Hong Kong vessel AAI PRELUDE ~167 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Russian / Chinese vessels loitering over Baltic cables",
-          "short": "Russian / Chinese vessels loitering…",
-          "weight": 10
-        },
         {
           "detail": "NATO downs another Russian drone by December 31? 40% (+11 pts)",
           "domain": "Prediction markets",
@@ -428,8 +410,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 25,
-      "trend": "steady",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -486,6 +468,12 @@
           "weight": 10
         },
         {
+          "domain": "State signalling",
+          "id": "signals",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
+          "weight": 5
+        },
+        {
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
@@ -495,6 +483,12 @@
           "domain": "Cyber",
           "id": "cyber",
           "name": "Russian wiper / Sandworm activity reports",
+          "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Russian / Chinese vessels loitering over Baltic cables",
           "weight": 10
         },
         {
