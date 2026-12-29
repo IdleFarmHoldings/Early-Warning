@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-29T07:20:00Z",
+  "generated_at": "2026-12-29T07:35:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "High",
-      "convergence": "Signs are converging across 4 separate areas (bushfire, fire weather, power grid and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), tight power supply in sa (aemo lack of reserve, level 2+) and cfs watch and act in sa.",
+      "convergence": "Signs are converging across 4 separate areas (bushfire, fire weather, power grid and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
       "domains": [
         "Bushfire",
         "Fire weather",
@@ -14,12 +14,12 @@
       "key": "local",
       "lit": [
         {
-          "detail": "Emergency Warning:Bushfire SWAN REACH - Take Shelter Now",
+          "detail": "Watch and Act:Bushfire SWAN REACH - Not safe to return",
           "domain": "Bushfire",
-          "id": "ew",
-          "name": "CFS Emergency Warning in SA",
-          "short": "CFS Emergency Warning in SA",
-          "weight": 25
+          "id": "wa",
+          "name": "CFS Watch and Act in SA",
+          "short": "CFS Watch and Act in SA",
+          "weight": 10
         },
         {
           "detail": "Mount Lofty Ranges: Extreme",
@@ -56,14 +56,14 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 85,
-      "trend": "steady",
+      "score": 70,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
-          "id": "wa",
-          "name": "CFS Watch and Act in SA",
-          "weight": 10
+          "id": "ew",
+          "name": "CFS Emergency Warning in SA",
+          "weight": 25
         },
         {
           "domain": "Power grid",
@@ -400,7 +400,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "NATO downs another Russian drone by December 31? 40% (+12 pts)",
+          "detail": "NATO downs another Russian drone by December 31? 38% (+10 pts)",
           "domain": "Prediction markets",
           "id": "pm",
           "name": "Forecast markets jump on Russia-NATO conflict",
