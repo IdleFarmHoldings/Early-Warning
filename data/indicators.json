@@ -1,12 +1,13 @@
 {
-  "generated_at": "2026-12-29T12:10:00Z",
+  "generated_at": "2026-12-29T12:16:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (fire weather and weather). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
+      "band": "High",
+      "convergence": "Signs are converging across 3 separate areas (fire weather, power grid and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
       "domains": [
         "Fire weather",
+        "Power grid",
         "Weather"
       ],
       "key": "local",
@@ -34,12 +35,20 @@
           "name": "Bureau severe weather or heatwave warning for SA",
           "short": "Bureau severe weather or heatwave…",
           "weight": 15
+        },
+        {
+          "detail": "Power cut warning as South Australia braces for catastrophic fire day",
+          "domain": "Power grid",
+          "id": "power",
+          "name": "Reports of widespread power outages in SA",
+          "short": "Reports of widespread power outages in…",
+          "weight": 15
         }
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 45,
-      "trend": "down",
+      "score": 60,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -76,12 +85,6 @@
           "id": "ed",
           "name": "Three or more Adelaide emergency departments 'very busy'",
           "weight": 10
-        },
-        {
-          "domain": "Power grid",
-          "id": "power",
-          "name": "Reports of widespread power outages in SA",
-          "weight": 15
         },
         {
           "domain": "Water",
@@ -403,7 +406,7 @@
           "weight": 5
         },
         {
-          "detail": "Hong Kong vessel AAI PRELUDE ~253 min",
+          "detail": "Hong Kong vessel AAI PRELUDE ~259 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
@@ -820,7 +823,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "Hunt.io: AI agents ran a 130-target defence hacking loop",
+          "detail": "Orlando Health restoring systems after AI-powered cyberattack",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
