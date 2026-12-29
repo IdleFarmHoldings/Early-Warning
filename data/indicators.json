@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T07:35:00Z",
+  "generated_at": "2026-12-29T07:50:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -57,7 +57,7 @@
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
       "score": 70,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -393,25 +393,14 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (prediction markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
-      "domains": [
-        "Prediction markets"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "domains": [],
       "key": "russia",
-      "lit": [
-        {
-          "detail": "NATO downs another Russian drone by December 31? 38% (+10 pts)",
-          "domain": "Prediction markets",
-          "id": "pm",
-          "name": "Forecast markets jump on Russia-NATO conflict",
-          "short": "Forecast markets jump on Russia-NATO…",
-          "weight": 10
-        }
-      ],
+      "lit": [],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 10,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -495,6 +484,12 @@
           "domain": "Undersea cables",
           "id": "cablenews",
           "name": "Baltic undersea cable damage reported",
+          "weight": 10
+        },
+        {
+          "domain": "Prediction markets",
+          "id": "pm",
+          "name": "Forecast markets jump on Russia-NATO conflict",
           "weight": 10
         }
       ],
