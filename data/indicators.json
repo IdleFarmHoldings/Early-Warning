@@ -1,41 +1,15 @@
 {
-  "generated_at": "2026-12-29T13:23:00Z",
+  "generated_at": "2026-12-29T13:39:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
-      "band": "High",
-      "convergence": "Signs are converging across 3 separate areas (fire weather, power grid and weather). Unrelated systems flagging the same scenario at once is the pattern seen before past events. The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and tight power supply in sa (aemo lack of reserve, level 2+).",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (power grid). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
       "domains": [
-        "Fire weather",
-        "Power grid",
-        "Weather"
+        "Power grid"
       ],
       "key": "local",
       "lit": [
-        {
-          "detail": "Mount Lofty Ranges: Extreme",
-          "domain": "Fire weather",
-          "id": "fdr",
-          "name": "Extreme or Catastrophic fire danger near Adelaide",
-          "short": "Extreme or Catastrophic fire danger…",
-          "weight": 20
-        },
-        {
-          "detail": "Mount Lofty Ranges",
-          "domain": "Fire weather",
-          "id": "tfb",
-          "name": "Total fire ban for Adelaide or the Hills",
-          "short": "Total fire ban for Adelaide or the Hills",
-          "weight": 10
-        },
-        {
-          "detail": "Catastrophic Fire Weather Warning for Riverland, Murraylands, Upper South East and Lower South East fire districts for 29 December; Extreme Fire Weather Warning for North East Pastoral, Flinders, Mid North and Mount Lofty Ranges fire districts for 29 December",
-          "domain": "Weather",
-          "id": "bom",
-          "name": "Bureau severe weather or heatwave warning for SA",
-          "short": "Bureau severe weather or heatwave…",
-          "weight": 15
-        },
         {
           "detail": "Power cut warning as South Australia braces for catastrophic fire day",
           "domain": "Power grid",
@@ -47,8 +21,8 @@
       ],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 60,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -61,6 +35,24 @@
           "id": "wa",
           "name": "CFS Watch and Act in SA",
           "weight": 10
+        },
+        {
+          "domain": "Fire weather",
+          "id": "fdr",
+          "name": "Extreme or Catastrophic fire danger near Adelaide",
+          "weight": 20
+        },
+        {
+          "domain": "Fire weather",
+          "id": "tfb",
+          "name": "Total fire ban for Adelaide or the Hills",
+          "weight": 10
+        },
+        {
+          "domain": "Weather",
+          "id": "bom",
+          "name": "Bureau severe weather or heatwave warning for SA",
+          "weight": 15
         },
         {
           "domain": "Power grid",
@@ -397,7 +389,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "European defence stocks +6.2% vs market over 5 days",
+          "detail": "European defence stocks +6.3% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
@@ -820,7 +812,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "Hunt.io: AI agents ran a 130-target defence hacking loop",
+          "detail": "China’s Banks Prepare Bigger Cybersecurity Budgets as AI-Powered Hacking Risks Grow",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
