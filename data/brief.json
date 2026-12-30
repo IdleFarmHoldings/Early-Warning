@@ -1,6 +1,12 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [],
+  "acsc": [
+    "- Cyber.gov.au",
+    "Partner Portal - Cyber.gov.au",
+    "Critical infrastructure | cyber.gov.au - Cyber.gov.au",
+    "Consumer Data Right information security incident - Cyber.gov.au",
+    "Quantum technology primer: Overview - Cyber.gov.au"
+  ],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -28,7 +34,7 @@
       "confirmed": true,
       "first_seen": "2026-12-29T23:05:00Z",
       "kind": "news",
-      "last_seen": "2026-12-30T13:01:00Z",
+      "last_seen": "2026-12-30T13:06:00Z",
       "name": "Google",
       "title": "Google says hacker stole code of two Gemini AI models"
     },
@@ -36,7 +42,7 @@
       "confirmed": false,
       "first_seen": "2026-12-28T19:14:00Z",
       "kind": "news",
-      "last_seen": "2026-12-30T13:01:00Z",
+      "last_seen": "2026-12-30T13:06:00Z",
       "name": "Marks & Spencer",
       "title": "Marks & Spencer hack delivers Woolworths a harsh reality check"
     },
@@ -44,7 +50,7 @@
       "confirmed": true,
       "first_seen": "2026-12-30T07:04:00Z",
       "kind": "news",
-      "last_seen": "2026-12-30T13:01:00Z",
+      "last_seen": "2026-12-30T13:06:00Z",
       "name": "Peninsula Energy",
       "title": "Peninsula Energy (ASX:PEN) Recommissions Lance After a Cyber Incident"
     },
@@ -52,7 +58,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-30T13:01:00Z",
+      "last_seen": "2026-12-30T13:06:00Z",
       "name": "Woolworths",
       "title": "Woolworths revives Milkrun app after $1bn cyber attack"
     },
@@ -60,7 +66,7 @@
       "confirmed": true,
       "first_seen": "2026-12-29T08:47:00Z",
       "kind": "news",
-      "last_seen": "2026-12-30T13:01:00Z",
+      "last_seen": "2026-12-30T13:06:00Z",
       "name": "Woolworths Group",
       "title": "Woolworths Group (ASX:WOW) Faces Sales Disruption as Cyber Incident Recovery Continues"
     },
@@ -358,8 +364,8 @@
         "phones and internet"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -476,17 +482,16 @@
     }
   ],
   "failed_sources": {
-    "acsc": "HTTPError: HTTP Error 429: Too Many Requests",
     "maritime": "gaierror: [Errno -5] No address associated with hostname"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-30T13:01:00Z",
+  "generated_at": "2026-12-30T13:06:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 23,
-    "Black Sea": 43,
+    "Baltic / Kaliningrad": 19,
+    "Black Sea": 58,
     "Israel & Eastern Mediterranean": 3,
     "Korea": 1,
-    "Persian Gulf": 6,
+    "Persian Gulf": 10,
     "South Australia": 0,
     "Sydney / NSW": 0,
     "Taiwan Strait": 0
@@ -679,9 +684,21 @@
         ]
       }
     ],
-    "until": "2027-01-06T13:01:00Z"
+    "until": "2027-01-06T13:06:00Z"
   },
   "incidents": [
+    {
+      "attack_reported": true,
+      "confirmed": true,
+      "headlines": [
+        "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say",
+        "Chinese banks tighten payment controls after AI-powered cyberattacks",
+        "Chinese banks tighten payment controls after AI-powered cyberattacks, sources say"
+      ],
+      "needs_confirming": false,
+      "severity": "Warning",
+      "target": "Banking & payments"
+    },
     {
       "attack_reported": true,
       "confirmed": true,
@@ -692,17 +709,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say",
-        "Chinese banks tighten payment controls after AI-powered cyberattacks"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Banking & payments"
     },
     {
       "attack_reported": true,
@@ -798,16 +804,6 @@
       "attack_reported": true,
       "confirmed": false,
       "headlines": [
-        "Hackers Exploit Multiple PaperCut Zero-Day Vulnerabilities to Execute Code Remotely"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Hackers Exploit Multiple"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
         "Hackers Exploit PaperCut Zero-Day Flaws to Take Over Business Print Servers"
       ],
       "needs_confirming": false,
@@ -866,16 +862,6 @@
       "target": "The Most Dangerous"
     },
     {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Video AI hackers target governments in Maryland, Kansas - ABC News"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Video AI"
-    },
-    {
       "attack_reported": false,
       "confirmed": false,
       "headlines": [
@@ -894,16 +880,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Microsoft"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "The 10 most impactful outages of 2026"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "The"
     },
     {
       "attack_reported": false,
@@ -928,9 +904,9 @@
   ],
   "internet_drop_pct": {
     "China": 1.4,
-    "Iran": 0.2,
+    "Iran": 0.0,
     "Israel": 0.0,
-    "Russia": 1.0,
+    "Russia": 0.9,
     "South Korea": 0.0,
     "Taiwan": 0.2
   },
@@ -938,7 +914,7 @@
     "ambulance": {
       "as_of": "2026-12-30T23:00:00",
       "avg_handover_min": 59,
-      "cleared_3h": 65,
+      "cleared_3h": 64,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -957,16 +933,16 @@
       "Mount Lofty Ranges": "Moderate / High"
     },
     "fire_danger_ok": true,
-    "fires_active": 7,
+    "fires_active": 8,
     "fuel": {
       "brent_aud": 132.8,
       "change_pct": -2.7,
       "pump_cents": -2,
       "week_ago_aud": 136.4
     },
-    "grid_demand_fall_pct": 6.3,
-    "grid_demand_mw": 1173,
-    "grid_demand_usual_mw": 1353,
+    "grid_demand_fall_pct": 2.9,
+    "grid_demand_mw": 1216,
+    "grid_demand_usual_mw": 1355,
     "grid_lor_level": 0,
     "nearby_incidents": [
       {
@@ -1020,23 +996,23 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.55,
-      "price": 0.6479
+      "change_pct": -0.61,
+      "price": 0.6475
     },
     "Brent oil": {
       "big_move": false,
-      "change_pct": -4.77,
-      "price": 85.11
+      "change_pct": null,
+      "price": null
     },
     "Gold": {
       "big_move": false,
-      "change_pct": -0.71,
-      "price": 3538.9
+      "change_pct": null,
+      "price": null
     },
     "VIX": {
       "big_move": false,
-      "change_pct": -0.06,
-      "price": 15.54
+      "change_pct": -0.13,
+      "price": 15.53
     }
   },
   "national_shocks": {
@@ -1068,8 +1044,8 @@
     ],
     "avian_au": [
       "This is ground zero for a globe-spanning disease. Here’s why Australia should be worried - SMH.com.au",
-      "Specialist training to prepare for potential outbreak - Kalgoorlie Miner",
-      "This is ground zero for a globe-spanning disease. Here’s why Australia should be worried - WAtoday"
+      "France loses bird flu-free status with new layer farm outbreak - The Poultry Site",
+      "Specialist training to prepare for potential outbreak - Kalgoorlie Miner"
     ],
     "aviation_halt": [
       "US says it grounded flight of holidaying Iranian soldiers in Thailand - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -1100,6 +1076,11 @@
       "Woolworths revives Milkrun app after $1bn cyber attack - The Australian",
       "Cyber-attacks: Why 2027 could be the year Kiwis shop offline - 1News",
       "Woolworths revives Milkrun app after $1bn cyber attack - Herald Sun"
+    ],
+    "breach_public": [
+      "Woolworths revives Milkrun app after $1bn cyber attack - The Australian",
+      "Google says Gemini AI code stolen by hackers in potential world first - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Finance clients in chaos as app goes dark after cyber breach - Adelaide Now"
     ],
     "cables": [
       "Cinia - yespress.io",
@@ -1218,8 +1199,8 @@
     ],
     "sapn": [
       "Severe storm cuts power, fells trees across Top End - Adelaide Now",
-      "RiverCity Ferries crew agreement approved despite late filing blamed on Microsoft 365 outage - onnotice.com.au",
-      "'At least' eight properties saved from Swan Reach fire, CFS says - ABC News & Headlines – Australian Broadcasting Corporation"
+      "Swan Reach and Wirrina Cove Fires Contained - Oz Arab Media",
+      "RiverCity Ferries crew agreement approved despite late filing blamed on Microsoft 365 outage - onnotice.com.au"
     ],
     "scams": [
       "Six Taiwanese Nationals Arrested in Philippines Over Suspected AI Deepfake Scam - International Business Times",
@@ -1323,12 +1304,12 @@
       "yes": 0.2
     },
     {
-      "d24h": 1.5,
+      "d24h": 1.0,
       "q": "Will China invade Taiwan by December 31, 2027?",
       "yes": 10.5
     },
     {
-      "d24h": -1.5,
+      "d24h": -1.2,
       "q": "NATO x Russia military clash by December 31, 2026?",
       "yes": 1.1
     },
@@ -1393,12 +1374,12 @@
       "yes": 0.4
     },
     {
-      "d24h": -1.0,
+      "d24h": -4.0,
       "q": "Will China blockade Taiwan by December 31, 2027?",
       "yes": 15.5
     },
     {
-      "d24h": 10.5,
+      "d24h": 10.0,
       "q": "NATO downs another Russian drone by December 31?",
       "yes": 41.5
     },
@@ -1436,6 +1417,11 @@
       "d24h": null,
       "q": "Will the U.S. invade Iran by December 31, 2027?",
       "yes": 21.0
+    },
+    {
+      "d24h": null,
+      "q": "Will there be 4 or more North Korea tests in December 2026?",
+      "yes": 9.0
     }
   ],
   "quakes_m6_24h": [],
@@ -1680,7 +1666,7 @@
         }
       ],
       "score": 15,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Guarded",
@@ -1696,13 +1682,23 @@
         }
       ],
       "score": 15,
-      "trend": "up"
+      "trend": "steady"
     },
     {
-      "band": "Low",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "domains": [
+        "Cyber"
+      ],
       "key": "ausinfra",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "- Cyber.gov.au",
+          "name": "New Australian cyber alert (ACSC)"
+        }
+      ],
+      "score": 15,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1726,20 +1722,25 @@
       "trend": "steady"
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (australian incidents). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber thre",
       "domains": [
-        "Australian incidents"
+        "Australian incidents",
+        "Official alerts"
       ],
       "key": "cyber",
       "lit": [
+        {
+          "detail": "- Cyber.gov.au",
+          "name": "New Australian cyber alert (ACSC)"
+        },
         {
           "detail": "ReconX Finds Ransomware Group Rhysida Offering Passport And Council Data From Melbourne’s Merit Technology Breach – SMBtech",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 10,
-      "trend": "down"
+      "score": 20,
+      "trend": "up"
     },
     {
       "band": "Guarded",
@@ -1765,7 +1766,7 @@
   ],
   "sectors_relative_5d": {
     "defence_au": -2.47,
-    "defence_eu": 1.82,
+    "defence_eu": 1.81,
     "defence_us": 1.08,
     "pandemic": 0.06
   },
@@ -1776,7 +1777,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-30 13:03:00"
+    "stamp": "2026-12-30 13:07:00"
   },
   "status_pages": [
     {
@@ -1806,10 +1807,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.4,
+    "Aussie Broadband": 1.1,
     "Optus": 0.0,
     "TPG": 0.2,
-    "Telstra": 0.6,
+    "Telstra": 0.0,
     "Vodafone": 0.0
   },
   "us_departure_orders": [
