@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T07:56:00Z",
+  "generated_at": "2026-12-30T08:02:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -394,7 +394,7 @@
           "weight": 5
         },
         {
-          "detail": "European defence stocks +5.5% vs market over 5 days",
+          "detail": "European defence stocks +5.4% vs market over 5 days",
           "domain": "Markets",
           "id": "def",
           "name": "European defence stocks outperforming (5 days)",
@@ -402,7 +402,7 @@
           "weight": 5
         },
         {
-          "detail": "Hong Kong vessel FAR EASTERN MERCURY ~80 min",
+          "detail": "Hong Kong vessel FAR EASTERN MERCURY ~86 min",
           "domain": "Undersea cables",
           "id": "cable",
           "name": "Russian / Chinese vessels loitering over Baltic cables",
@@ -561,7 +561,7 @@
       "key": "ausinfra",
       "lit": [
         {
-          "detail": "- Cyber.gov.au",
+          "detail": "Critical infrastructure | cyber.gov.au - Cyber.gov.au",
           "domain": "Cyber",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
@@ -711,35 +711,26 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (official alerts). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
-        "Australian incidents",
         "Official alerts"
       ],
       "key": "cyber",
       "lit": [
         {
-          "detail": "- Cyber.gov.au",
+          "detail": "Critical infrastructure | cyber.gov.au - Cyber.gov.au",
           "domain": "Official alerts",
           "id": "acsc",
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 10
-        },
-        {
-          "detail": "Australia’s Department of Home Affairs hit by cyberattack | AJ #shorts",
-          "domain": "Australian incidents",
-          "id": "au",
-          "name": "Major Australian cyber incident reported",
-          "short": "Major Australian cyber incident reported",
-          "weight": 10
         }
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 20,
-      "trend": "up",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -776,6 +767,12 @@
           "id": "state",
           "name": "Reports of state hackers / pre-positioning / wipers",
           "weight": 15
+        },
+        {
+          "domain": "Australian incidents",
+          "id": "au",
+          "name": "Major Australian cyber incident reported",
+          "weight": 10
         },
         {
           "domain": "Communications",
