@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T11:21:00Z",
+  "generated_at": "2026-12-30T11:27:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -95,35 +95,26 @@
       "why": "The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (electronic warfare and shipping). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (electronic warfare). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
       "domains": [
-        "Electronic warfare",
-        "Shipping"
+        "Electronic warfare"
       ],
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 33 vs usual 5",
+          "detail": "gps_gulf 28 vs usual 5.0",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
           "short": "GPS jamming spike",
           "weight": 10
-        },
-        {
-          "detail": "Strait of Hormuz -35% vs usual (2.4/day)",
-          "domain": "Shipping",
-          "id": "hormuz",
-          "name": "Ship traffic through Hormuz down sharply",
-          "short": "Ship traffic through Hormuz down sharply",
-          "weight": 15
         }
       ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 25,
-      "trend": "up",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Military air",
@@ -190,6 +181,12 @@
           "id": "cable",
           "name": "Vessels loitering over Red Sea cables",
           "weight": 5
+        },
+        {
+          "domain": "Shipping",
+          "id": "hormuz",
+          "name": "Ship traffic through Hormuz down sharply",
+          "weight": 15
         },
         {
           "domain": "Shipping",
@@ -379,35 +376,26 @@
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (state signalling and undersea cables). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (state signalling). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "State signalling",
-        "Undersea cables"
+        "State signalling"
       ],
       "key": "russia",
       "lit": [
         {
-          "detail": "\"Doomsday Radio\" is back on air! A mysterious message has been broadcast.",
+          "detail": "Russia's 'Doomsday Radio' blasts cryptic new message",
           "domain": "State signalling",
           "id": "signals",
           "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
           "short": "Russian signalling",
           "weight": 5
-        },
-        {
-          "detail": "Hong Kong vessel AAI PRELUDE ~168 min",
-          "domain": "Undersea cables",
-          "id": "cable",
-          "name": "Russian / Chinese vessels loitering over Baltic cables",
-          "short": "Russian / Chinese vessels loitering…",
-          "weight": 10
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 15,
-      "trend": "steady",
+      "score": 5,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -473,6 +461,12 @@
           "domain": "Cyber",
           "id": "cyber",
           "name": "Russian wiper / Sandworm activity reports",
+          "weight": 10
+        },
+        {
+          "domain": "Undersea cables",
+          "id": "cable",
+          "name": "Russian / Chinese vessels loitering over Baltic cables",
           "weight": 10
         },
         {
