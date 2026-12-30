@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:59:00Z",
+  "generated_at": "2026-12-30T04:14:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -114,7 +114,7 @@
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
       "score": 15,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Military air",
@@ -377,12 +377,21 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (markets). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
+      "convergence": "Two different kinds of sign are showing together (markets and state signalling). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and mobilisation / reservist reports (russia / nato).",
       "domains": [
-        "Markets"
+        "Markets",
+        "State signalling"
       ],
       "key": "russia",
       "lit": [
+        {
+          "detail": "Russia's 'Doomsday Radio' blasts cryptic new message",
+          "domain": "State signalling",
+          "id": "signals",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
+          "short": "Russian signalling",
+          "weight": 5
+        },
         {
           "detail": "European defence stocks +5.5% vs market over 5 days",
           "domain": "Markets",
@@ -394,8 +403,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 5,
-      "trend": "down",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -450,12 +459,6 @@
           "id": "blood",
           "name": "Military blood supplies / field hospitals (Russia)",
           "weight": 10
-        },
-        {
-          "domain": "State signalling",
-          "id": "signals",
-          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "weight": 5
         },
         {
           "domain": "Cyber",
