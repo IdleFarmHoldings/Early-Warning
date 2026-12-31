@@ -1,28 +1,17 @@
 {
-  "generated_at": "2026-12-31T02:14:00Z",
+  "generated_at": "2026-12-31T02:18:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (roads). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
-      "domains": [
-        "Roads"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
+      "domains": [],
       "key": "local",
-      "lit": [
-        {
-          "detail": "BARATTA ROAD: RD_CLOSURE; MORGAN VALE ROAD: RD_CLOSURE",
-          "domain": "Roads",
-          "id": "roads",
-          "name": "Fire, flood or storm road closures in SA",
-          "short": "Fire, flood or storm road closures in SA",
-          "weight": 10
-        }
-      ],
+      "lit": [],
       "name": "Local emergency in SA (bushfire, heat, power)",
       "sa_impact": "Direct: bushfires, heatwaves and power cuts are the emergencies most likely to affect the family. In the 2016 statewide blackout, power, phones, traffic lights and fuel pumps failed together.",
-      "score": 10,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Bushfire",
@@ -64,6 +53,12 @@
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
+          "weight": 10
+        },
+        {
+          "domain": "Roads",
+          "id": "roads",
+          "name": "Fire, flood or storm road closures in SA",
           "weight": 10
         },
         {
@@ -320,14 +315,25 @@
     },
     {
       "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
-      "domains": [],
+      "convergence": "Only one kind of sign is showing (nuclear command). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
+      "domains": [
+        "Nuclear command"
+      ],
       "key": "korea",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "nc3 5 vs usual 0",
+          "domain": "Nuclear command",
+          "id": "nc3",
+          "name": "US nuclear command aircraft unusual",
+          "short": "US nuclear command aircraft unusual",
+          "weight": 10
+        }
+      ],
       "name": "Korean Peninsula conflict",
       "sa_impact": "Indirect: market shock, Australian citizens in Korea and Japan, and US-allied commitments. Little direct physical risk to SA.",
-      "score": 0,
-      "trend": "steady",
+      "score": 10,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Maritime",
@@ -360,12 +366,6 @@
           "weight": 15
         },
         {
-          "domain": "Nuclear command",
-          "id": "nc3",
-          "name": "US nuclear command aircraft unusual",
-          "weight": 10
-        },
-        {
           "domain": "Space",
           "id": "sat",
           "name": "Spy-satellite passes converging on Korea",
@@ -382,11 +382,11 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (markets, mobilisation and state signalling). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "convergence": "Signs are converging across 3 separate areas (markets, mobilisation and nuclear command). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and internet disruption in russia.",
       "domains": [
         "Markets",
         "Mobilisation",
-        "State signalling"
+        "Nuclear command"
       ],
       "key": "russia",
       "lit": [
@@ -399,12 +399,12 @@
           "weight": 15
         },
         {
-          "detail": "\"Doomsday Radio\" is back on air! A mysterious message has been broadcast.",
-          "domain": "State signalling",
-          "id": "signals",
-          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "short": "Russian signalling",
-          "weight": 5
+          "detail": "nc3 5 vs usual 0",
+          "domain": "Nuclear command",
+          "id": "nc3",
+          "name": "US nuclear command aircraft unusual",
+          "short": "US nuclear command aircraft unusual",
+          "weight": 15
         },
         {
           "detail": "European defence stocks +7.5% vs market over 5 days",
@@ -417,8 +417,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 25,
-      "trend": "steady",
+      "score": 35,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -437,12 +437,6 @@
           "id": "net",
           "name": "Internet disruption in Russia",
           "weight": 10
-        },
-        {
-          "domain": "Nuclear command",
-          "id": "nc3",
-          "name": "US nuclear command aircraft unusual",
-          "weight": 15
         },
         {
           "domain": "Diplomatic",
@@ -467,6 +461,12 @@
           "id": "blood",
           "name": "Military blood supplies / field hospitals (Russia)",
           "weight": 10
+        },
+        {
+          "domain": "State signalling",
+          "id": "signals",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
+          "weight": 5
         },
         {
           "domain": "Cyber",
@@ -496,13 +496,22 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and forecast markets jump on nuclear use.",
+      "band": "Elevated",
+      "convergence": "Two different kinds of sign are showing together (mobilisation and nuclear command). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: private jets heading to retreat destinations, forecast markets jump on nuclear use and air-refuelling tanker surge.",
       "domains": [
-        "Mobilisation"
+        "Mobilisation",
+        "Nuclear command"
       ],
       "key": "nuclear",
       "lit": [
+        {
+          "detail": "nc3 5 vs usual 0",
+          "domain": "Nuclear command",
+          "id": "nc3",
+          "name": "US nuclear command aircraft unusual",
+          "short": "US nuclear command aircraft unusual",
+          "weight": 30
+        },
         {
           "detail": "Russia avoiding announcing mobilization, but recruiting students and prisoners to front lines - Le Monde",
           "domain": "Mobilisation",
@@ -514,15 +523,9 @@
       ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 15,
-      "trend": "steady",
+      "score": 45,
+      "trend": "up",
       "unlit": [
-        {
-          "domain": "Nuclear command",
-          "id": "nc3",
-          "name": "US nuclear command aircraft unusual",
-          "weight": 30
-        },
         {
           "domain": "Military air",
           "id": "tankers",
@@ -812,11 +815,10 @@
       "why": "Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (ai-enabled hacking, cloud services and fraud waves). Unrelated systems flagging the same scenario at once is the pattern seen before past events. In November 2025 Anthropic reported the first documented AI-orchestrated cyber-espionage campaign: a Chinese state-sponsored group used an AI agent to carry out 80-90% of an attack on about 30 organisations, at thousands of requests per second. A fake AI image of a Pentagon explosion briefly moved US markets in May 2023, and a deepfake video call of a CFO tricked a company into paying US$25 million in 2024. The likely signature of an AI attack is breadth and speed: many unrelated systems and vendors hit at once, synthetic media of officials, and shocks with no clear human cause. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and fraud waves). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
       "domains": [
         "AI-enabled hacking",
-        "Cloud services",
         "Fraud waves"
       ],
       "key": "ai",
@@ -830,14 +832,6 @@
           "weight": 15
         },
         {
-          "detail": "IndiGo check-in systems restored after global Microsoft Azure outage",
-          "domain": "Cloud services",
-          "id": "cloud",
-          "name": "Major cloud or AI service outage",
-          "short": "Major cloud or AI service outage",
-          "weight": 10
-        },
-        {
           "detail": "China trains forensic investigators to fight deepfake fraud with AI",
           "domain": "Fraud waves",
           "id": "scams",
@@ -848,8 +842,8 @@
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 30,
-      "trend": "up",
+      "score": 20,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Mass exploitation",
@@ -873,6 +867,12 @@
           "domain": "Markets",
           "id": "vix",
           "name": "Market fear index jumps 25%+ in a day",
+          "weight": 10
+        },
+        {
+          "domain": "Cloud services",
+          "id": "cloud",
+          "name": "Major cloud or AI service outage",
           "weight": 10
         },
         {
