@@ -4,13 +4,16 @@
     "Severe heatwave warning for Western Australia",
     "Extreme Fire Weather Warning for Mid West and Swan Inland South fire districts for 01 January"
   ],
-  "errors": {},
+  "errors": {
+    "news_hospital": "HTTPError: HTTP Error 429: Too Many Requests",
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -30,11 +33,10 @@
     "stations": 11,
     "where": "Liberty, Kalgoorlie"
   },
-  "generated_at": "2026-12-31T09:38:00Z",
+  "generated_at": "2026-12-31T09:54:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [],
-    "hospital": [],
     "power": [
       {
         "date": "Tue, 29 Dec 2026 18:02:17 GMT",
@@ -51,30 +53,20 @@
       }
     ]
   },
-  "outlook": [
-    {
-      "date": "2026-12-31",
-      "gust": 36,
-      "rain": 0,
-      "tmax": 30,
-      "tmin": 15
-    },
-    {
-      "date": "2027-01-01",
-      "gust": 35,
-      "rain": 0,
-      "tmax": 34,
-      "tmin": 18
-    },
-    {
-      "date": "2027-01-02",
-      "gust": 36,
-      "rain": 0,
-      "tmax": 39,
-      "tmin": 22
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2026-12-31T09:54:00Z",
+      "confirmed": true,
+      "id": "20261231T0958-inc-ai-platforms",
+      "message": "Anthropic blocks attempted cyberattack following Google AI code theft. 3 reports from 3 outlets. Be wary of emails or texts about it, and keep some cash handy in case payments are affected. Check the board.",
+      "priority": 4,
+      "sent_at": "2026-12-31T09:54:00Z",
+      "tags": [
+        "warning"
+      ],
+      "title": "AI platforms: cyber attack"
+    },
     {
       "at": "2026-12-31T07:57:00Z",
       "confirmed": true,
@@ -372,16 +364,6 @@
         "cloud_with_lightning"
       ],
       "title": "Bureau warning for your area"
-    },
-    {
-      "id": "20261227T0612Z-bunnings-hellofresh-wider-2026-12-2",
-      "message": "Bunnings now warns all its online customers their details may have been taken. HelloFresh says hackers reached customer details across all its brands (not cards). If you use either, don't click links in emails or texts: go to their website yourself.",
-      "priority": 3,
-      "sent_at": "2026-12-27T06:14:00Z",
-      "tags": [
-        "warning"
-      ],
-      "title": "Bunnings and HelloFresh hacks wider"
     }
   ],
   "warnings_near": [],
