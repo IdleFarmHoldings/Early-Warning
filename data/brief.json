@@ -44,7 +44,7 @@
       "confirmed": false,
       "first_seen": "2026-12-31T00:07:00Z",
       "kind": "news",
-      "last_seen": "2026-12-31T01:11:00Z",
+      "last_seen": "2026-12-31T01:26:00Z",
       "name": "Equifax",
       "title": "Equifax to block affected credit reports after Australian data breach"
     },
@@ -52,15 +52,23 @@
       "confirmed": false,
       "first_seen": "2026-12-30T23:51:00Z",
       "kind": "news",
-      "last_seen": "2026-12-31T01:11:00Z",
+      "last_seen": "2026-12-31T01:26:00Z",
       "name": "Equifax Australia",
       "title": "Equifax Australia Breach: What It Means if Your Credit File Was Accessed"
     },
     {
       "confirmed": true,
+      "first_seen": "2026-12-29T23:05:00Z",
+      "kind": "news",
+      "last_seen": "2026-12-31T01:26:00Z",
+      "name": "Google",
+      "title": "Google says hacker stole code of two Gemini AI models"
+    },
+    {
+      "confirmed": true,
       "first_seen": "2026-12-30T07:04:00Z",
       "kind": "news",
-      "last_seen": "2026-12-31T01:11:00Z",
+      "last_seen": "2026-12-31T01:26:00Z",
       "name": "Peninsula Energy",
       "title": "Peninsula Energy (ASX:PEN) Recommissions Lance After a Cyber Incident"
     },
@@ -68,7 +76,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2026-12-31T01:11:00Z",
+      "last_seen": "2026-12-31T01:26:00Z",
       "name": "Woolworths",
       "title": "Woolworths Says Cyberattack Caused About A$1 Billion in Lost Sales"
     },
@@ -76,7 +84,7 @@
       "confirmed": true,
       "first_seen": "2026-12-29T08:47:00Z",
       "kind": "news",
-      "last_seen": "2026-12-31T01:11:00Z",
+      "last_seen": "2026-12-31T01:26:00Z",
       "name": "Woolworths Group",
       "title": "Woolworths Group tells the ASX: Update on Woolworths Group cyber incidents"
     },
@@ -87,14 +95,6 @@
       "last_seen": "2026-12-31T00:56:00Z",
       "name": "From",
       "title": "From banks to hospitals: Senior researcher warns Govt of major cyberattack risk in Sri Lanka"
-    },
-    {
-      "confirmed": true,
-      "first_seen": "2026-12-29T23:05:00Z",
-      "kind": "news",
-      "last_seen": "2026-12-31T00:56:00Z",
-      "name": "Google",
-      "title": "Google says hackers stole code from Gemini AI models"
     },
     {
       "confirmed": false,
@@ -173,19 +173,7 @@
       "k",
       "news"
     ],
-    "bursts": [
-      {
-        "new_threads": 3,
-        "threads": [
-          "/pol/ GTFIH IT'S HAPPENING! Cuba is going down fighting! They will kill thousands of boomers & spics in Mi (136 replies in 2.3 h) https://boards.4chan.org/pol/thread/548581095",
-          "/pol/ IDF uses specialized nanite filters (46 replies in 3.0 h) https://boards.4chan.org/pol/thread/548579371",
-          "/pol/ ITS HAPPENING!! PEDO TRUMPSTEIN IS BACK TO BOMBING KIDS IN IRAN (36 replies in 2.6 h) https://boards.4chan.org/pol/thread/548580224"
-        ],
-        "topic": "Middle East",
-        "usual": 1.0,
-        "why": "2 threads say it is happening now"
-      }
-    ]
+    "bursts": []
   },
   "chokepoints": {
     "Bab el-Mandeb Strait": {
@@ -386,8 +374,8 @@
         "phones and internet"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -500,16 +488,16 @@
     "maritime": "gaierror: [Errno -5] No address associated with hostname"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2026-12-31T01:11:00Z",
+  "generated_at": "2026-12-31T01:26:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": null,
     "Black Sea": null,
     "Israel & Eastern Mediterranean": 0,
     "Korea": 2,
-    "Persian Gulf": 7,
-    "South Australia": 0,
-    "Sydney / NSW": 2,
-    "Taiwan Strait": 1
+    "Persian Gulf": 4,
+    "South Australia": 3,
+    "Sydney / NSW": 0,
+    "Taiwan Strait": 0
   },
   "hack_forecast": {
     "big_name": {
@@ -699,20 +687,30 @@
         ]
       }
     ],
-    "until": "2027-01-07T01:11:00Z"
+    "until": "2027-01-07T01:26:00Z"
   },
   "incidents": [
     {
       "attack_reported": true,
       "confirmed": true,
       "headlines": [
+        "Woolworths cyberattack: Online outage burn $1 billion hole in Woolies pocket",
         "Woolworths cyber attack: $90m lost in NZ sales, no date for online return",
-        "Woolworths suffers $1b sales hit as online shopping stays offline",
-        "Woolworths Says Cyberattack Caused About A$1 Billion in Lost Sales"
+        "Woolworths suffers $1b sales hit as online shopping stays offline"
       ],
       "needs_confirming": true,
       "severity": "Warning",
       "target": "Supermarkets & food"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Google breach ‘a wake-up call’ for Aussies; Microsoft AI chief warns of ‘loss of control’ event in 2027"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Microsoft"
     },
     {
       "attack_reported": true,
@@ -788,16 +786,6 @@
     },
     {
       "attack_reported": false,
-      "confirmed": true,
-      "headlines": [
-        "IndiGo check-in systems restored after global Microsoft Azure outage"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Microsoft"
-    },
-    {
-      "attack_reported": false,
       "confirmed": false,
       "headlines": [
         "Ansible Galaxy Outage"
@@ -819,17 +807,17 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.9,
-    "Israel": 0.2,
-    "Russia": 0.1,
+    "Iran": 0.6,
+    "Israel": 0.0,
+    "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
   },
   "local_sa": {
     "ambulance": {
       "as_of": "2026-12-31T11:00:00",
-      "avg_handover_min": 59,
-      "cleared_3h": 42,
+      "avg_handover_min": 62,
+      "cleared_3h": 40,
       "p1_on_time_pct": 71.4,
       "p2_month": "Nov-26",
       "p2_on_time_pct": 53.8,
@@ -855,9 +843,9 @@
       "pump_cents": -3,
       "week_ago_aud": 136.1
     },
-    "grid_demand_fall_pct": 20.6,
-    "grid_demand_mw": 372,
-    "grid_demand_usual_mw": 444,
+    "grid_demand_fall_pct": 20.0,
+    "grid_demand_mw": 332,
+    "grid_demand_usual_mw": 410,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -901,8 +889,8 @@
   "markets": {
     "AUD/USD": {
       "big_move": false,
-      "change_pct": -0.27,
-      "price": 0.6478
+      "change_pct": -0.22,
+      "price": 0.6481
     },
     "Brent oil": {
       "big_move": false,
@@ -973,19 +961,19 @@
       "ASX Announcement 16 December 2026: Woolworths Group provides further update on criminal cyber incidents - Woolworths Group"
     ],
     "breach_au": [
+      "Woolworths revives Milkrun app after $1bn cyber attack - The Australian",
       "Woolworths suffers $1b sales hit as online shopping stays offline - SMH.com.au",
-      "Culture Kings warns customers personal information exposed in Yotpo cyberattack - 7NEWS",
-      "School will remain closed due to cyber attack - Yahoo News Australia"
+      "Culture Kings warns customers personal information exposed in Yotpo cyberattack - 7NEWS"
     ],
     "breach_nz": [
       "Woolworths suffers $1b sales hit as online shopping stays offline - SMH.com.au",
-      "Woolworths cyber attack: $90m lost in NZ sales, no date for online return - 1News",
-      "Woolworths Group Provides Cyber Incident and Sales Impact Update - Sharecafe"
+      "Woolworths revives Milkrun app after $1bn cyber attack - The Australian",
+      "Woolworths cyberattack: Online outage burn $1 billion hole in Woolies pocket - Nine.com.au"
     ],
     "breach_public": [
+      "Woolworths revives Milkrun app after $1bn cyber attack - The Australian",
       "Equifax Australia Breach: What It Means if Your Credit File Was Accessed - Around Prague",
-      "A Gloucestershire School has closed following a cyber incident - BBC",
-      "Culture Kings warns customers personal information exposed in Yotpo cyberattack - 7NEWS"
+      "A Gloucestershire School has closed following a cyber incident - BBC"
     ],
     "cables": [
       "Bulgaria extends survey permit for Kardesa subsea cable project - SeeNews",
@@ -1008,9 +996,9 @@
       "FBI warns of hackers using AI to attack businesses, government systems - 9News"
     ],
     "cyber_au": [
+      "Woolworths revives Milkrun app after $1bn cyber attack - The Australian",
       "Woolworths suffers $1b sales hit as online shopping stays offline - SMH.com.au",
-      "Australia's Woolworths says recent cyberattacks hit sales by $647 million - Reuters",
-      "Woolworths announces first major step after cyberattack. Is the rebound underway? - The Motley Fool Australia"
+      "Woolworths cyberattack: Online outage burn $1 billion hole in Woolies pocket - Nine.com.au"
     ],
     "cyber_ot": [
       "Shop freezers in seven European countries hit by cyber-attack - BBC",
@@ -1067,7 +1055,7 @@
     ],
     "medicine_shortage": [
       "Why there’s a dermatologist shortage in the world’s skin cancer capital - The Australian",
-      "Iran's winter of rolling shutdowns leaves many with 'no hope' - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Iran's energy crisis is bringing its economy to a standstill - ABC News & Headlines – Australian Broadcasting Corporation",
       "Urgent medicine shortage warning as winter infections take hold - Daily Express"
     ],
     "medshort": [
@@ -1087,12 +1075,12 @@
     "outage_au": [
       "Nationwide Outage In Australia Leaves Millions Without Phone, Internet Access - NDTV Profit",
       "‘We apologise’: Telstra investigating mobile data outage - News24",
-      "NAB says cyberattack behind outage that affected thousands of customers - SMH.com.au"
+      "Big call after major Aus bank outage - Yahoo News Australia"
     ],
     "reservists": [
       "Israel's reservists enter 2027 exhausted and frustrated: ‘We've been left to fight alone’ - Ynetnews",
       "NIS 68,000 a month down the drain: The hidden price of reserve duty - The Jerusalem Post",
-      "5th Armored Brigade honors civilian for 38 years of federal service. - DVIDS"
+      "Israel prepares for war and enters 2027 with a combat map.. Extension of the call-up of 152,000 reservists until February 8, 2027 - جريدة القدس"
     ],
     "ru_signals": [
       "Russia's doomsday radio breaks silence after US strikes on Cuba! | What is Moscow signaling? - WION",
@@ -1235,9 +1223,9 @@
       "yes": 0.1
     },
     {
-      "d24h": 5.8,
+      "d24h": 8.2,
       "q": "Will China invade Taiwan by June 30, 2027?",
-      "yes": 10.8
+      "yes": 13.2
     },
     {
       "d24h": null,
@@ -1280,9 +1268,9 @@
       "yes": 0.2
     },
     {
-      "d24h": 5.0,
+      "d24h": 4.5,
       "q": "Will China blockade Taiwan by December 31, 2027?",
-      "yes": 20.5
+      "yes": 20.0
     },
     {
       "d24h": 0.0,
@@ -1332,7 +1320,7 @@
     {
       "d24h": null,
       "q": "Will there be 4 or more North Korea tests in December 2026?",
-      "yes": 7.0
+      "yes": 7.5
     }
   ],
   "quakes_m6_24h": [
@@ -1555,13 +1543,13 @@
         }
       ],
       "score": 15,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Low",
       "key": "taiwan",
       "score": 0,
-      "trend": "down"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1682,7 +1670,7 @@
     }
   ],
   "sectors_relative_5d": {
-    "defence_au": -1.18,
+    "defence_au": -0.88,
     "defence_eu": 7.45,
     "defence_us": 1.08,
     "pandemic": 0.06
@@ -1694,7 +1682,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2026-12-31 01:12:00"
+    "stamp": "2026-12-31 01:27:00"
   },
   "status_pages": [
     {
@@ -1708,11 +1696,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.8,
-    "Optus": 6.3,
-    "TPG": 0.2,
-    "Telstra": 0.0,
-    "Vodafone": 9.5
+    "Aussie Broadband": 0.0,
+    "Optus": 1.1,
+    "TPG": 0.0,
+    "Telstra": 0.3,
+    "Vodafone": 19.0
   },
   "us_departure_orders": [
     "Belarus"
