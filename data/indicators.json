@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T03:37:00Z",
+  "generated_at": "2026-12-31T03:53:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -315,25 +315,14 @@
     },
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (nuclear command). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
-      "domains": [
-        "Nuclear command"
-      ],
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: missile navigation warnings (korea / sea of japan), gps jamming over korea and unusual military air activity (korea / japan).",
+      "domains": [],
       "key": "korea",
-      "lit": [
-        {
-          "detail": "nc3 4 vs usual 0.0",
-          "domain": "Nuclear command",
-          "id": "nc3",
-          "name": "US nuclear command aircraft unusual",
-          "short": "US nuclear command aircraft unusual",
-          "weight": 10
-        }
-      ],
+      "lit": [],
       "name": "Korean Peninsula conflict",
       "sa_impact": "Indirect: market shock, Australian citizens in Korea and Japan, and US-allied commitments. Little direct physical risk to SA.",
-      "score": 10,
-      "trend": "steady",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Maritime",
@@ -366,6 +355,12 @@
           "weight": 15
         },
         {
+          "domain": "Nuclear command",
+          "id": "nc3",
+          "name": "US nuclear command aircraft unusual",
+          "weight": 10
+        },
+        {
           "domain": "Space",
           "id": "sat",
           "name": "Spy-satellite passes converging on Korea",
@@ -382,11 +377,10 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (markets, mobilisation, nuclear command and state signalling). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and internet disruption in russia.",
+      "convergence": "Signs are converging across 3 separate areas (markets, mobilisation and state signalling). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
       "domains": [
         "Markets",
         "Mobilisation",
-        "Nuclear command",
         "State signalling"
       ],
       "key": "russia",
@@ -397,14 +391,6 @@
           "id": "mob",
           "name": "Mobilisation / reservist reports (Russia / NATO)",
           "short": "Mobilisation / reservist reports",
-          "weight": 15
-        },
-        {
-          "detail": "nc3 4 vs usual 0.0",
-          "domain": "Nuclear command",
-          "id": "nc3",
-          "name": "US nuclear command aircraft unusual",
-          "short": "US nuclear command aircraft unusual",
           "weight": 15
         },
         {
@@ -426,8 +412,8 @@
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 40,
-      "trend": "steady",
+      "score": 25,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -446,6 +432,12 @@
           "id": "net",
           "name": "Internet disruption in Russia",
           "weight": 10
+        },
+        {
+          "domain": "Nuclear command",
+          "id": "nc3",
+          "name": "US nuclear command aircraft unusual",
+          "weight": 15
         },
         {
           "domain": "Diplomatic",
@@ -499,22 +491,13 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Elevated",
-      "convergence": "Two different kinds of sign are showing together (mobilisation and nuclear command). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: private jets heading to retreat destinations, forecast markets jump on nuclear use and air-refuelling tanker surge.",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and forecast markets jump on nuclear use.",
       "domains": [
-        "Mobilisation",
-        "Nuclear command"
+        "Mobilisation"
       ],
       "key": "nuclear",
       "lit": [
-        {
-          "detail": "nc3 4 vs usual 0.0",
-          "domain": "Nuclear command",
-          "id": "nc3",
-          "name": "US nuclear command aircraft unusual",
-          "short": "US nuclear command aircraft unusual",
-          "weight": 30
-        },
         {
           "detail": "Russia avoiding announcing mobilization, but recruiting students and prisoners to front lines - Le Monde",
           "domain": "Mobilisation",
@@ -526,9 +509,15 @@
       ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 45,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
+        {
+          "domain": "Nuclear command",
+          "id": "nc3",
+          "name": "US nuclear command aircraft unusual",
+          "weight": 30
+        },
         {
           "domain": "Military air",
           "id": "tankers",
