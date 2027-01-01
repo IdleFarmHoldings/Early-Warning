@@ -1,12 +1,6 @@
 {
   "about": "Short form of latest.json + indicators.json for the analysis run. Links and raw samples removed.",
-  "acsc": [
-    "Moving away from weakened cryptographic algorithms - Cyber.gov.au",
-    "- Cyber.gov.au",
-    "Partner Portal - Cyber.gov.au",
-    "Critical infrastructure | cyber.gov.au - Cyber.gov.au",
-    "Consumer Data Right information security incident - Cyber.gov.au"
-  ],
+  "acsc": [],
   "aircraft_flags": {},
   "analyst": {
     "ASPI Strategist": [
@@ -34,7 +28,7 @@
       "confirmed": true,
       "first_seen": "2026-12-31T07:57:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T23:16:00Z",
+      "last_seen": "2027-01-01T23:31:00Z",
       "name": "Alliance Aviation",
       "title": "Alliance Aviation (ASX:AQZ) Reshapes Its Fleet While Probing a Cyber Incident"
     },
@@ -42,7 +36,7 @@
       "confirmed": true,
       "first_seen": "2027-01-01T10:56:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T23:16:00Z",
+      "last_seen": "2027-01-01T23:31:00Z",
       "name": "Chemist Warehouse",
       "title": "Chemist Warehouse confirms data breach affecting around 4,300 customers in Australia and New Zealand"
     },
@@ -50,7 +44,7 @@
       "confirmed": true,
       "first_seen": "2026-12-31T06:39:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T23:16:00Z",
+      "last_seen": "2027-01-01T23:31:00Z",
       "name": "Endeavour Group",
       "title": "Endeavour Group (ASX:EDV): December Board Changes and Third-Party Cyber Incident"
     },
@@ -58,9 +52,17 @@
       "confirmed": true,
       "first_seen": "2026-12-30T07:04:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T23:16:00Z",
+      "last_seen": "2027-01-01T23:31:00Z",
       "name": "Peninsula Energy",
       "title": "Peninsula Energy (ASX:PEN) Recommissions Lance After a Cyber Incident"
+    },
+    {
+      "confirmed": true,
+      "first_seen": "2026-12-10T21:33:00Z",
+      "kind": "news",
+      "last_seen": "2027-01-01T23:31:00Z",
+      "name": "Woolworths",
+      "title": "Woolworths reveals staggering $1 billion revenue loss following cyberattack"
     },
     {
       "confirmed": false,
@@ -69,14 +71,6 @@
       "last_seen": "2027-01-01T23:16:00Z",
       "name": "Woolworths Posts",
       "title": "Woolworths Posts $1 billion in Cyber Attack Loss"
-    },
-    {
-      "confirmed": true,
-      "first_seen": "2026-12-10T21:33:00Z",
-      "kind": "news",
-      "last_seen": "2027-01-01T23:01:00Z",
-      "name": "Woolworths",
-      "title": "Woolworths cyber attack: $90m lost in NZ sales, no date for online return"
     },
     {
       "confirmed": false,
@@ -163,7 +157,20 @@
       "k",
       "news"
     ],
-    "bursts": []
+    "bursts": [
+      {
+        "new_threads": 7,
+        "threads": [
+          "/pol/ IT'S HAPPENING (75 replies in 0.8 h) https://boards.4chan.org/pol/thread/548682133",
+          "/pol/ WW3 FUCKING IMMINENT (28 replies in 0.5 h) https://boards.4chan.org/pol/thread/548683033",
+          "/pol/ PRAY FOR ISRAEL (17 replies in 0.4 h) https://boards.4chan.org/pol/thread/548683585",
+          "/pol/ Iran New Year Bombing Waiting Room (41 replies in 1.0 h) https://boards.4chan.org/pol/thread/548681512"
+        ],
+        "topic": "Middle East",
+        "usual": 1.0,
+        "why": "well above usual for this hour"
+      }
+    ]
   },
   "chokepoints": {
     "Bab el-Mandeb Strait": {
@@ -367,8 +374,8 @@
         "flights and transport"
       ],
       "techniques": [
-        "tampering with physical equipment",
         "destructive (wiper) attacks",
+        "tampering with physical equipment",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -478,18 +485,19 @@
     }
   ],
   "failed_sources": {
+    "acsc": "HTTPError: HTTP Error 429: Too Many Requests",
     "maritime": "gaierror: [Errno -5] No address associated with hostname"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2027-01-01T23:16:00Z",
+  "generated_at": "2027-01-01T23:31:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 35,
+    "Baltic / Kaliningrad": 27,
     "Black Sea": null,
     "Israel & Eastern Mediterranean": null,
     "Korea": 0,
-    "Persian Gulf": 5,
-    "South Australia": 7,
-    "Sydney / NSW": 7,
+    "Persian Gulf": 10,
+    "South Australia": 14,
+    "Sydney / NSW": 5,
     "Taiwan Strait": 0
   },
   "hack_forecast": {
@@ -682,7 +690,7 @@
         ]
       }
     ],
-    "until": "2027-01-08T23:16:00Z"
+    "until": "2027-01-08T23:31:00Z"
   },
   "incidents": [
     {
@@ -694,17 +702,6 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "BOV ATMs operating normally again after digital banking disruption",
-        "Cyberattacks Disrupt Services of European Banks"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Banking & payments"
     },
     {
       "attack_reported": true,
@@ -771,6 +768,18 @@
     },
     {
       "attack_reported": false,
+      "confirmed": true,
+      "headlines": [
+        "New North Carolina law cracks down on Bitcoin ATM scams",
+        "BOV ATMs operating normally again after digital banking disruption",
+        "Cyberattacks Disrupt Services of European Banks"
+      ],
+      "needs_confirming": false,
+      "severity": "Warning",
+      "target": "Banking & payments"
+    },
+    {
+      "attack_reported": false,
       "confirmed": false,
       "headlines": [
         "Columbia’s city website experiencing outage"
@@ -782,11 +791,11 @@
   ],
   "internet_drop_pct": {
     "China": 0.0,
-    "Iran": 0.5,
+    "Iran": 0.9,
     "Israel": 0.0,
     "Russia": 0.1,
     "South Korea": 0.1,
-    "Taiwan": 0.5
+    "Taiwan": 0.4
   },
   "local_sa": {
     "ambulance": {
@@ -816,9 +825,9 @@
       "pump_cents": -3,
       "week_ago_aud": 136.1
     },
-    "grid_demand_fall_pct": 37.4,
-    "grid_demand_mw": 433,
-    "grid_demand_usual_mw": 503,
+    "grid_demand_fall_pct": 46.8,
+    "grid_demand_mw": 341,
+    "grid_demand_usual_mw": 482,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -855,7 +864,7 @@
     "possible_blackout": false,
     "power_news": [],
     "road_hazards": [],
-    "rooftop_pv_mw": 1256,
+    "rooftop_pv_mw": 1158,
     "sawater_news": [],
     "watch_and_act": []
   },
@@ -883,8 +892,13 @@
   },
   "national_shocks": {
     "faa": {
-      "airports": 1,
+      "airports": 2,
       "ground_stops": [
+        {
+          "airport": "BZN",
+          "end": "5:30 pm MST",
+          "reason": "low visibility"
+        },
         {
           "airport": "SAN",
           "end": "4:15 pm PST",
@@ -905,9 +919,9 @@
       "AI-powered hacking pushes Korea to rethink cyber defenses and prepare for recovery - Korea JoongAng Daily"
     ],
     "airspace": [
-      "Key facts: AAL cancels Cuba flights through Jan. 1, 2027; Q3 fuel expenses rose 68% - TradingView",
-      "Time travel? Flights that took off in 2027 and touched down in 2026 - The Federal",
-      "Air India wants a bigger Mumbai hub. Slots get a say. - Digg"
+      "Israel closes airspace, suspends flights as sirens sound nationwide amid Iran strikes - Yahoo",
+      "Iran Begins Firing Missiles as Israel Closes Airspace to Flights - ClashReport",
+      "Key facts: AAL cancels Cuba flights through Jan. 1, 2027; Q3 fuel expenses rose 68% - TradingView"
     ],
     "au_hack_feeds": [
       "4 ways Australians can protect themselves as cyber attacks expose personal data - Cyber Daily",
@@ -916,13 +930,13 @@
     ],
     "avian_au": [
       "Precautions urged as sixth bird flu case confirmed - The Canberra Times",
-      "Bird flu detected at petting zoo in eastern Ontario - CTV News",
-      "10 Diseases Australians Should Watch in 2027: Measles, Diphtheria, Bird Flu and the Return of Old Killers - International Business Times Australia"
+      "10 Diseases Australians Should Watch in 2027: Measles, Diphtheria, Bird Flu and the Return of Old Killers - International Business Times Australia",
+      "14,776 birds culled after bird flu outbreak in Kozhikode - The Pioneer"
     ],
     "aviation_halt": [
-      "JetBlue plane's nose gear collapses upon landing at Fort Lauderdale airport, officials say - NBC 6 South Florida",
-      "American Airlines flights resume after brief IT outage led to nationwide ground stop - ABC News - Breaking News, Latest News and Videos",
-      "JetBlue Flight's Landing Gear Collapses Leading to Ground Stop at Florida Airport - TMZ"
+      "Ground stop ordered after JetBlue flight crash lands at Florida airport - NBC News",
+      "Iran Begins Firing Missiles as Israel Closes Airspace to Flights - ClashReport",
+      "JetBlue plane's nose gear collapses upon landing at Fort Lauderdale airport, officials say - NBC 6 South Florida"
     ],
     "bank_outage": [
       "A sneak peek, busy barns of 2026 - ANZ Bloodstock News",
@@ -930,9 +944,9 @@
       "‘Stop, check, reject’: Major scam warning for 2027 - News24"
     ],
     "blood": [
+      "Hala al-Badr, the Journalist Who Documented the Uprising in Deir Ezzor - Enab Baladi - Enab Baladi",
       "Blood Donation and Therapy Encourages the Launch of New Mobile Donation Units in Early 2027 - Tenerife Weekly News",
-      "Gold Bracelets and Blood Donation Cards Drop Into Street Red Kettles - SBS 뉴스",
-      "Why Are Tunnels Becoming Increasingly Important in the Ukraine War? - The Business Standard"
+      "Gold Bracelets and Blood Donation Cards Drop Into Street Red Kettles - SBS 뉴스"
     ],
     "breach_asx": [
       "Marks & Spencer hack delivers Woolworths a harsh reality check - AFR",
@@ -946,12 +960,12 @@
     ],
     "breach_nz": [
       "Chemist Warehouse security outage: cyberattack affects customers in Australia and New Zealand - Beinsure",
-      "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website - The Guardian",
-      "Chemist Warehouse data breach hits about 4,300 online customers - The Next Web"
+      "Woolworths cyber attack: $90m lost in NZ sales, no date for online return - 1News",
+      "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website - The Guardian"
     ],
     "breach_public": [
       "Chemist Warehouse data breach hits about 4,300 online customers - The Next Web",
-      "Chemist Warehouse hit by cyber attack as website gets taken down - The Weekly Times",
+      "Chemist Warehouse hit by cyber attack as website gets taken down - News24",
       "Hackers hit Chemist Warehouse, Peter Alexander and Smiggle - The Australian"
     ],
     "cables": [
@@ -960,7 +974,7 @@
     "chem": [
       "Lessons for Modernising the Chemical Weapons Regime from CSP-31 - Centre for Strategic and Contemporary Research",
       "The Limits of the Gulf Position on Allegations That Iran Possesses Chemical Weapons: An Analysis - اسلام تايمز",
-      "Eisenkot: Israel fears Turkish influence in the Middle East - Hispanatolia"
+      "Trump orders renewed strikes on Iran after talks with Eisenkot - www.dukagjini.com"
     ],
     "cloud": [
       "Claude is back up: Anthropic confirms outage over after 9 hours and 45 minutes - PC Guide",
@@ -977,8 +991,8 @@
     ],
     "cyber_au": [
       "Chemist Warehouse security outage: cyberattack affects customers in Australia and New Zealand - Beinsure",
-      "Australian share traders alerted over data breach - Australian Conveyancer",
-      "Chemist Warehouse hit by cyber attack as website gets taken down - The Weekly Times"
+      "Woolworths cyber-attack triggers A$1bn financial hit during Australia's Christmas rush - The Business Standard",
+      "Australian share traders alerted over data breach - Australian Conveyancer"
     ],
     "cyber_ot": [
       "Russian woman linked to cyber attack on supermarket freezers - The Telegraph",
@@ -1026,6 +1040,7 @@
       "Zayn Malik hospitalised with mystery illness - News.com.au"
     ],
     "masscas": [
+      "Fort Lauderdale airport shuts down after JetBlue incident, passengers evacuated - WSYX",
       "3 taken to hospitals after shooting at 4th and Burnside, Portland OR - NewsBreak: Local News & Alerts"
     ],
     "medicine_shortage": [
@@ -1037,8 +1052,8 @@
       "A man was mobilized on the way to a business trip, and by the time he found out which unit he was assigned to, the appeal period had already expired - Судово-юридична газета"
     ],
     "national_outage": [
+      "Cuba’s National Electric Grid Collapses, Reason Unknown - EnergyNow.com",
       "Blackout lifts just in time for Kyiv New Year party - The Straits Times",
-      "Kyiv family welcomes 2027 after electricity returns amid Russian attacks - Latest news from Azerbaijan",
       "Britain could suffer nationwide blackouts lasting up to FIVE days and £13bn economic hammer blow - GB News"
     ],
     "outage_au": [
@@ -1140,24 +1155,24 @@
       "yes": 8.5
     },
     {
-      "d24h": 5.5,
+      "d24h": 4.0,
       "q": "Will the Iranian regime fall before 2028?",
-      "yes": 24.5
+      "yes": 23.0
     },
     {
-      "d24h": 9.0,
+      "d24h": 6.0,
       "q": "Will the Iranian regime fall by June 30, 2027?",
-      "yes": 17.5
+      "yes": 14.5
     },
     {
-      "d24h": -2.2,
+      "d24h": -2.1,
       "q": "Will China invade Taiwan by June 30, 2027?",
       "yes": 4.8
     },
     {
-      "d24h": 3.2,
+      "d24h": 2.5,
       "q": "Will the Iranian regime fall by March 31, 2027?",
-      "yes": 9.2
+      "yes": 8.5
     },
     {
       "d24h": -1.0,
@@ -1165,7 +1180,7 @@
       "yes": 16.5
     },
     {
-      "d24h": -0.5,
+      "d24h": 0.0,
       "q": "Will China blockade Taiwan by December 31, 2027?",
       "yes": 16.5
     },
@@ -1180,38 +1195,49 @@
       "yes": 15.5
     },
     {
+      "d24h": -0.9,
+      "q": "US-Iran Hormuz Agreement by January 31, 2027?",
+      "yes": 4.1
+    },
+    {
       "d24h": -2.0,
       "q": "Will China blockade Taiwan by June 30, 2027?",
       "yes": 7.5
     },
     {
-      "d24h": -2.0,
-      "q": "US-Iran Hormuz Agreement by January 31, 2027?",
-      "yes": 3.0
-    },
-    {
-      "d24h": 4.5,
+      "d24h": 3.5,
       "q": "US-Iran Hormuz Agreement by March 31, 2027?",
-      "yes": 18.5
+      "yes": 17.5
     },
     {
-      "d24h": -1.5,
+      "d24h": -2.0,
       "q": "US-Iran Hormuz Agreement by December 31, 2027?",
-      "yes": 43.5
+      "yes": 43.0
     },
     {
       "d24h": null,
       "q": "US-Iran Hormuz Agreement by June 30, 2027?",
-      "yes": 29.0
+      "yes": 28.0
     },
     {
-      "d24h": -2.5,
+      "d24h": -3.5,
       "q": "US-Iran Nuclear Deal by December 31, 2027?",
-      "yes": 27.5
+      "yes": 26.5
     }
   ],
   "quakes_m6_24h": [],
   "recent_alerts": [
+    {
+      "at": "2027-01-01T23:31:00Z",
+      "channels": [
+        "proactive",
+        "reactive",
+        "wa"
+      ],
+      "confirmed": true,
+      "message": "THIS IS A TEST. NOTHING HAS HAPPENED. This is how a real emergency alert arrives. If it did not make a sound o",
+      "title": "DRILL - test of the emergency alert"
+    },
     {
       "at": "2027-01-01T22:42:00Z",
       "channels": [
@@ -1390,15 +1416,6 @@
       "confirmed": true,
       "message": "Severe heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and sec",
       "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-30T18:23:00Z",
-      "channels": [
-        "proactive"
-      ],
-      "confirmed": null,
-      "message": "Quiet night at home. Overseas, Yemen's Houthis told 7 Saudi Red Sea ports to evacuate and a tanker was hit at ",
-      "title": "Daily digest: Level 3 Elevated"
     }
   ],
   "scenarios": [
@@ -1410,19 +1427,24 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (shipping). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "convergence": "Two different kinds of sign are showing together (aviation and shipping). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in ",
       "domains": [
+        "Aviation",
         "Shipping"
       ],
       "key": "mideast",
       "lit": [
         {
+          "detail": "Israel closes airspace, suspends flights as sirens sound nationwide amid Iran strikes",
+          "name": "Airspace closures reported (Iran / Israel / Gulf)"
+        },
+        {
           "detail": "Strait of Hormuz -35% vs usual (2.4/day)",
           "name": "Ship traffic through Hormuz down sharply"
         }
       ],
-      "score": 15,
-      "trend": "steady"
+      "score": 25,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1456,23 +1478,13 @@
       "band": "Low",
       "key": "nuclear",
       "score": 0,
-      "trend": "down"
+      "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [
-        "Cyber"
-      ],
+      "band": "Low",
       "key": "ausinfra",
-      "lit": [
-        {
-          "detail": "Moving away from weakened cryptographic algorithms - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        }
-      ],
-      "score": 15,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1491,25 +1503,20 @@
       "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber thre",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (australian incidents). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn",
       "domains": [
-        "Australian incidents",
-        "Official alerts"
+        "Australian incidents"
       ],
       "key": "cyber",
       "lit": [
-        {
-          "detail": "Moving away from weakened cryptographic algorithms - Cyber.gov.au",
-          "name": "New Australian cyber alert (ACSC)"
-        },
         {
           "detail": "Chemist Warehouse security outage: cyberattack affects customers in Australia and New Zealand",
           "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 20,
-      "trend": "steady"
+      "score": 10,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1546,7 +1553,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2027-01-01 23:17:00"
+    "stamp": "2027-01-01 23:32:00"
   },
   "status_pages": [
     {
@@ -1568,7 +1575,7 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.6,
     "Optus": 0.0,
     "TPG": 0.0,
     "Telstra": 0.0,
