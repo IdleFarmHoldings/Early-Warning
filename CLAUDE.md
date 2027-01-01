@@ -57,6 +57,9 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   Incidents are grouped by target ("Banking & payments"), but each remembers the companies already told (4th field of
   `cooldown["inc-…"]`): a new company named in 2+ live reports (or in an attack report) re-alerts as a new incident.
   The analysis also runs a "missed incident check" against `recent_alerts` (9 Dec 2026: the NAB attack never pushed).
+  Since 1 Jan 2027 it also runs a "missed hack check": a confirmed hack at any organisation households deal with (incl.
+  shops exposed through a hacked supplier) that no recent alert names gets a note from the analysis. The analysis no
+  longer sends its own day-before fire or weather notes; the collector does (see "Weather and fire days").
   Hacks at smaller Australian businesses (`collector/auhacks.py`, `small_hacks` in config; user's choice 11 Dec 2026, after
   Bunnings never pushed): a confirmed hack (2+ outlets, or the company itself speaks / tells the ASX) of any named
   Australian business gets one Early warning note at priority 3, at most 3 a day, until 31 Jan 2027; after that, board
