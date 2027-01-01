@@ -23,6 +23,7 @@ Pure functions apart from fetch(), so they can be tested offline.
 """
 import json
 import re
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
@@ -123,11 +124,29 @@ def company(head):
     return None
 
 
+# Organisations on our list (au_orgs.json) whose name is not also used abroad: a headline naming them is about
+# Australia even when it does not say so. Until 1 Jan 2027 only the incident triage's few big brands counted, so
+# "David Jones reports cyber incident" and "Monash IVF reports material data breach" (Dec 2026) were dropped as foreign.
+_REG = json.loads((Path(__file__).resolve().parent / "au_orgs.json").read_text())
+SHARED_ABROAD = {"Aldi", "Bupa", "TPG / Vodafone", "Rolex Australia", "Electrolux", "Speedo", "Services Australia",
+                 "Home Affairs"}
+AU_ORG = re.compile("|".join(f"(?:{v[2]})" for n, v in _REG["orgs"].items() if n not in SHARED_ABROAD))
+AU_ORG = re.compile(r"(?<![\w-])(?:" + AU_ORG.pattern + r")(?!\w)", re.I)
+
+
+def household(name):
+    """An organisation on our list that most households deal with (supermarkets, banks, big retailers...)."""
+    for n, v in _REG["orgs"].items():
+        if v[1] and re.search(r"(?<![\w-])(?:" + v[2] + r")(?!\w)", name or "", re.I):
+            return True
+    return False
+
+
 def _is_au(text):
-    """The headline or summary says it is Australian: a place, an Australian brand or the stock exchange. An Australian
-    outlet alone is not enough: they also run overseas stories (see CLAUDE.md)."""
+    """The headline or summary says it is Australian: a place, an Australian brand, an organisation on our list or the
+    stock exchange. An Australian outlet alone is not enough: they also run overseas stories (see CLAUDE.md)."""
     return bool(incidents.AU.search(text) or incidents.SA.search(text) or incidents.AU_BRANDS.search(text)
-                or incidents.ORGS.search(text) or re.search(r"\bASX\b", text))
+                or incidents.ORGS.search(text) or AU_ORG.search(text) or re.search(r"\bASX\b", text))
 
 
 def _family_match(name, domain, services):
@@ -276,14 +295,17 @@ def assess(fetched, news, state, now, first_run, services=None, scored=None, rec
     import forecast  # here, not at the top: forecast imports this module
 
     def push(name, title, message, again=False):
-        """again: news of a further attack, so the 30 days in which the same organisation is not told twice is 7."""
+        """again: news of a further attack, so the 30 days in which the same organisation is not told twice is 7.
+        Household names do not count toward the daily cap (user's choice, 1 Jan 2027): on 11 and 24 Dec 2026 the
+        cap was used up early and later real hacks (David Jones) never reached phones."""
         nonlocal sent_today
-        if not on or quiet or sent_today >= cap:
+        big = household(name)
+        if not on or quiet or (sent_today >= cap and not big):
             return False
         name = forecast.canonical(name)
         if a.add(f"auhack-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}", 24 * (7 if again else 30), title, message,
                  int(CFG.get("priority", 3)), "lock", category="cyber", confirmed=True):
-            sent_today += 0 if first_run else 1
+            sent_today += 0 if first_run or big else 1
             return True
         return False
 

@@ -65,7 +65,11 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   notes wait until 7 am. Sources: Cyber Daily and iTnews feeds, an ASX-disclosure news search (`breach_asx`),
   ransomware.live (Australian victims; criminals' claims, never pushed unless the family uses that business) and
   Have I Been Pwned's latest breach. Big brands the triage pushes (tier 3+ target), family-list companies and anything in
-  recent alerts are left alone; other big brands (Qantas, Australia Post) are told here (16 Dec 2026: both checks dropped them). "Told the ASX" no longer files a hack under "Banking & payments" (`incidents.ASX_DISCLOSURE`).
+  recent alerts are left alone; other big brands (Qantas, Australia Post) are told here (16 Dec 2026: both checks dropped them). Any organisation in
+  `au_orgs.json` counts as Australian even if the headline doesn't say so (except names also used abroad:
+  `auhacks.SHARED_ABROAD`); until 1 Jan 2027 David Jones, Monash IVF and Dan Murphy's hacks were dropped as foreign.
+  Household names (`au_orgs.json` household = true) do not count toward the 3-a-day cap (user's choice, 1 Jan 2027:
+  junk notes had used it up). "Told the ASX" no longer files a hack under "Banking & payments" (`incidents.ASX_DISCLOSURE`).
 - News alone never sets off the emergency alarm (priority 5, both channels, repeats). Critical also needs something
   measured or first-hand to agree: our own telemetry (carrier drop, SA grid demand collapse) or a provider's status
   page. A news-only incident that would be Critical goes out once as a Warning saying so, and is marked
@@ -76,6 +80,14 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   already told stay known while they show and for 72 h after (`state.signs_told`). The same signs dipping under
   the alert line and coming back do not re-alert.
 - National shocks abroad (a whole country's flights, power, networks or payments halted) are alerted.
+- Weather and fire days (user's choice, 1 Jan 2027: daily weather notes breed complacency; in Dec 2026 the same
+  "Severe heatwave" warning went out 25 times and each Extreme day brought 3-5 notes). Phones get only: a total fire
+  ban or Catastrophic day in our fire districts (one note that morning, `run.local_alerts`, and one the evening before,
+  `home.outlook_alerts`); the Bureau's extreme heatwave, destructive winds, very dangerous thunderstorm and
+  moderate / major / flash flood warnings, plus severe thunderstorm and severe weather warnings that name Adelaide or
+  the Mount Lofty Ranges (`home.bom_kind`). Each kind is told once per event (`state.bom_told`: not again until it has
+  been gone a day). Extreme ratings without a ban, severe heatwaves, fire weather warnings and the forecast-model
+  "hot and windy" day stay on the page and in the digest. The forecast model still pushes 42 C+ or 90 km/h gusts.
 - CFS fires near home, including suburban house fires, must alert. Emergency-level alerts repeat twice.
   Ordinary CFS incidents push a phone note only under 10 km from home (`notify_radius_km`); farther ones (out to
   60 km, house fires to 25 km) show on the page and board only. Watch and Act and Emergency Warnings still alert

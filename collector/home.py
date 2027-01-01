@@ -89,26 +89,46 @@ def air_word(pm):
     return "Good" if pm < 25 else "Fair" if pm < 50 else "Poor" if pm < 100 else "Very poor" if pm < 300 else "Hazardous"
 
 
-def outlook_alerts(outlook, state, now, first_run):
-    """Day-ahead heat and wind, and smoke in the air now."""
+def fire_day(fire_days, index):
+    """(districts with a total fire ban, districts rated Catastrophic) on day `index` (0 today, 1 tomorrow), from the
+    CFS ratings for our fire districts (localsa summary `fire_days`)."""
+    bans, cat = [], []
+    for d, v in (fire_days or {}).items():
+        b = v.get("bans") or []
+        if index < len(b) and b[index]:
+            bans.append(d)
+        r = v.get("ratings") or []
+        if index < len(r) and r[index] == "Catastrophic":
+            cat.append(d)
+    return bans, cat
+
+
+def outlook_alerts(outlook, state, now, first_run, fire_days=None):
+    """The evening-before note for a total fire ban or Catastrophic day, the rare extreme heat or wind day, and smoke in
+    the air now. Ordinary hot and windy days are not pushed (user's choice, 1 Jan 2027: daily weather notes breed
+    complacency); they stay on the page and in the digest."""
     a = Alerts(state, now, first_run)
     local = now.astimezone(ADL)
     today = local.strftime("%Y-%m-%d")
     days = {d["date"]: d for d in (outlook or {}).get("days") or []}
     tomorrow = (local + timedelta(days=1)).strftime("%Y-%m-%d")
     # Day-before notes go out in the afternoon and evening, when there is still time to get ready.
-    t = days.get(tomorrow)
-    if t and 14 <= local.hour <= 21:
+    t = days.get(tomorrow) or {}
+    if 14 <= local.hour <= 21:
         hot, gust = t.get("tmax") or 0, t.get("gust") or 0
-        if hot >= HC["fire_weather_temp_c"] and gust >= HC["fire_weather_gust_kmh"]:
-            a.add(f"wx-fire-{tomorrow}", 30, "Tomorrow: hot and windy",
-                  f"Forecast near home tomorrow: {hot} C with gusts to {gust} km/h. That is bad fire weather. Tonight: check "
-                  "the CFS fire danger rating and bans, charge phones, fuel the car, and agree where you'd go and when.",
+        bans, cat = fire_day(fire_days, 1)
+        if bans or cat:
+            what = ("Catastrophic fire danger" + (" and a total fire ban" if bans else "")) if cat else "a total fire ban"
+            where = ", ".join(cat or bans)
+            wx = f" Forecast near home: {hot} C, gusts to {gust} km/h." if hot or gust else ""
+            a.add(f"wx-fire-{tomorrow}", 30, "Tomorrow: Catastrophic fire danger" if cat else "Tomorrow: total fire ban",
+                  f"Tomorrow is {what} for {where}.{wx} Tonight: charge phones, fuel the car, put bags and medicines by "
+                  "the door, and agree where you'd go and when. No fires outdoors, and no tools that spark.",
                   4, "fire")
-        elif hot >= HC["heat_alert_c"]:
-            a.add(f"wx-heat-{tomorrow}", 30, f"Tomorrow: very hot ({hot} C)",
+        elif hot >= HC["heat_severe_c"]:
+            a.add(f"wx-heat-{tomorrow}", 30, f"Tomorrow: extreme heat ({hot} C)",
                   f"Forecast near home tomorrow: {hot} C. Plan to stay cool, check on older family and neighbours, look "
-                  "after pets, and expect power demand to be high.", 4 if hot >= HC["heat_severe_c"] else 3, "thermometer")
+                  "after pets, and expect power demand to be high.", 4, "thermometer")
         elif gust >= HC["wind_alert_kmh"]:
             a.add(f"wx-wind-{tomorrow}", 30, f"Tomorrow: damaging winds (gusts {gust} km/h)",
                   f"Forecast gusts near home tomorrow reach {gust} km/h. Tie down loose items, park away from trees and "
@@ -124,22 +144,76 @@ def outlook_alerts(outlook, state, now, first_run):
 
 
 # ---------- Bureau warnings that actually cover home ----------
+# Which Bureau warnings reach phones (user's choice, 1 Jan 2027): only the extreme ones, plus severe storms for our
+# area. In December 2026 the same "Severe heatwave warning" went out 25 times, re-sent every time it was re-issued.
+# kind -> (title, what to do). Kinds not listed here (severe heatwave, fire weather, minor floods, frost, wind on the
+# water) stay on the page and in the digest. Fire days are told by the fire ban / Catastrophic note instead.
+BOM_KINDS = {
+    "heatwave-extreme": ("Bureau: extreme heatwave warning",
+                         "Stay cool in the hottest hours, drink water, check on older family and neighbours, look after pets, "
+                         "and expect power cuts."),
+    "thunderstorm-very-dangerous": ("Bureau: very dangerous thunderstorm",
+                                    "Go indoors now, away from windows, park the car under cover and charge phones."),
+    "thunderstorm": ("Bureau: severe thunderstorm warning",
+                     "Secure anything loose outside, park away from trees and charge phones in case the power goes."),
+    "severe-weather-destructive": ("Bureau: destructive winds warning",
+                                   "Secure or bring in anything loose, park away from trees, charge phones and stay off the roads if you can."),
+    "severe-weather": ("Bureau: severe weather warning",
+                       "Secure anything loose outside, park away from trees and charge phones in case the power goes."),
+    "flood": ("Bureau: flood warning", "Never drive through floodwater. Move cars and valuables to higher ground if you are near the water."),
+}
+
+
+def bom_kind(title):
+    """The kind of a Bureau warning, if it is one that reaches phones; None otherwise."""
+    t = title.lower()
+    if re.search(r"^cancel|sheep graziers|marine|surf|coastal waters|fire weather|frost|road weather|anonymous locale", t):
+        return None
+    if "heatwave" in t or "extreme heat" in t:
+        return "heatwave-extreme" if re.search(r"\bextreme (heatwave|heat)\b", t) else None
+    if "thunderstorm" in t:
+        return "thunderstorm-very-dangerous" if "very dangerous" in t else "thunderstorm"
+    if "severe weather" in t:
+        return "severe-weather-destructive" if "destructive" in t else "severe-weather"
+    if re.search(r"\b(major|moderate|flash) flood", t):
+        return "flood"
+    if re.search(r"destructive winds", t):
+        return "severe-weather-destructive"
+    return None
+
+
+BOM_TOLD_HOURS = 24  # a kind of warning is told once while it keeps showing, and again only after a day without it
+
+
 def bom_alerts(loc, state, now, first_run):
-    """Severe Bureau warnings for our forecast districts (or statewide ones). Warnings that name only other
-    districts - the far north, the west coast - are left on the board."""
+    """Extreme Bureau warnings and severe storms for our forecast districts. Each kind is told once per event: while a
+    warning keeps being re-issued it is not sent again. Only an extreme heatwave counts statewide; every other kind must
+    name our districts (or name no other region, as river flood warnings do)."""
     a = Alerts(state, now, first_run)
-    mine = re.compile("|".join(re.escape(d) for d in HC["bom_districts"]), re.I)
+    ours = [d for d in HC["bom_districts"] if d.lower() != "south australia"]
+    mine = re.compile("|".join(re.escape(d) for d in ours), re.I)
     other = re.compile(r"forecast districts?|coastal waters|\bwaters\b|Gulf|Peninsula|Pastoral|Coast\b|Island|Riverland|"
-                       r"Murraylands|Mid North|Flinders|South East", re.I)
+                       r"Murraylands|Mid North|Flinders|South East|South Australia", re.I)
+    told = state.setdefault("bom_told", {})
+    present = {}
     for w in (loc or {}).get("bom") or []:
         title = w.get("title") or ""
-        if not w.get("severe") or re.search(r"^cancellation|sheep graziers|marine|surf", title, re.I):
+        kind = bom_kind(title)
+        if not kind or kind in present:
             continue
-        if not mine.search(title) and other.search(title):
+        if kind != "heatwave-extreme" and not mine.search(title) and other.search(title):
             continue
-        key = "bom-" + "".join(ch for ch in title.lower() if ch.isalnum())[:60]
-        a.add(key, 18, "Bureau warning for our area", f"{title}. Check bom.gov.au/sa/warnings for the detail and timing, "
-              "and secure anything loose outside.", 4, "cloud_with_lightning")
+        present[kind] = title
+    for kind, title in present.items():
+        last = told.get(kind)
+        told[kind] = iso(now)
+        if last and now - _ts(last) < timedelta(hours=BOM_TOLD_HOURS):
+            continue
+        head, todo = BOM_KINDS[kind]
+        a.add(f"bom-{kind}-{now.astimezone(ADL):%Y%m%d}", 12, head,
+              f"{title}. {todo} Details: bom.gov.au/sa/warnings", 4, "cloud_with_lightning")
+    for k in [k for k, v in told.items() if now - _ts(v) > timedelta(days=7)]:
+        told.pop(k)
     return a.out
 
 

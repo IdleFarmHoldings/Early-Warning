@@ -534,11 +534,22 @@ def local_alerts(loc, state, now, first_run):
             "If you're nearby, check the Alert SA app and watch for smoke.",
             3 if re.search(localsa.VEGETATION, (i.get("event") or "") + " " + (i.get("headline") or ""), re.I) else 4,
             "fire_engine", where.get(i.get("id")) or where.get(i.get("headline")), reactive=True)
-    for d, r in (sm.get("worst_fire_danger") or {}).items():
-        if r in CONFIG["local"]["fdr_alert"]:
-            add(f"fdr-{d}-{day}-{r}", 20, f"{r} fire danger: {d}",
-                f"{r} fire danger rating for {d}. Review your bushfire plan, avoid high-risk areas and keep "
-                "phones charged. Check cfs.sa.gov.au for total fire bans.", 4, "fire")
+    # Fire days: one note on the morning of a total fire ban or Catastrophic day in our districts (user's choice,
+    # 1 Jan 2027). Extreme ratings without a ban stay on the page: in December 2026 each Extreme day brought 3-5 notes.
+    bans, cat = home.fire_day(sm.get("fire_days"), 0)
+    if bans or cat:
+        local_day = now.astimezone(home.ADL).strftime("%Y-%m-%d")
+        rating = {d: (v.get("ratings") or ["?"])[0] for d, v in (sm.get("fire_days") or {}).items()}
+        places = ", ".join(f"{d} ({rating.get(d)})" for d in (cat or bans))
+        if cat:
+            cd.setdefault(f"fdr-{local_day}-ban", iso(now))  # a ban on the same day is not told separately
+            add(f"fdr-{local_day}-cat", 20, "Catastrophic fire danger today",
+                f"Catastrophic fire danger today: {places}. Leaving early is the safest plan: if you are in a bushfire "
+                "risk area, go today before any fire starts. Keep phones charged and the Alert SA app on.", 4, "fire")
+        else:
+            add(f"fdr-{local_day}-ban", 20, "Total fire ban today",
+                f"Total fire ban today: {places}. No fires outdoors, and no tools that spark. Keep phones charged, follow "
+                "your bushfire plan and check alert.sa.gov.au if you see smoke.", 4, "fire")
     if sm.get("possible_blackout"):
         add(f"blackout-{now:%Y%m%d%H}", 3, "UNCONFIRMED: possible large power outage in SA",
             f"SA electricity demand fell {sm.get('grid_demand_fall_pct')}% in under an hour to {sm.get('grid_demand_mw')} MW "
@@ -760,7 +771,8 @@ def main():
     except Exception as e:  # noqa: BLE001
         health["outlook"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
     try:
-        alerts += sa_only(home.outlook_alerts(outlook, state, now, first_run))
+        alerts += sa_only(home.outlook_alerts(outlook, state, now, first_run,
+                                                ((loc or {}).get("summary") or {}).get("fire_days")))
         alerts += sa_only(home.bom_alerts(loc, state, now, first_run))
         fa, fuel = home.fuel_alerts(series + [row], (results.get("news_watch") or {}).get("watch"), state, now, first_run)
         alerts += [dict(a, sa_only=True) if a.get("key") == "fuel-price" else a for a in fa]  # Adelaide pump prices

@@ -199,7 +199,7 @@ def parse_fdr(raw, districts):
                 ratings.append(vals["fire_danger"])
             bans.append(vals.get("fire_ban", "").lower() == "true")
         out[name] = {"ratings": ratings, "fire_ban": any(bans), "fire_ban_today": bool(bans and bans[0]),
-                     "text": " / ".join(ratings)}
+                     "bans": bans, "text": " / ".join(ratings)}
     if out:
         return out
     for el in root.iter():
@@ -215,7 +215,8 @@ def parse_fdr(raw, districts):
                     not re.search(r"no total fire ban|fire ban.*(no|false)", joined, re.I)
                 cur = out.get(d)
                 if cur is None or len(ratings) > len(cur["ratings"]):  # keep the element with the most ratings
-                    out[d] = {"ratings": ratings[:4], "fire_ban": ban, "text": joined[:200]}
+                    # This layout does not say which day a ban is for: treat it as today's.
+                    out[d] = {"ratings": ratings[:4], "fire_ban": ban, "bans": [ban], "text": joined[:200]}
     return out
 
 
@@ -867,6 +868,7 @@ def fetch_local(state):
         + [f"{i['type']} {i['where']}" for i in inc if i["level"] == "Watch and Act"],
         "worst_fire_danger": {d: worst(v["ratings"]) for d, v in fd.items()},
         "fire_ban_districts": [d for d, v in fd.items() if v["fire_ban"]],
+        "fire_days": {d: {"ratings": v["ratings"][:2], "bans": v.get("bans") or []} for d, v in fd.items()},
         "bom_severe": [b["title"] for b in (out.get("bom") or []) if b["severe"]],
         "grid_lor_level": (out.get("grid") or {}).get("sa_max_level", 0),
         "grid_lor_actual": (out.get("grid") or {}).get("sa_actual", False),

@@ -19,27 +19,69 @@ def test_outlook_parsers_and_day_before_alerts():
     air = home.parse_air({"current": {"pm2_5": 12.3, "us_aqi": 40}, "hourly": {"pm2_5": [10, None, 64.2]}})
     assert air == {"pm25": 12, "aqi": 40, "peak_pm25_48h": 64} and home.air_word(12) == "Good" and home.air_word(120) == "Very poor"
     state = {}
-    out = home.outlook_alerts({"days": days, "air": air}, state, EVENING, False)
-    assert [a["title"] for a in out] == ["Tomorrow: hot and windy"] and out[0]["priority"] == 4 and "41 C" in out[0]["message"]
-    assert home.outlook_alerts({"days": days, "air": air}, state, EVENING + timedelta(hours=1), False) == []  # once
-    # morning: no day-before note yet; hot but calm -> heat note; smoke now -> smoke note
-    assert home.outlook_alerts({"days": days}, {}, EVENING - timedelta(hours=9), False) == []
+    # An ordinary hot and windy day is no longer pushed (user's choice, 1 Jan 2027): only a fire ban or Catastrophic day
+    assert home.outlook_alerts({"days": days, "air": air}, state, EVENING, False) == []
+    ban = {"Mount Lofty Ranges": {"ratings": ["High", "Extreme"], "bans": [False, True]}}
+    out = home.outlook_alerts({"days": days, "air": air}, state, EVENING, False, ban)
+    assert [a["title"] for a in out] == ["Tomorrow: total fire ban"] and out[0]["priority"] == 4
+    assert "41 C" in out[0]["message"] and "Mount Lofty Ranges" in out[0]["message"]
+    assert home.outlook_alerts({"days": days, "air": air}, state, EVENING + timedelta(hours=1), False, ban) == []  # once
+    cat = {"Mount Lofty Ranges": {"ratings": ["High", "Catastrophic"], "bans": [False, True]}}
+    out = home.outlook_alerts({"days": days}, {}, EVENING, False, cat)
+    assert out[0]["title"] == "Tomorrow: Catastrophic fire danger" and "and a total fire ban" in out[0]["message"]
+    # Extreme without a ban: nothing. Morning: no day-before note yet
+    ext = {"Mount Lofty Ranges": {"ratings": ["High", "Extreme"], "bans": [False, False]}}
+    assert home.outlook_alerts({"days": days}, {}, EVENING, False, ext) == []
+    assert home.outlook_alerts({"days": days}, {}, EVENING - timedelta(hours=9), False, ban) == []
+    # 41 C is hot but not extreme; 43 C is. Smoke now -> smoke note
     calm = [dict(days[0]), {**days[1], "gust": 25}]
-    out = home.outlook_alerts({"days": calm, "air": {"pm25": 130}}, {}, EVENING, False)
-    assert [a["title"] for a in out] == ["Tomorrow: very hot (41 C)", "Smoke in the air near home (very poor)"]
+    assert home.outlook_alerts({"days": calm}, {}, EVENING, False) == []
+    hot = [dict(days[0]), {**days[1], "tmax": 43, "gust": 25}]
+    out = home.outlook_alerts({"days": hot, "air": {"pm25": 130}}, {}, EVENING, False)
+    assert [a["title"] for a in out] == ["Tomorrow: extreme heat (43 C)", "Smoke in the air near home (very poor)"]
     assert all(len(a["message"]) < 390 for a in out)
 
 
-def test_bureau_warnings_only_for_our_area():
-    loc = {"bom": [{"title": "Severe Thunderstorm Warning for North West Pastoral forecast district", "severe": True},
-                   {"title": "Strong Wind Warning for coastal waters between WA-SA Border and Fowlers Bay", "severe": False},
-                   {"title": "Cancellation of Severe Weather Warning for Mount Lofty Ranges", "severe": True},
-                   {"title": "Severe Weather Warning for damaging winds for Mount Lofty Ranges and Mid North forecast districts", "severe": True},
-                   {"title": "Heatwave Warning for South Australia", "severe": True}]}
+# Titles as the Bureau sent them in December 2026
+DEC = ["Severe heatwave warning for South Australia",
+       "Extreme Fire Weather Warning for West Coast, Eastern Eyre Peninsula, Mid North, Mount Lofty Ranges, Yorke Peninsula and Upper South East fire districts for 19 December",
+       "Severe Thunderstorm Warning for Adelaide, Onkaparinga, Yankalilla, Victor Harbour and Western Alexandrina",
+       "Severe Thunderstorm Warning for North West Pastoral, North East Pastoral, Eastern Eyre Peninsula, Flinders, Mid North, Yorke Peninsula, Mount Lofty Ranges, Riverland",
+       "Severe Thunderstorm Warning for South Australia Anonymous Locale 1",
+       "Severe Weather Warning for Mid North, Mount Lofty Ranges, Riverland, Murraylands, Upper South East and Lower South East forecast districts"]
+
+
+def test_bureau_warnings_only_extreme_or_storms_for_our_area():
+    assert [home.bom_kind(t) for t in DEC] == [None, None, "thunderstorm", "thunderstorm", None, "severe-weather"]
+    assert home.bom_kind("Extreme heatwave warning for South Australia") == "heatwave-extreme"
+    assert home.bom_kind("Severe Thunderstorm Warning for very dangerous thunderstorms for Adelaide") == "thunderstorm-very-dangerous"
+    assert home.bom_kind("Minor Flood Warning for the River Torrens") is None
+    assert home.bom_kind("Major Flood Warning for the Onkaparinga River") == "flood"
+    loc = {"bom": [{"title": t} for t in DEC + [
+        "Severe Thunderstorm Warning for North West Pastoral forecast district",
+        "Strong Wind Warning for coastal waters between WA-SA Border and Fowlers Bay",
+        "Cancellation of Severe Weather Warning for Mount Lofty Ranges",
+        "Extreme heatwave warning for South Australia"]]}
     state = {}
     out = home.bom_alerts(loc, state, EVENING, False)
-    assert len(out) == 2 and "Mount Lofty Ranges" in out[0]["message"] and "Heatwave" in out[1]["message"]
-    assert home.bom_alerts(loc, state, EVENING + timedelta(hours=2), False) == []
+    assert [a["title"] for a in out] == ["Bureau: severe thunderstorm warning", "Bureau: severe weather warning",
+                                         "Bureau: extreme heatwave warning"]
+    assert "Adelaide" in out[0]["message"] and "bom.gov.au" in out[0]["message"]
+    # Re-issued every few hours for days: told once per event
+    for h in range(3, 24 * 6, 3):
+        assert home.bom_alerts(loc, state, EVENING + timedelta(hours=h), False) == []
+    # Gone for over a day, then back: a new event
+    t = EVENING + timedelta(days=6)
+    assert home.bom_alerts({"bom": []}, state, t, False) == []
+    again = home.bom_alerts(loc, state, t + timedelta(hours=25), False)
+    assert len(again) == 3
+    # An upgrade to very dangerous is new
+    up = {"bom": loc["bom"] + [{"title": "Severe Thunderstorm Warning for very dangerous thunderstorms for Adelaide"}]}
+    assert [a["title"] for a in home.bom_alerts(up, state, t + timedelta(hours=26), False)] == ["Bureau: very dangerous thunderstorm"]
+    # A severe heatwave warning re-issued every day for a month (December 2026) never reaches phones
+    st = {}
+    assert all(home.bom_alerts({"bom": [{"title": DEC[0]}]}, st, EVENING + timedelta(hours=h), False) == []
+               for h in range(0, 24 * 30, 6))
 
 
 def test_fuel_price_pressure_and_shortage_reports():

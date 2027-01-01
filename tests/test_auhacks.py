@@ -146,3 +146,34 @@ def test_parse_items_keeps_the_summary():
            b'&lt;/p&gt;</description></item></channel></rss>')
     it = auhacks.parse_items(raw)[0]
     assert it["title"] == "Bunnings breach" and "Australian hardware chain" in it["desc"]
+
+
+def test_december_misses_are_australian_without_saying_so():
+    # Dec 2026: these hacks were in the news but never reached phones. The headlines don't say "Australia",
+    # and only the triage's few big brands used to count as Australian.
+    for head, name in [("David Jones reports cyber incident affecting customer information", "David Jones"),
+                       ("Monash IVF reports material data breach, halts shares", "Monash IVF"),
+                       ("Dan Murphy's says some member account details were accessed", "Dan Murphy"),
+                       ("Maggie Beer warns customers after supplier data breach", "Maggie Beer")]:
+        assert auhacks.company(head) == name and auhacks._is_au(head), head
+    # Names also used abroad still need Australia in the story
+    assert not auhacks._is_au("Vodafone says hackers reached customers' bank details")
+    assert not auhacks._is_au("Target data breach hits millions of shoppers")
+    out, _ = auhacks.assess({}, news(breach_au=[item("David Jones confirms cyber incident, customer data accessed - ABC News")]),
+                            {}, NOW, False)
+    assert [a["title"] for a in out] == ["Hack at David Jones (Australia)"]
+
+
+def test_household_names_do_not_count_toward_the_cap():
+    # 11 Dec 2026: three notes by 11 am (two of them junk) used up the day, so David Jones never reached phones.
+    shops = ["Total Tools", "Pet Circle", "Adore Beauty"]
+    n = news(breach_au=[item(f"{s} confirms Australian customer data stolen in cyber attack - ABC News", hours_ago=5)
+                        for s in shops]
+             + [item("David Jones confirms cyber incident, customer data accessed - ABC News", hours_ago=1),
+                item("Koala Furniture confirms Australian customer data stolen in cyber attack - ABC News", hours_ago=1)])
+    state = {}
+    out, board = auhacks.assess({}, n, state, NOW, False)
+    assert [a["title"] for a in out] == ["Hack at Total Tools (Australia)", "Hack at Pet Circle (Australia)",
+                                         "Hack at Adore Beauty (Australia)", "Hack at David Jones (Australia)"]
+    assert state["au_hacks_day"].endswith("|3")  # Koala Furniture waits on the board
+    assert auhacks.household("David Jones") and auhacks.household("Dan Murphy") and not auhacks.household("Koala Furniture")

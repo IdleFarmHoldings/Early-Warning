@@ -528,14 +528,15 @@ def test_foresight_and_local_scenario():
            "chokepoints": {"Strait of Hormuz": st},
            "pmarkets": [{"topic": "mideast", "question": "US strikes Iran by Dec 31?", "yes_pct": 45, "change_24h": 18}],
            "local": {"emergency_warnings": [], "watch_and_act": [], "worst_fire_danger": {"Adelaide Metropolitan": "Extreme"},
-                     "fire_ban_districts": ["Adelaide Metropolitan"], "bom_severe": ["Heatwave warning for SA"], "grid_lor_level": 2}}
+                     "fire_ban_districts": ["Adelaide Metropolitan"], "bom_severe": ["Heatwave warning for SA"], "grid_lor_level": 2,
+                         "fire_days": {"Adelaide Metropolitan": {"ratings": ["Extreme", "High"], "bans": [True, False]}}}}
     sc = {s["key"]: s for s in precursors.score_scenarios(ctx, {})}
     assert {"hormuz", "pm"} <= {i["id"] for i in sc["mideast"]["lit"]}
     assert {i["id"] for i in sc["local"]["lit"]} == {"fdr", "tfb", "bom", "grid"} and sc["local"]["band"] == "High"
     state = {}
     loc = {"summary": {**ctx["local"], "grid_lor_actual": True, "emergency_warnings": ["Emergency Warning - Bushfire at Cudlee Creek"]}}
     al = run.local_alerts(loc, state, now, first_run=False)
-    assert {a["title"] for a in al} == {"CFS Emergency Warning", "Extreme fire danger: Adelaide Metropolitan", "Power supply tight in SA (Actual LOR2)"}
+    assert {a["title"] for a in al} == {"CFS Emergency Warning", "Total fire ban today", "Power supply tight in SA (Actual LOR2)"}
     assert run.local_alerts(loc, state, now, first_run=False) == []  # no repeats
 
 
@@ -1047,3 +1048,24 @@ def test_cfs_alerts_carry_a_map():
     # emergency repeats keep the map
     reps = home.nag_files([{**out["CFS Emergency Warning"], "channels": ["proactive"]}], now)
     assert reps and all(p["map"] == {"lat": -34.83, "lon": 138.82} for _, p in reps)
+
+
+def test_fire_day_notes_only_for_bans_and_catastrophic():
+    # User's choice, 1 Jan 2027: an Extreme rating alone is no longer pushed; a total fire ban or Catastrophic day is,
+    # once on the day.
+    import run
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 21, 21, 0, tzinfo=timezone.utc)  # 7:30 am in Adelaide
+    ext = {"summary": {"fire_days": {"Mount Lofty Ranges": {"ratings": ["Extreme", "High"], "bans": [False, False]}}}}
+    assert run.local_alerts(ext, {}, now, first_run=False) == []
+    ban = {"summary": {"fire_days": {"Mount Lofty Ranges": {"ratings": ["Extreme", "High"], "bans": [True, False]},
+                                     "Adelaide Metropolitan": {"ratings": ["Extreme", "High"], "bans": [True, False]}}}}
+    state = {}
+    out = run.local_alerts(ban, state, now, first_run=False)
+    assert [a["title"] for a in out] == ["Total fire ban today"] and "Mount Lofty Ranges (Extreme)" in out[0]["message"]
+    assert run.local_alerts(ban, state, now + timedelta(hours=3), first_run=False) == []
+    cat = {"summary": {"fire_days": {"Mount Lofty Ranges": {"ratings": ["Catastrophic", "High"], "bans": [True, False]}}}}
+    state = {}
+    out = run.local_alerts(cat, state, now, first_run=False)
+    assert [a["title"] for a in out] == ["Catastrophic fire danger today"]
+    assert run.local_alerts(ban, state, now + timedelta(hours=1), first_run=False) == []  # not told twice that day

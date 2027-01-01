@@ -59,7 +59,10 @@ OLD = re.compile(r"\b(years? ago|last year|anniversary|in 20(1\d|2[0-5])|class a
 
 # ---------- 1. Hacks at companies the family uses; scams ----------
 HACK = re.compile(r"\b(data breach|breach(ed)?|hack(ed|ers?)?|cyber ?attack|cyber(security)? incidents?|cyber security incidents?|ransomware|"
-                  r"customer (data|details|information) (stolen|exposed|leaked|accessed)|stolen data|leaked)\b", re.I)
+                  r"customer (data|details|information) (stolen|exposed|leaked|accessed)|stolen data|leaked|"
+                  # "Dan Murphy's says some member account details were accessed" (3 Dec 2026, missed)
+                  r"(member|customer|user)s?['’]? accounts?( details)? (were |was |have been )?(accessed|compromised|breached)|"
+                  r"account details (were |have been )?(accessed|compromised)|credential[- ]stuffing)\b", re.I)
 
 
 def breach_alerts(news, services, state, now, first_run):
