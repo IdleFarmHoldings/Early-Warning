@@ -5,14 +5,15 @@
     "Extreme Fire Weather Warning for Watheroo, Swan Inland North and Swan Inland South fire districts for 02 January"
   ],
   "errors": {
-    "fuel": "URLError: <urlopen error timed out>"
+    "fuel": "URLError: <urlopen error timed out>",
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -27,7 +28,7 @@
     }
   },
   "fuel": null,
-  "generated_at": "2027-01-01T23:35:00Z",
+  "generated_at": "2027-01-01T23:50:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [],
@@ -36,30 +37,20 @@
     "roads": [],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2027-01-02",
-      "gust": 35,
-      "rain": 0,
-      "tmax": 39,
-      "tmin": 22
-    },
-    {
-      "date": "2027-01-03",
-      "gust": 43,
-      "rain": 0,
-      "tmax": 41,
-      "tmin": 25
-    },
-    {
-      "date": "2027-01-04",
-      "gust": 44,
-      "rain": 0,
-      "tmax": 43,
-      "tmin": 26
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2027-01-01T23:50:00Z",
+      "confirmed": false,
+      "id": "20270101T2354-net-Iran",
+      "message": "About 87% of Iran's internet has dropped off in the last hour. Governments often cut access during unrest or military operations. Watching for the cause.",
+      "priority": 4,
+      "sent_at": "2027-01-01T23:50:00Z",
+      "tags": [
+        "globe_with_meridians"
+      ],
+      "title": "Internet blackout: Iran"
+    },
     {
       "at": "2027-01-01T23:35:00Z",
       "confirmed": true,
@@ -355,22 +346,10 @@
         "cloud_with_lightning"
       ],
       "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-29T01:46:00Z",
-      "confirmed": true,
-      "id": "20261229T0153-inc-supermarkets-food",
-      "message": "IGA store's cheeky swipe at Woolworths after cyber attack: 'Refreshing'. 3 reports from 3 outlets. Be wary of emails or texts about it, and keep some cash handy in case payments are affected. Check the board.",
-      "priority": 4,
-      "sent_at": "2026-12-29T01:46:00Z",
-      "tags": [
-        "warning"
-      ],
-      "title": "Supermarkets & food: cyber attack in Australia"
     }
   ],
   "warnings_near": [],
-  "warnings_state": 18,
+  "warnings_state": 16,
   "worst_fire_danger": {
     "North Goldfields": "High",
     "South Goldfields": "High"
