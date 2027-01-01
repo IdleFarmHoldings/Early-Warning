@@ -9,9 +9,9 @@
   ],
   "aircraft_flags": {
     "gps_gulf": {
-      "median": 5.5,
+      "median": 5.0,
       "status": "ANOMALY",
-      "value": 46
+      "value": 50
     }
   },
   "analyst": {
@@ -40,7 +40,7 @@
       "confirmed": true,
       "first_seen": "2026-12-31T07:57:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T13:39:00Z",
+      "last_seen": "2027-01-01T13:43:00Z",
       "name": "Alliance Aviation",
       "title": "Alliance Aviation (ASX:AQZ) Reshapes Its Fleet While Probing a Cyber Incident"
     },
@@ -48,15 +48,23 @@
       "confirmed": true,
       "first_seen": "2027-01-01T09:16:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T13:39:00Z",
+      "last_seen": "2027-01-01T13:43:00Z",
       "name": "Australia’s Woolworths",
       "title": "Australia’s Woolworths reveals massive sales hit after cyberattack"
     },
     {
       "confirmed": true,
+      "first_seen": "2027-01-01T10:56:00Z",
+      "kind": "news",
+      "last_seen": "2027-01-01T13:43:00Z",
+      "name": "Chemist Warehouse",
+      "title": "Chemist Warehouse confirms data breach after taking website offline"
+    },
+    {
+      "confirmed": true,
       "first_seen": "2026-12-31T06:39:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T13:39:00Z",
+      "last_seen": "2027-01-01T13:43:00Z",
       "name": "Endeavour Group",
       "title": "Endeavour Group (ASX:EDV): December Board Changes and Third-Party Cyber Incident"
     },
@@ -64,7 +72,7 @@
       "confirmed": false,
       "first_seen": "2026-12-30T23:51:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T13:39:00Z",
+      "last_seen": "2027-01-01T13:43:00Z",
       "name": "Equifax Australia",
       "title": "Equifax Australia data breach linked to attempted A$1,000 loan fraud"
     },
@@ -72,33 +80,25 @@
       "confirmed": true,
       "first_seen": "2026-12-30T07:04:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T13:39:00Z",
+      "last_seen": "2027-01-01T13:43:00Z",
       "name": "Peninsula Energy",
       "title": "Peninsula Energy (ASX:PEN) Recommissions Lance After a Cyber Incident"
-    },
-    {
-      "confirmed": false,
-      "first_seen": "2027-01-01T10:56:00Z",
-      "kind": "news",
-      "last_seen": "2027-01-01T13:39:00Z",
-      "name": "Woolworths Posts",
-      "title": "Woolworths Posts $1 billion in Cyber Attack Loss"
-    },
-    {
-      "confirmed": true,
-      "first_seen": "2027-01-01T10:56:00Z",
-      "kind": "news",
-      "last_seen": "2027-01-01T13:23:00Z",
-      "name": "Chemist Warehouse",
-      "title": "Chemist Warehouse confirms data breach after taking website offline"
     },
     {
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T13:23:00Z",
+      "last_seen": "2027-01-01T13:43:00Z",
       "name": "Woolworths",
       "title": "Woolworths reveals staggering $1 billion revenue loss following cyberattack"
+    },
+    {
+      "confirmed": false,
+      "first_seen": "2027-01-01T10:56:00Z",
+      "kind": "news",
+      "last_seen": "2027-01-01T13:43:00Z",
+      "name": "Woolworths Posts",
+      "title": "Woolworths Posts $1 billion in Cyber Attack Loss"
     },
     {
       "confirmed": false,
@@ -370,8 +370,8 @@
         "phones and internet"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -481,17 +481,16 @@
     }
   ],
   "failed_sources": {
-    "gdacs": "URLError: <urlopen error timed out>",
     "maritime": "gaierror: [Errno -5] No address associated with hostname"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2027-01-01T13:39:00Z",
+  "generated_at": "2027-01-01T13:43:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 27,
-    "Black Sea": 38,
-    "Israel & Eastern Mediterranean": 2,
+    "Baltic / Kaliningrad": 25,
+    "Black Sea": 27,
+    "Israel & Eastern Mediterranean": 0,
     "Korea": 0,
-    "Persian Gulf": 46,
+    "Persian Gulf": 50,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -686,7 +685,7 @@
         ]
       }
     ],
-    "until": "2027-01-08T13:39:00Z"
+    "until": "2027-01-08T13:43:00Z"
   },
   "incidents": [
     {
@@ -764,6 +763,16 @@
     },
     {
       "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "BOV ATMs operating normally again after digital banking disruption"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Banking & payments"
+    },
+    {
+      "attack_reported": false,
       "confirmed": true,
       "headlines": [
         "Claude is back up: Anthropic confirms outage over after 9 hours and 45 minutes"
@@ -794,9 +803,9 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 2.0,
+    "China": 1.4,
     "Iran": 0.0,
-    "Israel": 0.3,
+    "Israel": 1.0,
     "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
@@ -829,8 +838,8 @@
       "pump_cents": -3,
       "week_ago_aud": 136.1
     },
-    "grid_demand_fall_pct": -0.0,
-    "grid_demand_mw": 1251,
+    "grid_demand_fall_pct": 0.5,
+    "grid_demand_mw": 1245,
     "grid_demand_usual_mw": 1338,
     "grid_lor_level": 0,
     "nearby_incidents": [
@@ -877,11 +886,7 @@
     },
     "possible_blackout": false,
     "power_news": [],
-    "road_hazards": [
-      "BARATTA ROAD, None: RD_CLOSURE",
-      "EASTERN ROAD, None: RD_CLOSURE",
-      "MORGAN VALE ROAD, None: RD_CLOSURE"
-    ],
+    "road_hazards": [],
     "rooftop_pv_mw": 0,
     "sawater_news": [],
     "watch_and_act": []
@@ -935,15 +940,30 @@
       "10 Diseases Australians Should Watch in 2027: Measles, Diphtheria, Bird Flu and the Return of Old Killers - International Business Times Australia",
       "Winchester-area petting zoo loses hundreds of birds to avian flu - CBC"
     ],
+    "aviation_halt": [
+      "Flights grounded throughout Midwest after temporary outage at Minnesota air traffic control facility: FAA - ABC News - Breaking News, Latest News and Videos",
+      "American Airlines flights resume after brief IT outage led to nationwide ground stop - ABC News - Breaking News, Latest News and Videos",
+      "FAA halts router installation following nationwide ground stop, root cause of issue unknown - ABC7 Los Angeles"
+    ],
+    "bank_outage": [
+      "Today's news - Michael West Media",
+      "Commonwealth Bank warning after tradie sent $100,000 property payment to scammer - Yahoo Finance Australia",
+      "The era of paper and polymer could be back in 2027 - The Australian"
+    ],
     "blood": [
       "Maha deputy CM Shinde rings in New Year with midnight blood donation in Thane - Rediff.com",
-      "Why Are Tunnels Becoming Increasingly Important in the Ukraine War? - The Business Standard",
-      "Letters, Gold Bracelets Drop Into Red Kettles - SBS 뉴스"
+      "Letters, Gold Bracelets Drop Into Red Kettles - SBS 뉴스",
+      "Why Are Tunnels Becoming Increasingly Important in the Ukraine War? - The Business Standard"
     ],
     "breach_asx": [
       "Marks & Spencer hack delivers Woolworths a harsh reality check - AFR",
       "Endeavour Group (ASX:EDV): December Board Changes and Third-Party Cyber Incident - Kalkine",
       "ASX Announcement 16 December 2026: Woolworths Group provides further update on criminal cyber incidents - Woolworths Group"
+    ],
+    "breach_au": [
+      "GA CONNECT: cyber incident updates - GOLF.com.au",
+      "Australian share traders alerted over data breach - Australian Conveyancer",
+      "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website - The Guardian"
     ],
     "breach_nz": [
       "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website - The Guardian",
@@ -958,6 +978,11 @@
     "cables": [
       "Putin’s shadow war is already here – and Article 5 is next - TVP World",
       "Monpura Set to Join National Power Grid Through Submarine Cable Link - The Daily Inqilab"
+    ],
+    "chem": [
+      "Lessons for Modernising the Chemical Weapons Regime from CSP-31 - Centre for Strategic and Contemporary Research",
+      "The Limits of the Gulf Position on Allegations That Iran Possesses Chemical Weapons: An Analysis - اسلام تايمز",
+      "Iran’s Tasnim Blames Israel for Car Bomb That Killed Reported Chemical Weapons Chief - The Defense Post"
     ],
     "cloud": [
       "Claude is back up: Anthropic confirms outage over after 9 hours and 45 minutes - PC Guide",
@@ -1015,8 +1040,7 @@
     ],
     "fuel_au": [
       "Global Missile Shortage Is Forcing Australia to Speed Up Localization of 500-km PrSM Ballistic Missiles - Defense Express",
-      "Donor funding expected to cushion price hikes - FBC News",
-      "John Howard’s downfall recalled by veteran political journalist Dennis Shanahan - The Australian"
+      "India’s energy supply fully secure, no need for national energy emergencies: Govt - DD News"
     ],
     "gulf_strikes": [
       "Saudi Arabia briefly issues warning for Riyadh amid Houthi threat to strike commercial tower - Anadolu Ajansı",
@@ -1061,6 +1085,11 @@
       "Putin’s Arctic Plans Under Threat As Tankers Pile Up - Newsweek",
       "Chernobyl Hit by Power Outage as Nuclear Watchdog Sounds Alarm - Newsweek",
       "Prince William 'will have mixed emotions' about Prince Harry's reunion plans - NewsBreak: Local News & Alerts"
+    ],
+    "sahealth": [
+      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
+      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
+      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
       "Severe storms usher in the New Year with widespread damage across Northern NSW - Weather Zone",
@@ -1424,19 +1453,9 @@
   "scenarios": [
     {
       "band": "Low",
-      "convergence": "Only one kind of sign is showing (roads). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: cfs emergency warning in sa, sudden fall in sa electricity demand (possible large blackout) and extreme or catastrophic fire danger near adelaide.",
-      "domains": [
-        "Roads"
-      ],
       "key": "local",
-      "lit": [
-        {
-          "detail": "BARATTA ROAD: RD_CLOSURE; MORGAN VALE ROAD: RD_CLOSURE",
-          "name": "Fire, flood or storm road closures in SA"
-        }
-      ],
-      "score": 10,
-      "trend": "steady"
+      "score": 0,
+      "trend": "down"
     },
     {
       "band": "Guarded",
@@ -1448,7 +1467,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 46 vs usual 5.5",
+          "detail": "gps_gulf 50 vs usual 5.0",
           "name": "GPS jamming spike (Gulf / Israel)"
         },
         {
@@ -1501,8 +1520,9 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (health). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and pandemic-response stocks outperforming (5 days).",
+      "convergence": "Two different kinds of sign are showing together (chemical weapons and health). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: unknown illness / pneumonia cluster reported, countries restricting medical supply exports and",
       "domains": [
+        "Chemical weapons",
         "Health"
       ],
       "key": "bio",
@@ -1510,10 +1530,14 @@
         {
           "detail": "Middle East respiratory syndrome (MERS) - China",
           "name": "WHO outbreak report with a high-concern pathogen (last 14 days)"
+        },
+        {
+          "detail": "Iran’s Tasnim Blames Israel for Car Bomb That Killed Reported Chemical Weapons Chief",
+          "name": "Chemical / nerve-agent attack or mass poisoning reported"
         }
       ],
-      "score": 15,
-      "trend": "down"
+      "score": 30,
+      "trend": "up"
     },
     {
       "band": "Elevated",
@@ -1560,7 +1584,7 @@
         }
       ],
       "score": 15,
-      "trend": "down"
+      "trend": "steady"
     }
   ],
   "sectors_relative_5d": {
@@ -1576,7 +1600,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2027-01-01 13:40:00"
+    "stamp": "2027-01-01 13:43:00"
   },
   "status_pages": [
     {
@@ -1590,11 +1614,11 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.6,
     "Optus": 0.0,
     "TPG": 0.0,
-    "Telstra": 0.0,
-    "Vodafone": 9.1
+    "Telstra": 0.6,
+    "Vodafone": 0.0
   },
   "us_departure_orders": [
     "Belarus"
@@ -1633,9 +1657,9 @@
     {
       "active": true,
       "first_seen": "2027-01-01T00:27:00Z",
-      "last_seen": "2027-01-01T13:39:00Z",
+      "last_seen": "2027-01-01T13:43:00Z",
       "region": "the Middle East",
-      "text": "GPS jamming over Persian Gulf: 46% of 37 aircraft affected for 45+ min (usual ~5.5%)",
+      "text": "GPS jamming over Persian Gulf: 50% of 38 aircraft affected for 45+ min (usual ~5.0%)",
       "what": "GPS jamming"
     }
   ],
