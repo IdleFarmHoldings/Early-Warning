@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:37:00Z",
+  "generated_at": "2027-01-01T07:52:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -104,7 +104,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 44 vs usual 6.5",
+          "detail": "gps_gulf 41 vs usual 6",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
@@ -380,10 +380,9 @@
     },
     {
       "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (mobilisation and state signalling). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
       "domains": [
-        "Mobilisation",
-        "State signalling"
+        "Mobilisation"
       ],
       "key": "russia",
       "lit": [
@@ -394,20 +393,12 @@
           "name": "Mobilisation / reservist reports (Russia / NATO)",
           "short": "Mobilisation / reservist reports",
           "weight": 15
-        },
-        {
-          "detail": "Russia's 'Doomsday Radio' Sent Cryptic Message Hours Before Massive Strike On Ukraine | ZeroHedge",
-          "domain": "State signalling",
-          "id": "signals",
-          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
-          "short": "Russian signalling",
-          "weight": 5
         }
       ],
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
-      "score": 20,
-      "trend": "steady",
+      "score": 15,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -456,6 +447,12 @@
           "id": "blood",
           "name": "Military blood supplies / field hospitals (Russia)",
           "weight": 10
+        },
+        {
+          "domain": "State signalling",
+          "id": "signals",
+          "name": "Russian signalling (Buzzer broadcasts, nuclear drills)",
+          "weight": 5
         },
         {
           "domain": "Markets",
