@@ -5,15 +5,14 @@
     "Extreme Fire Weather Warning for Mid West and Swan Inland South fire districts for 01 January"
   ],
   "errors": {
-    "fuel": "URLError: <urlopen error timed out>",
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    "fuel": "URLError: <urlopen error timed out>"
   },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +27,7 @@
     }
   },
   "fuel": null,
-  "generated_at": "2027-01-01T04:20:00Z",
+  "generated_at": "2027-01-01T04:35:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [],
@@ -43,8 +42,43 @@
       }
     ]
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2027-01-01",
+      "gust": 34,
+      "rain": 0,
+      "tmax": 34,
+      "tmin": 19
+    },
+    {
+      "date": "2027-01-02",
+      "gust": 38,
+      "rain": 0,
+      "tmax": 39,
+      "tmin": 22
+    },
+    {
+      "date": "2027-01-03",
+      "gust": 44,
+      "rain": 0,
+      "tmax": 42,
+      "tmin": 25
+    }
+  ],
   "recent_alerts": [
+    {
+      "at": "2027-01-01T04:35:00Z",
+      "confirmed": true,
+      "id": "20270101T0438-wa-bom-extremeheatwavewarningforwesternaustralia",
+      "message": "Extreme heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
+      "priority": 4,
+      "region": "wa",
+      "sent_at": "2027-01-01T04:35:00Z",
+      "tags": [
+        "cloud_with_lightning"
+      ],
+      "title": "Bureau warning for your area"
+    },
     {
       "at": "2027-01-01T01:02:00Z",
       "confirmed": true,
@@ -338,19 +372,6 @@
       "priority": 4,
       "region": "wa",
       "sent_at": "2026-12-28T04:00:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-28T01:10:00Z",
-      "confirmed": true,
-      "id": "20261228T0115-wa-bom-severeweatherwarningforgoldfieldseuclaandso",
-      "message": "Severe Weather Warning for Goldfields, Eucla and South Interior forecast districts. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-28T01:10:00Z",
       "tags": [
         "cloud_with_lightning"
       ],
