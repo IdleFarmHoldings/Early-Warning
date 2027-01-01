@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T22:46:00Z",
+  "generated_at": "2027-01-01T23:01:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -384,7 +384,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Zelenskyy stated that the Russian army's casualties exceed the pace of mobilization",
+          "detail": "Mobilization Is Not Covering Losses: Russia’s Army Is Shrinking, Zelenskyy Says",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation / reservist reports (Russia / NATO)",
@@ -395,7 +395,7 @@
       "name": "Russia-NATO escalation",
       "sa_impact": "Indirect: energy and market shock, cyber attacks that can spill over to Australian systems, and nuclear-risk rhetoric.",
       "score": 15,
-      "trend": "down",
+      "trend": "steady",
       "unlit": [
         {
           "domain": "Electronic warfare",
@@ -485,15 +485,26 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
-      "domains": [],
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and forecast markets jump on nuclear use.",
+      "domains": [
+        "Mobilisation"
+      ],
       "key": "nuclear",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "Mobilization Is Not Covering Losses: Russia’s Army Is Shrinking, Zelenskyy Says",
+          "domain": "Mobilisation",
+          "id": "mob",
+          "name": "Mobilisation reports (any major power)",
+          "short": "Mobilisation reports",
+          "weight": 15
+        }
+      ],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 0,
-      "trend": "steady",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -532,12 +543,6 @@
           "weight": 10
         },
         {
-          "domain": "Mobilisation",
-          "id": "mob",
-          "name": "Mobilisation reports (any major power)",
-          "weight": 15
-        },
-        {
           "domain": "Prediction markets",
           "id": "pm",
           "name": "Forecast markets jump on nuclear use",
@@ -547,15 +552,26 @@
       "why": "Visible changes to US nuclear command aircraft (E-4B / E-6B), tanker surges, elite flight to remote retreats and market panic are the few public signals that would accompany a nuclear alert."
     },
     {
-      "band": "Low",
-      "convergence": "No warning signs are showing. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
-      "domains": [],
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (cyber). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: phone / internet carrier outage, nationwide flight, power, network or payments halt in australia and gps degradation over sa or nsw.",
+      "domains": [
+        "Cyber"
+      ],
       "key": "ausinfra",
-      "lit": [],
+      "lit": [
+        {
+          "detail": "Moving away from weakened cryptographic algorithms - Cyber.gov.au",
+          "domain": "Cyber",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "short": "New Australian cyber alert",
+          "weight": 15
+        }
+      ],
       "name": "Australian infrastructure disruption",
       "sa_impact": "Direct: loss of phone, internet, EFTPOS and fuel pumps. Cash, fuel and a pre-agreed meeting point matter most in the first 24 hours.",
-      "score": 0,
-      "trend": "down",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Communications",
@@ -574,12 +590,6 @@
           "id": "gps",
           "name": "GPS degradation over SA or NSW",
           "weight": 25
-        },
-        {
-          "domain": "Cyber",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
-          "weight": 15
         },
         {
           "domain": "Mobilisation",
@@ -700,13 +710,22 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (australian incidents). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "band": "Guarded",
+      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
-        "Australian incidents"
+        "Australian incidents",
+        "Official alerts"
       ],
       "key": "cyber",
       "lit": [
+        {
+          "detail": "Moving away from weakened cryptographic algorithms - Cyber.gov.au",
+          "domain": "Official alerts",
+          "id": "acsc",
+          "name": "New Australian cyber alert (ACSC)",
+          "short": "New Australian cyber alert",
+          "weight": 10
+        },
         {
           "detail": "Chemist Warehouse security outage: cyberattack affects customers in Australia and New Zealand",
           "domain": "Australian incidents",
@@ -718,8 +737,8 @@
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 10,
-      "trend": "down",
+      "score": 20,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -749,12 +768,6 @@
           "domain": "Ransomware",
           "id": "ransom",
           "name": "Australian ransomware victims above normal",
-          "weight": 10
-        },
-        {
-          "domain": "Official alerts",
-          "id": "acsc",
-          "name": "New Australian cyber alert (ACSC)",
           "weight": 10
         },
         {
@@ -794,7 +807,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "AI-powered hacking pushes Korea to rethink cyber defenses and prepare for recovery",
+          "detail": "Another US State Has Declared an AI-Powered Cyberattack Emergency",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",
