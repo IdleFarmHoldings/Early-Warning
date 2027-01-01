@@ -34,7 +34,7 @@
       "confirmed": true,
       "first_seen": "2026-12-31T07:57:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T15:52:00Z",
+      "last_seen": "2027-01-01T16:06:00Z",
       "name": "Alliance Aviation",
       "title": "Alliance Aviation (ASX:AQZ) Reshapes Its Fleet While Probing a Cyber Incident"
     },
@@ -42,7 +42,7 @@
       "confirmed": true,
       "first_seen": "2027-01-01T10:56:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T15:52:00Z",
+      "last_seen": "2027-01-01T16:06:00Z",
       "name": "Chemist Warehouse",
       "title": "Chemist Warehouse confirms data breach after taking website offline"
     },
@@ -50,7 +50,7 @@
       "confirmed": true,
       "first_seen": "2026-12-31T06:39:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T15:52:00Z",
+      "last_seen": "2027-01-01T16:06:00Z",
       "name": "Endeavour Group",
       "title": "Endeavour Group (ASX:EDV): December Board Changes and Third-Party Cyber Incident"
     },
@@ -58,7 +58,7 @@
       "confirmed": true,
       "first_seen": "2026-12-30T07:04:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T15:52:00Z",
+      "last_seen": "2027-01-01T16:06:00Z",
       "name": "Peninsula Energy",
       "title": "Peninsula Energy (ASX:PEN) Recommissions Lance After a Cyber Incident"
     },
@@ -66,7 +66,7 @@
       "confirmed": true,
       "first_seen": "2026-12-10T21:33:00Z",
       "kind": "news",
-      "last_seen": "2027-01-01T15:52:00Z",
+      "last_seen": "2027-01-01T16:06:00Z",
       "name": "Woolworths",
       "title": "Woolworths reveals staggering $1 billion revenue loss following cyberattack"
     },
@@ -367,8 +367,8 @@
         "flights and transport"
       ],
       "techniques": [
-        "destructive (wiper) attacks",
         "tampering with physical equipment",
+        "destructive (wiper) attacks",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -481,13 +481,13 @@
     "maritime": "gaierror: [Errno -5] No address associated with hostname"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2027-01-01T15:52:00Z",
+  "generated_at": "2027-01-01T16:06:00Z",
   "gps_bad_pct": {
-    "Baltic / Kaliningrad": 27,
-    "Black Sea": 32,
-    "Israel & Eastern Mediterranean": 0,
+    "Baltic / Kaliningrad": 23,
+    "Black Sea": 26,
+    "Israel & Eastern Mediterranean": 2,
     "Korea": 0,
-    "Persian Gulf": 8,
+    "Persian Gulf": 4,
     "South Australia": null,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -584,22 +584,6 @@
       },
       {
         "chance_pct": 72,
-        "key": "money",
-        "name": "Banks, super & investments",
-        "recent": [
-          "2026-12-31 From",
-          "2026-12-23 Praemium",
-          "2026-12-22 nib",
-          "2026-12-18 AMP",
-          "2026-12-13 Regional Australia Bank"
-        ],
-        "week_ago_pct": 81,
-        "why": [
-          "5 hacked in the last 3 weeks, 1 of them in the last 7 days."
-        ]
-      },
-      {
-        "chance_pct": 72,
         "key": "tech",
         "name": "Phones, internet & IT suppliers",
         "recent": [
@@ -614,6 +598,22 @@
         "why": [
           "6 hacked in the last 3 weeks, 1 of them in the last 7 days.",
           "Dicker Data (the Microsoft accounts of businesses it sells to) was hacked and exposed Nous. Other businesses using it may still come forward."
+        ]
+      },
+      {
+        "chance_pct": 71,
+        "key": "money",
+        "name": "Banks, super & investments",
+        "recent": [
+          "2026-12-31 From",
+          "2026-12-23 Praemium",
+          "2026-12-22 nib",
+          "2026-12-18 AMP",
+          "2026-12-13 Regional Australia Bank"
+        ],
+        "week_ago_pct": 81,
+        "why": [
+          "5 hacked in the last 3 weeks, 1 of them in the last 7 days."
         ]
       },
       {
@@ -682,15 +682,14 @@
         ]
       }
     ],
-    "until": "2027-01-08T15:52:00Z"
+    "until": "2027-01-08T16:06:00Z"
   },
   "incidents": [
     {
       "attack_reported": true,
-      "confirmed": true,
+      "confirmed": false,
       "headlines": [
-        "Woolworths Posts $1 billion in Cyber Attack Loss",
-        "Australian supermarket giant says supplies disrupted after cyberattack"
+        "Woolworths Posts $1 billion in Cyber Attack Loss"
       ],
       "needs_confirming": false,
       "severity": "Info",
@@ -800,6 +799,16 @@
     },
     {
       "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Microsoft Teams, Outlook and OneDrive Hit by Another Azure Disruption"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Microsoft"
+    },
+    {
+      "attack_reported": false,
       "confirmed": true,
       "headlines": [
         "NET Stock Falls In Overnight Trade: Apple Services Report Disruption, Outage Rumors Swirl — But Cloudflare Says No Widespread Outage"
@@ -807,20 +816,10 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "Apple"
-    },
-    {
-      "attack_reported": false,
-      "confirmed": false,
-      "headlines": [
-        "Maruti Suzuki sales fall 19% in December to 1.76 lakh units amid supply disruption"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Maruti Suzuki"
     }
   ],
   "internet_drop_pct": {
-    "China": 0.7,
+    "China": 0.5,
     "Iran": 0.0,
     "Israel": 0.0,
     "Russia": 0.0,
@@ -855,9 +854,9 @@
       "pump_cents": -3,
       "week_ago_aud": 136.1
     },
-    "grid_demand_fall_pct": 5.9,
-    "grid_demand_mw": 1166,
-    "grid_demand_usual_mw": 1282,
+    "grid_demand_fall_pct": 2.9,
+    "grid_demand_mw": 1177,
+    "grid_demand_usual_mw": 1278,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -922,14 +921,8 @@
   },
   "national_shocks": {
     "faa": {
-      "airports": 1,
-      "ground_stops": [
-        {
-          "airport": "LAS",
-          "end": "8:30 am PST",
-          "reason": "low ceilings"
-        }
-      ],
+      "airports": 0,
+      "ground_stops": [],
       "national": false
     },
     "shocks": [],
@@ -985,8 +978,8 @@
     ],
     "breach_nz": [
       "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website - The Guardian",
-      "Woolworths cyber attack: $90m lost in NZ sales, no date for online return - 1News",
-      "Woolworths Posts $1 billion in Cyber Attack Loss - Mirage News"
+      "Chemist Warehouse confirms data breach affecting around 4,300 customers in Australia and New Zealand - Gizmo Times",
+      "Woolworths cyber attack: $90m lost in NZ sales, no date for online return - 1News"
     ],
     "breach_public": [
       "Woolworths Posts $1 billion in Cyber Attack Loss - Mirage News",
@@ -1004,17 +997,17 @@
     ],
     "cloud": [
       "Claude is back up: Anthropic confirms outage over after 9 hours and 45 minutes - PC Guide",
-      "ChatGPT outage: users report errors across OpenAI | Internet News - Yeni Safak English",
-      "Users report ChatGPT outage across OpenAI services - Anadolu Ajansı"
+      "Microsoft Teams, Outlook and OneDrive Hit by Another Azure Disruption - INDIA New England News",
+      "ChatGPT outage: users report errors across OpenAI | Internet News - Yeni Safak English"
     ],
     "cn_signals": [
       "Govt moves to conserve Mangampeta barytes, orders 30 lakh tonne strategic stockpile - The Times of India",
       "Beijing accused Tokyo of reviving militarism. » News of Kyrgyzstan, Bishkek and Osh - latest events today - open.kg"
     ],
     "cyber_attrib": [
-      "CISA confirms hackers are exploiting critical SonicWall flaw, sets Dec. 31 patch deadline - CEO Economy",
       "CISA Warns Hackers Are Actively Exploited 8 Flaws in VMware, PaperCut and Trellix - CyberSecurityNews",
-      "Hackers are coming for quantum computers, warns the FBI - New Scientist"
+      "Hackers are coming for quantum computers, warns the FBI - New Scientist",
+      "CISA confirms hackers are exploiting critical SonicWall flaw, sets Dec. 31 patch deadline - CEO Economy"
     ],
     "cyber_au": [
       "Australian share traders alerted over data breach - Australian Conveyancer",
@@ -1034,20 +1027,20 @@
     "cyber_supply": [
       "CISA Flags Actively Exploited HaloPSA Authentication Bypass CVE-2026-160777: Patch Self-Hosted Servers - Windows Forum",
       "CISA sets Jan. 3 emergency deadline for HaloPSA Halo2Shell zero-day - MLQ.ai",
-      "Xcel and NRG plan 5.6 GW of new power for unnamed AI hyperscalers - Beinsure"
+      "HaloPSA Flaw: CISA Sets January 3 Patching Deadline - KarloBag.eu"
     ],
     "deepfake": [
       "Beware the AI Slop : Why Israel's Most Absurd Propaganda Still Works on You - Haaretz",
       "Indian national drowns at Melbourne beach; family seeks MEA help for emergency visas to attend last rites - Firstpost",
-      "Australian author denies AI-generated writing claims - NST Online"
+      "How to protect yourself from deepfake audio scams - NewsNation"
     ],
     "dieoff": [
       "Highly pathogenic avian influenza found in Independence and Arkansas Counties - The Arkansas Democrat-Gazette"
     ],
     "flash": [
-      "Coinbase, Kalshi Stock Perps Face Trading Halt After Judge Suspends CFTC Approval - Barron's",
-      "Seven Delisting-Reprieve Stocks Resume Trading Jan. 4 - Seoul Economic Daily",
-      "Kraken Bank Transfers Down in 3 Countries Since Dec. 23 - shattered.io"
+      "Trump says Iran strike not imminent as oil holds near 2027 highs, markets shut for holiday - CEO Economy",
+      "Coinbase, Kalshi Stock Perps Face Trading Halt After Court Ruling - Barron's",
+      "Seven Delisting-Reprieve Stocks Resume Trading Jan. 4 - Seoul Economic Daily"
     ],
     "food_recall": [
       "TK Maxx issues urgent food recall over 'toxic' contamination risk — check now - Daily Express",
@@ -1055,8 +1048,7 @@
       "Costco Recalled Popular Frozen Food in 12 States Due to Contamination Risk - Yahoo"
     ],
     "fuel_au": [
-      "Global Missile Shortage Is Forcing Australia to Speed Up Localization of 500-km PrSM Ballistic Missiles - Defense Express",
-      "India’s energy supply fully secure, no need for national energy emergencies: Govt - DD News"
+      "Global Missile Shortage Is Forcing Australia to Speed Up Localization of 500-km PrSM Ballistic Missiles - Defense Express"
     ],
     "gulf_strikes": [
       "Saudi Arabia briefly issues warning for Riyadh amid Houthi threat to strike commercial tower - Anadolu Ajansı",
@@ -1099,8 +1091,7 @@
       "Private Lyceum Teacher Mobilized Five Days After Filing Deferral Application — Court Intervened - Судово-юридична газета"
     ],
     "ru_signals": [
-      "Prince William 'will have mixed emotions' about Prince Harry's reunion plans - NewsBreak: Local News & Alerts",
-      "Bryson DeChambeau leaves Grant Horvat stunned with Rory McIlroy confession - NewsBreak: Local News & Alerts"
+      "Prince William 'will have mixed emotions' about Prince Harry's reunion plans - NewsBreak: Local News & Alerts"
     ],
     "sahealth": [
       "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -1115,11 +1106,6 @@
     "scams": [
       "Hackers steal CommSec customers’ IDs and headshots - Herald Sun",
       "Bank Cyber Risk Analysis: AI Attacks, Deepfake Fraud and the Lessons for Customers - theopenpress.in"
-    ],
-    "scams_au": [
-      "What is Commonwealth Bank warning about? The $100,000 property payment scam and how to avoid it - Nacionale",
-      "Commonwealth bank warning after tradie sent $100,000 house payment to scammer - Yahoo Finance Australia",
-      "Are you hoarding too much data? Regulator warns big business - The Australian"
     ],
     "shipping_attacks": [
       "Iran tightens control over Strait of Hormuz, warns ships against using unauthorised routes - Middle East Monitor",
@@ -1244,9 +1230,9 @@
       "yes": 8.0
     },
     {
-      "d24h": -2.0,
+      "d24h": -1.9,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
-      "yes": 3.0
+      "yes": 3.1
     },
     {
       "d24h": -1.6,
@@ -1269,7 +1255,7 @@
       "yes": 0.4
     },
     {
-      "d24h": 0.5,
+      "d24h": 0.0,
       "q": "US-Iran Nuclear Deal by December 31, 2027?",
       "yes": 30.5
     }
@@ -1626,7 +1612,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2027-01-01 15:52:00"
+    "stamp": "2027-01-01 16:07:00"
   },
   "status_pages": [
     {
@@ -1640,9 +1626,9 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 0.0,
+    "Aussie Broadband": 0.4,
     "Optus": 4.2,
-    "TPG": 0.0,
+    "TPG": 0.1,
     "Telstra": 0.0,
     "Vodafone": 9.1
   },
