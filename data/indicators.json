@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:53:00Z",
+  "generated_at": "2027-01-02T06:08:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -95,25 +95,16 @@
       "why": "The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead."
     },
     {
-      "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (aviation, communications, diplomatic, electronic warfare and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 4 separate areas (aviation, communications, diplomatic and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
       "domains": [
         "Aviation",
         "Communications",
         "Diplomatic",
-        "Electronic warfare",
         "Shipping"
       ],
       "key": "mideast",
       "lit": [
-        {
-          "detail": "gps_gulf 45 vs usual 5; gps_israel 45 vs usual 6.0",
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Gulf / Israel)",
-          "short": "GPS jamming spike",
-          "weight": 10
-        },
         {
           "detail": "Iran 56% offline",
           "domain": "Communications",
@@ -123,7 +114,7 @@
           "weight": 15
         },
         {
-          "detail": "Iran closes airspace following US, Israeli air strikes",
+          "detail": "UAE Partially Closes Airspace as Fresh Iran Conflict Breaks Out",
           "domain": "Aviation",
           "id": "airspace",
           "name": "Airspace closures reported (Iran / Israel / Gulf)",
@@ -149,8 +140,8 @@
       ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 60,
-      "trend": "up",
+      "score": 50,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Military air",
@@ -163,6 +154,12 @@
           "id": "air",
           "name": "Unusual military air activity over the region",
           "weight": 15
+        },
+        {
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Gulf / Israel)",
+          "weight": 10
         },
         {
           "domain": "Diplomatic",
@@ -515,26 +512,15 @@
       "why": "Before February 2022: embassy departures, mobilisation reports, airspace closures and a surge in GPS jamming. Baltic and Black Sea jamming is now routine, so only spikes above normal count."
     },
     {
-      "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and forecast markets jump on nuclear use.",
-      "domains": [
-        "Mobilisation"
-      ],
+      "band": "Low",
+      "convergence": "No warning signs are showing. The strongest signs not yet showing: us nuclear command aircraft unusual, private jets heading to retreat destinations and mobilisation reports (any major power).",
+      "domains": [],
       "key": "nuclear",
-      "lit": [
-        {
-          "detail": "Mobilization Is Not Covering Losses: Russia’s Army Is Shrinking, Zelenskyy Says",
-          "domain": "Mobilisation",
-          "id": "mob",
-          "name": "Mobilisation reports (any major power)",
-          "short": "Mobilisation reports",
-          "weight": 15
-        }
-      ],
+      "lit": [],
       "name": "Nuclear use or alert",
       "sa_impact": "Fallout risk to SA from a northern-hemisphere exchange is very low, but global trade, fuel and finance would be severely disrupted.",
-      "score": 15,
-      "trend": "up",
+      "score": 0,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Nuclear command",
@@ -571,6 +557,12 @@
           "id": "gold",
           "name": "Gold up 4%+ in a day",
           "weight": 10
+        },
+        {
+          "domain": "Mobilisation",
+          "id": "mob",
+          "name": "Mobilisation reports (any major power)",
+          "weight": 15
         },
         {
           "domain": "Prediction markets",
