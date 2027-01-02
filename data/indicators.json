@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:20:00Z",
+  "generated_at": "2027-01-02T00:27:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -96,10 +96,11 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (aviation, communications and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
+      "convergence": "Signs are converging across 4 separate areas (aviation, communications, prediction markets and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
       "domains": [
         "Aviation",
         "Communications",
+        "Prediction markets",
         "Shipping"
       ],
       "key": "mideast",
@@ -127,12 +128,20 @@
           "name": "Ship traffic through Hormuz down sharply",
           "short": "Ship traffic through Hormuz down sharply",
           "weight": 15
+        },
+        {
+          "detail": "US-Iran Hormuz Agreement by March 31, 2027? 24% (+10 pts)",
+          "domain": "Prediction markets",
+          "id": "pm",
+          "name": "Forecast markets jump on Iran conflict",
+          "short": "Forecast markets jump on Iran conflict",
+          "weight": 10
         }
       ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 40,
-      "trend": "down",
+      "score": 50,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Military air",
@@ -199,12 +208,6 @@
           "id": "redsea",
           "name": "Ship traffic through Bab el-Mandeb down sharply",
           "weight": 5
-        },
-        {
-          "domain": "Prediction markets",
-          "id": "pm",
-          "name": "Forecast markets jump on Iran conflict",
-          "weight": 10
         }
       ],
       "why": "Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead."
@@ -711,10 +714,9 @@
       "why": "Before COVID-19 (Dec 2019 - Feb 2020): reports of an unknown pneumonia cluster, WHO outbreak notices, mask and hazmat makers (Alpha Pro Tech, Lakeland) and vaccine developers (Moderna, Novavax) surging weeks before broad markets fell, and countries restricting exports of masks and medicines (Taiwan from 24 Jan 2020, then dozens more)."
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (official alerts). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / firewall flaws exploited this week.",
       "domains": [
-        "Australian incidents",
         "Official alerts"
       ],
       "key": "cyber",
@@ -726,20 +728,12 @@
           "name": "New Australian cyber alert (ACSC)",
           "short": "New Australian cyber alert",
           "weight": 10
-        },
-        {
-          "detail": "Chemist Warehouse security outage: cyberattack affects customers in Australia and New Zealand",
-          "domain": "Australian incidents",
-          "id": "au",
-          "name": "Major Australian cyber incident reported",
-          "short": "Major Australian cyber incident reported",
-          "weight": 10
         }
       ],
       "name": "Major cyber attack on Australia",
       "sa_impact": "Banks, payments, hospitals, fuel distribution, telcos and the power grid all run on networks; a large attack can stop card payments and services for hours to days.",
-      "score": 20,
-      "trend": "steady",
+      "score": 10,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Global threat level",
@@ -778,6 +772,12 @@
           "weight": 15
         },
         {
+          "domain": "Australian incidents",
+          "id": "au",
+          "name": "Major Australian cyber incident reported",
+          "weight": 10
+        },
+        {
           "domain": "Communications",
           "id": "tel",
           "name": "Phone / internet carrier outage",
@@ -808,7 +808,7 @@
       "key": "ai",
       "lit": [
         {
-          "detail": "RBI Asks Banks to Prepare for 25+ AI-Powered Cyberattack Scenarios",
+          "detail": "AI-powered hacking pushes Korea to rethink cyber defenses and prepare for recovery",
           "domain": "AI-enabled hacking",
           "id": "aihack",
           "name": "Reports of AI-driven hacking campaigns",

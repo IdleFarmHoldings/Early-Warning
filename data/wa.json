@@ -5,7 +5,8 @@
     "Extreme Fire Weather Warning for Watheroo, Swan Inland North and Swan Inland South fire districts for 02 January"
   ],
   "errors": {
-    "fuel": "URLError: <urlopen error timed out>"
+    "fuel": "URLError: <urlopen error timed out>",
+    "news_water": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "feeds_ok": {
     "bom": true,
@@ -27,14 +28,13 @@
     }
   },
   "fuel": null,
-  "generated_at": "2027-01-02T00:20:00Z",
+  "generated_at": "2027-01-02T00:27:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [],
     "hospital": [],
     "power": [],
-    "roads": [],
-    "water": []
+    "roads": []
   },
   "outlook": [
     {
@@ -60,6 +60,18 @@
     }
   ],
   "recent_alerts": [
+    {
+      "at": "2027-01-02T00:27:00Z",
+      "confirmed": true,
+      "id": "20270102T0033-us-l4-Qatar-Fri-01-Jan-2027",
+      "message": "US State Dept raised Qatar from Level 3 to Level 4 (relevant to Australia). https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.qat.html",
+      "priority": 4,
+      "sent_at": "2027-01-02T00:27:00Z",
+      "tags": [
+        "warning"
+      ],
+      "title": "US: Do Not Travel - Qatar"
+    },
     {
       "at": "2027-01-02T00:20:00Z",
       "confirmed": true,
@@ -347,19 +359,6 @@
       "priority": 4,
       "region": "wa",
       "sent_at": "2026-12-30T16:19:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-30T10:14:00Z",
-      "confirmed": true,
-      "id": "20261230T1020-wa-bom-severeheatwavewarningforwesternaustralia",
-      "message": "Severe heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-30T10:14:00Z",
       "tags": [
         "cloud_with_lightning"
       ],
