@@ -6,16 +6,14 @@
   ],
   "errors": {
     "fuel": "URLError: <urlopen error timed out>",
-    "news_emergency": "HTTPError: HTTP Error 429: Too Many Requests",
-    "news_power": "HTTPError: HTTP Error 429: Too Many Requests",
-    "news_roads": "HTTPError: HTTP Error 429: Too Many Requests"
+    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": true,
+    "outlook": false,
     "warnings": true
   },
   "fire_bans": [],
@@ -30,36 +28,29 @@
     }
   },
   "fuel": null,
-  "generated_at": "2027-01-02T00:57:00Z",
+  "generated_at": "2027-01-02T01:13:00Z",
   "incidents_near": [],
   "news": {
+    "emergency": [],
     "hospital": [],
+    "power": [],
+    "roads": [],
     "water": []
   },
-  "outlook": [
-    {
-      "date": "2027-01-02",
-      "gust": 37,
-      "rain": 0,
-      "tmax": 39,
-      "tmin": 22
-    },
-    {
-      "date": "2027-01-03",
-      "gust": 42,
-      "rain": 0,
-      "tmax": 42,
-      "tmin": 25
-    },
-    {
-      "date": "2027-01-04",
-      "gust": 53,
-      "rain": 0,
-      "tmax": 42,
-      "tmin": 26
-    }
-  ],
+  "outlook": [],
   "recent_alerts": [
+    {
+      "at": "2027-01-02T01:13:00Z",
+      "confirmed": false,
+      "id": "20270102T0116-esc-mideast",
+      "message": "5 automatic warning signs showing. None confirmed:\n• Internet blackout in Iran or Israel: Iran 90% offline\n• Ship traffic through Hormuz down sharply: Strait of Hormuz -35% vs usual (2.4/day)\n• GPS jamming spike: gps_gulf 25 vs usual 6\n• Airspace closures reported: Iran closes airspace following US, Israeli air strikes\n• Forecast markets jump on Iran conflict: US-Iran Hormuz Agreement by March 31, 2027? 24% (+10 pts)\nThese are keyword and data matches, not checked facts. The next analysis will check them.",
+      "priority": 4,
+      "sent_at": "2027-01-02T01:13:00Z",
+      "tags": [
+        "warning"
+      ],
+      "title": "Warning signs building: Middle East war & Gulf shipping"
+    },
     {
       "at": "2027-01-02T00:57:00Z",
       "confirmed": true,
@@ -351,19 +342,6 @@
         "warning"
       ],
       "title": "Hack at CommSec: ID details taken"
-    },
-    {
-      "at": "2026-12-31T04:27:00Z",
-      "confirmed": true,
-      "id": "20261231T0429-wa-bom-severeheatwavewarningforwesternaustralia",
-      "message": "Severe heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-31T04:27:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
     }
   ],
   "warnings_near": [],

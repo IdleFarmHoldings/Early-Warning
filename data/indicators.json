@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:57:00Z",
+  "generated_at": "2027-01-02T01:13:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -95,15 +95,25 @@
       "why": "The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead."
     },
     {
-      "band": "Elevated",
-      "convergence": "Signs are converging across 3 separate areas (aviation, communications and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
+      "band": "High",
+      "convergence": "Signs are converging across 5 separate areas (aviation, communications, electronic warfare, prediction markets and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
       "domains": [
         "Aviation",
         "Communications",
+        "Electronic warfare",
+        "Prediction markets",
         "Shipping"
       ],
       "key": "mideast",
       "lit": [
+        {
+          "detail": "gps_gulf 25 vs usual 6",
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Gulf / Israel)",
+          "short": "GPS jamming spike",
+          "weight": 10
+        },
         {
           "detail": "Iran 90% offline",
           "domain": "Communications",
@@ -113,7 +123,7 @@
           "weight": 15
         },
         {
-          "detail": "Israel closes airspace and shuts down Ben Gurion Airport following strikes on Iran",
+          "detail": "Iran closes airspace following US, Israeli air strikes",
           "domain": "Aviation",
           "id": "airspace",
           "name": "Airspace closures reported (Iran / Israel / Gulf)",
@@ -127,11 +137,19 @@
           "name": "Ship traffic through Hormuz down sharply",
           "short": "Ship traffic through Hormuz down sharply",
           "weight": 15
+        },
+        {
+          "detail": "US-Iran Hormuz Agreement by March 31, 2027? 24% (+10 pts)",
+          "domain": "Prediction markets",
+          "id": "pm",
+          "name": "Forecast markets jump on Iran conflict",
+          "short": "Forecast markets jump on Iran conflict",
+          "weight": 10
         }
       ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 40,
+      "score": 60,
       "trend": "up",
       "unlit": [
         {
@@ -145,12 +163,6 @@
           "id": "air",
           "name": "Unusual military air activity over the region",
           "weight": 15
-        },
-        {
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Gulf / Israel)",
-          "weight": 10
         },
         {
           "domain": "Diplomatic",
@@ -199,12 +211,6 @@
           "id": "redsea",
           "name": "Ship traffic through Bab el-Mandeb down sharply",
           "weight": 5
-        },
-        {
-          "domain": "Prediction markets",
-          "id": "pm",
-          "name": "Forecast markets jump on Iran conflict",
-          "weight": 10
         }
       ],
       "why": "Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead."
