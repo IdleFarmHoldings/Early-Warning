@@ -11,7 +11,7 @@
     "gps_gulf": {
       "median": 7,
       "status": "ANOMALY",
-      "value": 92
+      "value": 70
     }
   },
   "analyst": {
@@ -38,6 +38,22 @@
   "au_hacks": [
     {
       "confirmed": true,
+      "first_seen": "2027-01-01T10:56:00Z",
+      "kind": "news",
+      "last_seen": "2027-01-02T12:30:00Z",
+      "name": "Chemist Warehouse",
+      "title": "Chemist Warehouse confirms data breach after taking website offline"
+    },
+    {
+      "confirmed": false,
+      "first_seen": "2026-12-28T23:17:00Z",
+      "kind": "news",
+      "last_seen": "2027-01-02T12:30:00Z",
+      "name": "Western Australia",
+      "title": "Western Australia takes FuelWatch offline after cyber incident; licence renewals and payments disrupted"
+    },
+    {
+      "confirmed": true,
       "first_seen": "2026-12-31T07:57:00Z",
       "kind": "news",
       "last_seen": "2027-01-02T12:14:00Z",
@@ -46,27 +62,11 @@
     },
     {
       "confirmed": true,
-      "first_seen": "2027-01-01T10:56:00Z",
-      "kind": "news",
-      "last_seen": "2027-01-02T12:14:00Z",
-      "name": "Chemist Warehouse",
-      "title": "Chemist Warehouse confirms data breach after taking website offline"
-    },
-    {
-      "confirmed": true,
       "first_seen": "2026-12-31T06:39:00Z",
       "kind": "news",
       "last_seen": "2027-01-02T12:14:00Z",
       "name": "Endeavour Group",
       "title": "Endeavour Group (ASX:EDV): December Board Changes and Third-Party Cyber Incident"
-    },
-    {
-      "confirmed": false,
-      "first_seen": "2026-12-28T23:17:00Z",
-      "kind": "news",
-      "last_seen": "2027-01-02T12:14:00Z",
-      "name": "Western Australia",
-      "title": "Western Australia takes FuelWatch offline after cyber incident; licence renewals and payments disrupted"
     },
     {
       "confirmed": false,
@@ -173,10 +173,10 @@
       {
         "new_threads": 7,
         "threads": [
-          "/pol/ Israel announces Americans will not negotiate with Iran (29 replies in 0.3 h) https://boards.4chan.org/pol/thread/548718118",
-          "/pol/ HAPPENING!!! OMFG IT'S HAPPENING!!!! TOTAL WW3 RIGHT NOW, NO JOKE (98 replies in 1.6 h) https://boards.4chan.org/pol/thread/548715608",
-          "/pol/ Trump begged Iran not to shoot back after bombing them yesterday (49 replies in 1.1 h) https://boards.4chan.org/pol/thread/548716540",
-          "/pol/ Picture of the dead Iranian girl. Does she look like an aryan to you? (18 replies in 0.7 h) https://boards.4chan.org/pol/thread/548717240"
+          "/pol/ Israel announces Americans will not negotiate with Iran (39 replies in 0.5 h) https://boards.4chan.org/pol/thread/548718118",
+          "/pol/ HAPPENING!!! OMFG IT'S HAPPENING!!!! TOTAL WW3 RIGHT NOW, NO JOKE (100 replies in 1.9 h) https://boards.4chan.org/pol/thread/548715608",
+          "/pol/ Trump begged Iran not to shoot back after bombing them yesterday (69 replies in 1.4 h) https://boards.4chan.org/pol/thread/548716540",
+          "/pol/ Picture of the dead Iranian girl. Does she look like an aryan to you? (19 replies in 1.0 h) https://boards.4chan.org/pol/thread/548717240"
         ],
         "topic": "Middle East",
         "usual": 1,
@@ -250,11 +250,15 @@
   "conflict_flash": {
     "iran": {
       "alerted": null,
-      "headlines": [],
+      "headlines": [
+        "US embassy in Doha and Riyadh targeted by drones as Iran launches wave of retaliatory strikes"
+      ],
       "lined_up": false,
       "name": "Iran",
-      "outlets": 0,
-      "signs": []
+      "outlets": 1,
+      "signs": [
+        "Iran's internet dropped off earlier"
+      ]
     },
     "world": {
       "learning": true,
@@ -266,7 +270,7 @@
             "Middle East war reignites with major US, Israeli strikes, Iran retaliation"
           ],
           "new": false,
-          "outlets": 7,
+          "outlets": 12,
           "signs": [],
           "target": "Iran"
         },
@@ -277,7 +281,7 @@
             "Middle East war reignites with major US, Israeli strikes, Iran retaliation"
           ],
           "new": false,
-          "outlets": 7,
+          "outlets": 12,
           "signs": [],
           "target": "Iran"
         },
@@ -285,10 +289,10 @@
           "attacker": "Iran",
           "headlines": [
             "Alerts issued as Iran attacks Gulf nations in response to US-Israel strikes",
-            "Iran's Supreme Leader targeted in fresh attacks, US President says"
+            "IRGC Conducts Heavy Retaliatory Strikes on US-Israeli Targets in First Wave of Operation ‘Fath ul-Mobin’"
           ],
           "new": false,
-          "outlets": 2,
+          "outlets": 6,
           "signs": [],
           "target": "United States"
         },
@@ -299,19 +303,82 @@
             "US-Israeli airstrikes provoke missile attacks by Iran on multiple targets"
           ],
           "new": false,
-          "outlets": 2,
+          "outlets": 3,
           "signs": [],
           "target": "Israel"
+        },
+        {
+          "attacker": null,
+          "headlines": [
+            "Drone attack on the largest U.S. base in Qatar",
+            "2 missiles hit US Embassy in Saudi Arabia's capital Riyadh"
+          ],
+          "new": false,
+          "outlets": 3,
+          "signs": [],
+          "target": "United States"
+        },
+        {
+          "attacker": "Iran",
+          "headlines": [
+            "Iranian Army Announces Drone Attack on UAE’s Al Minhad Air Base",
+            "Iran announces second phase of Operation Fajr, targets UAE's Al Minhad Air Base with drones"
+          ],
+          "new": false,
+          "outlets": 2,
+          "signs": [],
+          "target": "United Arab Emirates"
+        },
+        {
+          "attacker": null,
+          "headlines": [
+            "US embassy in Riyadh hit by drones: Western diplomatic sources to AFP",
+            "Saudi Arabia says US Embassy in Riyadh attacked by drones launched from Iran"
+          ],
+          "new": false,
+          "outlets": 2,
+          "signs": [],
+          "target": "Saudi Arabia"
         },
         {
           "attacker": "Russia",
           "headlines": [
             "Russia resumes air strikes on Ukraine after fragile truce ends"
           ],
-          "new": true,
+          "new": false,
           "outlets": 1,
           "signs": [],
           "target": "Ukraine"
+        },
+        {
+          "attacker": null,
+          "headlines": [
+            "Missiles hit Tel Aviv, Haifa, in Iran’s Retaliatory strikes"
+          ],
+          "new": false,
+          "outlets": 1,
+          "signs": [],
+          "target": "Israel"
+        },
+        {
+          "attacker": "Saudi Arabia",
+          "headlines": [
+            "Will Saudi Arabia strike back at Iran? Riyadh reserves the right to respond after seven missiles at Al Kharj"
+          ],
+          "new": false,
+          "outlets": 1,
+          "signs": [],
+          "target": "Iran"
+        },
+        {
+          "attacker": "Iran",
+          "headlines": [
+            "US embassy in Doha and Riyadh targeted by drones as Iran launches wave of retaliatory strikes"
+          ],
+          "new": false,
+          "outlets": 1,
+          "signs": [],
+          "target": "Saudi Arabia"
         }
       ]
     }
@@ -452,8 +519,8 @@
         "phones and internet"
       ],
       "techniques": [
-        "tampering with physical equipment",
         "destructive (wiper) attacks",
+        "tampering with physical equipment",
         "hacking a supplier to reach many victims",
         "ransomware",
         "AI-driven hacking",
@@ -566,13 +633,13 @@
     "maritime": "gaierror: [Errno -5] No address associated with hostname"
   },
   "gdacs_orange_red": [],
-  "generated_at": "2027-01-02T12:14:00Z",
+  "generated_at": "2027-01-02T12:30:00Z",
   "gps_bad_pct": {
     "Baltic / Kaliningrad": 18,
-    "Black Sea": null,
+    "Black Sea": 42,
     "Israel & Eastern Mediterranean": null,
     "Korea": 1,
-    "Persian Gulf": 92,
+    "Persian Gulf": 70,
     "South Australia": 0,
     "Sydney / NSW": null,
     "Taiwan Strait": 0
@@ -767,61 +834,9 @@
         ]
       }
     ],
-    "until": "2027-01-09T12:14:00Z"
+    "until": "2027-01-09T12:30:00Z"
   },
   "incidents": [
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Woolworths cyber-attack triggers A$1bn financial hit during Australia's Christmas rush"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Supermarkets & food"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Update after Aussie pharmacy giant hacked"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Health & hospitals"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Western Australia takes FuelWatch offline after cyber incident; licence renewals and payments disrupted",
-        "Western Australia shuts FuelWatch as cyber concerns disrupt licence renewals"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Western Australia"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": true,
-      "headlines": [
-        "Hackers are driving an analog revival: Xerox stock tripled and Kodak is bringing back microfilm",
-        "Hackers hit Chemist Warehouse, Peter Alexander and Smiggle"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Hackers"
-    },
-    {
-      "attack_reported": true,
-      "confirmed": false,
-      "headlines": [
-        "Smiggle Data Breach Exposes Customer Contact Details"
-      ],
-      "needs_confirming": false,
-      "severity": "Info",
-      "target": "Smiggle Data"
-    },
     {
       "attack_reported": true,
       "confirmed": false,
@@ -831,6 +846,46 @@
       "needs_confirming": false,
       "severity": "Info",
       "target": "German Intelligence Warns"
+    },
+    {
+      "attack_reported": true,
+      "confirmed": false,
+      "headlines": [
+        "Hackers are driving an analog revival: Xerox stock tripled and Kodak is bringing back microfilm"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Hackers"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Microsoft's global outage disrupts SC, business transactions in PH"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Microsoft"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Columbia’s city website back up after repeated outages"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Columbia"
+    },
+    {
+      "attack_reported": false,
+      "confirmed": false,
+      "headlines": [
+        "Blue Light Card Outage: What It Means for Members With Paid Gift Cards"
+      ],
+      "needs_confirming": false,
+      "severity": "Info",
+      "target": "Blue Light Card"
     },
     {
       "attack_reported": false,
@@ -844,9 +899,9 @@
     }
   ],
   "internet_drop_pct": {
-    "China": 0.7,
-    "Iran": 1.0,
-    "Israel": 2.7,
+    "China": 0.9,
+    "Iran": 0.4,
+    "Israel": 2.8,
     "Russia": 0.0,
     "South Korea": 0.0,
     "Taiwan": 0.0
@@ -879,9 +934,9 @@
       "pump_cents": -3,
       "week_ago_aud": 136.1
     },
-    "grid_demand_fall_pct": 4.7,
-    "grid_demand_mw": 1312,
-    "grid_demand_usual_mw": 1341,
+    "grid_demand_fall_pct": 3.2,
+    "grid_demand_mw": 1299,
+    "grid_demand_usual_mw": 1316,
     "grid_lor_level": 0,
     "nearby_incidents": [],
     "outlook": {
@@ -901,7 +956,7 @@
         },
         {
           "date": "2027-01-03",
-          "gust": 41,
+          "gust": 45,
           "rain": 0,
           "tmax": 28,
           "tmin": 12
@@ -911,7 +966,7 @@
           "gust": 39,
           "rain": 0,
           "tmax": 32,
-          "tmin": 13
+          "tmin": 12
         }
       ]
     },
@@ -967,7 +1022,7 @@
     ],
     "airspace": [
       "Iraq closes airspace for 24 hours: State media - Al Arabiya English",
-      "Iran Closes Airspace to Civilian Flights Until January 3 - Caspian Post",
+      "UAE Partially Closes Airspace, Introduces Four Flight Corridors - Caspian Post",
       "Iran announces airspace closure extension, Israeli airport remains closed - 巴士的報"
     ],
     "au_hack_feeds": [
@@ -982,33 +1037,23 @@
     ],
     "aviation_halt": [
       "Iraq closes airspace for 24 hours: State media - Al Arabiya English",
-      "Iran Closes Airspace to Civilian Flights Until January 3 - Caspian Post",
-      "Iraq closes airspace for 24 hours - IraqiNews"
+      "UAE Partially Closes Airspace, Introduces Four Flight Corridors - Caspian Post",
+      "Iraq closes airspace for 24 hours amid regional tensions - Global Times"
     ],
     "blood": [
       "Is the US Military Draft Returning? Automatic Registration Explained - Newsband",
       "Blood Donation and Therapy Encourages the Launch of New Mobile Donation Units in Early 2027 - Tenerife Weekly News",
       "Bir Protik Dr Captain Sitara Begum Passes Away - The Daily Inqilab"
     ],
-    "breach_asx": [
-      "Marks & Spencer hack delivers Woolworths a harsh reality check - AFR",
-      "Alliance Aviation (ASX:AQZ) Reshapes Its Fleet While Probing a Cyber Incident - Kalkine",
-      "ASX Announcement 16 December 2026: Woolworths Group provides further update on criminal cyber incidents - Woolworths Group"
-    ],
     "breach_au": [
+      "4,300 customers affected in latest Chemist Warehouse cyberattack - The Australian",
       "Italian Utility A2A Confirms Data Theft After AI-Assisted Cyberattack, Italian Customers Face Fraud Risks - Security Affairs",
-      "Woolworths cyber-attack triggers A$1bn financial hit during Australia's Christmas rush - The Business Standard",
-      "Update after Aussie pharmacy giant hacked - News.com.au"
+      "Woolworths cyber-attack triggers A$1bn financial hit during Australia's Christmas rush - The Business Standard"
     ],
     "breach_nz": [
+      "4,300 customers affected in latest Chemist Warehouse cyberattack - The Australian",
       "Chemist Warehouse security outage: cyberattack affects customers in Australia and New Zealand - Beinsure",
-      "Update after Aussie pharmacy giant hacked - News.com.au",
-      "Chemist Warehouse data breach hits about 4,300 online customers - The Next Web"
-    ],
-    "breach_public": [
-      "Fake IT call led to theft of 14,861 University of Queensland records - Hacked.com",
-      "Experts warn of looming threat to millions of Aussies’ bank accounts and private messages - 7NEWS",
-      "Chemist Warehouse hit by cyber attack as website gets taken down - The Weekly Times"
+      "Update after Aussie pharmacy giant hacked - News.com.au"
     ],
     "cables": [
       "Welcome to 2027: Money under the pillow returns to fashion - The Malaysian Reserve",
@@ -1017,17 +1062,17 @@
     "chem": [
       "New strikes labelled as self-defence over Iran’s alleged chemical weapons program - News24",
       "US Intelligence Warns Iran Is Accelerating Chemical Weapons Development - Modern Diplomacy",
-      "US Intelligence chiefs say Iran accelerating chemical-weapons development - Al-Monitor"
+      "Trump justifies attack and accuses Iran of developing chemical weapons - EL PAÍS English"
+    ],
+    "cloud": [
+      "Singapore investigates 151 people over scams with S$1.9 million in reported losses - Hacked.com",
+      "Elon Musk says SpaceX's Grok 5 is open to rival AI research amid Anthropic restrictions - Storyboard18",
+      "New York’s AI law puts OpenAI, Google and Anthropic on notice - Cryptopolitan"
     ],
     "cyber_attrib": [
       "CISA Warns Hackers Are Actively Exploited 8 Flaws in VMware, PaperCut and Trellix - CyberSecurityNews",
       "Hackers are coming for quantum computers, warns the FBI - New Scientist",
       "CISA confirms hackers are exploiting critical SonicWall flaw, sets Dec. 31 patch deadline - CEO Economy"
-    ],
-    "cyber_au": [
-      "Woolworths cyber-attack triggers A$1bn financial hit during Australia's Christmas rush - The Business Standard",
-      "Update after Aussie pharmacy giant hacked - News.com.au",
-      "Chemist Warehouse security outage: cyberattack affects customers in Australia and New Zealand - Beinsure"
     ],
     "cyber_ot": [
       "Russian woman linked to cyber attack on supermarket freezers - The Telegraph",
@@ -1038,6 +1083,11 @@
       "Iran-Linked Hackers Target Israel With UEFI Wiper - BankInfoSecurity",
       "ESET Research: Sandworm behind cyberattack on Poland’s power grid in late 2025 - ESET",
       "ESET attributes DynoWiper-powered attack on Poland’s power grid to Russia-aligned Sandworm group - Industrial Cyber"
+    ],
+    "cyber_supply": [
+      "CISA sets Jan. 3 emergency deadline for HaloPSA Halo2Shell zero-day - MLQ.ai",
+      "Supply chain attack - PPC Land",
+      "TrendAI™ Zero Day Initiative Leads Industry Remediation at Pwn2Own Berlin - WBOC TV"
     ],
     "deepfake": [
       "AI-generated New Year's special sparks debate in China - China Labour Bulletin",
@@ -1055,9 +1105,12 @@
     "food_recall": [
       "3 Cheeses Linked to Listeria Outbreak Now Recalled Nationwide: See the Full List - TODAY.com"
     ],
-    "fuel_au": [
-      "Fears petrol prices will rise again in Australia - SMH.com.au",
-      "Supplier Staffing Problem Causes Temporary Jet Fuel Shortage at Edinburgh and Glasgow Airports - Avi-Go"
+    "gulf_strikes": [
+      "2 missiles hit US Embassy in Saudi Arabia's capital Riyadh - Anadolu Ajansı",
+      "US embassy in Riyadh hit by drones: Western diplomatic sources to AFP - The Standard (HK)",
+      "Drones strike US Embassy in Saudi capital Riyadh 3 times: Diplomats - Türkiye Today",
+      "Saudi Arabia says US Embassy in Riyadh attacked by drones launched from Iran - Arab News",
+      "Saudi Arabia’s defense ministry reports intercepted Iranian missiles as hostilities spill over - Korea JoongAng Daily"
     ],
     "illness": [
       "Mystery illness causes mass hospitalisation of runners - The Nightly",
@@ -1068,6 +1121,11 @@
       "7 hospitalized in reported home explosion in Dixon, Mo. - KY3",
       "(VIDEO) JetBlue Jet Lands on Its Nose in Florida, and It's Same Plane From the Famous 2005 Emergency Landing - International Business Times Australia",
       "JetBlue flight makes emergency landing at Fort Lauderdale airport sliding partially off runway - CBS News"
+    ],
+    "mobilisation": [
+      "Mobilization After Age 55 in 2027: Who May Receive a Summons and Who Is Entitled to a Deferment - Судово-юридична газета",
+      "At least 10 killed in strikes on Iraq's Popular Mobilisation Forces - Reuters",
+      "Iraq: US Embassy in Baghdad subjected to five drone attacks - شبكة يافا الإخبارية"
     ],
     "national_outage": [
       "Banket plunged into darkness after thunderstorms bring down power lines - Pindula News",
@@ -1083,6 +1141,14 @@
       "IDF prepares offensive plans against Hezbollah, warns of possible strikes in Beirut - Ynetnews",
       "Mobilization After Age 55 in 2027: Who May Receive a Summons and Who Is Entitled to a Deferment - Судово-юридична газета",
       "Education, transportation, taxation: coalition unveils major financial reforms - Haaretz"
+    ],
+    "ru_signals": [
+      "US and Israeli strikes on Iran: consequences for Ukraine, oil prices and Russia - Коментарі"
+    ],
+    "sahealth": [
+      "Diseases of the past like measles and diphtheria are making a comeback - ABC News & Headlines – Australian Broadcasting Corporation",
+      "SA Health confirms another new case as measles outbreak grows - Adelaide Now",
+      "Latest measles case at Adelaide Entertainment Centre while infectious - News - InDaily South Australia"
     ],
     "sapn": [
       "Latest developments: US-Israel strike Iran - Adelaide Now",
@@ -1103,16 +1169,28 @@
     "strike_threats": [
       "US attacks Iran live updates: Trump orders military strikes on Tehran; mother of all bombs used; Israel targets Ayatollah Khamenei; Dozens killed across Iraq, Iran, UAE; Iran threatens gulf oil ports - WAtoday",
       "US attacks Iran live updates: Trump orders military strikes on Tehran; GBU-43 bomb used; Saeed Jalili killed; flights cancelled, delayed at Dubai airports; Iran threatens gulf oil ports - WAtoday",
+      "The U.S. and Israel have launched new strikes against Iran - NPR",
       "US attacks Iran LIVE updates: US military confirms use of 10,000kg ‘mother of ​all bombs’ in Iran - WAtoday",
-      "Trump Weighs New Round of Major Strikes Against Iran - The New York Times",
-      "The U.S. and Israel have launched new strikes against Iran - NPR"
+      "Trump Weighs New Round of Major Strikes Against Iran - The New York Times"
+    ],
+    "strikes": [
+      "Iranian drone hits US E-3 Sentry aircraft at Saudi air base - Howl.link",
+      "Iranian Army Announces Drone Attack on UAE’s Al Minhad Air Base - WANA News Agency",
+      "Ukrainian missile reportedly strikes southern Russian air base - The Kyiv Independent",
+      "Video - U.S. Forces Aggressively Strike Iranian Military Targets - DVIDS",
+      "What is Prince Sultan Air Base? The Saudi base at Al Kharj that hosts US forces and that Iran keeps targeting - Nacionale"
     ],
     "strikes_iran": [
       "What we know about the latest US-Israel strikes against Iran - ABC News & Headlines – Australian Broadcasting Corporation",
-      "What we know about US and Israel's latest strikes on Iran - BBC",
       "US and Israel launch joint attack on Iran: what we know so far about latest strikes - The Guardian",
+      "What we know about US and Israel's latest strikes on Iran - BBC",
       "Latest developments: US-Israel strike Iran - AFP.com",
-      "US and Israel attack Iran again: What we know so far - Al Jazeera"
+      "The U.S. and Israel have launched new strikes against Iran - NPR"
+    ],
+    "world_attacks": [
+      "VIDEO: Israeli military launches strikes on Iran - ABC News & Headlines – Australian Broadcasting Corporation",
+      "Iran launches retaliatory strikes across several countries in region - Middle East Online",
+      "Pezeshkian vows 'crushing' response as Iran widens retaliatory strikes across Middle East - TRT World"
     ],
     "world_strikes": [
       "Cuba says drones targeted in US strikes were for 'defensive' use - ABC News & Headlines – Australian Broadcasting Corporation",
@@ -1210,14 +1288,14 @@
       "yes": 8.5
     },
     {
-      "d24h": 2.0,
+      "d24h": 1.0,
       "q": "Will the Iranian regime fall before 2028?",
-      "yes": 20.5
+      "yes": 19.5
     },
     {
-      "d24h": 2.8,
+      "d24h": 2.3,
       "q": "Will the Iranian regime fall by March 31, 2027?",
-      "yes": 7.1
+      "yes": 6.6
     },
     {
       "d24h": 4.0,
@@ -1225,9 +1303,9 @@
       "yes": 11.5
     },
     {
-      "d24h": -0.4,
+      "d24h": -0.3,
       "q": "Will China invade Taiwan by June 30, 2027?",
-      "yes": 4.7
+      "yes": 4.8
     },
     {
       "d24h": -2.0,
@@ -1245,9 +1323,9 @@
       "yes": 2.2
     },
     {
-      "d24h": 2.3,
+      "d24h": 2.9,
       "q": "US-Iran Hormuz Agreement by January 31, 2027?",
-      "yes": 5.3
+      "yes": 5.9
     },
     {
       "d24h": -1.5,
@@ -1257,7 +1335,7 @@
     {
       "d24h": null,
       "q": "Will Farsi, Hengam, Hormuz or Kharg Island no longer be under Iranian control by January 31, 2027?",
-      "yes": 9.8
+      "yes": 9.6
     },
     {
       "d24h": 0.0,
@@ -1277,17 +1355,17 @@
     {
       "d24h": null,
       "q": "US-Iran Hormuz Agreement by June 30, 2027?",
-      "yes": 36.5
+      "yes": 37.0
     },
     {
-      "d24h": 1.0,
+      "d24h": 1.5,
       "q": "US-Iran Hormuz Agreement by December 31, 2027?",
       "yes": 43.0
     },
     {
-      "d24h": -6.0,
+      "d24h": -5.5,
       "q": "US-Iran Nuclear Deal by December 31, 2027?",
-      "yes": 24.5
+      "yes": 25.0
     }
   ],
   "quakes_m6_24h": [],
@@ -1521,7 +1599,7 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 92 vs usual 7",
+          "detail": "gps_gulf 70 vs usual 7",
           "name": "GPS jamming spike (Gulf / Israel)"
         },
         {
@@ -1537,12 +1615,12 @@
           "name": "Forecast markets jump on Iran conflict"
         },
         {
-          "detail": "US attacks Iran LIVE updates: US military confirms use of 10,000kg ‘mother of ​all bombs’ in Iran",
+          "detail": "The U.S. and Israel have launched new strikes against Iran",
           "name": "Leaders weighing new strikes on Iran"
         }
       ],
       "score": 55,
-      "trend": "up"
+      "trend": "steady"
     },
     {
       "band": "Low",
@@ -1557,10 +1635,20 @@
       "trend": "steady"
     },
     {
-      "band": "Low",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (mobilisation). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: gps jamming spike (baltic / black sea), unusual military air activity (eastern europe) and us nuclear command aircraft unusual.",
+      "domains": [
+        "Mobilisation"
+      ],
       "key": "russia",
-      "score": 0,
-      "trend": "down"
+      "lit": [
+        {
+          "detail": "The Russian army has begun to shrink, and Putin is afraid to announce a large-scale mobilization – Zelenskyy",
+          "name": "Mobilisation / reservist reports (Russia / NATO)"
+        }
+      ],
+      "score": 15,
+      "trend": "up"
     },
     {
       "band": "Low",
@@ -1603,13 +1691,12 @@
         }
       ],
       "score": 30,
-      "trend": "up"
+      "trend": "steady"
     },
     {
-      "band": "Guarded",
-      "convergence": "Two different kinds of sign are showing together (australian incidents and official alerts). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber thre",
+      "band": "Low",
+      "convergence": "Only one kind of sign is showing (official alerts). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: sudden fall in sa electricity demand (possible large blackout), global cyber threat level raised (sans infocon not green) and several vpn / fi",
       "domains": [
-        "Australian incidents",
         "Official alerts"
       ],
       "key": "cyber",
@@ -1617,30 +1704,31 @@
         {
           "detail": "Partner Portal - Cyber.gov.au",
           "name": "New Australian cyber alert (ACSC)"
-        },
-        {
-          "detail": "Chemist Warehouse security outage: cyberattack affects customers in Australia and New Zealand",
-          "name": "Major Australian cyber incident reported"
         }
       ],
-      "score": 20,
-      "trend": "steady"
+      "score": 10,
+      "trend": "down"
     },
     {
       "band": "Guarded",
-      "convergence": "Only one kind of sign is showing (ai-enabled hacking). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading hal",
+      "convergence": "Two different kinds of sign are showing together (ai-enabled hacking and cloud services). Worth watching: independent signs lining up is the pattern that came before past events. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake ",
       "domains": [
-        "AI-enabled hacking"
+        "AI-enabled hacking",
+        "Cloud services"
       ],
       "key": "ai",
       "lit": [
         {
           "detail": "RBI Asks Banks to Prepare for 25+ AI-Powered Cyberattack Scenarios",
           "name": "Reports of AI-driven hacking campaigns"
+        },
+        {
+          "detail": "Microsoft's global outage disrupts SC, business transactions in PH",
+          "name": "Major cloud or AI service outage"
         }
       ],
-      "score": 15,
-      "trend": "down"
+      "score": 25,
+      "trend": "up"
     }
   ],
   "sectors_relative_5d": {
@@ -1656,7 +1744,7 @@
     "r_now": 0,
     "s_forecast_prob": 1,
     "s_now": 0,
-    "stamp": "2027-01-02 12:16:00"
+    "stamp": "2027-01-02 12:31:00"
   },
   "status_pages": [
     {
@@ -1670,10 +1758,10 @@
   ],
   "tankers": "normal",
   "telecom_drop_pct": {
-    "Aussie Broadband": 1.1,
+    "Aussie Broadband": 1.0,
     "Optus": 5.3,
-    "TPG": 0.0,
-    "Telstra": 0.0,
+    "TPG": 0.1,
+    "Telstra": 0.9,
     "Vodafone": 10.0
   },
   "us_departure_orders": [
