@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T04:00:00Z",
+  "generated_at": "2027-01-02T04:15:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -96,22 +96,22 @@
     },
     {
       "band": "Elevated",
-      "convergence": "Signs are converging across 4 separate areas (aviation, diplomatic, electronic warfare and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
+      "convergence": "Signs are converging across 4 separate areas (aviation, communications, diplomatic and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
       "domains": [
         "Aviation",
+        "Communications",
         "Diplomatic",
-        "Electronic warfare",
         "Shipping"
       ],
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 58 vs usual 10.5",
-          "domain": "Electronic warfare",
-          "id": "gps",
-          "name": "GPS jamming spike (Gulf / Israel)",
-          "short": "GPS jamming spike",
-          "weight": 10
+          "detail": "Iran 28% offline",
+          "domain": "Communications",
+          "id": "net",
+          "name": "Internet blackout in Iran or Israel",
+          "short": "Internet blackout in Iran or Israel",
+          "weight": 15
         },
         {
           "detail": "Iran closes airspace following US, Israeli air strikes",
@@ -130,7 +130,7 @@
           "weight": 15
         },
         {
-          "detail": "US attacks Iran LIVE updates: US military confirms use of 10,000kg ‘mother of ​all bombs’ in Iran",
+          "detail": "Live updates: U.S., Israel launch new strikes against Iran",
           "domain": "Diplomatic",
           "id": "threat",
           "name": "Leaders weighing new strikes on Iran",
@@ -140,8 +140,8 @@
       ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 45,
-      "trend": "steady",
+      "score": 50,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Military air",
@@ -156,10 +156,10 @@
           "weight": 15
         },
         {
-          "domain": "Communications",
-          "id": "net",
-          "name": "Internet blackout in Iran or Israel",
-          "weight": 15
+          "domain": "Electronic warfare",
+          "id": "gps",
+          "name": "GPS jamming spike (Gulf / Israel)",
+          "weight": 10
         },
         {
           "domain": "Diplomatic",
