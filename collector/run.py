@@ -22,6 +22,7 @@ from common import CONFIG, DATA_ROOT, acsc_items, ROOT, channel_list, channel_re
 from rules import baseline, extra_metrics, evaluate, watch_list  # noqa: E402
 from sources import fetch_all  # noqa: E402
 import precursors  # noqa: E402
+import flash  # noqa: E402
 import maritime  # noqa: E402
 import home  # noqa: E402
 import family  # noqa: E402
@@ -819,6 +820,16 @@ def main():
         health["shocks"] = {"ok": True}
     except Exception as e:  # noqa: BLE001 - must never stop the rest of the check
         health["shocks"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+    # Conflict flash: strikes on a watched country reported AND a measured or official sign agrees -> one plain alert
+    flash_out = {}
+    try:
+        flash_out, flash_alerts = flash.evaluate((results.get("news_watch") or {}).get("watch"),
+                                                 (results.get("internet") or {}).get("countries"), state,
+                                                 shock_out.get("shocks"), now, first_run)
+        alerts += flash_alerts
+        health["flash"] = {"ok": True}
+    except Exception as e:  # noqa: BLE001 - must never stop the rest of the check
+        health["flash"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
     prev_ind = load_json("data/indicators.json", {})
     ctx = {
         "anomalies": anomalies,
@@ -961,6 +972,7 @@ def main():
     summary["incidents"] = inc
     summary["au_hacks"] = au_hacks
     summary["national_shocks"] = shock_out
+    summary["conflict_flash"] = flash_out
     summary["watching"] = watch_list(state, now)
     summary["status_pages"] = results.get("status_pages")
     summary["asx"] = asx_out

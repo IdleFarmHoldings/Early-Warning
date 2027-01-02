@@ -26,7 +26,12 @@ RUN_ID = re.compile(r"^\d{8}T\d{4}Z$")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 CHANNELS = ("proactive", "reactive", "both", "wa")
 MAX_ALERTS = 10
-MAX_OPEN = 6  # predictions waiting for an outcome
+MAX_OPEN = 6  # hack predictions waiting for an outcome
+# World predictions (user's choice, 2 Jan 2027, after the US and Israel struck Iran and nothing had been written down
+# in advance): strikes, blockades, shipping, fuel and travel. Their own limit and their own record, so a run of sure
+# hack predictions cannot hide how the world ones do, or crowd them out.
+WORLD_KINDS = ("conflict", "shipping", "fuel", "travel", "world")
+MAX_OPEN_WORLD = 4
 STATUS_KEYS = ("updatedAt", "level", "levelName", "headline", "summary", "categories")
 
 
@@ -129,11 +134,14 @@ def keep_predictions(new, store, today):
                     or not today < by <= today + timedelta(days=45):
                 notes.append(f"skipped {pid}: needs text, why, chance_pct 1-95 and a date (by) in the next 45 days")
                 continue
-            if sum(1 for q in store if not q.get("outcome")) >= MAX_OPEN:
-                notes.append(f"skipped {pid}: {MAX_OPEN} predictions are already open")
+            kind = str(p.get("kind") or "")[:40]
+            world = kind in WORLD_KINDS
+            cap = MAX_OPEN_WORLD if world else MAX_OPEN
+            if sum(1 for q in store if not q.get("outcome") and is_world(q) == world) >= cap:
+                notes.append(f"skipped {pid}: {cap} {'world' if world else 'hack'} predictions are already open")
                 continue
             old = {"id": pid, "text": text[:240], "why": why[:400], "chance_pct": pct, "by": by.isoformat(),
-                   "made": today.isoformat(), "kind": str(p.get("kind") or "")[:40]}
+                   "made": today.isoformat(), "kind": kind}
             store.append(old)
             by_id[pid] = old
         elif p.get("outcome") in ("yes", "no") and not old.get("outcome"):
@@ -145,14 +153,23 @@ def keep_predictions(new, store, today):
     return store, notes
 
 
-def prediction_record(store):
-    """How the marked predictions did. brier: 0 is perfect, 0.25 is a coin toss."""
-    done = [p for p in store if p.get("outcome")]
+def is_world(p):
+    return p.get("kind") in WORLD_KINDS
+
+
+def _record(done):
     if not done:
         return {"marked": 0}
     return {"marked": len(done), "came_true": sum(p["outcome"] == "yes" for p in done),
             "expected_true": round(sum(p["chance_pct"] for p in done) / 100, 1),
             "brier": round(sum((p["chance_pct"] / 100 - (p["outcome"] == "yes")) ** 2 for p in done) / len(done), 3)}
+
+
+def prediction_record(store):
+    """How the marked predictions did, all together and as hacks / world. brier: 0 is perfect, 0.25 is a coin toss."""
+    done = [p for p in store if p.get("outcome")]
+    return _record(done) | {"hacks": _record([p for p in done if not is_world(p)]),
+                            "world": _record([p for p in done if is_world(p)])}
 
 
 def private_words():

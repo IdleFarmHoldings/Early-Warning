@@ -13,6 +13,7 @@ This repo is public: never put the family's town, suburb, home coordinates or nt
 | Outside restarter | `tools/cloudflare_restarter.js`, a Cloudflare Worker (pasted into Cloudflare by hand; a push does not update it) | Every 15 min: starts the collector if data is over 45 min old and no run is going. |
 | Analysis | Scheduled Claude task "Early warning analysis" (04:39 and 16:39 Adelaide, Opus 5.5) | Reads `data/brief.json`, searches the news, updates the board and `data/status.json`, writes alerts to `alerts/outbox/`. |
 | Hack forecast | `collector/forecast.py`, `collector/au_orgs.json` | Every check: which kinds of Australian organisation are likely to be reported hacked in the next 7 days (`data/forecast.json`), marked a week later (`data/au_victims.json`). |
+| Conflict flash | `collector/flash.py`, `flash` in config | Every check: one plain "Strikes on <country> reported" alert when 2+ outlets report strikes on a watched country (Iran for now) and something measured or official agrees (user's choice, 2 Jan 2027). |
 | Save analysis | `tools/save_analysis.py`, `analysis-save.yml` (manual dispatch) | The analysis can't write to GitHub itself: it dispatches this workflow with `status` and `alerts` (gzip + base64) and a `run_id`; it checks them, writes `data/status.json`, `data/predictions.json` and `alerts/outbox/*.json` on live-data, and starts the collector if there are alerts. |
 | Scorecard | Scheduled Claude task "Early warning monthly scorecard" (1st of the month, 13:12 Adelaide, Opus 5.5: user's choice, 26 Dec 2026) | Judges last month's alerts and the hack predictions into `data/scorecard.json`, saved through the Save analysis workflow (`scorecard`). |
 | Family page | `index.html` (+ `analytics.html`, `plan.html`) on GitHub Pages | Reads live data from the `live-data` branch via raw.githubusercontent.com. |
@@ -83,6 +84,16 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   already told stay known while they show and for 72 h after (`state.signs_told`). The same signs dipping under
   the alert line and coming back do not re-alert.
 - National shocks abroad (a whole country's flights, power, networks or payments halted) are alerted.
+- Strikes on a watched country (`collector/flash.py`, user's choice, 2 Jan 2027: the US and Israel struck Iran and
+  phones got seven separate notes, none saying what had happened or what to do): one Early warning note, priority 4,
+  when 2+ outlets in the last 12 h report strikes ON the country (news keys in `flash.theatres`; threats, "weighs
+  strikes", sanctions and Iran striking others do not count, see `tests/test_flash.py`) AND a measured or official sign
+  agrees: the country's internet down, a US Do Not Travel raise in the region (`state.us_l4_raised`), or a national shock
+  there seen in traffic or an official source. News alone never sends it. Once per country per 48 h. It says who struck,
+  the evidence, and what it means for us (`so_what`). Stories from before `flash.since` are ignored. The separate
+  blackout, shock and travel notes still go out. The collector cannot start the Claude analysis; the analysis reads
+  `brief.json` `conflict_flash`. Leaders weighing new strikes (`news_watch` `strike_threats`) light a warning sign
+  (`threat`) in the mideast, taiwan and korea scenarios; they never push.
 - Weather and fire days (user's choice, 1 Jan 2027: daily weather notes breed complacency; in Dec 2026 the same
   "Severe heatwave" warning went out 25 times and each Extreme day brought 3-5 notes). Phones get only: a total fire
   ban or Catastrophic day in our fire districts (one note that morning, `run.local_alerts`, and one the evening before,
@@ -154,6 +165,11 @@ file format or alert rule they depend on, update the prompts too (or tell the us
 - Read the `breach_nz` headlines too: New Zealand shares suppliers and attackers with us (24 Dec 2026: the hack that took New
   World and Pak'nSave websites offline was missed by that night's run). A big one there goes in `events_observed` and
   counts as evidence for the same kind of organisation here.
+- World predictions (user's choice, 2 Jan 2027, after the strikes on Iran had no prediction written down): the same list
+  also holds predictions about strikes, blockades, shipping, fuel and travel, with `kind` one of
+  `save_analysis.WORLD_KINDS` (conflict, shipping, fuel, travel, world). Up to 4 open at a time, on top of the 6 hack
+  ones; scored separately (`predictions_record.world` / `.hacks`) and shown under "What could happen next". The same
+  rules apply: specific, dated, checkable from the news, resting on evidence, never naming a private person.
 - `save_analysis.py` keeps the permanent record (`data/predictions.json`): a prediction cannot be edited, re-dated or
   dropped once saved, only marked. It adds `predictions` and `predictions_record` to the public status itself; copy them
   onto the board unchanged.

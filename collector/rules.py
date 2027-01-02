@@ -268,6 +268,8 @@ def evaluate(results, state, series, now):
             prev = levels.get(country)
             levels[country] = a["level"]
             rel = " (relevant to Australia)" if country in au_rel else ""
+            if prev is not None and a["level"] == 4 and prev < 4:
+                state.setdefault("us_l4_raised", {})[country] = iso(now)  # flash.py: an official sign that agrees
             if prev is not None and a["level"] == 4 and prev < 4 and not bootstrap:
                 alerts.append(_alert(f"us-l4-{country}-{a['date']}", ["proactive"], "geo",
                                      f"US: Do Not Travel - {country}",
@@ -427,6 +429,9 @@ def evaluate(results, state, series, now):
                                  priority=4, confirmed=False, tags=["globe_with_meridians"]))
 
     # Prune old seen keys
+    raised = state.get("us_l4_raised") or {}
+    for k in [k for k, t in raised.items() if t < iso(now - timedelta(days=3))]:
+        del raised[k]
     cutoff = iso(now - timedelta(days=45))
     for k in [k for k, t in seen.items() if t < cutoff]:
         del seen[k]

@@ -114,7 +114,10 @@ def test_predictions_cannot_be_changed_or_dropped():
     done, _ = keep_predictions([{**P, "outcome": "yes", "outcome_note": "n"}], store, TODAY + timedelta(days=2))
     assert done[0]["outcome"] == "yes" and "outcome" not in store[0]
     assert keep_predictions([{**P, "outcome": "no"}], done, date(2027, 2, 1))[0] == done  # marked once
-    assert prediction_record(done) == {"marked": 1, "came_true": 1, "expected_true": 0.8, "brier": 0.04}
+    rec = prediction_record(done)
+    assert {k: rec[k] for k in ("marked", "came_true", "expected_true", "brier")} == \
+        {"marked": 1, "came_true": 1, "expected_true": 0.8, "brier": 0.04}
+    assert rec["hacks"]["marked"] == 1 and rec["world"] == {"marked": 0}
 
 
 def test_bad_predictions_are_skipped_not_fatal():

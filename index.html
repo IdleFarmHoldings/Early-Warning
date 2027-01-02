@@ -473,6 +473,10 @@ th{font-family:var(--body);font-size:.7rem;letter-spacing:.14em}
     <p class="sec-note">The chance each one gets serious enough to affect us in the next 30 days. A judgement, not a certainty. Tap one for the detail.</p>
     <div class="events" id="concerns"><p class="empty">Loading…</p></div>
     <details class="fold" id="lowBox" style="margin-top:8px" hidden><summary id="lowSum">Lower risks</summary><div><div class="events" id="concernsLow"></div></div></details>
+    <div id="worldPredBox" hidden><h3 style="margin:14px 0 4px">Specific predictions</h3>
+      <p class="sec-note">Written down in advance and marked right or wrong when the date comes. They can't be changed afterwards. A surprise attack can still come with no warning.</p>
+      <div class="list" id="worldPreds"></div>
+      <p class="why" id="worldRecord" style="margin:10px 0 0"></p></div>
   </details>
 
   <details class="panel drop" id="checkin-sec">
@@ -695,14 +699,29 @@ function renderForecast(f, st){
         <h4>What to do now</h4><p style="margin:0">${esc(x.action)}</p>
         ${(x.recent||[]).length?`<h4>Hacked lately</h4><div class="list">${x.recent.map(r=>{ const u=safeUrl(r.link); return `<div class="item" style="padding:6px 0"><p>${u?`<a href="${esc(u)}" rel="noopener" target="_blank">${esc(r.name)}</a>`:esc(r.name)} <span class="w">${esc(day(r.date))}${r.via?` · through ${esc(r.via)}`:""}</span></p></div>`; }).join("")}</div>`:""}
       </div></details>`).join("") : `<p class="empty">No forecast yet.</p>`;
-  const preds = (st && st.predictions) || [], today = new Date().toISOString().slice(0,10);
+  const preds = ((st && st.predictions) || []).filter(p=>!WORLD_KINDS.includes(p.kind)), today = new Date().toISOString().slice(0,10);
   $("predBox").hidden = !preds.length;
-  $("preds").innerHTML = [...preds].sort((a,b)=>(a.outcome?1:0)-(b.outcome?1:0)||(a.by<b.by?-1:1)).map(p=>{ const u = safeUrl(p.outcome_url);
-    const tag = p.outcome==="yes"?"happened":p.outcome==="no"?"did not happen":p.by<today?"being checked":`${p.chance_pct}% chance`;
-    return `<div class="item"><span class="t">${esc(p.text)} <span class="tag">${esc(tag)}</span></span><p>${esc(p.outcome?(p.outcome_note||""):p.why)}${u?` <a href="${esc(u)}" rel="noopener" target="_blank">Source</a>`:""}</p><span class="w">by ${esc(day(p.by))} · made ${esc(day(p.made))}${p.outcome?` · we said ${esc(p.chance_pct)}%`:""}</span></div>`; }).join("");
-  const r = (f && f.record) || {}, pr = (st && st.predictions_record) || {};
+  $("preds").innerHTML = predItems(preds, day, today);
+  const r = (f && f.record) || {}, prAll = (st && st.predictions_record) || {}, pr = prAll.hacks || prAll;
   $("hackRecord").textContent = "How good is it? " + (r.marked ? `${r.days} days of forecasts marked so far. ${r.brier<r.simple_guess_brier?"Better":"No better"} than a simple guess${r.bands&&r.bands.high?`; when it said 60% or more, it came true ${r.bands.high.came_true_pct}% of the time`:""}.` : "The first forecasts are marked after a week.")
     + (pr.marked ? ` Specific predictions: ${pr.came_true} of ${pr.marked} came true (we expected about ${pr.expected_true}).` : "");
+}
+
+// Strikes, blockades, shipping, fuel and travel (tools/save_analysis.py WORLD_KINDS): shown under What could happen next.
+const WORLD_KINDS = ["conflict","shipping","fuel","travel","world"];
+function predItems(preds, day, today){
+  return [...preds].sort((a,b)=>(a.outcome?1:0)-(b.outcome?1:0)||(a.by<b.by?-1:1)).map(p=>{ const u = safeUrl(p.outcome_url);
+    const tag = p.outcome==="yes"?"happened":p.outcome==="no"?"did not happen":p.by<today?"being checked":`${p.chance_pct}% chance`;
+    return `<div class="item"><span class="t">${esc(p.text)} <span class="tag">${esc(tag)}</span></span><p>${esc(p.outcome?(p.outcome_note||""):p.why)}${u?` <a href="${esc(u)}" rel="noopener" target="_blank">Source</a>`:""}</p><span class="w">by ${esc(day(p.by))} · made ${esc(day(p.made))}${p.outcome?` · we said ${esc(p.chance_pct)}%`:""}</span></div>`; }).join("");
+}
+
+function renderWorldPreds(st){
+  const day = d => new Date(d+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short"});
+  const preds = ((st && st.predictions) || []).filter(p=>WORLD_KINDS.includes(p.kind)), today = new Date().toISOString().slice(0,10);
+  $("worldPredBox").hidden = !preds.length;
+  $("worldPreds").innerHTML = predItems(preds, day, today);
+  const pr = ((st && st.predictions_record) || {}).world || {};
+  $("worldRecord").textContent = pr.marked ? `So far: ${pr.came_true} of ${pr.marked} came true (we expected about ${pr.expected_true}).` : "The first of these are marked when their dates come.";
 }
 
 function renderCampaigns(cj){
@@ -1114,6 +1133,7 @@ async function load(){
   LAST_ST=st; LAST_L=l;
   if(st) renderStatus(st); else drawGauge(0);
   renderConcerns(st, ind);
+  renderWorldPreds(st);
   renderLatest(l);
   renderHappened();
   CUR_LEVEL = st && st.level ? Math.round(st.level) : 1; renderReady(); ciLoad();

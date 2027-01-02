@@ -80,3 +80,23 @@ def test_scorecard_is_checked_and_saved(tmp_path):
     for bad in ({**card, "useful": 9}, {**card, "month": ""}, {**card, "sent": "10"}, {**card, "misses": "none"}):
         with pytest.raises(Invalid):
             save(tmp_path, "", "", "20270101T0246Z", pack(bad))
+
+
+def _pred(pid, kind, by="2027-01-20", pct=30):
+    return {"id": pid, "text": f"{pid} text", "why": "because", "chance_pct": pct, "by": by, "kind": kind}
+
+
+def test_world_predictions_have_their_own_limit_and_record():
+    from datetime import date
+    from save_analysis import keep_predictions, prediction_record
+    today = date(2027, 1, 2)
+    hacks = [_pred(f"hack-{i}", "retail") for i in range(6)]
+    store, _ = keep_predictions(hacks, [], today)
+    # six hack predictions open do not block world ones, and world ones stop at four
+    world = [_pred(f"iran-{i}", "conflict") for i in range(5)]
+    store, notes = keep_predictions(world, store, today)
+    assert sum(p["kind"] == "conflict" for p in store) == 4
+    assert any("4 world predictions are already open" in n for n in notes)
+    store, _ = keep_predictions([{"id": "iran-0", "outcome": "yes", "outcome_note": "n", "outcome_url": "u"}], store, today)
+    rec = prediction_record(store)
+    assert rec["marked"] == 1 and rec["world"]["marked"] == 1 and rec["hacks"] == {"marked": 0}

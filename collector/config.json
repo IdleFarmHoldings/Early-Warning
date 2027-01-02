@@ -636,6 +636,18 @@
       "limit": 15
     },
     {
+      "key": "strikes_iran",
+      "name": "Strikes on Iran",
+      "q": "(strike OR strikes OR struck OR airstrike OR airstrikes OR bombed OR bombing OR attack OR attacks OR attacked OR targets OR hit) (Iran OR Iranian OR Tehran OR Isfahan OR Natanz OR Fordow) (Israel OR Israeli OR IDF OR US OR \"United States\" OR American OR Pentagon)",
+      "limit": 15
+    },
+    {
+      "key": "strike_threats",
+      "name": "Leaders weighing new strikes",
+      "q": "(weighs OR eyes OR mulls OR considering OR threatens OR \"new strikes\" OR \"fresh strikes\" OR \"more strikes\" OR \"military options\" OR ultimatum) (strike OR strikes OR attack OR attacks OR \"military action\") (Iran OR Tehran OR Taiwan OR \"North Korea\")",
+      "limit": 10
+    },
+    {
       "key": "cyber_state",
       "name": "State hackers & pre-positioning",
       "q": "(\"Volt Typhoon\" OR \"Salt Typhoon\" OR Sandworm OR CyberAv3ngers OR \"Iranian hackers\" OR \"Iran-linked hackers\" OR \"pro-Iranian hackers\" OR \"pre-positioning\" OR \"state-sponsored hackers\" OR \"wiper malware\" OR \"CISA and FBI\") (infrastructure OR telecom OR Australia OR grid OR water OR bank OR tanker OR refrigeration OR hospital)",
@@ -1537,5 +1549,30 @@
     "_comment": "The stock exchange's own announcements (collector/asx.py, user's choice 16 Dec 2026): a listed company telling the ASX about a cyber incident, or halting trading over one, usually hours before the news. Big brands under an essential-service target are pushed by the incident triage (both channels, priority 4); other companies by small_hacks (Early warning, priority 3, its daily cap and end date apply). per_call: announcements read each check (1000 cover about two days). halts_per_check: trading-halt documents read each check.",
     "per_call": 300,
     "halts_per_check": 8
+  },
+  "flash": {
+    "_comment": "One plain alert when 2+ outlets report strikes ON a watched country and something measured or official agrees (collector/flash.py). User's choice, 2 Jan 2027, after the US and Israel struck Iran and phones got seven separate notes instead of one clear one.",
+    "enabled": true,
+    "since": "2027-01-02T12:00:00Z",
+    "news_hours": 12,
+    "sign_hours": 12,
+    "min_outlets": 2,
+    "cooldown_hours": 48,
+    "theatres": [
+      {
+        "key": "iran",
+        "name": "Iran",
+        "news_keys": ["strikes_iran", "airspace", "chem", "strikes", "gulf_strikes"],
+        "targets": ["Iran", "Iranian", "Tehran", "Isfahan", "Natanz", "Fordow", "Bushehr", "Kharg", "Bandar Abbas"],
+        "actors": {
+          "the US": ["US", "U.S.", "United States", "American", "Americans", "Pentagon", "CENTCOM", "B-2", "B-2s"],
+          "Israel": ["Israel", "Israeli", "Israelis", "IDF"]
+        },
+        "internet": ["Iran"],
+        "shock_countries": ["Iran", "Israel"],
+        "advisory_countries": ["Bahrain", "Iran", "Iraq", "Israel", "Jordan", "Kuwait", "Lebanon", "Oman", "Qatar", "Saudi Arabia", "Syria", "United Arab Emirates", "Yemen"],
+        "so_what": "What it means for us: petrol may get dearer over the coming weeks; there is no need to stock up. Anyone flying through Dubai, Doha or Abu Dhabi should check with their airline."
+      }
+    ]
   }
 }

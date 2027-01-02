@@ -15,7 +15,7 @@ def _drop(row):
 
 # Attack topics get 5 headlines, not 3: the analysis missed the 19 and 24 Nov 2026 Houthi strikes on Riyadh's
 # tallest tower, and 3 out of 15 easily hides a new attack behind repeats of an older story.
-ATTACK_TOPICS = {"strikes", "shipping_attacks", "gulf_strikes"}
+ATTACK_TOPICS = {"strikes", "shipping_attacks", "gulf_strikes", "strikes_iran", "strike_threats"}
 
 
 def _titles(items, n, key="title"):
@@ -133,6 +133,10 @@ def build(latest, indicators, campaigns=None, forecast=None, predictions=None):
         "prediction_markets": [{"q": p.get("question"), "yes": p.get("yes_pct"), "d24h": p.get("change_24h")}
                                for p in (L.get("prediction_markets") or [])],
         "news_watch": news,
+        # Strikes on a watched country (flash.py): lined_up = 2+ outlets AND a measured or official sign agree, which
+        # sends one plain "Strikes on <country> reported" alert (alerted = when). strike_threats in news_watch holds
+        # headlines about leaders weighing new strikes.
+        "conflict_flash": L.get("conflict_flash") or {},
         "chan_chatter": _chan(L.get("chan")),
         # NOAA scales 0-5: g_now / g_forecast (geomagnetic storm, 4+ pushed, g_forecast_date says when), s_now (solar
         # radiation storm, 4+ pushed), r_now (radio blackout, never pushed). Lower levels are for the digest only.
