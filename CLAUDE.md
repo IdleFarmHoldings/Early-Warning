@@ -13,7 +13,7 @@ This repo is public: never put the family's town, suburb, home coordinates or nt
 | Outside restarter | `tools/cloudflare_restarter.js`, a Cloudflare Worker (pasted into Cloudflare by hand; a push does not update it) | Every 15 min: starts the collector if data is over 45 min old and no run is going. |
 | Analysis | Scheduled Claude task "Early warning analysis" (04:39 and 16:39 Adelaide, Opus 5.5) | Reads `data/brief.json`, searches the news, updates the board and `data/status.json`, writes alerts to `alerts/outbox/`. |
 | Hack forecast | `collector/forecast.py`, `collector/au_orgs.json` | Every check: which kinds of Australian organisation are likely to be reported hacked in the next 7 days (`data/forecast.json`), marked a week later (`data/au_victims.json`). |
-| Conflict flash | `collector/flash.py`, `flash` in config | Every check: one plain "Strikes on <country> reported" alert when 2+ outlets report strikes on a watched country (Iran for now) and something measured or official agrees (user's choice, 2 Jan 2027). |
+| Conflict flash | `collector/flash.py`, `flash` in config, `collector/conflict_countries.json` | Every check: one plain "Strikes on <country> reported" alert when strikes on Iran are reported and something measured or official agrees, and the same for any new pair of countries striking each other (user's choice, 2 Jan 2027). |
 | Save analysis | `tools/save_analysis.py`, `analysis-save.yml` (manual dispatch) | The analysis can't write to GitHub itself: it dispatches this workflow with `status` and `alerts` (gzip + base64) and a `run_id`; it checks them, writes `data/status.json`, `data/predictions.json` and `alerts/outbox/*.json` on live-data, and starts the collector if there are alerts. |
 | Scorecard | Scheduled Claude task "Early warning monthly scorecard" (1st of the month, 13:12 Adelaide, Opus 5.5: user's choice, 26 Dec 2026) | Judges last month's alerts and the hack predictions into `data/scorecard.json`, saved through the Save analysis workflow (`scorecard`). |
 | Family page | `index.html` (+ `analytics.html`, `plan.html`) on GitHub Pages | Reads live data from the `live-data` branch via raw.githubusercontent.com. |
@@ -92,7 +92,18 @@ file format or alert rule they depend on, update the prompts too (or tell the us
   there seen in traffic or an official source. News alone never sends it. Once per country per 48 h. It says who struck,
   the evidence, and what it means for us (`so_what`). Stories from before `flash.since` are ignored. The separate
   blackout, shock and travel notes still go out. The collector cannot start the Claude analysis; the analysis reads
-  `brief.json` `conflict_flash`. Leaders weighing new strikes (`news_watch` `strike_threats`) light a warning sign
+  `brief.json` `conflict_flash`.
+  Any country (`flash.world`, user's choice, 2 Jan 2027: "any of these could have a ripple effect"): `world_pairs` reads
+  who struck whom in strike headlines for every country and armed group in `conflict_countries.json` (the Houthis count
+  as Yemen). Wars already going (either way round, seen in the last `known_days` = 14 days; `state.flash_pairs`) never
+  alert, so Russia-Ukraine or Houthis-Saudi stay quiet; a new pair, or one resuming after a lull, does: 2+ outlets and a
+  measured or official sign for either side -> priority 4 "Strikes on <country> reported"; 3+ outlets, news only ->
+  priority 3 "Reports of strikes on <country>", saying our checks do not show it yet. At most 2 a check. The first 24 h
+  after it went live only learned the wars already going. Strikes ON Iran are left to the Iran rule (`world_skip`).
+  Workers' strikes, sport (cricket: "strikes early"), weather, cyber attacks, trade and threats are excluded; a country
+  just before "sailors", "tanker" and the like is the victims' nationality, not the attacker. Test new wording against
+  real headlines in `tests/test_flash.py`. The "what it means" line depends on the region (gulf, asia, europe, other).
+  Leaders weighing new strikes (`news_watch` `strike_threats`) light a warning sign
   (`threat`) in the mideast, taiwan and korea scenarios; they never push.
 - Weather and fire days (user's choice, 1 Jan 2027: daily weather notes breed complacency; in Dec 2026 the same
   "Severe heatwave" warning went out 25 times and each Extreme day brought 3-5 notes). Phones get only: a total fire

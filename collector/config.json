@@ -642,6 +642,18 @@
       "limit": 15
     },
     {
+      "key": "world_strikes",
+      "name": "Strikes between any countries",
+      "q": "(airstrike OR airstrikes OR \"air strike\" OR \"air strikes\" OR missile OR missiles OR drone OR drones OR rocket OR rockets OR bombed OR bombing OR shelling OR \"military strike\" OR \"military strikes\") (strikes OR struck OR attack OR attacks OR attacked OR launches OR launched OR fires OR fired OR hits OR hit)",
+      "limit": 20
+    },
+    {
+      "key": "world_attacks",
+      "name": "New wars and invasions",
+      "q": "(\"launches attack on\" OR \"launched strikes on\" OR \"launches strikes on\" OR invades OR \"invasion of\" OR \"opened fire on\" OR \"border clashes\" OR \"declares war\" OR \"retaliatory strikes\" OR \"strikes back\")",
+      "limit": 15
+    },
+    {
       "key": "strike_threats",
       "name": "Leaders weighing new strikes",
       "q": "(weighs OR eyes OR mulls OR considering OR threatens OR \"new strikes\" OR \"fresh strikes\" OR \"more strikes\" OR \"military options\" OR ultimatum) (strike OR strikes OR attack OR attacks OR \"military action\") (Iran OR Tehran OR Taiwan OR \"North Korea\")",
@@ -1569,10 +1581,21 @@
           "Israel": ["Israel", "Israeli", "Israelis", "IDF"]
         },
         "internet": ["Iran"],
+        "world_skip": ["Iran"],
         "shock_countries": ["Iran", "Israel"],
         "advisory_countries": ["Bahrain", "Iran", "Iraq", "Israel", "Jordan", "Kuwait", "Lebanon", "Oman", "Qatar", "Saudi Arabia", "Syria", "United Arab Emirates", "Yemen"],
         "so_what": "What it means for us: petrol may get dearer over the coming weeks; there is no need to stock up. Anyone flying through Dubai, Doha or Abu Dhabi should check with their airline."
       }
-    ]
+    ],
+    "world": {
+      "_comment": "Any country striking another (conflict_countries.json). Only a pair not seen in strike headlines for known_days alerts: wars that go on every day stay on the board. The first learn_hours only learn which wars are going. User's choice, 2 Jan 2027.",
+      "enabled": true,
+      "news_keys": ["world_strikes", "world_attacks", "strikes", "gulf_strikes", "strikes_iran", "airspace", "chem", "shipping_attacks"],
+      "known_days": 14,
+      "learn_hours": 24,
+      "min_outlets": 2,
+      "news_only_outlets": 3,
+      "max_alerts": 2
+    }
   }
 }
