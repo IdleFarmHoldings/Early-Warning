@@ -5,15 +5,14 @@
     "Extreme Fire Weather Warning for Watheroo, Swan Inland North and Swan Inland South fire districts for 02 January"
   ],
   "errors": {
-    "fuel": "URLError: <urlopen error timed out>",
-    "outlook": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    "fuel": "URLError: <urlopen error timed out>"
   },
   "feeds_ok": {
     "bom": true,
     "fire_bans": true,
     "fire_danger": true,
     "incidents": true,
-    "outlook": false,
+    "outlook": true,
     "warnings": true
   },
   "fire_bans": [],
@@ -28,7 +27,7 @@
     }
   },
   "fuel": null,
-  "generated_at": "2027-01-02T00:06:00Z",
+  "generated_at": "2027-01-02T00:20:00Z",
   "incidents_near": [],
   "news": {
     "emergency": [],
@@ -37,8 +36,78 @@
     "roads": [],
     "water": []
   },
-  "outlook": [],
+  "outlook": [
+    {
+      "date": "2027-01-02",
+      "gust": 37,
+      "rain": 0,
+      "tmax": 39,
+      "tmin": 22
+    },
+    {
+      "date": "2027-01-03",
+      "gust": 42,
+      "rain": 0,
+      "tmax": 42,
+      "tmin": 25
+    },
+    {
+      "date": "2027-01-04",
+      "gust": 53,
+      "rain": 0,
+      "tmax": 42,
+      "tmin": 26
+    }
+  ],
   "recent_alerts": [
+    {
+      "at": "2027-01-02T00:20:00Z",
+      "confirmed": true,
+      "id": "20270102T0027-us-l4-Kuwait-Fri-01-Jan-2027",
+      "message": "US State Dept raised Kuwait from Level 3 to Level 4. https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kwt.html",
+      "priority": 3,
+      "sent_at": "2027-01-02T00:20:00Z",
+      "tags": [
+        "warning"
+      ],
+      "title": "US: Do Not Travel - Kuwait"
+    },
+    {
+      "at": "2027-01-02T00:20:00Z",
+      "confirmed": true,
+      "id": "20270102T0027-us-l4-United-Arab-Emirates-Fri-01-Jan-2027",
+      "message": "US State Dept raised United Arab Emirates from Level 3 to Level 4 (relevant to Australia). https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
+      "priority": 4,
+      "sent_at": "2027-01-02T00:20:00Z",
+      "tags": [
+        "warning"
+      ],
+      "title": "US: Do Not Travel - United Arab Emirates"
+    },
+    {
+      "at": "2027-01-02T00:20:00Z",
+      "confirmed": false,
+      "id": "20270102T0027-shock-IL-aviation",
+      "message": "One sign so far: 7 outlets: Israel closes airspace and shuts down Ben Gurion Airport following strikes on Iran. Not yet confirmed by a second source; watching.",
+      "priority": 3,
+      "sent_at": "2027-01-02T00:20:00Z",
+      "tags": [
+        "eyes"
+      ],
+      "title": "UNCONFIRMED: possible flights grounded nationwide (Israel)"
+    },
+    {
+      "at": "2027-01-02T00:20:00Z",
+      "confirmed": false,
+      "id": "20270102T0027-shock-IR-aviation",
+      "message": "One sign so far: 6 outlets: Iran halts all flights at main Tehran airport, shuts airspace. Not yet confirmed by a second source; watching.",
+      "priority": 3,
+      "sent_at": "2027-01-02T00:20:00Z",
+      "tags": [
+        "eyes"
+      ],
+      "title": "UNCONFIRMED: possible flights grounded nationwide (Iran)"
+    },
     {
       "at": "2027-01-02T00:06:00Z",
       "confirmed": true,
@@ -291,56 +360,6 @@
       "priority": 4,
       "region": "wa",
       "sent_at": "2026-12-30T10:14:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-30T03:08:00Z",
-      "confirmed": true,
-      "id": "20261230T0314-inc-microsoft",
-      "message": "From Microsoft to YouTube: 10 Biggest Internet Outages That Disrupted 2026. 3 reports from 3 outlets. Use phone or SMS for anything urgent. Check the board.",
-      "priority": 4,
-      "sent_at": "2026-12-30T03:08:00Z",
-      "tags": [
-        "warning"
-      ],
-      "title": "Microsoft: outage"
-    },
-    {
-      "at": "2026-12-29T23:05:00Z",
-      "confirmed": true,
-      "id": "20261229T2311-auhack-google",
-      "message": "Google says hacker stole code of two Gemini AI models. If you have an account or shop there, ignore texts, emails or calls about it or about a refund, and log in only through its own app or website.",
-      "priority": 3,
-      "sent_at": "2026-12-29T23:05:00Z",
-      "tags": [
-        "lock"
-      ],
-      "title": "Hack at Google (Australia)"
-    },
-    {
-      "at": "2026-12-29T22:13:00Z",
-      "confirmed": true,
-      "id": "20261229T2219-wa-bom-extremeheatwavewarningforwesternaustralia",
-      "message": "Extreme heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-29T22:13:00Z",
-      "tags": [
-        "cloud_with_lightning"
-      ],
-      "title": "Bureau warning for your area"
-    },
-    {
-      "at": "2026-12-29T16:13:00Z",
-      "confirmed": true,
-      "id": "20261229T1618-wa-bom-severeheatwavewarningforwesternaustralia",
-      "message": "Severe heatwave warning for Western Australia. Check bom.gov.au/wa/warnings for the detail and timing, and secure anything loose outside.",
-      "priority": 4,
-      "region": "wa",
-      "sent_at": "2026-12-29T16:13:00Z",
       "tags": [
         "cloud_with_lightning"
       ],
