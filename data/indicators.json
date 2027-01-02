@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T01:17:00Z",
+  "generated_at": "2027-01-02T01:32:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -96,18 +96,18 @@
     },
     {
       "band": "High",
-      "convergence": "Signs are converging across 5 separate areas (aviation, communications, electronic warfare, prediction markets and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
+      "convergence": "Signs are converging across 5 separate areas (aviation, communications, diplomatic, electronic warfare and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
       "domains": [
         "Aviation",
         "Communications",
+        "Diplomatic",
         "Electronic warfare",
-        "Prediction markets",
         "Shipping"
       ],
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 56 vs usual 6",
+          "detail": "gps_gulf 50 vs usual 6",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
@@ -139,11 +139,11 @@
           "weight": 15
         },
         {
-          "detail": "US-Iran Hormuz Agreement by March 31, 2027? 24% (+10 pts)",
-          "domain": "Prediction markets",
-          "id": "pm",
-          "name": "Forecast markets jump on Iran conflict",
-          "short": "Forecast markets jump on Iran conflict",
+          "detail": "Trump meets with national security team to weigh fresh strikes on Iran",
+          "domain": "Diplomatic",
+          "id": "threat",
+          "name": "Leaders weighing new strikes on Iran",
+          "short": "Leaders weighing new strikes on Iran",
           "weight": 10
         }
       ],
@@ -211,6 +211,12 @@
           "id": "redsea",
           "name": "Ship traffic through Bab el-Mandeb down sharply",
           "weight": 5
+        },
+        {
+          "domain": "Prediction markets",
+          "id": "pm",
+          "name": "Forecast markets jump on Iran conflict",
+          "weight": 10
         }
       ],
       "why": "Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead."
@@ -321,6 +327,12 @@
           "id": "pm",
           "name": "Forecast markets jump on China-Taiwan conflict",
           "weight": 10
+        },
+        {
+          "domain": "Diplomatic",
+          "id": "threat",
+          "name": "Leaders threatening military action over Taiwan",
+          "weight": 10
         }
       ],
       "why": "China's large drills around Taiwan (2022, 2023, 2024, 2025) were announced through maritime navigation warnings, with GPS interference and coastguard surges; any real operation would be expected to add mobilisation reports and internet disruption."
@@ -383,6 +395,12 @@
           "id": "pm",
           "name": "Forecast markets jump on Korea conflict",
           "weight": 10
+        },
+        {
+          "domain": "Diplomatic",
+          "id": "threat",
+          "name": "Leaders threatening strikes on the Korean Peninsula",
+          "weight": 10
         }
       ],
       "why": "North Korean missile launches are often preceded by navigation warnings; South Korea and Japan report GPS jamming from the North during tense periods."
@@ -396,7 +414,7 @@
       "key": "russia",
       "lit": [
         {
-          "detail": "Zelenskyy stated that the Russian army's casualties exceed the pace of mobilization",
+          "detail": "The Russian army has begun to shrink, and Putin is afraid to announce a large-scale mobilization – Zelenskyy",
           "domain": "Mobilisation",
           "id": "mob",
           "name": "Mobilisation / reservist reports (Russia / NATO)",
