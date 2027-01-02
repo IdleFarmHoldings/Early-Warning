@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:37:00Z",
+  "generated_at": "2027-01-02T02:51:00Z",
   "note": "Scores count known warning signs showing now (0-100). They are not probabilities.",
   "scenarios": [
     {
@@ -95,11 +95,10 @@
       "why": "The worst local days stack up: extreme fire danger, a heatwave pushing power demand, a tight grid, and storms or fires damaging lines. AEMO warns of supply shortfalls hours to a day ahead; the CFS and Bureau issue ratings and warnings a day or more ahead."
     },
     {
-      "band": "High",
-      "convergence": "Signs are converging across 6 separate areas (aviation, communications, diplomatic, electronic warfare, prediction markets and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and new us embassy departure order in the region.",
+      "band": "Elevated",
+      "convergence": "Signs are converging across 5 separate areas (aviation, diplomatic, electronic warfare, prediction markets and shipping). Unrelated systems flagging the same scenario at once is the pattern seen before past events. Before the 2024-25 Israel-Iran exchanges and US strikes, watchers saw US tanker surges toward Europe and the Gulf, embassy departure orders, regional GPS jamming, airspace closures and oil price jumps, often 1-3 days ahead. The strongest signs not yet showing: air-refuelling tanker surge, unusual military air activity over the region and internet blackout in iran or israel.",
       "domains": [
         "Aviation",
-        "Communications",
         "Diplomatic",
         "Electronic warfare",
         "Prediction markets",
@@ -108,20 +107,12 @@
       "key": "mideast",
       "lit": [
         {
-          "detail": "gps_gulf 33 vs usual 6.0",
+          "detail": "gps_gulf 45 vs usual 7.0",
           "domain": "Electronic warfare",
           "id": "gps",
           "name": "GPS jamming spike (Gulf / Israel)",
           "short": "GPS jamming spike",
           "weight": 10
-        },
-        {
-          "detail": "Iran 90% offline",
-          "domain": "Communications",
-          "id": "net",
-          "name": "Internet blackout in Iran or Israel",
-          "short": "Internet blackout in Iran or Israel",
-          "weight": 15
         },
         {
           "detail": "Iran closes airspace following US, Israeli air strikes",
@@ -148,7 +139,7 @@
           "weight": 10
         },
         {
-          "detail": "Trump meets with national security team to weigh fresh strikes on Iran",
+          "detail": "Live updates: U.S., Israel launch new strikes against Iran",
           "domain": "Diplomatic",
           "id": "threat",
           "name": "Leaders weighing new strikes on Iran",
@@ -158,8 +149,8 @@
       ],
       "name": "Middle East war & Gulf shipping",
       "sa_impact": "Fuel: Australia imports most of its fuel, much of it refined from Gulf crude in Asia. Shipping attacks or a Hormuz closure push up prices within days and can cause local shortages.",
-      "score": 70,
-      "trend": "steady",
+      "score": 55,
+      "trend": "down",
       "unlit": [
         {
           "domain": "Military air",
@@ -171,6 +162,12 @@
           "domain": "Military air",
           "id": "air",
           "name": "Unusual military air activity over the region",
+          "weight": 15
+        },
+        {
+          "domain": "Communications",
+          "id": "net",
+          "name": "Internet blackout in Iran or Israel",
           "weight": 15
         },
         {
@@ -826,37 +823,31 @@
       "why": "Large attacks are usually preceded by quieter steps: a surge in newly exploited flaws in VPNs and firewalls (how state groups like Volt Typhoon get in), scanning of industrial-control systems, a rise in ransomware victims in the target country, and official warnings. Before Russia's 2022 invasion, wiper malware hit Ukraine a day ahead; Chinese groups have been found pre-positioned in US and allied infrastructure."
     },
     {
-      "band": "Low",
-      "convergence": "Only one kind of sign is showing (cloud services). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, reports of ai-driven hacking campaigns and deepfakes of leaders or fake official alerts.",
+      "band": "Guarded",
+      "convergence": "Only one kind of sign is showing (ai-enabled hacking). On its own this is usually routine activity or noise, not a warning. The strongest signs not yet showing: exploited flaws across unusually many vendors at once, deepfakes of leaders or fake official alerts and flash crash or exchange trading halt.",
       "domains": [
-        "Cloud services"
+        "AI-enabled hacking"
       ],
       "key": "ai",
       "lit": [
         {
-          "detail": "NET Stock Falls In Overnight Trade: Apple Services Report Disruption, Outage Rumors Swirl — But Cloudflare Says No Widespread Outage",
-          "domain": "Cloud services",
-          "id": "cloud",
-          "name": "Major cloud or AI service outage",
-          "short": "Major cloud or AI service outage",
-          "weight": 10
+          "detail": "RBI Asks Banks to Prepare for 25+ AI-Powered Cyberattack Scenarios",
+          "domain": "AI-enabled hacking",
+          "id": "aihack",
+          "name": "Reports of AI-driven hacking campaigns",
+          "short": "Reports of AI-driven hacking campaigns",
+          "weight": 15
         }
       ],
       "name": "AI-enabled attack (non-traditional)",
       "sa_impact": "Not bombs but disruption: hacking at machine speed across banks, telcos, hospitals and the grid at once; fake videos or alerts from leaders causing panic buying or bank runs; or automated market and fraud shocks. Effects would be outages, payment failures and confusion about what is real.",
-      "score": 10,
-      "trend": "down",
+      "score": 15,
+      "trend": "up",
       "unlit": [
         {
           "domain": "Mass exploitation",
           "id": "breadth",
           "name": "Exploited flaws across unusually many vendors at once",
-          "weight": 15
-        },
-        {
-          "domain": "AI-enabled hacking",
-          "id": "aihack",
-          "name": "Reports of AI-driven hacking campaigns",
           "weight": 15
         },
         {
@@ -875,6 +866,12 @@
           "domain": "Markets",
           "id": "vix",
           "name": "Market fear index jumps 25%+ in a day",
+          "weight": 10
+        },
+        {
+          "domain": "Cloud services",
+          "id": "cloud",
+          "name": "Major cloud or AI service outage",
           "weight": 10
         },
         {
