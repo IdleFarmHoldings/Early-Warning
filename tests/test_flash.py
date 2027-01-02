@@ -132,6 +132,7 @@ WORLD_REAL = {  # real headlines from 1-2 Jan 2027, and the forms past escalatio
     "Pakistan launches strikes on Afghanistan after border attack - Al Jazeera": [("Pakistan", "Afghanistan")],
     "Thailand and Cambodia trade artillery fire in border clashes - Reuters": [("Thailand", "Cambodia")],
     "Israel strikes Hezbollah targets in Lebanon - Times of Israel": [("Israel", "Lebanon")],
+    "Cuba says drones targeted in US strikes were for 'defensive' use - Reuters": [("United States", "Cuba")],
 }
 
 WORLD_NOT = [  # real or typical headlines that are not one country striking another

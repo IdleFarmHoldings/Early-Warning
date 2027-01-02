@@ -262,7 +262,10 @@ def world_pairs(title):
                       and not VICTIMS.search(t[m[1]:v.start()])]
             after = [m for m in ms if m[0] >= v.end() and m[0] - v.end() <= 45
                      and not re.search(r"\b(off|near|from|over|in waters)\b", t[v.end():m[0]], re.I)]
-            passive = re.match(r"\s+by\b", t[v.end():])
+            # "Kyiv hit by Russian missiles", "drones targeted in US strikes": the attacker comes after the verb
+            passive = re.match(r"\s+by\b", t[v.end():]) or (
+                after and re.match(r"\s+in\b", t[v.end():])
+                and re.match(r"(?:'s|’s)?\s+(?:\w+\s+)?(?:strikes?|air ?strikes?|attacks?|raids?|bombing)\b", t[after[0][1]:], re.I))
             if passive:  # "Kyiv hit by Russian missiles"
                 attackers = [after[0][2]] if after else []
                 b = before[-1][2] if before else None
